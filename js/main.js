@@ -3581,7 +3581,7 @@ function renderKpiSummaryBar() {
     const standardCategories = [
         {
             title: '⚡ 6thマン ランキング TOP5',
-            sub: `平均WIA+（ベンチ率50%超・チーム試合数50%以上/${sixthManMinGames}試合〜）`,
+            sub: `ベンチWIA+（ベンチ率50%超・チーム試合数50%以上/${sixthManMinGames}試合〜）`,
             accent: '#9E7E45',
             isOriginal: true,
             cardTheme: 'warm',
@@ -8559,7 +8559,10 @@ function getBenchStatsForPlayer(p) {
     const minBenchGames = Math.ceil(teamGames * 0.5);
     const totPts = benchLogs.reduce((s, g) => s + (g['ポイント'] || 0), 0);
     const totMin = benchLogs.reduce((s, g) => s + (g['出場時間_分'] || 0), 0);
-    const totWImpact = benchLogs.reduce((s, g) => s + Number(g['W_IMPACT'] ?? p['W_IMPACT'] ?? 0), 0);
+    const hasBenchWImpact = p['W_IMPACT_BENCH'] !== null && p['W_IMPACT_BENCH'] !== undefined && !Number.isNaN(Number(p['W_IMPACT_BENCH']));
+    const avgWImpact = hasBenchWImpact
+        ? Number(p['W_IMPACT_BENCH'])
+        : (benchLogs.reduce((s, g) => s + Number(g['W_IMPACT'] ?? p['W_IMPACT'] ?? 0), 0) / bGames);
     const efgKey = APP_STATE.rule === 'nba' ? 'eFG%_NBA' : 'eFG%';
     const avgEfg = benchLogs.reduce((s, g) => s + (g[efgKey] || 0), 0) / bGames;
     return {
@@ -8573,7 +8576,7 @@ function getBenchStatsForPlayer(p) {
         totPts,
         avgPts: totPts / bGames,
         avgMin: totMin / bGames,
-        avgWImpact: totWImpact / bGames,
+        avgWImpact,
         avgEfg
     };
 }
