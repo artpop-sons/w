@@ -3315,9 +3315,16 @@ function renderTabIfDirty(tabId) {
         renderHomeBirthdayBanner();
         renderHomeMilestoneBanner();
         renderKpiSummaryBar();
+        renderFanZoneBest5AndHot();
+        renderClutchSection();
+        renderLeagueHotlineSection();
     } else if (tabId === 'tab-highlights') {
         renderHighlightsPlayerRankingTable();
         renderTab3TeamTrends();
+        renderClutchSection();
+        renderLeagueHotlineSection();
+        renderSixthManSection();
+        renderPositionAndSizeSection();
     } else if (tabId === 'tab-fanzone') {
         renderFanZoneTab();
     } else if (tabId === 'tab-player') {
