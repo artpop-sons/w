@@ -1331,6 +1331,16 @@ html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achi
 html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-ach-record {
     color: #E8C57B;
 }
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achieved-toggle-btn {
+    background: var(--dm-bg-card);
+    border: 1px solid var(--dm-amber-border);
+    color: #E8C57B;
+}
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achieved-toggle-btn:hover {
+    background: #9E7E45;
+    border-color: #9E7E45;
+    color: #FFFFFF;
+}
 html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-chip {
     background: var(--dm-bg-card);
 }

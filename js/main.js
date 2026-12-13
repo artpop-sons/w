@@ -1458,6 +1458,7 @@ function renderHomeMatchupsBanner() {
 }
 
 let MILESTONE_EXPANDED = false;
+let MILESTONE_ACHIEVED_EXPANDED = false;
 
 function syncHomeTopHighlightsLayout() {
     const row = document.getElementById('home-top-highlights-row');
@@ -1503,6 +1504,7 @@ function renderMilestoneChipHtml(item) {
 }
 
 const MILESTONE_ACHIEVED_WINDOW_DAYS = 8; // Wリーグ週末開催サイクルに合わせ、前節(金〜日)の達成を翌週末まで表示
+const MILESTONE_ACHIEVED_INITIAL_DAYS = 6; // 初期表示は直近6日間（今節分）とし、7〜8日前は「他◯件を見る」で展開
 const MILESTONE_ACHIEVED_RULES = [
     { key: 'pts', label: '得点', shortLabel: '得点', unit: '点', logKey: 'ポイント', targets: [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000] },
     { key: 'tot', label: 'リバウンド', shortLabel: 'REB', unit: '本', logKey: 'トータルリバウンド数', targets: [300, 500, 1000, 1500, 2000, 2500] },
@@ -1648,6 +1650,13 @@ function renderHomeMilestoneBanner() {
         ? `<button type="button" class="ms-toggle-btn" id="ms-toggle-more-btn">${MILESTONE_EXPANDED ? '折りたたむ' : `他 ${hiddenCount}名を見る →`}</button>`
         : '';
 
+    const recentAchievedItems = achievedItems.filter(it => it.diffDays <= MILESTONE_ACHIEVED_INITIAL_DAYS);
+    const olderAchievedCount = achievedItems.length - recentAchievedItems.length;
+    const visibleAchievedItems = MILESTONE_ACHIEVED_EXPANDED ? achievedItems : recentAchievedItems;
+    const achievedMoreBtnHtml = olderAchievedCount > 0
+        ? `<div class="ms-achieved-footer"><button type="button" class="ms-achieved-toggle-btn" id="ms-achieved-toggle-more-btn">${MILESTONE_ACHIEVED_EXPANDED ? '折りたたむ' : `他 ${olderAchievedCount}件を見る →`}</button></div>`
+        : '';
+
     const achievedZoneHtml = achievedItems.length > 0 ? `
         <div class="ms-achieved-zone">
             <div class="ms-achieved-head">
@@ -1657,9 +1666,8 @@ function renderHomeMilestoneBanner() {
                 </span>
                 <span class="ms-achieved-period">直近${MILESTONE_ACHIEVED_WINDOW_DAYS}日間 (${achievedItems.length}件)</span>
             </div>
-            <div class="ms-chips-row">
-                ${achievedItems.map(renderAchievedMilestoneChipHtml).join('')}
-            </div>
+            ${visibleAchievedItems.length > 0 ? `<div class="ms-chips-row">${visibleAchievedItems.map(renderAchievedMilestoneChipHtml).join('')}</div>` : ''}
+            ${achievedMoreBtnHtml}
         </div>
         ${items.length > 0 ? '<div class="ms-countdown-divider">まもなく達成</div>' : ''}
     ` : '';
@@ -1696,6 +1704,14 @@ function renderHomeMilestoneBanner() {
                 window.trackGaEvent('career_club_jump_from_home');
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    const achievedToggleBtn = document.getElementById('ms-achieved-toggle-more-btn');
+    if (achievedToggleBtn) {
+        achievedToggleBtn.addEventListener('click', () => {
+            MILESTONE_ACHIEVED_EXPANDED = !MILESTONE_ACHIEVED_EXPANDED;
+            renderHomeMilestoneBanner();
         });
     }
 
@@ -2146,12 +2162,35 @@ function bindGlobalEvents() {
     }, { passive: true });
 
     // グローバル バックグラウンド／フォアグラウンド監視（Web版・iOSアプリ版共通）
+    // バックグラウンド移行は即時適用、復帰時はデバウンス＋遅延実行でタップ受付を妨げない
+    let appResumeTimer = null;
     const applyAppBackgroundState = (isBg) => {
-        APP_STATE.isBackground = Boolean(isBg);
-        document.documentElement.classList.toggle('is-app-background', APP_STATE.isBackground);
-        if (window.__wleagueBirthdayTickerControl) {
-            window.__wleagueBirthdayTickerControl.sync();
+        const nextBg = Boolean(isBg);
+        if (nextBg) {
+            if (appResumeTimer) {
+                clearTimeout(appResumeTimer);
+                appResumeTimer = null;
+            }
+            if (APP_STATE.isBackground) return;
+            APP_STATE.isBackground = true;
+            document.documentElement.classList.add('is-app-background');
+            if (window.__wleagueBirthdayTickerControl) {
+                window.__wleagueBirthdayTickerControl.sync();
+            }
+            return;
         }
+
+        if (!APP_STATE.isBackground && !appResumeTimer) return;
+        if (appResumeTimer) clearTimeout(appResumeTimer);
+        appResumeTimer = setTimeout(() => {
+            appResumeTimer = null;
+            if (document.hidden) return;
+            APP_STATE.isBackground = false;
+            document.documentElement.classList.remove('is-app-background');
+            if (window.__wleagueBirthdayTickerControl) {
+                window.__wleagueBirthdayTickerControl.sync();
+            }
+        }, 600);
     };
     document.addEventListener('visibilitychange', () => applyAppBackgroundState(document.hidden));
     window.addEventListener('wleague:appStateChange', (ev) => {

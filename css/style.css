@@ -6980,6 +6980,32 @@ body.french-casual-theme #home-milestone-banner .ms-ach-record {
     color: #7D6231;
 }
 
+body.french-casual-theme #home-milestone-banner .ms-achieved-footer {
+    margin-top: 8px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+body.french-casual-theme #home-milestone-banner .ms-achieved-toggle-btn {
+    background: #FDFAF6;
+    border: 1px solid #D9C398;
+    color: #7D6231;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+}
+
+body.french-casual-theme #home-milestone-banner .ms-achieved-toggle-btn:hover {
+    background: #9E7E45;
+    border-color: #9E7E45;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
 body.french-casual-theme #home-milestone-banner .ms-countdown-divider {
     font-size: 11px;
     font-weight: 700;
@@ -10842,6 +10868,7 @@ body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-ct
 body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-matchups-all-btn,
 body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-club-jump-btn,
 body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-toggle-btn,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-achieved-toggle-btn,
 body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-toggle-btn {
     font-size: 12.5px;
 }
@@ -11368,7 +11395,8 @@ body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-meta {
 body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-cta,
 body.french-casual-theme.font-size-large #home-matchups-banner .home-matchups-all-btn,
 body.french-casual-theme.font-size-large #home-milestone-banner .ms-club-jump-btn,
-body.french-casual-theme.font-size-large #home-milestone-banner .ms-toggle-btn {
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-toggle-btn,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-achieved-toggle-btn {
     font-size: 14.5px;
 }
 
@@ -13058,10 +13086,14 @@ body.french-casual-theme.font-size-large #home-birthday-banner.bday-ticker-bar .
    パフォーマンス最適化（省電力・メモリ削減・描画軽量化）
    ========================================================================= */
 
-/* バックグラウンド／非表示時はすべてのCSSアニメーションを一時停止しCPU/GPU稼働をゼロ化 */
-html.is-app-background *,
-html.is-app-background *::before,
-html.is-app-background *::after {
+/* バックグラウンド／非表示時は常時ループするCSSアニメーションのみ一時停止（全称セレクタによる大規模スタイル再計算を回避） */
+html.is-app-background .table-scroll-hint-arrow,
+html.is-app-background .pbp-spinner,
+html.is-app-background .admin-msg-trigger .admin-msg-new,
+html.is-app-background .whistle-ripple-1,
+html.is-app-background .whistle-ripple-2,
+html.is-app-background .rq3d-spinner,
+html.is-app-background .cap-tb-item.is-spinning .cap-tb-icon svg {
     animation-play-state: paused !important;
 }
 

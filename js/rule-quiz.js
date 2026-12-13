@@ -1693,14 +1693,27 @@
             tickRafId = requestAnimationFrame(tick);
         }
 
+        let quizResumeTimer = null;
         const handleQuizBgState = (isBg) => {
-            isAppBackground = Boolean(isBg);
-            if (isAppBackground) {
+            const nextBg = Boolean(isBg);
+            if (nextBg) {
+                if (quizResumeTimer) {
+                    clearTimeout(quizResumeTimer);
+                    quizResumeTimer = null;
+                }
+                isAppBackground = true;
                 stopTick();
                 stopMasterCelebrationFx();
-            } else {
-                ensureTickRunning();
+                return;
             }
+
+            if (quizResumeTimer) clearTimeout(quizResumeTimer);
+            quizResumeTimer = setTimeout(() => {
+                quizResumeTimer = null;
+                if (document.hidden) return;
+                isAppBackground = false;
+                ensureTickRunning();
+            }, 600);
         };
         document.addEventListener("visibilitychange", () => handleQuizBgState(document.hidden));
         window.addEventListener("wleague:appStateChange", (ev) => {
