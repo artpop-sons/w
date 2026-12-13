@@ -6646,6 +6646,10 @@ body.french-casual-theme #home-matchups-banner .matchups-banner-head::before {
 }
 
 body.french-casual-theme #home-birthday-banner .bday-banner-head::before {
+    content: "Birthdays";
+}
+
+body.french-casual-theme #home-birthday-banner.has-today-celebration .bday-banner-head::before {
     content: "Happy Birthday";
 }
 
@@ -8205,6 +8209,10 @@ body.french-casual-theme #matchup-hometown-box .bday-banner-head::before {
 }
 
 body.french-casual-theme #matchup-birthday-box .bday-banner-head::before {
+    content: "Birthdays";
+}
+
+body.french-casual-theme #matchup-birthday-box.has-today-celebration .bday-banner-head::before {
     content: "Happy Birthday";
 }
 

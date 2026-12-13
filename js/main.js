@@ -1028,6 +1028,11 @@ function openBirthdayListModal(items) {
     const nearItems = list.filter(x => !x.isToday && Math.abs(x.diffDays) <= 3);
     const otherItems = list.filter(x => Math.abs(x.diffDays) > 3);
 
+    const modalKicker = modal.querySelector('.french-kicker');
+    if (modalKicker) {
+        modalKicker.textContent = todayItems.length > 0 ? 'Happy Birthday' : 'Birthdays';
+    }
+
     const renderGroup = (title, groupItems, isTodayGroup = false) => {
         if (!groupItems.length) return '';
         const cards = groupItems.map(item => {
@@ -1117,9 +1122,13 @@ function renderHomeBirthdayBanner() {
         ? `<button type="button" id="bday-open-modal-btn" class="bday-more-modal-btn" aria-haspopup="dialog" aria-controls="birthday-list-modal">一覧(${items.length})</button>`
         : '';
 
+    const kickerHtml = hasToday
+        ? '<span class="bday-kicker-prefix">Happy </span>Birthday'
+        : 'Birthdays';
+
     banner.innerHTML = `
         <div class="bday-bar-label">
-            <span class="bday-bar-kicker notranslate" translate="no"><span class="bday-kicker-prefix">Happy </span>Birthday</span>
+            <span class="bday-bar-kicker notranslate" translate="no">${kickerHtml}</span>
             <span class="bday-bar-sep" aria-hidden="true"></span>
         </div>
         <div class="bday-ticker-stage" aria-live="polite"></div>
@@ -7966,6 +7975,7 @@ function renderFanZoneMatchup() {
         if (bdayItems.length > 0) {
             const hasToday = bdayItems.some(x => x.isToday);
             matchupBdayBox.hidden = false;
+            matchupBdayBox.classList.toggle('has-today-celebration', hasToday);
             matchupBdayBox.innerHTML = `
                 <div class="bday-banner-head">
                     <span class="bday-banner-title">${hasToday ? '本日お誕生日 ＆ この対戦カードのバースデー選手' : 'この対戦カードのバースデー選手'}</span>
@@ -7980,6 +7990,7 @@ function renderFanZoneMatchup() {
             });
         } else {
             matchupBdayBox.hidden = true;
+            matchupBdayBox.classList.remove('has-today-celebration');
             matchupBdayBox.innerHTML = '';
         }
     }
