@@ -2252,6 +2252,80 @@ function bindGlobalEvents() {
         });
     }
 
+    // ご利用ガイド内 Formspree お問い合わせフォーム（Ajax / 非同期JSON送信）
+    const noticeContactForm = document.getElementById('notice-contact-form');
+    if (noticeContactForm) {
+        const submitBtn = document.getElementById('notice-contact-submit');
+        const statusEl = document.getElementById('notice-contact-status');
+        const defaultBtnLabel = submitBtn ? submitBtn.textContent : '送信する';
+        let isSubmitting = false;
+
+        const setContactStatus = (message, type) => {
+            if (!statusEl) return;
+            statusEl.textContent = message;
+            statusEl.classList.remove('is-success', 'is-error');
+            if (type) statusEl.classList.add(type);
+            statusEl.hidden = !message;
+        };
+
+        noticeContactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (isSubmitting) return;
+
+            const nameInput = noticeContactForm.querySelector('[name="name"]');
+            const emailInput = noticeContactForm.querySelector('[name="email"]');
+            const messageInput = noticeContactForm.querySelector('[name="message"]');
+            const gotchaInput = noticeContactForm.querySelector('[name="_gotcha"]');
+
+            const messageVal = (messageInput && messageInput.value || '').trim();
+            if (!messageVal) {
+                if (messageInput) messageInput.focus();
+                return;
+            }
+
+            isSubmitting = true;
+            setContactStatus('', '');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = '送信中...';
+            }
+
+            try {
+                const endpoint = noticeContactForm.getAttribute('action') || 'https://formspree.io/f/mgaykvzj';
+                const payload = {
+                    name: (nameInput && nameInput.value || '').trim(),
+                    email: (emailInput && emailInput.value || '').trim(),
+                    message: messageVal,
+                    _gotcha: (gotchaInput && gotchaInput.value) || ''
+                };
+
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    noticeContactForm.reset();
+                    setContactStatus('送信しました。ご連絡ありがとうございます。', 'is-success');
+                } else {
+                    setContactStatus('送信に失敗しました。時間をおいて再度お試しください。', 'is-error');
+                }
+            } catch (_err) {
+                setContactStatus('送信に失敗しました。時間をおいて再度お試しください。', 'is-error');
+            } finally {
+                isSubmitting = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = defaultBtnLabel;
+                }
+            }
+        });
+    }
+
     const brandHomeLink = document.getElementById('header-brand-home-link');
     if (brandHomeLink) {
         brandHomeLink.addEventListener('click', (e) => {

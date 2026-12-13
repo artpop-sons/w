@@ -79,13 +79,13 @@
         rel="stylesheet">
     <!-- Plotly.js はグラフ表示時（折りたたみ展開・分析タブ切替時）に js/main.js からオンデマンド遅延読込 -->
     <!-- 外部CSS -->
-    <link rel="stylesheet" href="css/style.css?v=202612130827">
+    <link rel="stylesheet" href="css/style.css?v=202612131633">
     <!-- 動画シアター専用CSS -->
     <link rel="stylesheet" href="css/video-theater.css?v=202612101705">
     <!-- 今日のバスケ1分ルール専用CSS -->
     <link rel="stylesheet" href="css/rule-quiz.css?v=202612110953">
     <!-- ダークモード専用CSS (html[data-theme="dark"] 時のみ適用) -->
-    <link rel="stylesheet" href="css/dark-mode.css?v=202612121226">
+    <link rel="stylesheet" href="css/dark-mode.css?v=202612131633">
     <!-- モバイルUX・レイアウト調整CSS -->
     <link rel="stylesheet" href="css/test-ux.css?v=202612120935">
     <!-- Google Analytics 4 (本番環境のみ自動有効化) -->
@@ -2889,7 +2889,7 @@
                         お問い合わせ・ご指摘窓口
                     </h3>
                     <p class="notice-text">
-                        データの誤りのご指摘などのご連絡につきましては、運営者の <strong>X（旧Twitter）のダイレクトメッセージ（DM）</strong> よりお気軽にご連絡ください。
+                        データの誤りのご指摘などのご連絡につきましては、運営者の <strong>X（旧Twitter）のダイレクトメッセージ（DM）</strong> や下記フォームよりお気軽にご連絡ください。
                     </p>
                     <div class="notice-contact-actions">
                         <a href="https://x.com/Sabaku_Metal" target="_blank" rel="noopener noreferrer"
@@ -2897,6 +2897,40 @@
                             <span class="notice-x-logo" aria-hidden="true">𝕏</span>
                             <span>@Sabaku_Metal へ連絡する ↗</span>
                         </a>
+                    </div>
+
+                    <div class="notice-contact-form-wrap">
+                        <h4 class="notice-contact-form-title">お問い合わせ・ご意見フォーム</h4>
+                        <p class="notice-contact-form-lead">Xアカウントをお持ちでない場合や、ご感想・ご要望・データの誤り報告などは下記フォームからもお送りいただけます。<br>※お寄せいただいたメッセージは運営の参考のみに活用し、SNS等で公開・掲載することはありません。</p>
+                        <form id="notice-contact-form" class="notice-contact-form"
+                            action="https://formspree.io/f/mgaykvzj" method="POST">
+                            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"
+                                aria-hidden="true">
+                            <div class="notice-form-field">
+                                <label for="notice-contact-name" class="notice-form-label">お名前<span
+                                        class="notice-form-badge">任意</span></label>
+                                <input type="text" id="notice-contact-name" name="name" class="notice-form-input"
+                                    placeholder="ニックネーム（任意）" autocomplete="name">
+                            </div>
+                            <div class="notice-form-field">
+                                <label for="notice-contact-email" class="notice-form-label">メールアドレス<span
+                                        class="notice-form-badge">任意・返信希望時のみ</span></label>
+                                <input type="email" id="notice-contact-email" name="email" class="notice-form-input"
+                                    placeholder="返信希望の場合のみ入力（任意）" autocomplete="email" inputmode="email">
+                            </div>
+                            <div class="notice-form-field">
+                                <label for="notice-contact-message" class="notice-form-label">メッセージ・ご意見・不具合報告<span
+                                        class="notice-form-badge is-required">必須</span></label>
+                                <textarea id="notice-contact-message" name="message" class="notice-form-textarea"
+                                    rows="4" required
+                                    placeholder="ご感想・ご要望・データの誤りなどがあればお気軽にお知らせください"></textarea>
+                            </div>
+                            <div class="notice-form-actions">
+                                <button type="submit" id="notice-contact-submit" class="notice-form-submit">送信する</button>
+                            </div>
+                            <p id="notice-contact-status" class="notice-form-status" role="status" aria-live="polite"
+                                hidden></p>
+                        </form>
                     </div>
                 </section>
             </div>
@@ -3144,7 +3178,7 @@
     <!-- Google翻訳用非表示コンテナ (EN選択時のみオンデマンド初期化) -->
     <div id="google_translate_element" class="gt-hidden-host" aria-hidden="true"></div>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=202612130827"></script>
+    <script src="js/main.js?v=202612131633"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
     <script src="js/video-theater.js?v=202612122010"></script>
     <!-- 今日のバスケ1分ルール専用JS -->

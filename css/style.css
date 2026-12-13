@@ -10498,6 +10498,171 @@ body.french-casual-theme .notice-x-logo {
     line-height: 1;
 }
 
+/* ご利用ガイド：Formspree お問い合わせフォーム */
+body.french-casual-theme .notice-contact-form-wrap {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--fc-border);
+}
+
+body.french-casual-theme .notice-contact-form-title {
+    margin: 0 0 6px 0;
+    font-family: var(--fc-font-jp);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--fc-ink);
+    letter-spacing: 0.02em;
+}
+
+body.french-casual-theme .notice-contact-form-lead {
+    margin: 0 0 14px 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--fc-ink-muted);
+}
+
+body.french-casual-theme .notice-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+}
+
+body.french-casual-theme .notice-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+}
+
+body.french-casual-theme .notice-form-label {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--fc-font-jp);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--fc-ink-sub);
+}
+
+body.french-casual-theme .notice-form-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    background: var(--fc-bg-subtle);
+    border: 1px solid var(--fc-border);
+    color: var(--fc-ink-muted);
+}
+
+body.french-casual-theme .notice-form-badge.is-required {
+    background: var(--fc-accent-soft);
+    border-color: var(--fc-accent-border);
+    color: var(--fc-accent);
+}
+
+body.french-casual-theme .notice-form-input,
+body.french-casual-theme .notice-form-textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--fc-border);
+    background: var(--fc-bg-subtle);
+    color: var(--fc-ink);
+    font-family: var(--fc-font-jp);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.french-casual-theme .notice-form-textarea {
+    resize: vertical;
+    min-height: 108px;
+}
+
+body.french-casual-theme .notice-form-input::placeholder,
+body.french-casual-theme .notice-form-textarea::placeholder {
+    color: var(--fc-ink-muted);
+    opacity: 0.85;
+}
+
+body.french-casual-theme .notice-form-input:focus,
+body.french-casual-theme .notice-form-textarea:focus {
+    outline: none;
+    background: var(--fc-bg-card);
+    border-color: var(--fc-primary);
+    box-shadow: 0 0 0 3px rgba(27, 39, 66, 0.10);
+}
+
+body.french-casual-theme .notice-form-actions {
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+}
+
+body.french-casual-theme .notice-form-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 132px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: var(--fc-primary);
+    border: 1px solid var(--fc-primary);
+    color: #FFFFFF;
+    font-family: var(--fc-font-jp);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(27, 39, 66, 0.14);
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.15s ease, opacity 0.16s ease;
+}
+
+body.french-casual-theme .notice-form-submit:hover:not(:disabled) {
+    background: var(--fc-accent);
+    border-color: var(--fc-accent);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+body.french-casual-theme .notice-form-submit:disabled {
+    opacity: 0.62;
+    cursor: not-allowed;
+    transform: none;
+}
+
+body.french-casual-theme .notice-form-status {
+    margin: 4px 0 0 0;
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+body.french-casual-theme .notice-form-status.is-success {
+    background: var(--fc-sage-soft);
+    border: 1px solid var(--fc-sage-border);
+    color: var(--fc-sage);
+}
+
+body.french-casual-theme .notice-form-status.is-error {
+    background: var(--fc-accent-soft);
+    border: 1px solid var(--fc-accent-border);
+    color: var(--fc-accent);
+}
+
 /* =========================================================================
    文字サイズ切替（S / M / L）
    - S（font-size-small）: ベースCSSのまま（コンパクト）

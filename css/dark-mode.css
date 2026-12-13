@@ -1784,6 +1784,32 @@ html[data-theme="dark"] body.french-casual-theme .source-badge {
 html[data-theme="dark"] body.french-casual-theme .notice-x-btn {
     background: var(--dm-primary-bg);
 }
+html[data-theme="dark"] body.french-casual-theme .notice-contact-form-wrap {
+    border-top-color: var(--dm-border-subtle);
+}
+html[data-theme="dark"] body.french-casual-theme .notice-form-input,
+html[data-theme="dark"] body.french-casual-theme .notice-form-textarea {
+    background: var(--dm-bg-subtle);
+    border-color: var(--dm-border-subtle);
+    color: var(--fc-ink);
+}
+html[data-theme="dark"] body.french-casual-theme .notice-form-input:focus,
+html[data-theme="dark"] body.french-casual-theme .notice-form-textarea:focus {
+    background: var(--dm-bg-card);
+    border-color: var(--dm-primary-bg);
+    box-shadow: 0 0 0 3px var(--dm-focus-ring);
+}
+html[data-theme="dark"] body.french-casual-theme .notice-form-submit {
+    background: var(--dm-primary-bg);
+    border-color: var(--dm-primary-bg);
+    color: var(--dm-active-text);
+    box-shadow: var(--dm-active-shadow);
+}
+html[data-theme="dark"] body.french-casual-theme .notice-form-submit:hover:not(:disabled) {
+    background: var(--dm-primary-hover);
+    border-color: var(--dm-primary-hover);
+    color: var(--dm-active-text);
+}
 html[data-theme="dark"] .links-disclaimer-note {
     border: 1px solid var(--fc-border, var(--fc-border));
 }
