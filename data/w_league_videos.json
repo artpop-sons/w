@@ -1,15 +1,71 @@
 {
-  "updated_at": "2026-12-14T17:56:29+09:00",
+  "updated_at": "2026-12-14T19:57:20+09:00",
   "views_updated_at": "2026-12-14T07:30:45+09:00",
-  "total_count": 1916,
+  "total_count": 1919,
   "videos": [
+    {
+      "video_id": "gzUnj514jUE",
+      "url": "https://www.youtube.com/watch?v=gzUnj514jUE",
+      "embed_url": "https://www.youtube.com/embed/gzUnj514jUE",
+      "published_at": "2026-12-14T09:30:15Z",
+      "duration": "00:57",
+      "view_count": 369,
+      "title": "待望の初勝利へ導く大爆発😤#島村きらら が爆速ドライブ炸裂で圧巻の29得点！",
+      "category": "other",
+      "teams": [
+        "山梨クィーンビーズ"
+      ],
+      "scores": null,
+      "is_close_game": false,
+      "featured_players": [
+        {
+          "id": "SMBCTOKYOSOLUA_11",
+          "name": "島村 きらら"
+        }
+      ]
+    },
+    {
+      "video_id": "ghDWj57ExCU",
+      "url": "https://www.youtube.com/watch?v=ghDWj57ExCU",
+      "embed_url": "https://www.youtube.com/embed/ghDWj57ExCU",
+      "published_at": "2026-12-14T09:15:04Z",
+      "duration": "00:56",
+      "view_count": 715,
+      "title": "止まらない外角シュートで相手を圧倒💥#岡本美優 がスリー5本を沈める活躍で勝利に貢献！",
+      "category": "other",
+      "teams": [
+        "デンソー アイリス"
+      ],
+      "scores": null,
+      "is_close_game": false,
+      "featured_players": [
+        {
+          "id": "トヨタ自動車アンテロープス_11",
+          "name": "岡本 美優"
+        }
+      ]
+    },
+    {
+      "video_id": "CKvy7IOl-oU",
+      "url": "https://www.youtube.com/watch?v=CKvy7IOl-oU",
+      "embed_url": "https://www.youtube.com/embed/CKvy7IOl-oU",
+      "published_at": "2026-12-14T09:00:22Z",
+      "duration": "00:16",
+      "view_count": 213,
+      "title": "WプレミアもWフューチャーも劇的な展開が続出🔥第7週のトピックをチェック✅みなさんの今週印象に残ったシーンやプレーもぜひコメントで教えてください！💬#大樹生命Wリーグ",
+      "category": "interview",
+      "teams": [],
+      "scores": null,
+      "is_close_game": false,
+      "featured_players": []
+    },
     {
       "video_id": "V44nIpFUzbc",
       "url": "https://www.youtube.com/watch?v=V44nIpFUzbc",
       "embed_url": "https://www.youtube.com/embed/V44nIpFUzbc",
       "published_at": "2026-12-14T04:47:18Z",
       "duration": "02:46",
-      "view_count": 191,
+      "view_count": 312,
       "title": "【プレーまとめ】トヨタ紡織#8 東藤 なな子｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第7週GAME2｜12.12.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -30,7 +86,7 @@
       "embed_url": "https://www.youtube.com/embed/UbQbZxqhTWg",
       "published_at": "2026-12-14T04:46:56Z",
       "duration": "01:42",
-      "view_count": 68,
+      "view_count": 198,
       "title": "【プレーまとめ】日立ハイテク#18 樋口 鈴乃｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第7週GAME2｜12.12.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -51,7 +107,7 @@
       "embed_url": "https://www.youtube.com/embed/ImxbRFRNiGM",
       "published_at": "2026-12-14T04:39:16Z",
       "duration": "01:55",
-      "view_count": 86,
+      "view_count": 146,
       "title": "【プレーまとめ】トヨタ自動車#11 岡本 美優｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第7週GAME2｜12.13.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -72,7 +128,7 @@
       "embed_url": "https://www.youtube.com/embed/ImqnDfNreY8",
       "published_at": "2026-12-14T04:25:05Z",
       "duration": "01:34",
-      "view_count": 45,
+      "view_count": 51,
       "title": "【プレーまとめ】アイシン#14 近藤 京｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第7週GAME2｜12.13.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -93,7 +149,7 @@
       "embed_url": "https://www.youtube.com/embed/FNqllzBBwLU",
       "published_at": "2026-12-14T03:44:49Z",
       "duration": "01:36",
-      "view_count": 114,
+      "view_count": 121,
       "title": "【プレーまとめ】デンソー#21 笠置 晴菜｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第7週GAME2｜12.13.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -114,7 +170,7 @@
       "embed_url": "https://www.youtube.com/embed/_Nb5a_Bflc4",
       "published_at": "2026-12-14T03:44:47Z",
       "duration": "01:20",
-      "view_count": 186,
+      "view_count": 241,
       "title": "【プレーまとめ】シャンソン#13 安江 沙碧梨｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第7週GAME2｜12.13.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -135,7 +191,7 @@
       "embed_url": "https://www.youtube.com/embed/SkVumOvdV18",
       "published_at": "2026-12-14T03:44:38Z",
       "duration": "01:27",
-      "view_count": 47,
+      "view_count": 74,
       "title": "【プレーまとめ】アイシン#9 高橋 未来｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第7週GAME1｜12.12.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -156,7 +212,7 @@
       "embed_url": "https://www.youtube.com/embed/2z3YtHGaErM",
       "published_at": "2026-12-14T03:44:35Z",
       "duration": "01:52",
-      "view_count": 53,
+      "view_count": 71,
       "title": "【プレーまとめ】ENEOS#24 梅沢 カディシャ 樹奈｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第7週GAME1｜12.12.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -177,7 +233,7 @@
       "embed_url": "https://www.youtube.com/embed/7S6IfzI_ue0",
       "published_at": "2026-12-14T03:35:32Z",
       "duration": "01:45",
-      "view_count": 76,
+      "view_count": 79,
       "title": "【プレーまとめ】トヨタ紡織#1 ラティモア ラターシャ｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第7週GAME1｜12.11.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -198,7 +254,7 @@
       "embed_url": "https://www.youtube.com/embed/Q0a6zqCfDqw",
       "published_at": "2026-12-14T03:05:39Z",
       "duration": "05:01",
-      "view_count": 673,
+      "view_count": 1137,
       "title": "【ハイライト】日立ハイテク クーガーズvsトヨタ紡織 サンシャインラビッツ｜W PREMIERE 第7週GAME2｜12.12.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -215,7 +271,7 @@
       "embed_url": "https://www.youtube.com/embed/4reGKj6jBs0",
       "published_at": "2026-12-14T03:05:06Z",
       "duration": "04:56",
-      "view_count": 2621,
+      "view_count": 4061,
       "title": "【ハイライト】富士通レッドウェーブvsシャンソン化粧品 シャンソンVマジック｜W PREMIERE 第7週GAME2｜12.13.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -232,7 +288,7 @@
       "embed_url": "https://www.youtube.com/embed/Y0WM2p1uaIw",
       "published_at": "2026-12-14T03:04:49Z",
       "duration": "04:59",
-      "view_count": 232,
+      "view_count": 444,
       "title": "【ハイライト】アイシン ウィングスvsENEOSサンフラワーズ｜W PREMIERE 第7週GAME2｜12.13.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -249,7 +305,7 @@
       "embed_url": "https://www.youtube.com/embed/8-tMUYjIMr8",
       "published_at": "2026-12-14T03:04:34Z",
       "duration": "05:00",
-      "view_count": 377,
+      "view_count": 650,
       "title": "【ハイライト】デンソー アイリスvsトヨタ自動車 アンテロープス｜W PREMIERE 第7週GAME2｜12.13.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -266,7 +322,7 @@
       "embed_url": "https://www.youtube.com/embed/88VDZKSAesI",
       "published_at": "2026-12-14T03:01:48Z",
       "duration": "04:56",
-      "view_count": 283,
+      "view_count": 537,
       "title": "【ハイライト】アイシン ウィングスvsENEOSサンフラワーズ｜W PREMIERE 第7週GAME1｜12.12.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -283,7 +339,7 @@
       "embed_url": "https://www.youtube.com/embed/M8yY1DPEpPc",
       "published_at": "2026-12-14T03:01:22Z",
       "duration": "05:00",
-      "view_count": 938,
+      "view_count": 1413,
       "title": "【ハイライト】富士通レッドウェーブvsシャンソン化粧品 シャンソンVマジック｜W PREMIERE 第7週GAME1｜12.12.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -300,7 +356,7 @@
       "embed_url": "https://www.youtube.com/embed/eeVexYYIMV4",
       "published_at": "2026-12-14T03:01:01Z",
       "duration": "05:01",
-      "view_count": 388,
+      "view_count": 837,
       "title": "【ハイライト】デンソー アイリスvsトヨタ自動車 アンテロープス｜W PREMIERE 第7週GAME1｜12.12.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -317,7 +373,7 @@
       "embed_url": "https://www.youtube.com/embed/12k_WnC_fL8",
       "published_at": "2026-12-14T03:00:47Z",
       "duration": "05:01",
-      "view_count": 458,
+      "view_count": 630,
       "title": "【ハイライト】日立ハイテク クーガーズvsトヨタ紡織 サンシャインラビッツ｜W PREMIERE 第7週GAME1｜12.11.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -334,7 +390,7 @@
       "embed_url": "https://www.youtube.com/embed/rfWYrpPSrS8",
       "published_at": "2026-12-12T09:06:30Z",
       "duration": "02:54",
-      "view_count": 17534,
+      "view_count": 17723,
       "title": "【宣戦布告!?】渡嘉敷来夢が26得点の大活躍！髙田真希との先輩後輩による熱い攻防も！（おまけ映像あり）｜Wリーグ 2026-27",
       "category": "other",
       "teams": [
@@ -360,7 +416,7 @@
       "embed_url": "https://www.youtube.com/embed/ioWKZi6RyGY",
       "published_at": "2026-12-12T07:58:11Z",
       "duration": "00:27",
-      "view_count": 7123,
+      "view_count": 7185,
       "title": "「刈り上げられすぎちゃった...」激闘直後のコートで明かす小野寺選手の裏話...😂 #大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [],
@@ -374,7 +430,7 @@
       "embed_url": "https://www.youtube.com/embed/0V3mjjhW_8Y",
       "published_at": "2026-12-12T07:57:47Z",
       "duration": "01:12",
-      "view_count": 4588,
+      "view_count": 4609,
       "title": "桜花学園の先輩・後輩がバチバチのマッチアップ💥#髙田真希 vs #渡嘉敷来夢 、日本女子バスケを牽引してきた2人の熱い攻防！！#大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [],
@@ -397,7 +453,7 @@
       "embed_url": "https://www.youtube.com/embed/IdiFsfNvGgM",
       "published_at": "2026-12-11T08:54:55Z",
       "duration": "00:48",
-      "view_count": 3047,
+      "view_count": 3095,
       "title": "ファンの皆さまからいただいた質問に回答📢「スランプから抜け出す方法は？」 #赤木里帆 #宮下希保 #富士通レッドウェーブ #大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [
@@ -422,7 +478,7 @@
       "embed_url": "https://www.youtube.com/embed/azA-i8JiSk0",
       "published_at": "2026-12-10T11:55:54Z",
       "duration": "00:30",
-      "view_count": 7842,
+      "view_count": 7891,
       "title": "【珍事】実況にもご注目ください😂#大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [],
@@ -436,7 +492,7 @@
       "embed_url": "https://www.youtube.com/embed/P6rtkYRdgAg",
       "published_at": "2026-12-10T11:00:24Z",
       "duration": "07:06",
-      "view_count": 18170,
+      "view_count": 18233,
       "title": "【神スキル】世界レベルの実力！女子バスケを沸かせる司令塔のスーパープレー集｜Wリーグ 2026-27",
       "category": "play_pickup",
       "teams": [
@@ -492,7 +548,7 @@
       "embed_url": "https://www.youtube.com/embed/LaBotkeP5Uw",
       "published_at": "2026-12-10T10:45:04Z",
       "duration": "02:30",
-      "view_count": 4859,
+      "view_count": 4866,
       "title": "奥山選手の得意料理は...?🧐選手をつくる、5つのマイルール📖トヨタ紡織サンシャインラビッツ#16 奥山 理々嘉#Wリーグ #トヨタ紡織サンシャインラビッツ",
       "category": "other",
       "teams": [
@@ -513,7 +569,7 @@
       "embed_url": "https://www.youtube.com/embed/0pGsYsmQb3s",
       "published_at": "2026-12-10T10:30:03Z",
       "duration": "01:00",
-      "view_count": 1566,
+      "view_count": 1575,
       "title": "今回は #小野寺佑奈 選手にフォーカス🔍今季は全試合スタメン出場！アグレッシブなプレーでチームを引っ張る副キャプテン💪#大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [],
@@ -532,7 +588,7 @@
       "embed_url": "https://www.youtube.com/embed/BTPATJjQqm0",
       "published_at": "2026-12-09T10:32:33Z",
       "duration": "03:51",
-      "view_count": 19150,
+      "view_count": 19181,
       "title": "【激戦ハイライト】オーバータイムに及ぶ大激闘！歓喜の瞬間をつかんだのはどっちだ！？｜ENEOS vs トヨタ紡織 第6週 GAME2",
       "category": "highlight",
       "teams": [
@@ -553,7 +609,7 @@
       "embed_url": "https://www.youtube.com/embed/cZisLTZf6a8",
       "published_at": "2026-12-09T10:15:03Z",
       "duration": "02:32",
-      "view_count": 3156,
+      "view_count": 3165,
       "title": "力強いゴールへのアタックとアグレッシブなディフェンスが持ち味のプレーヤー🕊️💙選手をつくる、5つのマイルール📖アイシンウィングス#14 近藤 京#Wリーグ #アイシンウィングス",
       "category": "other",
       "teams": [
@@ -574,7 +630,7 @@
       "embed_url": "https://www.youtube.com/embed/i-0szyaYjOU",
       "published_at": "2026-12-09T06:30:01Z",
       "duration": "00:31",
-      "view_count": 11363,
+      "view_count": 11375,
       "title": "【バスケ】これ意外と難しい！？😳 ペアでできるドリブル練習に挑戦！ #Wリーグ #バスケ",
       "category": "other",
       "teams": [],
@@ -588,7 +644,7 @@
       "embed_url": "https://www.youtube.com/embed/uartC3iu0KY",
       "published_at": "2026-12-09T06:00:37Z",
       "duration": "01:11",
-      "view_count": 3419,
+      "view_count": 3423,
       "title": "【バスケ】これできる！？😳 一瞬のずれを作る「ワンステップバックシュート」！ #Wリーグ #バスケ",
       "category": "other",
       "teams": [],
@@ -602,7 +658,7 @@
       "embed_url": "https://www.youtube.com/embed/IjXOY05ZbIg",
       "published_at": "2026-12-08T11:30:29Z",
       "duration": "00:35",
-      "view_count": 7884,
+      "view_count": 7887,
       "title": "かっこいいと可愛いの渋滞で情緒が迷子🌀プレー中とのギャップにやられてください。#大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [],
@@ -616,7 +672,7 @@
       "embed_url": "https://www.youtube.com/embed/MQVtKox6hC4",
       "published_at": "2026-12-08T11:00:11Z",
       "duration": "00:37",
-      "view_count": 1942,
+      "view_count": 1961,
       "title": "昨季ファイナルカード、再戦｜デンソー アイリスvsトヨタ自動車 アンテロープス｜大樹生命Wリーグ 2026-27シーズン第7週",
       "category": "other",
       "teams": [
@@ -633,7 +689,7 @@
       "embed_url": "https://www.youtube.com/embed/mXTQDCywTWI",
       "published_at": "2026-12-08T10:30:22Z",
       "duration": "04:57",
-      "view_count": 25940,
+      "view_count": 25958,
       "title": "【Wリーグ】開幕10連敗からの脱出！新体制を背負う高橋未来＆近藤京が流した安堵の涙｜アイシンウィングス",
       "category": "other",
       "teams": [
@@ -663,7 +719,7 @@
       "embed_url": "https://www.youtube.com/embed/V6DIbjmm03U",
       "published_at": "2026-12-08T10:13:20Z",
       "duration": "01:09",
-      "view_count": 7827,
+      "view_count": 7885,
       "title": "新天地で欠かせない存在に😤今季活躍の場を移した #今野紀花 が攻守にわたり躍動🔥 #大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [],
@@ -682,7 +738,7 @@
       "embed_url": "https://www.youtube.com/embed/QSnsFJBP9K4",
       "published_at": "2026-12-08T06:30:18Z",
       "duration": "00:37",
-      "view_count": 13641,
+      "view_count": 13644,
       "title": "【バスケ】これできる！？🌀リングに向かって真上に跳ぶ！1回転シュートに挑戦！ #Wリーグ #バスケ",
       "category": "other",
       "teams": [],
@@ -696,7 +752,7 @@
       "embed_url": "https://www.youtube.com/embed/0mpkx5sEhwE",
       "published_at": "2026-12-08T06:15:26Z",
       "duration": "00:50",
-      "view_count": 7523,
+      "view_count": 7535,
       "title": "【バスケ】これできる！？😳 おすすめシュート練習「半回転シュート」に挑戦！ #Wリーグ #バスケ",
       "category": "other",
       "teams": [],
@@ -710,7 +766,7 @@
       "embed_url": "https://www.youtube.com/embed/70UYZ2sijPE",
       "published_at": "2026-12-08T06:00:37Z",
       "duration": "01:21",
-      "view_count": 8867,
+      "view_count": 8872,
       "title": "【バスケ】シュート練習におすすめ！軸を意識する「片足シュート」に挑戦🏀 #Wリーグ #バスケ",
       "category": "other",
       "teams": [],
@@ -724,7 +780,7 @@
       "embed_url": "https://www.youtube.com/embed/9js1olXAnm0",
       "published_at": "2026-12-08T06:00:17Z",
       "duration": "06:08",
-      "view_count": 1208,
+      "view_count": 1209,
       "title": "大樹生命 GIRLS’ BASKETBALL CAMP｜静岡県浜松市（浜松アリーナ）",
       "category": "other",
       "teams": [
@@ -741,7 +797,7 @@
       "embed_url": "https://www.youtube.com/embed/fVLUVNwSyAc",
       "published_at": "2026-12-08T04:23:06Z",
       "duration": "01:14",
-      "view_count": 691,
+      "view_count": 693,
       "title": "【プレーまとめ】アイシン#20 山口 奈々花｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第6週GAME1｜12.05.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -762,7 +818,7 @@
       "embed_url": "https://www.youtube.com/embed/SjzakpADdys",
       "published_at": "2026-12-08T04:22:06Z",
       "duration": "04:59",
-      "view_count": 3096,
+      "view_count": 3113,
       "title": "【ハイライト】シャンソン化粧品 シャンソンVマジックvsアイシン ウィングス｜W PREMIERE 第6週GAME1｜12.05.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -779,7 +835,7 @@
       "embed_url": "https://www.youtube.com/embed/KkkfEfV9zjI",
       "published_at": "2026-12-07T11:00:02Z",
       "duration": "07:47",
-      "view_count": 7429,
+      "view_count": 7437,
       "title": "【女子バスケ】選手に聞いてみた！ファンからのお悩み＆質問に富士通 赤木里帆・宮下希保が回答！",
       "category": "other",
       "teams": [
@@ -804,7 +860,7 @@
       "embed_url": "https://www.youtube.com/embed/hgjbD202hHM",
       "published_at": "2026-12-07T10:51:22Z",
       "duration": "01:09",
-      "view_count": 9257,
+      "view_count": 9298,
       "title": "トリプルダブルに迫る躍動でチームをに連勝に導いた #都野七海 ❤️‍🔥 #Wリーグ",
       "category": "other",
       "teams": [],
@@ -823,7 +879,7 @@
       "embed_url": "https://www.youtube.com/embed/xlc_otc-8k4",
       "published_at": "2026-12-07T06:00:29Z",
       "duration": "01:03",
-      "view_count": 1016,
+      "view_count": 1019,
       "title": "【プレーまとめ】トヨタ自動車#20 永田 萌絵｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第6週GAME2｜12.06.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -844,7 +900,7 @@
       "embed_url": "https://www.youtube.com/embed/EMYaj2MgR9Y",
       "published_at": "2026-12-07T06:00:23Z",
       "duration": "03:34",
-      "view_count": 4850,
+      "view_count": 4854,
       "title": "【プレーまとめ】トヨタ紡織#7 都野 七海｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第6週GAME2｜12.06.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -886,7 +942,7 @@
       "embed_url": "https://www.youtube.com/embed/vYEVu1nE7zU",
       "published_at": "2026-12-07T05:47:46Z",
       "duration": "01:42",
-      "view_count": 3805,
+      "view_count": 3806,
       "title": "【プレーまとめ】ENEOS#10 今野 紀花｜大樹生命 Wリーグ 2026-27シーズン｜W PREMIERE 第6週GAME2｜12.06.2026｜Wリーグ",
       "category": "other",
       "teams": [
@@ -928,7 +984,7 @@
       "embed_url": "https://www.youtube.com/embed/PBy25pGMGd0",
       "published_at": "2026-12-07T05:12:48Z",
       "duration": "04:56",
-      "view_count": 7266,
+      "view_count": 7280,
       "title": "【ハイライト】デンソー アイリスvs日立ハイテク クーガーズ｜W PREMIERE 第6週GAME2｜12.06.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -945,7 +1001,7 @@
       "embed_url": "https://www.youtube.com/embed/0CFxlF7C1ZE",
       "published_at": "2026-12-07T05:12:44Z",
       "duration": "05:01",
-      "view_count": 9852,
+      "view_count": 9862,
       "title": "【ハイライト】ENEOSサンフラワーズvsトヨタ紡織 サンシャインラビッツ｜W PREMIERE 第6週GAME2｜12.06.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -962,7 +1018,7 @@
       "embed_url": "https://www.youtube.com/embed/v3Q-oDaP47E",
       "published_at": "2026-12-07T05:12:38Z",
       "duration": "05:01",
-      "view_count": 2800,
+      "view_count": 2799,
       "title": "【ハイライト】シャンソン化粧品 シャンソンVマジックvsアイシン ウィングス｜W PREMIERE 第6週GAME2｜12.06.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -979,7 +1035,7 @@
       "embed_url": "https://www.youtube.com/embed/92EsZyjwKSQ",
       "published_at": "2026-12-07T05:12:35Z",
       "duration": "05:00",
-      "view_count": 12412,
+      "view_count": 12432,
       "title": "【ハイライト】トヨタ自動車 アンテロープスvs富士通レッドウェーブ｜W PREMIERE 第6週GAME2｜12.06.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -1013,7 +1069,7 @@
       "embed_url": "https://www.youtube.com/embed/LYzxp8w5fts",
       "published_at": "2026-12-07T05:11:41Z",
       "duration": "04:57",
-      "view_count": 3057,
+      "view_count": 3058,
       "title": "【ハイライト】ENEOSサンフラワーズvsトヨタ紡織 サンシャインラビッツ｜W PREMIERE 第6週GAME1｜12.05.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -1030,7 +1086,7 @@
       "embed_url": "https://www.youtube.com/embed/nHDY9RqCxgo",
       "published_at": "2026-12-07T05:11:39Z",
       "duration": "04:59",
-      "view_count": 7320,
+      "view_count": 7322,
       "title": "【ハイライト】トヨタ自動車 アンテロープスvs富士通レッドウェーブ｜W PREMIERE 第6週GAME1｜12.05.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -1047,7 +1103,7 @@
       "embed_url": "https://www.youtube.com/embed/lT1pzZ1fFlE",
       "published_at": "2026-12-04T11:00:30Z",
       "duration": "08:22",
-      "view_count": 16612,
+      "view_count": 16619,
       "title": "【必見】次世代を担う逸材たちが大集結❤️‍🔥リーグ後半戦に向けて絶対に押さえておきたいルーキー13選手を紹介！｜大樹生命Wリーグ 2026-27",
       "category": "other",
       "teams": [],
@@ -1096,7 +1152,7 @@
       "embed_url": "https://www.youtube.com/embed/q4iocO0lTf8",
       "published_at": "2026-12-03T11:30:14Z",
       "duration": "00:56",
-      "view_count": 8487,
+      "view_count": 8488,
       "title": "憧れの町田瑠唯選手と一緒にプレーするため、筑波大学から富士通を選んだ #0 山田葵選手！鋭いパスと突破力でコートを操る、富士通のDNAを受け継ぐ司令塔💫 #山田葵#大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [
@@ -1161,7 +1217,7 @@
       "embed_url": "https://www.youtube.com/embed/2NHrgl-ZIlw",
       "published_at": "2026-12-02T11:45:30Z",
       "duration": "00:20",
-      "view_count": 7178,
+      "view_count": 7180,
       "title": "ディフェンス密集地帯をすり抜ける🪡巧みなドリブルワークでゴールへの道を切り開く⛹️‍♀️  #池松美波 #大樹生命Wリーグ #Ｗリーグ",
       "category": "other",
       "teams": [],
@@ -1180,7 +1236,7 @@
       "embed_url": "https://www.youtube.com/embed/5kD0z7xZ_vM",
       "published_at": "2026-12-02T11:08:20Z",
       "duration": "00:14",
-      "view_count": 34074,
+      "view_count": 34079,
       "title": "もう打った!?一瞬のチャンスを得点に変えるクイックリリース🏹 #田中こころ #ENEOSサンフラワーズ #大樹生命Wリーグ #Ｗリーグ",
       "category": "other",
       "teams": [
@@ -1201,7 +1257,7 @@
       "embed_url": "https://www.youtube.com/embed/auQe255lqCo",
       "published_at": "2026-12-02T11:07:29Z",
       "duration": "01:47",
-      "view_count": 7990,
+      "view_count": 7991,
       "title": "「〇〇さん、サインください！✍️」",
       "category": "other",
       "teams": [
@@ -1230,7 +1286,7 @@
       "embed_url": "https://www.youtube.com/embed/uIWRaNF6Cek",
       "published_at": "2026-12-02T04:11:39Z",
       "duration": "00:16",
-      "view_count": 33803,
+      "view_count": 33805,
       "title": "一瞬の切り返しが上手すぎる！巧みなドリブルでディフェンスを翻弄🌀 #三浦舞華 #トヨタ自動車アンテロープス #大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [
@@ -1251,7 +1307,7 @@
       "embed_url": "https://www.youtube.com/embed/N97va6Y_WJw",
       "published_at": "2026-12-01T11:30:04Z",
       "duration": "00:16",
-      "view_count": 10097,
+      "view_count": 10099,
       "title": "ディフェンスを封じるラストステップ🦶 #三浦舞華 #トヨタ自動車アンテロープス #大樹生命Wリーグ #Ｗリーグ",
       "category": "other",
       "teams": [
@@ -1504,7 +1560,7 @@
       "embed_url": "https://www.youtube.com/embed/BT5ul6fWc0I",
       "published_at": "2026-11-30T08:31:01Z",
       "duration": "04:57",
-      "view_count": 5870,
+      "view_count": 5871,
       "title": "【ハイライト】富士通レッドウェーブvsアイシン ウィングス｜W PREMIERE 第5週GAME2｜11.29.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -1521,7 +1577,7 @@
       "embed_url": "https://www.youtube.com/embed/4AdxBni0gnY",
       "published_at": "2026-11-30T08:30:35Z",
       "duration": "04:59",
-      "view_count": 3384,
+      "view_count": 3385,
       "title": "【ハイライト】ENEOSサンフラワーズvsデンソー アイリス｜W PREMIERE 第5週GAME2｜11.29.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -1538,7 +1594,7 @@
       "embed_url": "https://www.youtube.com/embed/VzY2AzgvbeY",
       "published_at": "2026-11-30T08:29:59Z",
       "duration": "04:58",
-      "view_count": 4175,
+      "view_count": 4176,
       "title": "【ハイライト】日立ハイテク クーガーズvsトヨタ自動車 アンテロープス｜W PREMIERE 第5週GAME2｜11.29.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -1555,7 +1611,7 @@
       "embed_url": "https://www.youtube.com/embed/R-Ex8oLbg8w",
       "published_at": "2026-11-30T08:29:31Z",
       "duration": "05:01",
-      "view_count": 5807,
+      "view_count": 5809,
       "title": "【ハイライト】トヨタ紡織 サンシャインラビッツvsシャンソン化粧品 シャンソンVマジック｜W PREMIERE 第5週GAME2｜11.29.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -1572,7 +1628,7 @@
       "embed_url": "https://www.youtube.com/embed/RKioXZOjcys",
       "published_at": "2026-11-30T05:22:22Z",
       "duration": "05:00",
-      "view_count": 5674,
+      "view_count": 5675,
       "title": "【ハイライト】日立ハイテク クーガーズvsトヨタ自動車 アンテロープス｜W PREMIERE 第5週GAME1｜11.28.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -1589,7 +1645,7 @@
       "embed_url": "https://www.youtube.com/embed/EW5Py-gxbcg",
       "published_at": "2026-11-30T05:22:06Z",
       "duration": "05:01",
-      "view_count": 18289,
+      "view_count": 18294,
       "title": "【ハイライト】ENEOSサンフラワーズvsデンソー アイリス｜W PREMIERE 第5週GAME1｜11.28.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -1623,7 +1679,7 @@
       "embed_url": "https://www.youtube.com/embed/7WJQnWvViuE",
       "published_at": "2026-11-30T05:21:57Z",
       "duration": "05:01",
-      "view_count": 7754,
+      "view_count": 7756,
       "title": "【ハイライト】富士通レッドウェーブvsアイシン ウィングス｜W PREMIERE 第5週GAME1｜11.28.2026｜Wリーグ",
       "category": "highlight",
       "teams": [
@@ -1640,7 +1696,7 @@
       "embed_url": "https://www.youtube.com/embed/-z-dT4FBBk0",
       "published_at": "2026-11-27T11:33:50Z",
       "duration": "00:14",
-      "view_count": 35381,
+      "view_count": 35382,
       "title": "【鳥肌!!】試合終了間際に放った #窪田真優 のブザービーター💥 #トヨタ紡織サンシャインラビッツ #大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [
@@ -1738,7 +1794,7 @@
       "embed_url": "https://www.youtube.com/embed/0Unih0IOz2Q",
       "published_at": "2026-11-26T11:00:02Z",
       "duration": "00:24",
-      "view_count": 31464,
+      "view_count": 31467,
       "title": "母としてコートに戻り、復帰2年目を迎えた #前澤澪 のドライブ3選をお届け👀✨ #富士通レッドウェーブ #大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [
@@ -1773,7 +1829,7 @@
       "embed_url": "https://www.youtube.com/embed/a7L3oFta6lE",
       "published_at": "2026-11-25T12:22:31Z",
       "duration": "04:21",
-      "view_count": 5229,
+      "view_count": 5233,
       "title": "【戦う鉄人社長】現役初の通算500試合出場！18年越しに悲願の初優勝を果たした #髙田真希 のファイナル激闘集｜京王電鉄 Presents Wリーグプレーオフ 2025-26 ファイナル",
       "category": "other",
       "teams": [],
@@ -1813,7 +1869,7 @@
       "embed_url": "https://www.youtube.com/embed/y-w3lGTuOlU",
       "published_at": "2026-11-25T11:00:26Z",
       "duration": "00:39",
-      "view_count": 5701,
+      "view_count": 5702,
       "title": "「チームメイトが、どんなパスでもシュートを決めきってくれた」 #Wリーグ #町田瑠唯",
       "category": "other",
       "teams": [
@@ -1855,7 +1911,7 @@
       "embed_url": "https://www.youtube.com/embed/DzMqr0ido4Y",
       "published_at": "2026-11-25T10:15:40Z",
       "duration": "00:58",
-      "view_count": 6575,
+      "view_count": 6576,
       "title": "ペイントエリアで無類の強さを見せた #朝比奈あずさ 💥相手ディフェンスをものともしない力強いプレーで、チームの勝利に貢献！",
       "category": "other",
       "teams": [
@@ -1890,7 +1946,7 @@
       "embed_url": "https://www.youtube.com/embed/3ehIXmLFDJ8",
       "published_at": "2026-11-24T11:30:15Z",
       "duration": "06:10",
-      "view_count": 35234,
+      "view_count": 35243,
       "title": "【会場大熱狂】スコアは同点、運命のラスト3分。息を呑む攻防の行方は__。 #大樹生命Wリーグ #Wリーグ",
       "category": "other",
       "teams": [],
@@ -1904,7 +1960,7 @@
       "embed_url": "https://www.youtube.com/embed/T4LMmsTfgmA",
       "published_at": "2026-11-24T11:00:12Z",
       "duration": "04:47",
-      "view_count": 26551,
+      "view_count": 26591,
       "title": "【まるで魔法】前人未踏・Wリーグ史上初の通算3,000アシスト！ #町田瑠唯 の超絶アシスト集｜Wリーグ 2024-25〜26-27シーズン",
       "category": "other",
       "teams": [
