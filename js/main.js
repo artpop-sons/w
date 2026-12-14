@@ -511,7 +511,7 @@ function buildPlayerShareUrl(playerName) {
     return `${base}?${q.toString()}`;
 }
 
-const SEO_SITE_ORIGIN = 'https://sabaku-metal.github.io/w/';
+const SEO_SITE_ORIGIN = 'https://artpop-sons.github.io/w/';
 const SEO_BASE_TITLE = 'W+ | いつもの女子バスケ観戦に、ささやかなワクワクを';
 const SEO_BASE_DESC = 'Wリーグ（プレミア・フューチャー）2026-27シーズンの最新ニュース・試合日程＆見どころ・チーム順位・選手プロフィール＆公式戦通算 記録達成クラブをまとめた Wリーグ 応援ファンサイト。';
 

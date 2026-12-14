@@ -1455,7 +1455,7 @@
         // ============================================================
         function syncMasterShareLink() {
             if (!dom.masterShareXBtn) return;
-            const tweet = `🏀 W+ | いつもの女子バスケ観戦に、ささやかなワクワクを「今日のバスケ1分ルール」全45問コンプリート達成！\n👑 RULE MASTER 称号＆全45問ルール図鑑をアンロックしました！\n\nhttps://sabaku-metal.github.io/w/\n#Wリーグ #女子バスケ #バスケ1分ルール`;
+            const tweet = `🏀 W+ | いつもの女子バスケ観戦に、ささやかなワクワクを「今日のバスケ1分ルール」全45問コンプリート達成！\n👑 RULE MASTER 称号＆全45問ルール図鑑をアンロックしました！\n\nhttps://artpop-sons.github.io/w/\n#Wリーグ #女子バスケ #バスケ1分ルール`;
             dom.masterShareXBtn.href = `https://x.com/intent/tweet?text=${encodeURIComponent(tweet)}`;
         }
         function renderEncyclopedia() {
