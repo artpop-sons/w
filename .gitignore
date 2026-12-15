@@ -31,6 +31,7 @@ org_data/**/*.txt
 org_data/pbp_eneos/
 org_data/pbp_data/
 org_data/schedule_links.json
+org_data/W_League_Career_Total.json
 org_data/*.md
 org_data/player_images/
 org_data/player_images_orig_backup/
@@ -41,6 +42,8 @@ org_data/team_logos/
 index-test.html
 notice-test.html
 css/style-test.css
+css/sample.txt
+css/w-top-sample.html
 js/milestone-test.js
 
 # 一時非表示中の分析データ・ローカル専用版HTML・未使用旧JSON（ローカルには保持し、サーバー／Gitからは除外）
