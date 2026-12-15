@@ -87,7 +87,9 @@
     <!-- ダークモード専用CSS (html[data-theme="dark"] 時のみ適用) -->
     <link rel="stylesheet" href="css/dark-mode.css?v=202612132025">
     <!-- モバイルUX・レイアウト調整CSS -->
-    <link rel="stylesheet" href="css/test-ux.css?v=202612120935">
+    <link rel="stylesheet" href="css/test-ux.css?v=202612151000">
+    <!-- HOME マッチセンター（横並び試合スコアボード）＆ 試合詳細モーダル専用CSS -->
+    <link rel="stylesheet" href="css/match-center.css?v=202612150948">
     <!-- Google Analytics 4 (本番環境のみ自動有効化) -->
     <script src="js/analytics.js?v=202612041003"></script>
     <style>
@@ -206,7 +208,7 @@
                     </button>
                     <div class="brand-utility-group">
                         <div id="header-last-updated" class="last-updated-badge"><span
-                                class="last-updated-label">試合データ：</span><span class="last-updated-val">12/6(日)迄</span></div>
+                                class="last-updated-label">試合データ：</span><span class="last-updated-val">12/6<span class="dow-sun">(日)</span>迄</span></div>
                     </div>
                 </div>
                 <h1><a href="./" id="header-brand-home-link" class="brand-home-link" title="HOMEに戻る"><span
@@ -392,8 +394,27 @@
                 </form>
             </div>
 
-            <!-- 今日のバスケ1分ルール（省スペース・ティーザー2.5D） -->
-            <section id="home-rule-teaser" class="card-section home-rule-teaser" aria-label="今日のバスケ1分ルール" hidden>
+            <!-- HOME最上部：横並び試合スコアボード（マッチセンター） -->
+            <section id="home-match-center" class="card-section home-match-center" aria-label="試合スコアボード" hidden></section>
+
+            <!-- HOME ミニ動画シアター (全幅) -->
+            <section id="home-video-section" class="card-section home-video-section" aria-label="Wリーグ 公式動画ピックアップ">
+                <div class="home-video-header">
+                    <div>
+                        <span class="french-kicker">Video Theater</span>
+                        <h2 class="section-title">Wリーグ 公式動画ピックアップ</h2>
+                    </div>
+                    <button type="button" id="home-video-more-btn" class="home-video-more-btn">
+                        動画シアターですべて見る →
+                    </button>
+                </div>
+                <div id="home-video-feature-grid" class="home-video-feature-grid" aria-live="polite"></div>
+            </section>
+
+            <!-- 今日のバスケ1分ルール ＆ 最新ニュース (PC: 1行2列 左=ルール/右=ニュース / スマホ: 上=ルール/下=ニュース) -->
+            <div id="home-rule-news-row" class="home-rule-news-row">
+                <!-- 今日のバスケ1分ルール（省スペース・ティーザー2.5D） -->
+                <section id="home-rule-teaser" class="card-section home-rule-teaser" aria-label="今日のバスケ1分ルール" hidden>
                     <div class="rt-head rt-head--v2">
                         <div class="rt-head-left">
                             <span class="french-kicker">Daily Rule · 3 Picks</span>
@@ -448,60 +469,58 @@
                         </div>
                     </div>
 
+                    <div id="rq-rt-pc-list" class="rt-pc-list" aria-label="今日のバスケ1分ルール 3問一覧"></div>
+                    <div id="rq-rt-pc-progress" class="rt-pc-progress" aria-label="全45問 攻略進捗">
+                        <div class="rt-pc-progress-head">
+                            <span class="rt-pc-progress-label">全45問 攻略進捗</span>
+                            <span id="rq-rt-pc-progress-value" class="rt-pc-progress-value">現在 0 / 45問 正解</span>
+                        </div>
+                        <div class="rt-pc-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0" id="rq-rt-pc-progress-track">
+                            <div id="rq-rt-pc-progress-bar" class="rt-pc-progress-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div id="rq-rt-pc-footer-actions" class="rt-pc-footer-actions" hidden></div>
+
                     <p class="rt-credit-note">※ JBA（日本バスケットボール協会）「バスケットボール競技規則」を参考に作成しています。</p>
                 </section>
 
-            <!-- HOME ミニ動画シアター (全幅) -->
-            <section id="home-video-section" class="card-section home-video-section" aria-label="Wリーグ 公式動画ピックアップ">
-                <div class="home-video-header">
-                    <div>
-                        <span class="french-kicker">Video Theater</span>
-                        <h2 class="section-title">Wリーグ 公式動画ピックアップ</h2>
+                <!-- 最新ニュース & Xリアルタイム話題 -->
+                <div id="home-news-section" class="card-section home-news-section">
+                    <div class="home-news-header">
+                        <div class="home-news-title-row">
+                            <span class="french-kicker">Latest Journal</span>
+                            <h2 class="section-title">Wリーグ・女子バスケ 最新ニュース</h2>
+                            <span id="home-news-updated" class="news-updated-pill">読込中...</span>
+                        </div>
+                        <div id="home-news-filters" class="news-filter-pills" role="tablist" aria-label="ニュースカテゴリ">
+                            <button type="button" class="news-filter-btn active" data-news-cat="all">すべて</button>
+                            <button type="button" class="news-filter-btn" data-news-cat="wleague">🏀 Wリーグ</button>
+                            <button type="button" class="news-filter-btn" data-news-cat="wjbl_official">🏛 Wリーグ公式</button>
+                            <button type="button" class="news-filter-btn" data-news-cat="fiba">🇯🇵 日本代表・FIBA</button>
+                            <button type="button" class="news-filter-btn" data-news-cat="players">⭐ 選手関連</button>
+                        </div>
                     </div>
-                    <button type="button" id="home-video-more-btn" class="home-video-more-btn">
-                        動画シアターですべて見る →
-                    </button>
+                    <div id="home-news-list" class="home-news-list"></div>
+                    <div class="home-news-footer">
+                        <div id="home-news-more-wrap"></div>
+                        <div class="news-x-shortcuts">
+                            <span class="news-x-label">𝕏 最新ポスト検索:</span>
+                            <a href="https://x.com/search?q=%23W%E3%83%AA%E3%83%BC%E3%82%B0&f=live" target="_blank"
+                                rel="noopener noreferrer" class="news-x-pill">#Wリーグ ↗</a>
+                            <a href="https://x.com/search?q=%23%E5%A5%B3%E5%AD%90%E3%83%90%E3%82%B9%E3%82%B1&f=live"
+                                target="_blank" rel="noopener noreferrer" class="news-x-pill">#女子バスケ ↗</a>
+                            <a href="https://x.com/search?q=Akatsuki%20Japan%20%E5%A5%B3%E5%AD%90&f=live" target="_blank"
+                                rel="noopener noreferrer" class="news-x-pill">Akatsuki Japan女子 ↗</a>
+                            <a href="https://x.com/search?q=FIBA%20%E5%A5%B3%E5%AD%90%E3%83%90%E3%82%B9%E3%82%B1&f=live"
+                                target="_blank" rel="noopener noreferrer" class="news-x-pill">FIBA女子 ↗</a>
+                        </div>
+                    </div>
                 </div>
-                <div id="home-video-feature-grid" class="home-video-feature-grid" aria-live="polite"></div>
-            </section>
-
-            <!-- おすすめの対戦カード（全15チーム）＆ 記録達成カウントダウン (1行2列) -->
-            <div id="home-top-highlights-row" class="home-top-highlights-row">
-                <div id="home-matchups-banner" class="home-matchups-banner" hidden></div>
-                <div id="home-milestone-banner" class="home-milestone-banner" hidden></div>
             </div>
 
-            <!-- 最新ニュース & Xリアルタイム話題 (HOME最上部) -->
-            <div id="home-news-section" class="card-section home-news-section">
-                <div class="home-news-header">
-                    <div class="home-news-title-row">
-                        <span class="french-kicker">Latest Journal</span>
-                        <h2 class="section-title">Wリーグ・女子バスケ 最新ニュース</h2>
-                        <span id="home-news-updated" class="news-updated-pill">読込中...</span>
-                    </div>
-                    <div id="home-news-filters" class="news-filter-pills" role="tablist" aria-label="ニュースカテゴリ">
-                        <button type="button" class="news-filter-btn active" data-news-cat="all">すべて</button>
-                        <button type="button" class="news-filter-btn" data-news-cat="wleague">🏀 Wリーグ</button>
-                        <button type="button" class="news-filter-btn" data-news-cat="wjbl_official">🏛 Wリーグ公式</button>
-                        <button type="button" class="news-filter-btn" data-news-cat="fiba">🇯🇵 日本代表・FIBA</button>
-                        <button type="button" class="news-filter-btn" data-news-cat="players">⭐ 選手関連</button>
-                    </div>
-                </div>
-                <div id="home-news-list" class="home-news-list"></div>
-                <div class="home-news-footer">
-                    <div id="home-news-more-wrap"></div>
-                    <div class="news-x-shortcuts">
-                        <span class="news-x-label">𝕏 最新ポスト検索:</span>
-                        <a href="https://x.com/search?q=%23W%E3%83%AA%E3%83%BC%E3%82%B0&f=live" target="_blank"
-                            rel="noopener noreferrer" class="news-x-pill">#Wリーグ ↗</a>
-                        <a href="https://x.com/search?q=%23%E5%A5%B3%E5%AD%90%E3%83%90%E3%82%B9%E3%82%B1&f=live"
-                            target="_blank" rel="noopener noreferrer" class="news-x-pill">#女子バスケ ↗</a>
-                        <a href="https://x.com/search?q=Akatsuki%20Japan%20%E5%A5%B3%E5%AD%90&f=live" target="_blank"
-                            rel="noopener noreferrer" class="news-x-pill">Akatsuki Japan女子 ↗</a>
-                        <a href="https://x.com/search?q=FIBA%20%E5%A5%B3%E5%AD%90%E3%83%90%E3%82%B9%E3%82%B1&f=live"
-                            target="_blank" rel="noopener noreferrer" class="news-x-pill">FIBA女子 ↗</a>
-                    </div>
-                </div>
+            <!-- 記録達成カウントダウン（おすすめの対戦カードはHOME最上部マッチセンターへ移動・刷新） -->
+            <div id="home-top-highlights-row" class="home-top-highlights-row">
+                <div id="home-milestone-banner" class="home-milestone-banner" hidden></div>
             </div>
 
             <!-- 各主要部門リーダー -->
@@ -3165,6 +3184,22 @@
         </div>
     </div>
 
+    <!-- 試合詳細ビューモーダル（クォーター別得点 ＆ 試合単体 チーム別TOP3） -->
+    <div id="mc-detail-backdrop" class="mc-modal-backdrop" role="dialog" aria-modal="true"
+        aria-label="試合詳細サマリー" hidden>
+        <div class="mc-modal-dialog">
+            <div id="mc-modal-stripe" class="mc-modal-stripe"></div>
+            <div class="mc-modal-topbar">
+                <button type="button" id="mc-modal-back-btn" class="mc-back-btn" aria-label="HOMEへ戻る">
+                    <span aria-hidden="true">←</span>
+                    <span>HOMEへ戻る</span>
+                </button>
+                <div id="mc-modal-topbar-badges" class="mc-modal-topbar-badges"></div>
+            </div>
+            <div id="mc-detail-body" class="mc-modal-body"></div>
+        </div>
+    </div>
+
     <!-- ページトップへ戻るフローティングボタン (レスポンシブ用) -->
     <button type="button" id="back-to-top-btn" class="back-to-top-btn" aria-label="ページトップへ戻る" title="ページトップへ戻る">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6"
@@ -3182,11 +3217,13 @@
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
     <script src="js/video-theater.js?v=202612122010"></script>
     <!-- 今日のバスケ1分ルール専用JS -->
-    <script src="js/rule-quiz.js?v=202612122010"></script>
+    <script src="js/rule-quiz.js?v=202612151000"></script>
     <!-- ライト / ダーク テーマ切替コントローラ -->
     <script src="js/theme-toggle.js?v=202612121226"></script>
     <!-- モバイルUX・選手カード最上部スクロール制御 -->
     <script src="js/test-ux.js?v=202612100935"></script>
+    <!-- HOME マッチセンター ＆ 試合詳細モーダル専用JS -->
+    <script src="js/match-center.js?v=202612150948"></script>
 </body>
 
 </html>

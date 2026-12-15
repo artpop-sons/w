@@ -871,6 +871,11 @@
             rtOpenBtn: document.getElementById("rq-rt-open-btn"),
             rtNextPreviewBtn: document.getElementById("rq-rt-next-preview-btn"),
             rtBonusBtn: document.getElementById("rq-rt-bonus-btn"),
+            rtPcList: document.getElementById("rq-rt-pc-list"),
+            rtPcProgressValue: document.getElementById("rq-rt-pc-progress-value"),
+            rtPcProgressTrack: document.getElementById("rq-rt-pc-progress-track"),
+            rtPcProgressBar: document.getElementById("rq-rt-pc-progress-bar"),
+            rtPcFooterActions: document.getElementById("rq-rt-pc-footer-actions"),
 
             backdrop: document.getElementById("rq-modal-backdrop"),
             rmMasterBtn: document.getElementById("rq-rm-master-btn"),
@@ -993,6 +998,30 @@
                     dom.rmBonusDoneNote.textContent = `✨ 本日の9問クリア！明日また挑戦しよう（残り${remainingUnsolved}問）`;
                 }
             }
+            if (dom.rtPcFooterActions) {
+                const mastered = isMastered();
+                const showFooter = canBonus || mastered;
+                dom.rtPcFooterActions.hidden = !showFooter;
+                if (showFooter) {
+                    dom.rtPcFooterActions.innerHTML = "";
+                    if (canBonus) {
+                        const bBtn = document.createElement("button");
+                        bBtn.type = "button";
+                        bBtn.className = "rt-bonus-btn";
+                        bBtn.textContent = `🔥 おかわり+${nextAddCount}問（あと${remainingBonus}回）`;
+                        bBtn.addEventListener("click", () => startBonusSet(true));
+                        dom.rtPcFooterActions.appendChild(bBtn);
+                    }
+                    if (mastered) {
+                        const eBtn = document.createElement("button");
+                        eBtn.type = "button";
+                        eBtn.className = "rt-master-action-btn";
+                        eBtn.textContent = "📖 全45問ルール図鑑";
+                        eBtn.addEventListener("click", () => openMasterModal("encyclopedia", false));
+                        dom.rtPcFooterActions.appendChild(eBtn);
+                    }
+                }
+            }
         }
 
         function initOrRestoreDailySession() {
@@ -1079,12 +1108,74 @@
             });
         }
 
+        function renderPcThreePicksList() {
+            if (!dom.rtPcList) return;
+            dom.rtPcList.innerHTML = "";
+            dailyCases.forEach((item, idx) => {
+                const isActive = idx === currentDailyIdx;
+                const solved = previewMasterUnlocked || stats.solved.includes(item.id);
+                const rowBtn = document.createElement("button");
+                rowBtn.type = "button";
+                rowBtn.className = "rt-pc-item"
+                    + (isActive ? " is-active" : "")
+                    + (solved ? " is-solved" : "");
+                if (isActive) {
+                    rowBtn.setAttribute("aria-current", "true");
+                    rowBtn.setAttribute("aria-label", `Q${idx + 1} ${item.title}（選択中・再クリックでクイズを開く）`);
+                } else {
+                    rowBtn.setAttribute("aria-label", `Q${idx + 1} ${item.title} をメイン表示に切り替え`);
+                }
+
+                const qBadge = document.createElement("span");
+                qBadge.className = "rt-pc-qnum";
+                qBadge.textContent = `Q${idx + 1}`;
+
+                const catBadge = document.createElement("span");
+                catBadge.className = "rt-pc-cat";
+                catBadge.textContent = item.category;
+
+                const titleEl = document.createElement("span");
+                titleEl.className = "rt-pc-title";
+                titleEl.textContent = item.title;
+
+                const statusEl = document.createElement("span");
+                statusEl.className = "rt-pc-status" + (solved ? " is-solved" : "");
+                statusEl.textContent = solved ? "✓" : "→";
+                statusEl.setAttribute("aria-hidden", "true");
+
+                rowBtn.appendChild(qBadge);
+                rowBtn.appendChild(catBadge);
+                rowBtn.appendChild(titleEl);
+                rowBtn.appendChild(statusEl);
+
+                rowBtn.addEventListener("click", () => {
+                    if (idx === currentDailyIdx) {
+                        openModal("daily");
+                        return;
+                    }
+                    currentDailyIdx = idx;
+                    elapsedMs = 0;
+                    syncTeaser();
+                });
+
+                dom.rtPcList.appendChild(rowBtn);
+            });
+        }
+
         function syncTeaser() {
             const c = dailyCases[currentDailyIdx];
             if (!c) return;
             dom.rtCatPill.textContent = c.category;
             const solvedCount = previewMasterUnlocked ? allCases.length : stats.solved.length;
             dom.rtTotalProgress.textContent = `${allCases.length}問中 ${solvedCount}問正解`;
+            if (dom.rtPcProgressValue && dom.rtPcProgressBar && dom.rtPcProgressTrack) {
+                const totalCount = allCases.length || 45;
+                const pct = totalCount > 0 ? Math.min(100, Math.round((solvedCount / totalCount) * 100)) : 0;
+                dom.rtPcProgressValue.textContent = `現在 ${solvedCount} / ${totalCount}問 正解`;
+                dom.rtPcProgressBar.style.width = `${pct}%`;
+                dom.rtPcProgressTrack.setAttribute("aria-valuemax", String(totalCount));
+                dom.rtPcProgressTrack.setAttribute("aria-valuenow", String(solvedCount));
+            }
             dom.rtCaseTitle.textContent = c.title;
             dom.rtCaseLead.textContent = c.question;
             syncMasterBadges();
@@ -1094,6 +1185,7 @@
                 syncTeaser();
             });
             teaserBoard.setCase(c, false);
+            renderPcThreePicksList();
         }
 
         function syncModalCase() {

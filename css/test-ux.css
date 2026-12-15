@@ -535,3 +535,364 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         font-size: 15.5px;
     }
 }
+
+/* =========================================================================
+   HOME レイアウト: 「今日のバスケ1分ルール」＆「最新ニュース」1行2列配置
+   - PC (1025px以上): 左=今日のバスケ1分ルール / 右=最新ニュース
+   - スマホ・タブレット (1024px以下): 上=今日のバスケ1分ルール / 下=最新ニュース
+   ========================================================================= */
+.home-rule-news-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.home-rule-news-row > .card-section {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+@media (min-width: 1025px) {
+    .home-rule-news-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: stretch;
+    }
+
+    .home-rule-news-row > .home-rule-teaser,
+    .home-rule-news-row > .home-news-section {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .home-rule-news-row > .home-rule-teaser[hidden] {
+        display: none;
+    }
+
+    .home-rule-news-row > .home-news-section .home-news-footer {
+        margin-top: auto;
+    }
+}
+
+/* =========================================================================
+   PC表示限定 (768px以上): 「今日のバスケ1分ルール」
+   メイン1問（大きなコート図解＋全文タイトル＋挑戦ボタン）
+   ＋ 本日の3問クイック切り替えリスト ＋ 全45問攻略進捗バー構成
+   - スマホ幅 (767px以下) は既存のコンパクト表示（ピルタブ＋1問表示）を維持
+   ========================================================================= */
+.rt-pc-list,
+.rt-pc-progress,
+.rt-pc-footer-actions {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .home-rule-news-row #home-rule-teaser {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .home-rule-news-row #home-rule-teaser[hidden] {
+        display: none;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-head {
+        margin-bottom: 0 !important;
+        padding-bottom: 10px !important;
+    }
+
+    .home-rule-news-row #home-rule-teaser #rq-rt-daily-tabs,
+    .home-rule-news-row #home-rule-teaser #rq-rt-cat-pill,
+    .home-rule-news-row #home-rule-teaser #rq-rt-total-progress,
+    .home-rule-news-row #home-rule-teaser #rq-rt-next-preview-btn {
+        display: none !important;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-head-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-head-right:not(:has(#rq-rt-master-btn:not([hidden]))) {
+        display: none;
+    }
+
+    /* 上段：選択中のメイン1問エリア */
+    .home-rule-news-row #home-rule-teaser .rt-body {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        flex: 0 0 auto;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-stage-trigger {
+        width: 100%;
+        padding: 10px 14px 14px;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-stage-trigger .board-2d-frame {
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-copy {
+        gap: 6px;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-case-title {
+        font-size: 1rem;
+        line-height: 1.42;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        display: block;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-case-lead {
+        font-size: 0.84rem;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-actions {
+        margin-top: 4px;
+    }
+
+    /* 中段：本日のピックアップ3問クイック切り替えリスト */
+    .home-rule-news-row #home-rule-teaser .rt-pc-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 0;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-item {
+        appearance: none;
+        width: 100%;
+        text-align: left;
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 11px;
+        border-radius: 9px;
+        border: 1.5px solid var(--fc-border, #E5DED6);
+        background: #FFFFFF;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-item:hover {
+        border-color: var(--fc-primary, #1B2742);
+        background: #FAF7F2;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active {
+        border-color: var(--fc-primary, #1B2742);
+        background: #F4EFE8;
+        box-shadow: 0 2px 8px rgba(27, 39, 66, 0.08);
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
+        background: #FAF8F4;
+        border-color: #DCD3C6;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-qnum {
+        font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #1B2742;
+        background: #EFE9E1;
+        border-radius: 999px;
+        padding: 2px 8px;
+        line-height: 1.35;
+        flex-shrink: 0;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
+        color: #FDFAF6;
+        background: #1B2742;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+        font-size: 0.67rem;
+        font-weight: 700;
+        color: #475569;
+        background: #F3EFEA;
+        border: 1px solid #E2D9CE;
+        border-radius: 999px;
+        padding: 1px 7px;
+        line-height: 1.4;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-title {
+        font-size: 0.83rem;
+        font-weight: 700;
+        color: #151F33;
+        line-height: 1.35;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-status {
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: #64748B;
+        line-height: 1;
+        padding-left: 4px;
+        flex-shrink: 0;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-status:not(.is-solved) {
+        color: #1B2742;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-status.is-solved {
+        color: #2E5E4E;
+    }
+
+    /* 下段：全45問 攻略進捗メーター */
+    .home-rule-news-row #home-rule-teaser .rt-pc-progress {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        background: #F7F2EC;
+        border: 1px solid #E5DED6;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-progress-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.77rem;
+        line-height: 1.3;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-progress-label {
+        font-weight: 800;
+        color: #151F33;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-progress-value {
+        font-weight: 700;
+        color: #4B5870;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-progress-track {
+        width: 100%;
+        height: 7px;
+        border-radius: 999px;
+        background: #E2D9CE;
+        overflow: hidden;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-progress-bar {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #1B2742 0%, #2E5E4E 100%);
+        transition: width 0.35s ease;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-pc-footer-actions:not([hidden]) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 0;
+    }
+
+    .home-rule-news-row #home-rule-teaser .rt-credit-note {
+        margin-top: auto;
+        padding-top: 2px;
+    }
+
+    /* ダークモード対応 */
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item {
+        background: var(--dm-bg-subtle, #1E242C);
+        border-color: var(--dm-border-subtle, #30363D);
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item:hover {
+        border-color: #58A6FF;
+        background: #232B35;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active {
+        border-color: #58A6FF;
+        background: rgba(31, 78, 163, 0.22);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
+        background: #181E26;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-qnum {
+        background: var(--dm-bg-card, #161B22);
+        color: #C9D1D9;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
+        background: var(--dm-active-bg, #1F4EA3);
+        color: #F0F6FC;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+        background: var(--dm-bg-card, #161B22);
+        border-color: var(--dm-border-subtle, #30363D);
+        color: #9198A1;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-title {
+        color: #E6EDF3;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-status {
+        color: #8B949E;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-status:not(.is-solved) {
+        color: #93C5FD;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-status.is-solved {
+        color: #34D399;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-progress {
+        background: var(--dm-bg-subtle, #1E242C);
+        border-color: var(--dm-border-subtle, #30363D);
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-progress-label {
+        color: #E6EDF3;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-progress-value {
+        color: #9198A1;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-progress-track {
+        background: #30363D;
+    }
+
+    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-progress-bar {
+        background: linear-gradient(90deg, #1F4EA3 0%, #34D399 100%);
+    }
+}

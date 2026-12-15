@@ -1,0 +1,1777 @@
+/**
+ * W+ | HOME マッチセンター（横並び試合スコアボード）＆ 試合詳細モーダル (js/match-center.js)
+ * - HOMEタブ最上部に日付切替タブ＋横並び試合カードを描画
+ * - カードクリック時に data/w_game_details.json を遅延読み込み（Lazy Fetch）し、
+ *   クォーター別得点（1Q〜4Q・OT・TOT）と試合単体チーム別主要6部門TOP3を表示
+ */
+(function initMatchCenter() {
+    'use strict';
+
+    const CATEGORIES = [
+        { key: 'wia', label: 'WIA+', unit: 'WIA+', isFloat: true },
+        { key: 'pts', label: '得点', unit: 'PTS', isFloat: false },
+        { key: 'reb', label: 'リバウンド', unit: 'REB', isFloat: false },
+        { key: 'ast', label: 'アシスト', unit: 'AST', isFloat: false },
+        { key: 'stl', label: 'スティール', unit: 'STL', isFloat: false },
+        { key: 'blk', label: 'ブロック', unit: 'BLK', isFloat: false }
+    ];
+
+    const MOBILE_INITIAL_COUNT = 4;
+
+    let DETAILS_CACHE = null;
+    let DETAILS_PROMISE = null;
+    let ACTIVE_DATE = null;
+    let ACTIVE_GAME = null;
+    let RETURN_TO_GAME = null;
+    let ACTIVE_CAT = 'wia';
+    let DATE_GROUPS = [];
+    let DATE_MAP = new Map();
+    let CAL_VIEW_YEAR = null;
+    let CAL_VIEW_MONTH = null; // 0-indexed (0..11)
+    let MOBILE_EXPANDED = false;
+
+    function getFavoriteTeamPriorityMaps() {
+        const favTeamSet = new Set();
+        const favPlayerTeamSet = new Set();
+
+        try {
+            const nativeApi = window.WLeagueNative;
+            const notif = nativeApi?.getNotifSettings?.();
+            if (notif && notif.favoriteTeam) {
+                favTeamSet.add(String(notif.favoriteTeam).trim());
+            }
+            const favPlayers = nativeApi?.getFavoritePlayers?.() || [];
+            if (Array.isArray(favPlayers) && favPlayers.length > 0) {
+                const favNameSet = new Set(favPlayers.map(n => String(n || '').trim()).filter(Boolean));
+                const bundle = getBundle();
+                ['premier', 'future'].forEach(dk => {
+                    const list = (bundle && bundle[dk]?.players) ? bundle[dk].players : [];
+                    list.forEach(p => {
+                        if (favNameSet.has(p['選手名']) && p['チーム名']) {
+                            favPlayerTeamSet.add(p['チーム名']);
+                        }
+                    });
+                });
+            }
+        } catch (_) {
+            // ignore
+        }
+
+        return { favTeamSet, favPlayerTeamSet };
+    }
+
+    function sortGamesWithFavorites(games) {
+        if (!Array.isArray(games) || games.length <= 1) return games || [];
+        const { favTeamSet, favPlayerTeamSet } = getFavoriteTeamPriorityMaps();
+        if (favTeamSet.size === 0 && favPlayerTeamSet.size === 0) return games;
+
+        const scoreGame = (g) => {
+            const hf = g['HOME正式名'] || g['HOME'] || '';
+            const af = g['AWAY正式名'] || g['AWAY'] || '';
+            let sc = 0;
+            if (favTeamSet.has(hf) || favTeamSet.has(af)) sc += 2;
+            if (favPlayerTeamSet.has(hf) || favPlayerTeamSet.has(af)) sc += 1;
+            return sc;
+        };
+
+        return games
+            .map((g, idx) => ({ g, idx, sc: scoreGame(g) }))
+            .sort((a, b) => (b.sc - a.sc) || (a.idx - b.idx))
+            .map(x => x.g);
+    }
+
+    function fmtDow(dow) {
+        if (typeof window.formatDowHtml === 'function') {
+            return window.formatDowHtml(dow);
+        }
+        if (!dow) return '';
+        if (dow === '日') return '<span class="dow-sun">(日)</span>';
+        return `(${esc(dow)})`;
+    }
+
+    function renderStatusBadgeHtml(status) {
+        if (status === 'final') {
+            return '<span class="mc-status-badge is-final">終了</span>';
+        }
+        if (status === 'live') {
+            return '<span class="mc-status-badge is-live"><span class="mc-live-pulse" aria-hidden="true"></span>試合中</span>';
+        }
+        return '<span class="mc-status-badge is-scheduled">試合予定</span>';
+    }
+
+    function esc(str) {
+        if (typeof window.escapeHtmlStr === 'function') {
+            return window.escapeHtmlStr(str);
+        }
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function getAppState() {
+        return (typeof APP_STATE !== 'undefined' && APP_STATE) ? APP_STATE : (window.APP_STATE || null);
+    }
+
+    function getBundle() {
+        const st = getAppState();
+        return (st && st.bundle) || window.W_LEAGUE_BUNDLE || null;
+    }
+
+    function getSchedule() {
+        const st = getAppState();
+        if (st && Array.isArray(st.schedule) && st.schedule.length > 0) {
+            return st.schedule;
+        }
+        const b = getBundle();
+        return (b && Array.isArray(b.schedule)) ? b.schedule : [];
+    }
+
+    function getTeamNick(name) {
+        if (typeof window.getTeamNickname === 'function') {
+            return window.getTeamNickname(name);
+        }
+        return String(name || '');
+    }
+
+    function getTeamLogo(teamObjOrName) {
+        if (typeof window.getTeamLogoHtml === 'function') {
+            return window.getTeamLogoHtml(teamObjOrName, 'team-logo-inline');
+        }
+        return '';
+    }
+
+    function buildTeamMaps() {
+        const teamObjMap = {};
+        const rankMap = {};
+        const bundle = getBundle();
+        ['premier', 'future'].forEach(dk => {
+            const list = (bundle && bundle[dk]?.teams) ? bundle[dk].teams : [];
+            list.forEach(t => { teamObjMap[t['チーム名']] = t; });
+            const sorted = [...list].sort((a, b) => {
+                const wa = Number(a['勝率'] || 0);
+                const wb = Number(b['勝率'] || 0);
+                if (wb !== wa) return wb - wa;
+                return Number(b['得失点差'] || 0) - Number(a['得失点差'] || 0);
+            });
+            sorted.forEach((t, idx) => { rankMap[t['チーム名']] = idx + 1; });
+        });
+        return { teamObjMap, rankMap };
+    }
+
+    function formatShortDate(ymd) {
+        const m = String(ymd || '').match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+        if (!m) return String(ymd || '');
+        return `${parseInt(m[2], 10)}/${parseInt(m[3], 10)}`;
+    }
+
+    function getTodayYmd() {
+        const now = new Date();
+        return `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function parseGameDateTime(ymd, timeStr) {
+        const m = String(ymd || '').match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+        if (!m) return null;
+        const tm = String(timeStr || '').match(/(\d{1,2}):(\d{2})/);
+        const hh = tm ? parseInt(tm[1], 10) : 14;
+        const mm = tm ? parseInt(tm[2], 10) : 0;
+        return new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10), hh, mm, 0);
+    }
+
+    function getGameStatus(g) {
+        if (g['実施済']) return 'final';
+        const dt = parseGameDateTime(g['試合日'], g['開始時間']);
+        if (dt) {
+            const now = Date.now();
+            const start = dt.getTime();
+            const end = start + 150 * 60 * 1000; // ティップオフ〜2時間30分をLIVE目安
+            if (now >= start && now <= end) return 'live';
+        }
+        return 'scheduled';
+    }
+
+    function makeGameKey(g) {
+        const nd = g['試合日'] || '';
+        const hf = g['HOME正式名'] || g['HOME'] || '';
+        const af = g['AWAY正式名'] || g['AWAY'] || '';
+        return `${nd}__${hf}__${af}`;
+    }
+
+    function pickInitialDate(groups) {
+        if (!groups.length) return null;
+        const today = getTodayYmd();
+
+        // 1. 今日試合があれば今日
+        const exactToday = groups.find(gr => gr.date === today);
+        if (exactToday) return exactToday.date;
+
+        const doneGroups = groups.filter(gr => gr.hasFinal);
+        const upcomingGroups = groups.filter(gr => gr.date > today && gr.hasScheduled);
+
+        const lastDone = doneGroups.length ? doneGroups[doneGroups.length - 1] : null;
+        const nextUpcoming = upcomingGroups.length ? upcomingGroups[0] : null;
+
+        // 2. 直近2日以内に終了日があれば、試合結果の振り返りとして直近の終了日を優先
+        if (lastDone) {
+            const lastDt = parseGameDateTime(lastDone.date, '23:59');
+            const nowDt = new Date();
+            if (lastDt) {
+                const diffDays = (nowDt.getTime() - lastDt.getTime()) / (24 * 60 * 60 * 1000);
+                if (diffDays >= 0 && diffDays <= 2.5) {
+                    return lastDone.date;
+                }
+            }
+        }
+        // 3. そうでなければ直近の開催予定日、なければ最後の終了日
+        if (nextUpcoming) return nextUpcoming.date;
+        if (lastDone) return lastDone.date;
+        return groups[0].date;
+    }
+
+    function buildDateGroups(schedule) {
+        const valid = schedule.filter(g => g && g['試合日'] && (g['リーグ'] === 'プレミア' || g['リーグ'] === 'フューチャー'));
+        const map = new Map();
+        valid.forEach(g => {
+            const d = g['試合日'];
+            if (!map.has(d)) {
+                map.set(d, {
+                    date: d,
+                    shortDate: formatShortDate(d),
+                    dow: g['曜日'] || '',
+                    week: g['週'] || '',
+                    games: [],
+                    hasFinal: false,
+                    hasLive: false,
+                    hasScheduled: false
+                });
+            }
+            const grp = map.get(d);
+            const st = getGameStatus(g);
+            if (st === 'final') grp.hasFinal = true;
+            else if (st === 'live') grp.hasLive = true;
+            else grp.hasScheduled = true;
+            grp.games.push(g);
+        });
+
+        const groups = Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
+        groups.forEach(gr => {
+            gr.games.sort((a, b) => {
+                const da = a['リーグ'] === 'フューチャー' ? 1 : 0;
+                const db = b['リーグ'] === 'フューチャー' ? 1 : 0;
+                if (da !== db) return da - db;
+                return String(a['開始時間'] || '').localeCompare(String(b['開始時間'] || ''));
+            });
+        });
+        return { groups, map };
+    }
+
+    // -------------------------------------------------------------------------
+    // HOME マッチセンター描画
+    // -------------------------------------------------------------------------
+    function renderMatchCenter() {
+        const host = document.getElementById('home-match-center');
+        if (!host) return;
+
+        const schedule = getSchedule();
+        if (!schedule.length) {
+            host.hidden = true;
+            return;
+        }
+
+        const built = buildDateGroups(schedule);
+        DATE_GROUPS = built.groups;
+        DATE_MAP = built.map;
+        if (!DATE_GROUPS.length) {
+            host.hidden = true;
+            return;
+        }
+
+        if (!ACTIVE_DATE || !DATE_MAP.has(ACTIVE_DATE)) {
+            ACTIVE_DATE = pickInitialDate(DATE_GROUPS);
+        }
+
+        const activeGrp = DATE_MAP.get(ACTIVE_DATE) || DATE_GROUPS[0];
+        const dateTabsHtml = DATE_GROUPS.map(gr => {
+            const isActive = gr.date === activeGrp.date;
+            const dotCls = gr.hasLive ? 'is-live' : (gr.hasScheduled ? 'is-upcoming' : 'is-final');
+            return `
+                <button type="button" class="mc-date-tab${isActive ? ' is-active' : ''}"
+                    role="tab" aria-selected="${isActive ? 'true' : 'false'}"
+                    data-mc-date="${esc(gr.date)}">
+                    <span class="mc-date-dot ${dotCls}" aria-hidden="true"></span>
+                    <span>${esc(gr.shortDate)}${fmtDow(gr.dow)}</span>
+                    <span class="mc-date-games-cnt">${gr.games.length}</span>
+                </button>
+            `;
+        }).join('');
+
+        host.hidden = false;
+        host.innerHTML = `
+            <div class="mc-header">
+                <div class="mc-header-left">
+                    <span class="french-kicker">Match Center</span>
+                    <div class="mc-title-row">
+                        <h2 class="section-title">試合スコアボード</h2>
+                        <span id="mc-day-summary" class="mc-count-pill"></span>
+                    </div>
+                </div>
+                <div id="mc-header-right" class="mc-header-right">
+                    <button type="button" id="mc-all-sched-btn" class="mc-all-sched-btn">全日程・会場を見る →</button>
+                </div>
+            </div>
+
+            <div id="mc-date-bar" class="mc-date-bar">
+                <button type="button" id="mc-cal-open-btn" class="mc-cal-trigger" aria-label="カレンダーから試合日を選ぶ" title="カレンダーから試合日を選ぶ">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>カレンダーから選択</span>
+                </button>
+                <div id="mc-date-tabs" class="mc-date-tabs" role="tablist" aria-label="試合日切り替え">
+                    ${dateTabsHtml}
+                </div>
+            </div>
+
+            <div class="mc-slider-wrap">
+                <button type="button" id="mc-prev-btn" class="mc-nav-btn is-prev is-hidden" aria-label="前の試合カードへ">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div id="mc-cards-track" class="mc-cards-track" role="region" aria-label="試合カード一覧"></div>
+                <button type="button" id="mc-next-btn" class="mc-nav-btn is-next is-hidden" aria-label="次の試合カードへ">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+            <div id="mc-mobile-more-wrap" class="mc-mobile-more-wrap"></div>
+        `;
+
+        // カレンダーボタン（スマホ幅ではヘッダー右側「全日程〜」と同じ行の右端へ配置）
+        const calBtn = document.getElementById('mc-cal-open-btn');
+        const headerRight = document.getElementById('mc-header-right');
+        const dateBar = document.getElementById('mc-date-bar');
+        if (calBtn) {
+            calBtn.addEventListener('click', openCalendarModal);
+            if (headerRight && dateBar) {
+                const mobileMq = window.matchMedia('(max-width: 767px)');
+                const syncCalBtnPlacement = () => {
+                    if (mobileMq.matches) {
+                        if (calBtn.parentElement !== headerRight) {
+                            headerRight.appendChild(calBtn);
+                        }
+                    } else {
+                        if (calBtn.parentElement !== dateBar) {
+                            dateBar.insertBefore(calBtn, dateBar.firstChild);
+                        }
+                    }
+                };
+                syncCalBtnPlacement();
+                if (typeof mobileMq.addEventListener === 'function') {
+                    mobileMq.addEventListener('change', syncCalBtnPlacement);
+                } else if (typeof mobileMq.addListener === 'function') {
+                    mobileMq.addListener(syncCalBtnPlacement);
+                }
+            }
+        }
+
+        // 日付タブクリック
+        const tabsEl = document.getElementById('mc-date-tabs');
+        tabsEl.querySelectorAll('.mc-date-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const d = btn.dataset.mcDate;
+                if (d) selectMatchCenterDate(d, true);
+            });
+        });
+
+        // 全日程ボタン
+        const allBtn = document.getElementById('mc-all-sched-btn');
+        if (allBtn) {
+            allBtn.addEventListener('click', () => {
+                if (typeof window.switchTab === 'function') {
+                    window.switchTab('tab-fanzone');
+                }
+                const leagueSel = document.getElementById('fanzone-sched-league');
+                if (leagueSel) {
+                    leagueSel.value = 'all';
+                    if (typeof window.populateFanZoneSchedTeamSelect === 'function') window.populateFanZoneSchedTeamSelect();
+                    if (typeof window.renderFanZoneSchedule === 'function') window.renderFanZoneSchedule();
+                }
+                setTimeout(() => {
+                    const tbl = document.getElementById('fanzone-schedule-table');
+                    const card = tbl ? tbl.closest('.card-section') : null;
+                    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 80);
+            });
+        }
+
+        // 左右ナビボタン
+        const track = document.getElementById('mc-cards-track');
+        const prevBtn = document.getElementById('mc-prev-btn');
+        const nextBtn = document.getElementById('mc-next-btn');
+
+        const updateNavVisibility = () => {
+            if (!track || !prevBtn || !nextBtn) return;
+            const maxScroll = track.scrollWidth - track.clientWidth;
+            if (maxScroll <= 4) {
+                prevBtn.classList.add('is-hidden');
+                nextBtn.classList.add('is-hidden');
+                return;
+            }
+            prevBtn.classList.toggle('is-hidden', track.scrollLeft <= 6);
+            nextBtn.classList.toggle('is-hidden', track.scrollLeft >= maxScroll - 6);
+        };
+
+        if (prevBtn && track) {
+            prevBtn.addEventListener('click', () => {
+                track.scrollBy({ left: -Math.max(280, track.clientWidth * 0.72), behavior: 'smooth' });
+            });
+        }
+        if (nextBtn && track) {
+            nextBtn.addEventListener('click', () => {
+                track.scrollBy({ left: Math.max(280, track.clientWidth * 0.72), behavior: 'smooth' });
+            });
+        }
+        if (track) {
+            track.addEventListener('scroll', updateNavVisibility, { passive: true });
+            window.addEventListener('resize', updateNavVisibility, { passive: true });
+        }
+
+        renderCardsForActiveDate();
+        requestAnimationFrame(() => {
+            centerActiveDateTab(false);
+            updateNavVisibility();
+        });
+    }
+
+    function selectMatchCenterDate(ymd, smoothScrollTab = true) {
+        if (!ymd || !DATE_MAP.has(ymd)) return;
+        ACTIVE_DATE = ymd;
+        MOBILE_EXPANDED = false;
+        const tabsEl = document.getElementById('mc-date-tabs');
+        if (tabsEl) {
+            tabsEl.querySelectorAll('.mc-date-tab').forEach(t => {
+                const active = t.dataset.mcDate === ymd;
+                t.classList.toggle('is-active', active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+        }
+        renderCardsForActiveDate();
+        centerActiveDateTab(smoothScrollTab);
+    }
+
+    function centerActiveDateTab(smooth) {
+        const tabsEl = document.getElementById('mc-date-tabs');
+        if (!tabsEl) return;
+        const activeBtn = tabsEl.querySelector('.mc-date-tab.is-active');
+        if (!activeBtn) return;
+        const targetLeft = activeBtn.offsetLeft - (tabsEl.clientWidth / 2) + (activeBtn.clientWidth / 2);
+        tabsEl.scrollTo({ left: Math.max(0, targetLeft), behavior: smooth ? 'smooth' : 'auto' });
+    }
+
+    function renderCardsForActiveDate() {
+        const track = document.getElementById('mc-cards-track');
+        const summaryPill = document.getElementById('mc-day-summary');
+        const moreWrap = document.getElementById('mc-mobile-more-wrap');
+        if (!track) return;
+
+        const grp = DATE_MAP.get(ACTIVE_DATE);
+        if (!grp || !grp.games.length) {
+            track.innerHTML = '<div class="mc-empty-msg">この日の試合予定はありません。</div>';
+            track.classList.remove('is-expanded');
+            if (summaryPill) summaryPill.textContent = '';
+            if (moreWrap) moreWrap.innerHTML = '';
+            return;
+        }
+
+        const displayGames = sortGamesWithFavorites(grp.games);
+
+        if (summaryPill) {
+            const wk = grp.week ? `${grp.week} · ` : '';
+            summaryPill.innerHTML = `${esc(wk)}${esc(grp.shortDate)}${fmtDow(grp.dow)} ${displayGames.length}試合`;
+        }
+
+        const { teamObjMap } = buildTeamMaps();
+        track.classList.toggle('is-expanded', MOBILE_EXPANDED);
+
+        track.innerHTML = displayGames.map((g, idx) => {
+            const isFut = g['リーグ'] === 'フューチャー';
+            const divLabel = isFut ? 'FUTURE' : 'PREMIER';
+            const status = getGameStatus(g);
+            const homeFull = g['HOME正式名'] || g['HOME'] || '';
+            const awayFull = g['AWAY正式名'] || g['AWAY'] || '';
+            const homeNick = getTeamNick(homeFull);
+            const awayNick = getTeamNick(awayFull);
+            const homeLogo = getTeamLogo(teamObjMap[homeFull] || homeFull);
+            const awayLogo = getTeamLogo(teamObjMap[awayFull] || awayFull);
+
+            const statusBadgeHtml = renderStatusBadgeHtml(status);
+
+            const isFinal = status === 'final';
+            const hs = isFinal ? Number(g['HOME得点']) : NaN;
+            const as = isFinal ? Number(g['AWAY得点']) : NaN;
+            const hWin = isFinal && !Number.isNaN(hs) && !Number.isNaN(as) && hs > as;
+            const aWin = isFinal && !Number.isNaN(hs) && !Number.isNaN(as) && as > hs;
+
+            const scoreColHtml = isFinal
+                ? `
+                    <div class="mc-card-score-col">
+                        <span class="mc-team-score${hWin ? ' is-winner' : ''}">${Number.isNaN(hs) ? '-' : hs}</span>
+                        <span class="mc-team-score${aWin ? ' is-winner' : ''}">${Number.isNaN(as) ? '-' : as}</span>
+                    </div>
+                `
+                : `
+                    <div class="mc-card-score-col is-vs">
+                        <span class="mc-vs-pill">VS</span>
+                    </div>
+                `;
+
+            const bodyHtml = `
+                <div class="mc-card-matchup">
+                    <div class="mc-card-teams-col">
+                        <div class="mc-team-row ${hWin ? 'is-winner' : (aWin ? 'is-loser' : '')}">
+                            <div class="mc-team-ident">
+                                ${homeLogo}
+                                <span class="mc-team-name">${esc(homeNick)}</span>
+                                <span class="mc-ha-tag">H</span>
+                            </div>
+                        </div>
+                        <div class="mc-team-row ${aWin ? 'is-winner' : (hWin ? 'is-loser' : '')}">
+                            <div class="mc-team-ident">
+                                ${awayLogo}
+                                <span class="mc-team-name">${esc(awayNick)}</span>
+                                <span class="mc-ha-tag">A</span>
+                            </div>
+                        </div>
+                    </div>
+                    ${scoreColHtml}
+                </div>
+            `;
+
+            const timeStr = g['開始時間'] || '';
+            const dtText = `${g['試合日']}${timeStr ? ' | ' + timeStr : ''}`;
+            const venueText = (g['会場名'] || '').replace(/（.*?）$/, '');
+            const ctaText = status === 'final' ? '詳細・TOP3 →' : 'プレビュー →';
+
+            const mobileRightHtml = isFinal
+                ? `
+                    <div class="mc-mb-scores">
+                        <span class="mc-mb-score-num${hWin ? ' is-winner' : ''}">${Number.isNaN(hs) ? '-' : hs}</span>
+                        <span class="mc-mb-score-num${aWin ? ' is-winner' : ''}">${Number.isNaN(as) ? '-' : as}</span>
+                    </div>
+                `
+                : `<span class="mc-mb-time">${esc(timeStr || '試合予定')}</span>`;
+
+            const extraCls = idx >= MOBILE_INITIAL_COUNT ? ' is-mobile-extra' : '';
+
+            return `
+                <button type="button" class="mc-game-card${isFut ? ' is-future' : ''}${extraCls}" data-mc-idx="${idx}"
+                    aria-label="${esc(homeNick)} 対 ${esc(awayNick)} の試合詳細を開く">
+                    <div class="mc-card-desktop">
+                        <div class="mc-card-top">
+                            <span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${divLabel}</span>
+                            ${statusBadgeHtml}
+                        </div>
+                        ${bodyHtml}
+                        <div class="mc-card-footer">
+                            <div class="mc-card-meta">
+                                <span class="mc-meta-datetime">${esc(dtText)}</span>
+                                ${venueText ? `<span class="mc-meta-venue">${esc(venueText)}</span>` : ''}
+                            </div>
+                            <span class="mc-card-cta">${ctaText}</span>
+                        </div>
+                    </div>
+                    <div class="mc-card-mobile-bar">
+                        <div class="mc-mb-left">
+                            <span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${divLabel}</span>
+                            ${statusBadgeHtml}
+                        </div>
+                        <div class="mc-mb-teams">
+                            <div class="mc-mb-team-row ${hWin ? 'is-winner' : (aWin ? 'is-loser' : '')}">
+                                ${homeLogo}
+                                <span class="mc-mb-team-name">${esc(homeNick)}</span>
+                                <span class="mc-mb-ha">H</span>
+                            </div>
+                            <div class="mc-mb-team-row ${aWin ? 'is-winner' : (hWin ? 'is-loser' : '')}">
+                                ${awayLogo}
+                                <span class="mc-mb-team-name">${esc(awayNick)}</span>
+                                <span class="mc-mb-ha">A</span>
+                            </div>
+                        </div>
+                        <div class="mc-mb-right">
+                            ${mobileRightHtml}
+                            <span class="mc-mb-arrow" aria-hidden="true">›</span>
+                        </div>
+                    </div>
+                </button>
+            `;
+        }).join('');
+
+        track.scrollTo({ left: 0, behavior: 'auto' });
+
+        track.querySelectorAll('.mc-game-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const i = parseInt(card.dataset.mcIdx, 10);
+                const game = displayGames[i];
+                if (game) openMatchDetailModal(game);
+            });
+        });
+
+        // スマホ限定：5試合以上ある日の「他◯試合をすべて見る ∨ / 閉じる ∧」開閉ボタン
+        if (moreWrap) {
+            const extraCount = displayGames.length - MOBILE_INITIAL_COUNT;
+            if (extraCount > 0) {
+                moreWrap.innerHTML = `
+                    <button type="button" id="mc-mobile-more-btn" class="mc-mobile-more-btn" aria-expanded="${MOBILE_EXPANDED ? 'true' : 'false'}">
+                        ${MOBILE_EXPANDED ? '閉じる ∧' : `他${extraCount}試合をすべて見る ∨`}
+                    </button>
+                `;
+                const moreBtn = document.getElementById('mc-mobile-more-btn');
+                if (moreBtn) {
+                    moreBtn.addEventListener('click', () => {
+                        MOBILE_EXPANDED = !MOBILE_EXPANDED;
+                        track.classList.toggle('is-expanded', MOBILE_EXPANDED);
+                        moreBtn.setAttribute('aria-expanded', MOBILE_EXPANDED ? 'true' : 'false');
+                        moreBtn.textContent = MOBILE_EXPANDED ? '閉じる ∧' : `他${extraCount}試合をすべて見る ∨`;
+                    });
+                }
+            } else {
+                moreWrap.innerHTML = '';
+            }
+        }
+
+        requestAnimationFrame(() => {
+            const prevBtn = document.getElementById('mc-prev-btn');
+            const nextBtn = document.getElementById('mc-next-btn');
+            if (!prevBtn || !nextBtn) return;
+            const maxScroll = track.scrollWidth - track.clientWidth;
+            prevBtn.classList.add('is-hidden');
+            nextBtn.classList.toggle('is-hidden', maxScroll <= 4);
+        });
+    }
+
+    // -------------------------------------------------------------------------
+    // 試合詳細データの遅延読み込み（Lazy Fetch）＋ クライアント側TOP3フォールバック
+    // -------------------------------------------------------------------------
+    function loadGameDetailsLazy() {
+        if (DETAILS_CACHE) return Promise.resolve(DETAILS_CACHE);
+        if (DETAILS_PROMISE) return DETAILS_PROMISE;
+
+        DETAILS_PROMISE = fetch('data/w_game_details.json', { cache: 'default' })
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then(json => {
+                DETAILS_CACHE = (json && json.games) ? json.games : {};
+                return DETAILS_CACHE;
+            })
+            .catch(() => {
+                DETAILS_CACHE = {};
+                return DETAILS_CACHE;
+            });
+        return DETAILS_PROMISE;
+    }
+
+    function computeFallbackTop3ForTeam(divKey, dateStr, teamFull) {
+        const bundle = getBundle();
+        const players = (bundle && bundle[divKey]?.players) ? bundle[divKey].players : [];
+        const rows = [];
+        players.forEach(p => {
+            if (p['チーム名'] !== teamFull) return;
+            const lg = (p['試合ログ'] || []).find(l => l['試合日'] === dateStr && l['出場フラグ']);
+            if (!lg) return;
+            rows.push({
+                name: p['選手名'] || '',
+                no: String(p['背番号'] || ''),
+                min: String(lg['出場時間'] || ''),
+                minNum: Number(lg['出場時間_分'] || 0),
+                wia: lg['W_IMPACT'] != null ? Number(lg['W_IMPACT']) : null,
+                pts: Number(lg['ポイント'] || 0),
+                reb: Number(lg['トータルリバウンド数'] || 0),
+                ast: Number(lg['アシスト数'] || 0),
+                stl: Number(lg['スティール数'] || 0),
+                blk: Number(lg['ブロック数'] || 0)
+            });
+        });
+
+        const res = {};
+        const wiaRows = rows.filter(r => r.wia !== null)
+            .sort((a, b) => (b.wia - a.wia) || (b.minNum - a.minNum) || (b.pts - a.pts));
+        res.wia = wiaRows.slice(0, 3).map(r => ({
+            name: r.name, no: r.no, val: Math.round(r.wia * 10) / 10, min: r.min
+        }));
+
+        ['pts', 'reb', 'ast', 'stl', 'blk'].forEach(cat => {
+            const pos = rows.filter(r => r[cat] > 0)
+                .sort((a, b) => (b[cat] - a[cat]) || (b.minNum - a.minNum) || ((b.wia ?? -999) - (a.wia ?? -999)));
+            res[cat] = pos.slice(0, 3).map(r => ({
+                name: r.name, no: r.no, val: r[cat], min: r.min
+            }));
+        });
+        return res;
+    }
+
+    // -------------------------------------------------------------------------
+    // 試合詳細モーダル表示
+    // -------------------------------------------------------------------------
+    function openMatchDetailModal(game, options = {}) {
+        const backdrop = document.getElementById('mc-detail-backdrop');
+        const body = document.getElementById('mc-detail-body');
+        const stripe = document.getElementById('mc-modal-stripe');
+        const topBadges = document.getElementById('mc-modal-topbar-badges');
+        const backBtn = document.getElementById('mc-modal-back-btn');
+        if (!backdrop || !body) return;
+
+        ACTIVE_GAME = game;
+        RETURN_TO_GAME = options.returnToGame || null;
+        ACTIVE_CAT = 'wia';
+
+        if (backBtn) {
+            const labelSpan = backBtn.querySelector('span:last-child');
+            if (labelSpan) {
+                labelSpan.textContent = RETURN_TO_GAME ? '対戦プレビューへ戻る' : 'HOMEへ戻る';
+            }
+            backBtn.setAttribute('aria-label', RETURN_TO_GAME ? '対戦プレビューへ戻る' : 'HOMEへ戻る');
+        }
+
+        const isFut = game['リーグ'] === 'フューチャー';
+        const status = getGameStatus(game);
+
+        if (stripe) stripe.classList.toggle('is-future', isFut);
+        if (topBadges) {
+            const divHtml = `<span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${isFut ? 'FUTURE' : 'PREMIER'}</span>`;
+            topBadges.innerHTML = divHtml + renderStatusBadgeHtml(status);
+        }
+
+        backdrop.hidden = false;
+        document.body.style.overflow = 'hidden';
+
+        if (status === 'final') {
+            renderDetailShell(game, null, true);
+            loadGameDetailsLazy().then(allDetails => {
+                if (ACTIVE_GAME !== game) return;
+                const detail = allDetails[makeGameKey(game)] || null;
+                renderDetailShell(game, detail, false);
+            });
+        } else {
+            renderDetailShell(game, null, false);
+        }
+
+        if (typeof window.trackGaEvent === 'function') {
+            window.trackGaEvent('match_center_open', {
+                league_div: isFut ? 'future' : 'premier',
+                status,
+                game: `${game['試合日']} ${game['HOME']} vs ${game['AWAY']}`
+            });
+        }
+    }
+
+    function closeMatchDetailModal() {
+        const backdrop = document.getElementById('mc-detail-backdrop');
+        if (!backdrop || backdrop.hidden) return;
+        backdrop.hidden = true;
+        document.body.style.overflow = '';
+        ACTIVE_GAME = null;
+        RETURN_TO_GAME = null;
+    }
+
+    function handleModalBack() {
+        if (RETURN_TO_GAME) {
+            const prev = RETURN_TO_GAME;
+            RETURN_TO_GAME = null;
+            openMatchDetailModal(prev);
+            return;
+        }
+        closeMatchDetailModal();
+    }
+
+    function renderDetailShell(game, detail, isLoading) {
+        const body = document.getElementById('mc-detail-body');
+        if (!body) return;
+
+        const isFut = game['リーグ'] === 'フューチャー';
+        const divKey = isFut ? 'future' : 'premier';
+        const status = getGameStatus(game);
+        const homeFull = game['HOME正式名'] || game['HOME'] || '';
+        const awayFull = game['AWAY正式名'] || game['AWAY'] || '';
+        const homeNick = getTeamNick(homeFull);
+        const awayNick = getTeamNick(awayFull);
+        const { teamObjMap, rankMap } = buildTeamMaps();
+        const homeObj = teamObjMap[homeFull];
+        const awayObj = teamObjMap[awayFull];
+        const homeLogo = getTeamLogo(homeObj || homeFull);
+        const awayLogo = getTeamLogo(awayObj || awayFull);
+        const homeRank = rankMap[homeFull];
+        const awayRank = rankMap[awayFull];
+
+        const dtHtml = `${esc(game['試合日'])}${fmtDow(game['曜日'])}${game['開始時間'] ? ' | ' + esc(game['開始時間']) : ''}`;
+        const venueStr = [game['会場名'], game['開催都市']].filter(Boolean).join(' · ');
+
+        // 中央スコアまたはプレビュー表示
+        let centerHtml = '';
+        if (status === 'final') {
+            const hs = Number(game['HOME得点']);
+            const as = Number(game['AWAY得点']);
+            const hWin = !Number.isNaN(hs) && !Number.isNaN(as) && hs > as;
+            const aWin = !Number.isNaN(hs) && !Number.isNaN(as) && as > hs;
+            centerHtml = `
+                <div class="mc-detail-score-pair">
+                    <span class="mc-detail-score-num${hWin ? ' is-winner' : ''}">${Number.isNaN(hs) ? '-' : hs}</span>
+                    <span class="mc-detail-score-sep">-</span>
+                    <span class="mc-detail-score-num${aWin ? ' is-winner' : ''}">${Number.isNaN(as) ? '-' : as}</span>
+                </div>
+                <span class="mc-detail-team-sub">試合結果</span>
+            `;
+        } else {
+            centerHtml = `
+                <span class="mc-detail-preview-badge">対戦プレビュー</span>
+                <span class="mc-detail-tipoff">${esc(game['開始時間'] || 'TBD')}</span>
+                <span class="mc-detail-team-sub">ティップオフ</span>
+            `;
+        }
+
+        // アクションリンク（チケット・バスケットLIVE・見逃し配信・対戦予習）
+        const ticketUrl = game['チケットURL'] || '';
+        const liveUrl = game['ライブ配信URL'] || '';
+        const vodUrl = game['見逃し配信URL'] || '';
+        const extBtns = [];
+        if (status !== 'final' && ticketUrl) {
+            extBtns.push(`<a href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn">観戦チケット ↗</a>`);
+        }
+        if (status !== 'final' && liveUrl) {
+            extBtns.push(`<a href="${esc(liveUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn is-live">バスケットLIVE ↗</a>`);
+        }
+        if (status === 'final' && (vodUrl || liveUrl)) {
+            extBtns.push(`<a href="${esc(vodUrl || liveUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn is-live">見逃し配信（バスケットLIVE）↗</a>`);
+        }
+        extBtns.push(`<button type="button" id="mc-jump-preview-btn" class="mc-detail-ext-btn is-preview-jump">対戦予習・相性を見る →</button>`);
+
+        // 本体コンテンツ
+        let contentSectionsHtml = '';
+        let h2hGames = [];
+        if (status === 'final') {
+            if (isLoading) {
+                contentSectionsHtml = `<div class="mc-loading-note">試合詳細データを読み込んでいます...</div>`;
+            } else {
+                contentSectionsHtml = renderQuarterSectionHtml(game, detail, homeLogo, awayLogo, homeNick, awayNick)
+                    + renderTop3SectionHtml(game, detail, divKey, homeFull, awayFull, homeLogo, awayLogo, homeNick, awayNick)
+                    + renderBoxScoreSectionShellHtml(homeLogo, awayLogo, homeNick, awayNick);
+            }
+        } else {
+            const h2hRes = buildHeadToHeadSection(game, homeFull, awayFull, homeNick, awayNick, teamObjMap);
+            h2hGames = h2hRes.games;
+            contentSectionsHtml = h2hRes.html + renderPreviewCompareHtml(homeObj, awayObj, homeNick, awayNick);
+        }
+
+        body.innerHTML = `
+            <div class="mc-detail-hero">
+                <div class="mc-detail-meta-row">
+                    <span class="mc-detail-meta-date">${dtHtml}</span>
+                    ${venueStr ? `<span>${esc(venueStr)}</span>` : ''}
+                </div>
+                <div class="mc-detail-scoreboard">
+                    <div class="mc-detail-team">
+                        ${homeLogo}
+                        <div class="mc-detail-team-name">${esc(homeNick)}</div>
+                        <div class="mc-detail-team-sub">HOME${homeRank ? ` · ${homeRank}位` : ''}</div>
+                    </div>
+                    <div class="mc-detail-center">
+                        ${centerHtml}
+                    </div>
+                    <div class="mc-detail-team">
+                        ${awayLogo}
+                        <div class="mc-detail-team-name">${esc(awayNick)}</div>
+                        <div class="mc-detail-team-sub">AWAY${awayRank ? ` · ${awayRank}位` : ''}</div>
+                    </div>
+                </div>
+                <div class="mc-detail-actions">
+                    ${extBtns.join('')}
+                </div>
+            </div>
+            ${contentSectionsHtml}
+        `;
+
+        // 対戦予習タブへのジャンプ
+        const jumpBtn = document.getElementById('mc-jump-preview-btn');
+        if (jumpBtn) {
+            jumpBtn.addEventListener('click', () => {
+                closeMatchDetailModal();
+                const st = getAppState();
+                if (typeof window.applyLeagueDivision === 'function' && st?.league !== divKey) {
+                    window.applyLeagueDivision(divKey);
+                }
+                if (typeof window.switchTab === 'function') {
+                    window.switchTab('tab-fanzone');
+                }
+                const selA = document.getElementById('matchup-team-a');
+                const selB = document.getElementById('matchup-team-b');
+                if (selA && selB) {
+                    selA.value = homeFull;
+                    selB.value = awayFull;
+                    if (typeof window.renderFanZoneMatchup === 'function') window.renderFanZoneMatchup();
+                }
+                setTimeout(() => {
+                    const sec = document.getElementById('fanzone-matchup-section');
+                    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 80);
+            });
+        }
+
+        // 部門タブと選手クリックイベント
+        bindTop3Interactions(game, detail, divKey, homeFull, awayFull, homeLogo, awayLogo, homeNick, awayNick);
+
+        // Boxスコア表示トグル＆チームタブ切替
+        bindBoxScoreInteractions(game, divKey, homeFull, awayFull);
+
+        // 今季直接対戦カードクリック → 過去試合のFINAL詳細ビューへ遷移
+        if (h2hGames.length > 0) {
+            body.querySelectorAll('[data-mc-h2h-idx]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.dataset.mcH2hIdx, 10);
+                    const pastGame = h2hGames[idx];
+                    if (pastGame) {
+                        openMatchDetailModal(pastGame, { returnToGame: game });
+                    }
+                });
+            });
+        }
+    }
+
+    function renderQuarterSectionHtml(game, detail, homeLogo, awayLogo, homeNick, awayNick) {
+        const q = detail && detail.q;
+        if (!q || !Array.isArray(q.labels) || !q.labels.length) {
+            return `
+                <section class="mc-section-block">
+                    <div class="mc-block-head">
+                        <h3 class="mc-block-title">クォーター別得点</h3>
+                    </div>
+                    <div class="mc-loading-note">この試合のクォーター別得点データは準備中です。</div>
+                </section>
+            `;
+        }
+
+        const hs = Number(game['HOME得点']);
+        const as = Number(game['AWAY得点']);
+        const hWin = !Number.isNaN(hs) && !Number.isNaN(as) && hs > as;
+        const aWin = !Number.isNaN(hs) && !Number.isNaN(as) && as > hs;
+
+        const ths = q.labels.map(lbl => `<th>${esc(lbl)}</th>`).join('');
+        const homeCells = q.home.map((v, i) => {
+            const lead = v > (q.away[i] ?? -1);
+            return `<td class="mc-q-val${lead ? ' is-q-lead' : ''}">${v}</td>`;
+        }).join('');
+        const awayCells = q.away.map((v, i) => {
+            const lead = v > (q.home[i] ?? -1);
+            return `<td class="mc-q-val${lead ? ' is-q-lead' : ''}">${v}</td>`;
+        }).join('');
+
+        const verticalRowsHtml = q.labels.map((lbl, i) => {
+            const hv = q.home[i] ?? 0;
+            const av = q.away[i] ?? 0;
+            return `
+                <tr>
+                    <td class="is-q-col">${esc(lbl)}</td>
+                    <td class="mc-q-val${hv > av ? ' is-q-lead' : ''}">${hv}</td>
+                    <td class="mc-q-val${av > hv ? ' is-q-lead' : ''}">${av}</td>
+                </tr>
+            `;
+        }).join('');
+
+        return `
+            <section class="mc-section-block">
+                <div class="mc-block-head">
+                    <h3 class="mc-block-title">クォーター別得点</h3>
+                    <span class="mc-block-sub">Quarter-by-Quarter</span>
+                </div>
+                <div class="mc-quarter-table-wrap">
+                    <table class="mc-quarter-table mc-quarter-table--wide">
+                        <thead>
+                            <tr>
+                                <th class="is-team-col">TEAM</th>
+                                ${ths}
+                                <th>TOT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="is-team-col">
+                                    <span class="mc-q-team-cell">${homeLogo}<span>${esc(homeNick)}</span></span>
+                                </td>
+                                ${homeCells}
+                                <td class="mc-q-tot${hWin ? ' is-winner' : ''}">${Number.isNaN(hs) ? '-' : hs}</td>
+                            </tr>
+                            <tr>
+                                <td class="is-team-col">
+                                    <span class="mc-q-team-cell">${awayLogo}<span>${esc(awayNick)}</span></span>
+                                </td>
+                                ${awayCells}
+                                <td class="mc-q-tot${aWin ? ' is-winner' : ''}">${Number.isNaN(as) ? '-' : as}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="mc-quarter-table mc-quarter-table--vertical">
+                        <thead>
+                            <tr>
+                                <th class="is-q-col">Q</th>
+                                <th><span class="mc-q-team-cell">${homeLogo}<span>${esc(homeNick)}</span></span></th>
+                                <th><span class="mc-q-team-cell">${awayLogo}<span>${esc(awayNick)}</span></span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${verticalRowsHtml}
+                            <tr class="is-tot-row">
+                                <td class="is-q-col">TOT</td>
+                                <td class="mc-q-tot${hWin ? ' is-winner' : ''}">${Number.isNaN(hs) ? '-' : hs}</td>
+                                <td class="mc-q-tot${aWin ? ' is-winner' : ''}">${Number.isNaN(as) ? '-' : as}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        `;
+    }
+
+    function buildHeadToHeadSection(currentGame, homeFull, awayFull, homeNick, awayNick, teamObjMap) {
+        const allSched = getSchedule();
+        const pastGames = allSched
+            .filter(g => {
+                if (!g || !g['実施済']) return false;
+                const gh = g['HOME正式名'] || g['HOME'] || '';
+                const ga = g['AWAY正式名'] || g['AWAY'] || '';
+                return (gh === homeFull && ga === awayFull) || (gh === awayFull && ga === homeFull);
+            })
+            .sort((a, b) => String(a['試合日'] || '').localeCompare(String(b['試合日'] || '')));
+
+        if (pastGames.length === 0) {
+            return {
+                games: [],
+                html: `
+                    <div class="mc-h2h-first-pill">
+                        <span class="mc-h2h-first-tag">HEAD-TO-HEAD</span>
+                        <span>今季初対戦</span>
+                    </div>
+                `
+            };
+        }
+
+        let homeTeamWins = 0;
+        let awayTeamWins = 0;
+        pastGames.forEach(pg => {
+            const gh = pg['HOME正式名'] || pg['HOME'] || '';
+            const hs = Number(pg['HOME得点']);
+            const as = Number(pg['AWAY得点']);
+            if (Number.isNaN(hs) || Number.isNaN(as) || hs === as) return;
+            const winnerFull = hs > as ? gh : (pg['AWAY正式名'] || pg['AWAY'] || '');
+            if (winnerFull === homeFull) homeTeamWins++;
+            else if (winnerFull === awayFull) awayTeamWins++;
+        });
+
+        const gamesHtml = pastGames.map((pg, idx) => {
+            const pHomeFull = pg['HOME正式名'] || pg['HOME'] || '';
+            const pAwayFull = pg['AWAY正式名'] || pg['AWAY'] || '';
+            const pHomeNick = getTeamNick(pHomeFull);
+            const pAwayNick = getTeamNick(pAwayFull);
+            const pHomeLogo = getTeamLogo(teamObjMap[pHomeFull] || pHomeFull);
+            const pAwayLogo = getTeamLogo(teamObjMap[pAwayFull] || pAwayFull);
+            const hs = Number(pg['HOME得点']);
+            const as = Number(pg['AWAY得点']);
+            const hWin = !Number.isNaN(hs) && !Number.isNaN(as) && hs > as;
+            const aWin = !Number.isNaN(hs) && !Number.isNaN(as) && as > hs;
+            const dateTxt = `${pg['試合日']}(${pg['曜日'] || ''})`;
+            const dateHtml = `${esc(pg['試合日'])}${fmtDow(pg['曜日'])}`;
+            const venueTxt = (pg['会場名'] || '').replace(/（.*?）$/, '');
+
+            return `
+                <button type="button" class="mc-h2h-game-btn" data-mc-h2h-idx="${idx}"
+                    title="${esc(dateTxt)} ${esc(pHomeNick)} vs ${esc(pAwayNick)} の試合詳細を見る">
+                    <div class="mc-h2h-game-meta">
+                        <span class="mc-h2h-game-date">${dateHtml}</span>
+                        ${venueTxt ? `<span class="mc-h2h-game-venue">${esc(venueTxt)}</span>` : ''}
+                    </div>
+                    <div class="mc-h2h-game-main">
+                        <span class="mc-h2h-side is-home${hWin ? ' is-winner' : ''}">
+                            <span class="mc-h2h-side-name">${esc(pHomeNick)}</span>
+                            ${pHomeLogo}
+                        </span>
+                        <span class="mc-h2h-score">
+                            <span class="${hWin ? 'is-winner' : ''}">${Number.isNaN(hs) ? '-' : hs}</span>
+                            <span>-</span>
+                            <span class="${aWin ? 'is-winner' : ''}">${Number.isNaN(as) ? '-' : as}</span>
+                        </span>
+                        <span class="mc-h2h-side is-away${aWin ? ' is-winner' : ''}">
+                            ${pAwayLogo}
+                            <span class="mc-h2h-side-name">${esc(pAwayNick)}</span>
+                        </span>
+                        <span class="mc-h2h-cta">詳細 →</span>
+                    </div>
+                </button>
+            `;
+        }).join('');
+
+        return {
+            games: pastGames,
+            html: `
+                <section class="mc-section-block">
+                    <div class="mc-block-head">
+                        <h3 class="mc-block-title">今季直接対戦</h3>
+                        <span class="mc-block-sub">Head-to-Head · 試合タップで詳細へ</span>
+                    </div>
+                    <div class="mc-h2h-card-wrap">
+                        <div class="mc-h2h-summary">
+                            <span class="mc-h2h-sum-team">${esc(homeNick)}</span>
+                            <span class="mc-h2h-sum-record">
+                                <span class="${homeTeamWins > awayTeamWins ? 'is-lead' : ''}">${homeTeamWins}勝</span>
+                                <span> - </span>
+                                <span class="${awayTeamWins > homeTeamWins ? 'is-lead' : ''}">${awayTeamWins}勝</span>
+                            </span>
+                            <span class="mc-h2h-sum-team">${esc(awayNick)}</span>
+                        </div>
+                        <div class="mc-h2h-list">
+                            ${gamesHtml}
+                        </div>
+                    </div>
+                </section>
+            `
+        };
+    }
+
+    function renderPreviewCompareHtml(homeObj, awayObj, homeNick, awayNick) {
+        if (!homeObj || !awayObj) {
+            return `
+                <section class="mc-section-block">
+                    <div class="mc-block-head">
+                        <h3 class="mc-block-title">対戦プレビュー</h3>
+                    </div>
+                    <div class="mc-loading-note">「対戦予習・相性を見る」ボタンから詳しいチーム比較・注目選手を確認できます。</div>
+                </section>
+            `;
+        }
+
+        const fmt1 = (v) => (v != null && !Number.isNaN(Number(v))) ? Number(v).toFixed(1) : '-';
+
+        const rows = [
+            {
+                label: '今季成績',
+                l: `${homeObj['勝利'] ?? 0}勝${homeObj['敗戦'] ?? 0}敗`,
+                r: `${awayObj['勝利'] ?? 0}勝${awayObj['敗戦'] ?? 0}敗`,
+                lv: Number(homeObj['勝利'] || 0) - Number(homeObj['敗戦'] || 0),
+                rv: Number(awayObj['勝利'] || 0) - Number(awayObj['敗戦'] || 0),
+                higherBetter: true
+            },
+            {
+                label: '平均得点',
+                l: fmt1(homeObj['得点']),
+                r: fmt1(awayObj['得点']),
+                lv: Number(homeObj['得点'] || 0),
+                rv: Number(awayObj['得点'] || 0),
+                higherBetter: true
+            },
+            {
+                label: '平均失点',
+                l: fmt1(homeObj['失点']),
+                r: fmt1(awayObj['失点']),
+                lv: Number(homeObj['失点'] || 0),
+                rv: Number(awayObj['失点'] || 0),
+                higherBetter: false
+            },
+            {
+                label: '得失点差',
+                l: `${Number(homeObj['得失点差'] || 0) >= 0 ? '+' : ''}${fmt1(homeObj['得失点差'])}`,
+                r: `${Number(awayObj['得失点差'] || 0) >= 0 ? '+' : ''}${fmt1(awayObj['得失点差'])}`,
+                lv: Number(homeObj['得失点差'] || 0),
+                rv: Number(awayObj['得失点差'] || 0),
+                higherBetter: true
+            }
+        ];
+
+        const rowsHtml = rows.map(row => {
+            const lBetter = row.higherBetter ? row.lv > row.rv : row.lv < row.rv;
+            const rBetter = row.higherBetter ? row.rv > row.lv : row.rv < row.lv;
+            return `
+                <div class="mc-cmp-row">
+                    <div class="mc-cmp-val is-left${lBetter ? ' is-better' : ''}">${esc(row.l)}</div>
+                    <div class="mc-cmp-label">${esc(row.label)}</div>
+                    <div class="mc-cmp-val is-right${rBetter ? ' is-better' : ''}">${esc(row.r)}</div>
+                </div>
+            `;
+        }).join('');
+
+        return `
+            <section class="mc-section-block">
+                <div class="mc-block-head">
+                    <h3 class="mc-block-title">今季チーム成績 比較</h3>
+                    <span class="mc-block-sub">${esc(homeNick)} vs ${esc(awayNick)}</span>
+                </div>
+                <div class="mc-preview-compare">
+                    ${rowsHtml}
+                </div>
+            </section>
+        `;
+    }
+
+    function getTop3Data(game, detail, divKey, homeFull, awayFull) {
+        if (detail && detail.top3 && detail.top3.home && detail.top3.away) {
+            return detail.top3;
+        }
+        return {
+            home: computeFallbackTop3ForTeam(divKey, game['試合日'], homeFull),
+            away: computeFallbackTop3ForTeam(divKey, game['試合日'], awayFull)
+        };
+    }
+
+    function renderTop3GridInner(top3Data, catKey, homeLogo, awayLogo, homeNick, awayNick) {
+        const catMeta = CATEGORIES.find(c => c.key === catKey) || CATEGORIES[0];
+        const buildCard = (side, teamLogo, teamNick) => {
+            const items = (top3Data[side] && top3Data[side][catKey]) ? top3Data[side][catKey] : [];
+            const listHtml = items.length
+                ? `<ul class="mc-top3-list">${items.map((item, idx) => {
+                    const valText = catMeta.isFloat ? Number(item.val).toFixed(1) : String(item.val);
+                    return `
+                        <li>
+                            <button type="button" class="mc-top3-item" data-mc-player="${esc(item.name)}"
+                                title="${esc(item.name)} の選手プロフィールを見る">
+                                <span class="mc-top3-left">
+                                    <span class="mc-rank-badge top5-rank-badge rank-${idx + 1} is-r${idx + 1}">${idx + 1}</span>
+                                    <span class="mc-player-no">#${esc(item.no || '-')}</span>
+                                    <span class="mc-player-name">${esc(item.name)}</span>
+                                </span>
+                                <span class="mc-top3-val">${esc(valText)}<span class="mc-val-unit">${esc(catMeta.unit)}</span></span>
+                            </button>
+                        </li>
+                    `;
+                }).join('')}</ul>`
+                : '<div class="mc-top3-empty">記録なし</div>';
+
+            return `
+                <div class="mc-top3-team-card${side === 'away' ? ' is-away' : ''}">
+                    <div class="mc-top3-team-head">
+                        <span class="mc-top3-team-title">${teamLogo}<span>${esc(teamNick)}</span></span>
+                        <span class="mc-detail-team-sub">${side === 'home' ? 'HOME' : 'AWAY'}</span>
+                    </div>
+                    ${listHtml}
+                </div>
+            `;
+        };
+
+        return buildCard('home', homeLogo, homeNick) + buildCard('away', awayLogo, awayNick);
+    }
+
+    function renderTop3SectionHtml(game, detail, divKey, homeFull, awayFull, homeLogo, awayLogo, homeNick, awayNick) {
+        const top3Data = getTop3Data(game, detail, divKey, homeFull, awayFull);
+        const tabsHtml = CATEGORIES.map(cat => `
+            <button type="button" class="mc-cat-tab${cat.key === ACTIVE_CAT ? ' is-active' : ''}"
+                role="tab" aria-selected="${cat.key === ACTIVE_CAT ? 'true' : 'false'}"
+                data-mc-cat="${cat.key}">
+                ${esc(cat.label)}
+            </button>
+        `).join('');
+
+        return `
+            <section class="mc-section-block">
+                <div class="mc-section-head-row">
+                    <div class="mc-block-head">
+                        <div class="mc-block-head-text">
+                            <h3 class="mc-block-title">この試合のチーム別 TOP3</h3>
+                            <span class="mc-block-sub">出場選手のみ対象 · 選手名タップで詳細へ</span>
+                        </div>
+                    </div>
+                    <button type="button" class="inline-glossary-link is-wimpact-link mc-wimpact-link" data-open-wimpact="true">
+                        独自指標 WIA+ (ウィア・プラス)の詳細はこちら
+                    </button>
+                </div>
+                <div id="mc-cat-tabs" class="mc-cat-tabs" role="tablist" aria-label="主要部門切り替え">
+                    ${tabsHtml}
+                </div>
+                <div id="mc-top3-grid" class="mc-top3-grid">
+                    ${renderTop3GridInner(top3Data, ACTIVE_CAT, homeLogo, awayLogo, homeNick, awayNick)}
+                </div>
+            </section>
+        `;
+    }
+
+    function bindTop3Interactions(game, detail, divKey, homeFull, awayFull, homeLogo, awayLogo, homeNick, awayNick) {
+        const bindPlayerButtons = () => {
+            const grid = document.getElementById('mc-top3-grid');
+            if (!grid) return;
+            grid.querySelectorAll('[data-mc-player]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const pName = btn.dataset.mcPlayer;
+                    if (!pName) return;
+                    closeMatchDetailModal();
+                    if (typeof window.jumpToPlayerAcrossDivisions === 'function') {
+                        window.jumpToPlayerAcrossDivisions(pName);
+                    }
+                });
+            });
+        };
+
+        const wimpactBtn = document.querySelector('#mc-detail-body [data-open-wimpact]');
+        if (wimpactBtn) {
+            wimpactBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (typeof window.openWimpactDetailModal === 'function') {
+                    window.openWimpactDetailModal();
+                }
+            });
+        }
+
+        const catTabs = document.getElementById('mc-cat-tabs');
+        const grid = document.getElementById('mc-top3-grid');
+        if (catTabs && grid) {
+            const top3Data = getTop3Data(game, detail, divKey, homeFull, awayFull);
+            catTabs.querySelectorAll('.mc-cat-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cat = btn.dataset.mcCat;
+                    if (!cat || cat === ACTIVE_CAT) return;
+                    ACTIVE_CAT = cat;
+                    catTabs.querySelectorAll('.mc-cat-tab').forEach(t => {
+                        const act = t.dataset.mcCat === cat;
+                        t.classList.toggle('is-active', act);
+                        t.setAttribute('aria-selected', act ? 'true' : 'false');
+                    });
+                    grid.innerHTML = renderTop3GridInner(top3Data, cat, homeLogo, awayLogo, homeNick, awayNick);
+                    bindPlayerButtons();
+                });
+            });
+        }
+        bindPlayerButtons();
+    }
+
+    // -------------------------------------------------------------------------
+    // Boxスコア（チーム別ボックススコア展開表示）
+    // -------------------------------------------------------------------------
+    function renderBoxScoreSectionShellHtml(homeLogo, awayLogo, homeNick, awayNick) {
+        return `
+            <section class="mc-section-block mc-boxscore-section">
+                <div class="mc-boxscore-toggle-wrap">
+                    <button type="button" id="mc-boxscore-toggle-btn" class="mc-boxscore-toggle-btn" aria-expanded="false" aria-controls="mc-boxscore-panel">
+                        <span id="mc-boxscore-toggle-label">Boxスコアを表示</span>
+                        <span class="mc-boxscore-chevron" aria-hidden="true">▾</span>
+                    </button>
+                </div>
+                <div id="mc-boxscore-panel" class="mc-boxscore-panel" hidden>
+                    <div class="mc-block-head">
+                        <h3 class="mc-block-title">Boxスコア</h3>
+                        <span class="mc-block-sub">選手名タップで詳細へ</span>
+                    </div>
+                    <div id="mc-box-team-tabs" class="mc-box-team-tabs" role="tablist" aria-label="Boxスコア チーム切り替え">
+                        <button type="button" class="mc-box-team-tab is-active" role="tab" aria-selected="true" data-box-side="home">
+                            ${homeLogo}<span>${esc(homeNick)} (HOME)</span>
+                        </button>
+                        <button type="button" class="mc-box-team-tab" role="tab" aria-selected="false" data-box-side="away">
+                            ${awayLogo}<span>${esc(awayNick)} (AWAY)</span>
+                        </button>
+                    </div>
+                    <div id="mc-box-table-host"></div>
+                </div>
+            </section>
+        `;
+    }
+
+    function collectTeamBoxScoreRows(divKey, dateStr, teamFull) {
+        const bundle = getBundle();
+        const players = (bundle && bundle[divKey]?.players) ? bundle[divKey].players : [];
+        const rows = [];
+
+        players.forEach(p => {
+            if (p['チーム名'] !== teamFull) return;
+            const lg = (p['試合ログ'] || []).find(l => l['試合日'] === dateStr && l['出場フラグ']);
+            if (!lg) return;
+            rows.push({
+                name: p['選手名'] || '',
+                no: String(p['背番号'] || ''),
+                starter: Boolean(lg['先発']),
+                min: String(lg['出場時間'] || '0:00'),
+                minNum: Number(lg['出場時間_分'] || 0),
+                pts: Number(lg['ポイント'] || 0),
+                p2m: Number(lg['2P_成功'] || 0),
+                p2a: Number(lg['2P_試投'] || 0),
+                p3m: Number(lg['3P_成功'] || 0),
+                p3a: Number(lg['3P_試投'] || 0),
+                ftm: Number(lg['FT_成功'] || 0),
+                fta: Number(lg['FT_試投'] || 0),
+                reb: Number(lg['トータルリバウンド数'] || 0),
+                ast: Number(lg['アシスト数'] || 0),
+                stl: Number(lg['スティール数'] || 0),
+                blk: Number(lg['ブロック数'] || 0),
+                to: Number(lg['ターンオーバー数'] || 0),
+                pf: Number(lg['ファウル数'] || 0),
+                wia: lg['W_IMPACT'] != null ? Number(lg['W_IMPACT']) : null
+            });
+        });
+
+        rows.sort((a, b) => {
+            if (a.starter !== b.starter) return a.starter ? -1 : 1;
+            if (b.minNum !== a.minNum) return b.minNum - a.minNum;
+            const na = parseInt(a.no.replace(/\D/g, ''), 10) || 999;
+            const nb = parseInt(b.no.replace(/\D/g, ''), 10) || 999;
+            return na - nb;
+        });
+
+        return rows;
+    }
+
+    function renderBoxScoreTableHtml(rows) {
+        if (!rows.length) {
+            return '<div class="mc-loading-note">この試合のBoxスコアデータが見つかりませんでした。</div>';
+        }
+
+        const tot = rows.reduce((acc, r) => {
+            acc.pts += r.pts;
+            acc.p2m += r.p2m; acc.p2a += r.p2a;
+            acc.p3m += r.p3m; acc.p3a += r.p3a;
+            acc.ftm += r.ftm; acc.fta += r.fta;
+            acc.reb += r.reb;
+            acc.ast += r.ast;
+            acc.stl += r.stl;
+            acc.blk += r.blk;
+            acc.to += r.to;
+            acc.pf += r.pf;
+            return acc;
+        }, { pts: 0, p2m: 0, p2a: 0, p3m: 0, p3a: 0, ftm: 0, fta: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, pf: 0 });
+
+        const bodyRows = rows.map(r => `
+            <tr>
+                <td class="is-player-col">
+                    <button type="button" class="mc-box-player-btn" data-mc-box-player="${esc(r.name)}" title="${esc(r.name)} の選手プロフィールを見る">
+                        <span class="mc-box-no">#${esc(r.no || '-')}</span>
+                        <span class="mc-box-player-name">${esc(r.name)}${r.starter ? ' <span class="mc-box-starter" title="スターター">ST</span>' : ''}</span>
+                    </button>
+                </td>
+                <td>${esc(r.min)}</td>
+                <td class="mc-box-pts">${r.pts}</td>
+                <td>${r.p2m}-${r.p2a}</td>
+                <td>${r.p3m}-${r.p3a}</td>
+                <td>${r.ftm}-${r.fta}</td>
+                <td>${r.reb}</td>
+                <td>${r.ast}</td>
+                <td>${r.stl}</td>
+                <td>${r.blk}</td>
+                <td>${r.to}</td>
+                <td>${r.pf}</td>
+                <td class="mc-box-wia">${r.wia != null ? r.wia.toFixed(1) : '-'}</td>
+            </tr>
+        `).join('');
+
+        return `
+            <div class="mc-box-table-wrap">
+                <table class="mc-box-table">
+                    <thead>
+                        <tr>
+                            <th class="is-player-col">PLAYER</th>
+                            <th>MIN</th>
+                            <th>PTS</th>
+                            <th>2P</th>
+                            <th>3P</th>
+                            <th>FT</th>
+                            <th>REB</th>
+                            <th>AST</th>
+                            <th>STL</th>
+                            <th>BLK</th>
+                            <th>TO</th>
+                            <th>PF</th>
+                            <th>WIA+</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${bodyRows}
+                        <tr class="is-total-row">
+                            <td class="is-player-col">TOTAL</td>
+                            <td>-</td>
+                            <td>${tot.pts}</td>
+                            <td>${tot.p2m}-${tot.p2a}</td>
+                            <td>${tot.p3m}-${tot.p3a}</td>
+                            <td>${tot.ftm}-${tot.fta}</td>
+                            <td>${tot.reb}</td>
+                            <td>${tot.ast}</td>
+                            <td>${tot.stl}</td>
+                            <td>${tot.blk}</td>
+                            <td>${tot.to}</td>
+                            <td>${tot.pf}</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mc-box-scroll-hint">※ 表は横スクロールできます（ST = スターター）</div>
+        `;
+    }
+
+    function bindBoxScoreInteractions(game, divKey, homeFull, awayFull) {
+        const toggleBtn = document.getElementById('mc-boxscore-toggle-btn');
+        const toggleLabel = document.getElementById('mc-boxscore-toggle-label');
+        const panel = document.getElementById('mc-boxscore-panel');
+        const tabsWrap = document.getElementById('mc-box-team-tabs');
+        const tableHost = document.getElementById('mc-box-table-host');
+        if (!toggleBtn || !panel || !tableHost) return;
+
+        let activeSide = 'home';
+        let rendered = false;
+
+        const renderSide = (side) => {
+            activeSide = side;
+            const teamFull = side === 'away' ? awayFull : homeFull;
+            const rows = collectTeamBoxScoreRows(divKey, game['試合日'], teamFull);
+            tableHost.innerHTML = renderBoxScoreTableHtml(rows);
+            tableHost.querySelectorAll('[data-mc-box-player]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const pName = btn.dataset.mcBoxPlayer;
+                    if (!pName) return;
+                    closeMatchDetailModal();
+                    if (typeof window.jumpToPlayerAcrossDivisions === 'function') {
+                        window.jumpToPlayerAcrossDivisions(pName);
+                    }
+                });
+            });
+        };
+
+        toggleBtn.addEventListener('click', () => {
+            const willOpen = panel.hidden;
+            panel.hidden = !willOpen;
+            toggleBtn.classList.toggle('is-open', willOpen);
+            toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            if (toggleLabel) {
+                toggleLabel.textContent = willOpen ? 'Boxスコアを閉じる' : 'Boxスコアを表示';
+            }
+            if (willOpen && !rendered) {
+                renderSide(activeSide);
+                rendered = true;
+            }
+            if (willOpen) {
+                setTimeout(() => {
+                    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 40);
+            }
+        });
+
+        if (tabsWrap) {
+            tabsWrap.querySelectorAll('.mc-box-team-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const side = btn.dataset.boxSide;
+                    if (!side || side === activeSide) return;
+                    tabsWrap.querySelectorAll('.mc-box-team-tab').forEach(t => {
+                        const act = t.dataset.boxSide === side;
+                        t.classList.toggle('is-active', act);
+                        t.setAttribute('aria-selected', act ? 'true' : 'false');
+                    });
+                    renderSide(side);
+                });
+            });
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // 月間カレンダー日付選択モーダル
+    // -------------------------------------------------------------------------
+    function ensureCalendarModalEl() {
+        let backdrop = document.getElementById('mc-cal-backdrop');
+        if (backdrop) return backdrop;
+
+        backdrop = document.createElement('div');
+        backdrop.id = 'mc-cal-backdrop';
+        backdrop.className = 'mc-cal-backdrop';
+        backdrop.setAttribute('role', 'dialog');
+        backdrop.setAttribute('aria-modal', 'true');
+        backdrop.setAttribute('aria-label', '試合日カレンダー');
+        backdrop.hidden = true;
+        backdrop.innerHTML = `
+            <div class="mc-cal-dialog">
+                <div class="mc-cal-stripe"></div>
+                <div class="mc-cal-head">
+                    <div class="mc-cal-month-nav">
+                        <button type="button" id="mc-cal-prev-month" class="mc-cal-nav-btn" aria-label="前の月">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+                        <span id="mc-cal-month-label" class="mc-cal-month-label"></span>
+                        <button type="button" id="mc-cal-next-month" class="mc-cal-nav-btn" aria-label="次の月">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
+                    </div>
+                    <button type="button" id="mc-cal-close-btn" class="mc-cal-close-btn" aria-label="カレンダーを閉じる">&times;</button>
+                </div>
+                <div class="mc-cal-body">
+                    <div class="mc-cal-weekdays">
+                        <span class="mc-cal-weekday is-sun">日</span>
+                        <span class="mc-cal-weekday">月</span>
+                        <span class="mc-cal-weekday">火</span>
+                        <span class="mc-cal-weekday">水</span>
+                        <span class="mc-cal-weekday">木</span>
+                        <span class="mc-cal-weekday">金</span>
+                        <span class="mc-cal-weekday is-sat">土</span>
+                    </div>
+                    <div id="mc-cal-grid" class="mc-cal-grid"></div>
+                    <div class="mc-cal-foot">
+                        <div class="mc-cal-legend">
+                            <span class="mc-cal-legend-item"><span class="mc-cal-cell-dot is-final"></span>終了</span>
+                            <span class="mc-cal-legend-item"><span class="mc-cal-cell-dot is-upcoming"></span>試合予定</span>
+                        </div>
+                        <button type="button" id="mc-cal-latest-btn" class="mc-cal-latest-btn">直近の試合日へ</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(backdrop);
+
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeCalendarModal();
+        });
+        document.getElementById('mc-cal-close-btn')?.addEventListener('click', closeCalendarModal);
+        document.getElementById('mc-cal-prev-month')?.addEventListener('click', () => shiftCalendarMonth(-1));
+        document.getElementById('mc-cal-next-month')?.addEventListener('click', () => shiftCalendarMonth(1));
+        document.getElementById('mc-cal-latest-btn')?.addEventListener('click', () => {
+            const initDate = pickInitialDate(DATE_GROUPS);
+            if (initDate) {
+                selectMatchCenterDate(initDate, true);
+                closeCalendarModal();
+            }
+        });
+
+        return backdrop;
+    }
+
+    function openCalendarModal() {
+        const backdrop = ensureCalendarModalEl();
+        const refDate = ACTIVE_DATE || pickInitialDate(DATE_GROUPS) || getTodayYmd();
+        const m = String(refDate).match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+        if (m) {
+            CAL_VIEW_YEAR = parseInt(m[1], 10);
+            CAL_VIEW_MONTH = parseInt(m[2], 10) - 1;
+        } else {
+            const now = new Date();
+            CAL_VIEW_YEAR = now.getFullYear();
+            CAL_VIEW_MONTH = now.getMonth();
+        }
+        renderCalendarGrid();
+        backdrop.hidden = false;
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCalendarModal() {
+        const backdrop = document.getElementById('mc-cal-backdrop');
+        if (!backdrop || backdrop.hidden) return;
+        backdrop.hidden = true;
+        const detailBackdrop = document.getElementById('mc-detail-backdrop');
+        if (!detailBackdrop || detailBackdrop.hidden) {
+            document.body.style.overflow = '';
+        }
+    }
+
+    function shiftCalendarMonth(delta) {
+        if (CAL_VIEW_YEAR === null || CAL_VIEW_MONTH === null) return;
+        const dt = new Date(CAL_VIEW_YEAR, CAL_VIEW_MONTH + delta, 1);
+        CAL_VIEW_YEAR = dt.getFullYear();
+        CAL_VIEW_MONTH = dt.getMonth();
+        renderCalendarGrid();
+    }
+
+    function renderCalendarGrid() {
+        const labelEl = document.getElementById('mc-cal-month-label');
+        const gridEl = document.getElementById('mc-cal-grid');
+        if (!labelEl || !gridEl) return;
+
+        const year = CAL_VIEW_YEAR;
+        const month = CAL_VIEW_MONTH;
+        labelEl.textContent = `${year}年 ${month + 1}月`;
+
+        const firstDow = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        const cells = [];
+        for (let i = 0; i < firstDow; i++) {
+            cells.push('<span class="mc-cal-cell is-empty" aria-hidden="true"></span>');
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const ymd = `${year}/${String(month + 1).padStart(2, '0')}/${String(day).padStart(2, '0')}`;
+            const grp = DATE_MAP.get(ymd);
+            if (grp && grp.games.length > 0) {
+                const isSel = ymd === ACTIVE_DATE;
+                const dotCls = grp.hasLive ? 'is-live' : (grp.hasScheduled ? 'is-upcoming' : 'is-final');
+                cells.push(`
+                    <button type="button" class="mc-cal-cell has-games${isSel ? ' is-selected' : ''}"
+                        data-cal-ymd="${esc(ymd)}"
+                        aria-label="${year}年${month + 1}月${day}日（${grp.games.length}試合）"
+                        title="${grp.games.length}試合">
+                        <span>${day}</span>
+                        <span class="mc-cal-cell-dot ${dotCls}" aria-hidden="true"></span>
+                    </button>
+                `);
+            } else {
+                cells.push(`<button type="button" class="mc-cal-cell" disabled aria-disabled="true">${day}</button>`);
+            }
+        }
+
+        gridEl.innerHTML = cells.join('');
+        gridEl.querySelectorAll('[data-cal-ymd]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const ymd = btn.dataset.calYmd;
+                if (ymd) {
+                    selectMatchCenterDate(ymd, true);
+                    closeCalendarModal();
+                }
+            });
+        });
+    }
+
+    // -------------------------------------------------------------------------
+    // モーダル共通イベント & 初期化
+    // -------------------------------------------------------------------------
+    function setupModalEvents() {
+        const backdrop = document.getElementById('mc-detail-backdrop');
+        const backBtn = document.getElementById('mc-modal-back-btn');
+        if (backBtn) {
+            backBtn.addEventListener('click', handleModalBack);
+        }
+        if (backdrop) {
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) closeMatchDetailModal();
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            const wimpactModal = document.getElementById('wimpact-modal');
+            if (wimpactModal && wimpactModal.classList.contains('open')) {
+                return;
+            }
+            const calBackdrop = document.getElementById('mc-cal-backdrop');
+            if (calBackdrop && !calBackdrop.hidden) {
+                closeCalendarModal();
+                return;
+            }
+            if (backdrop && !backdrop.hidden) {
+                closeMatchDetailModal();
+            }
+        });
+    }
+
+    function bootWhenReady() {
+        setupModalEvents();
+        window.addEventListener('wleague:favoritePlayersChanged', () => {
+            if (ACTIVE_DATE) renderCardsForActiveDate();
+        });
+        let tries = 0;
+        const tick = () => {
+            if (getSchedule().length > 0) {
+                renderMatchCenter();
+                return;
+            }
+            if (++tries < 40) {
+                setTimeout(tick, 125);
+            }
+        };
+        tick();
+    }
+
+    window.renderHomeMatchCenter = renderMatchCenter;
+    window.closeMatchCenterModal = closeMatchDetailModal;
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootWhenReady);
+    } else {
+        bootWhenReady();
+    }
+})();

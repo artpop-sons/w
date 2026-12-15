@@ -1,0 +1,2767 @@
+/* =========================================================================
+   W+ | HOME マッチセンター（横並び試合スコアボード）＆ 試合詳細モーダル
+   - フレンチカジュアル（ライト / ダーク両テーマ対応）
+   - PC・iPad: 複数枚横並び＋前後矢印 / スマホ: 横スワイプ＋前後矢印
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. HOME最上部 マッチセンター大枠コンテナ
+   ------------------------------------------------------------------------- */
+.home-match-center {
+    position: relative;
+    margin-bottom: 18px;
+    padding: 18px 20px 18px;
+    background: var(--bg-card, #FDFAF6);
+    border: 1px solid var(--border-color, #E5DED6);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(27, 39, 66, 0.05);
+    overflow: hidden;
+}
+
+.home-match-center::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--fc-stripe-horiz, repeating-linear-gradient(-45deg, #1B2742 0px, #1B2742 4px, #FDFAF6 4px, #FDFAF6 8px));
+}
+
+.mc-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 12px;
+}
+
+.mc-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mc-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.mc-header .section-title {
+    margin: 0;
+    font-size: 1.18rem;
+}
+
+.mc-count-pill {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #1B2742;
+    background: #EFE9E0;
+    border: 1px solid #DDD4C8;
+    border-radius: 999px;
+    padding: 2px 10px;
+}
+
+.mc-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mc-all-sched-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid #D5CCC0;
+    color: #1B2742;
+    font-family: var(--fc-font-jp, sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    white-space: nowrap;
+}
+
+.mc-all-sched-btn:hover {
+    background: #1B2742;
+    border-color: #1B2742;
+    color: #FDFAF6;
+}
+
+/* -------------------------------------------------------------------------
+   2. 日付切り替えタブバー
+   ------------------------------------------------------------------------- */
+.mc-date-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 2px;
+}
+
+.mc-cal-trigger {
+    appearance: none;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid #1B2742;
+    background: #FFFFFF;
+    color: #1B2742;
+    font-family: var(--fc-font-jp, sans-serif);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.25;
+    transition: all 0.16s ease;
+}
+
+.mc-cal-trigger:hover {
+    background: #1B2742;
+    color: #FDFAF6;
+}
+
+.mc-cal-trigger svg {
+    flex-shrink: 0;
+}
+
+.mc-date-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 2px 2px 4px;
+    scroll-behavior: smooth;
+    flex: 1;
+}
+
+.mc-date-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.mc-date-tab {
+    appearance: none;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #DDD5CA;
+    background: #F7F2EC;
+    color: #334155;
+    font-family: var(--fc-font-jp, sans-serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+}
+
+.mc-date-tab:hover {
+    border-color: #1B2742;
+    color: #1B2742;
+    background: #EFE9E0;
+}
+
+.mc-date-tab.is-active {
+    background: #1B2742;
+    border-color: #1B2742;
+    color: #FDFAF6;
+    box-shadow: 0 2px 8px rgba(27, 39, 66, 0.2);
+}
+
+.mc-date-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.mc-date-dot.is-final {
+    background: #64748B;
+}
+
+.mc-date-dot.is-upcoming {
+    background: #D63649;
+}
+
+.mc-date-dot.is-live {
+    background: #D63649;
+    box-shadow: 0 0 0 3px rgba(214, 54, 73, 0.25);
+}
+
+.mc-date-tab.is-active .mc-date-dot.is-final {
+    background: #CBD5E1;
+}
+
+.mc-date-tab.is-active .mc-date-dot.is-upcoming {
+    background: #FB7185;
+}
+
+.mc-date-tab.is-active .dow-sun {
+    color: #FDA4AF;
+}
+
+.mc-date-games-cnt {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.7rem;
+    opacity: 0.75;
+}
+
+/* -------------------------------------------------------------------------
+   3. 横並び試合カードスライダー
+   ------------------------------------------------------------------------- */
+.mc-slider-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.mc-cards-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    padding: 4px 2px 8px;
+    width: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(27, 39, 66, 0.2) transparent;
+}
+
+.mc-cards-track::-webkit-scrollbar {
+    height: 6px;
+}
+
+.mc-cards-track::-webkit-scrollbar-thumb {
+    background: rgba(27, 39, 66, 0.18);
+    border-radius: 999px;
+}
+
+.mc-cards-track::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.mc-nav-btn {
+    appearance: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-54%);
+    z-index: 4;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #D5CCC0;
+    background: rgba(253, 250, 246, 0.94);
+    color: #1B2742;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(27, 39, 66, 0.14);
+    transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    backdrop-filter: blur(4px);
+}
+
+.mc-nav-btn:hover {
+    background: #1B2742;
+    color: #FDFAF6;
+    border-color: #1B2742;
+}
+
+.mc-nav-btn.is-prev {
+    left: -6px;
+}
+
+.mc-nav-btn.is-next {
+    right: -6px;
+}
+
+.mc-nav-btn.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 1試合カード */
+.mc-game-card {
+    flex: 0 0 278px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border: 1px solid #E5DED6;
+    border-top: 3px solid #1B2742;
+    border-radius: 11px;
+    padding: 12px 14px 11px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    position: relative;
+}
+
+.mc-game-card.is-future {
+    border-top-color: var(--fc-sage, #2E5E4E);
+}
+
+.mc-game-card:hover,
+.mc-game-card:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(27, 39, 66, 0.1);
+    border-color: #C7BDB0;
+    outline: none;
+}
+
+/* PC・タブレット用カード本体 / スマホ用コンパクトバー切替 */
+.mc-card-desktop {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+}
+
+.mc-card-mobile-bar {
+    display: none;
+}
+
+.mc-mobile-more-wrap {
+    display: none;
+}
+
+.mc-mobile-more-btn {
+    appearance: none;
+    width: 100%;
+    margin-top: 10px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid #D5CCC0;
+    background: #F7F2EC;
+    color: #1B2742;
+    font-family: var(--fc-font-jp, sans-serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mc-mobile-more-btn:hover {
+    background: #EFE9E0;
+    border-color: #1B2742;
+}
+
+.mc-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.mc-div-badge {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.mc-div-badge.is-premier {
+    background: #ECEFF5;
+    color: #1B2742;
+}
+
+.mc-div-badge.is-future {
+    background: var(--fc-sage-soft, #ECF4F1);
+    color: var(--fc-sage, #2E5E4E);
+}
+
+.mc-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--fc-font-jp, sans-serif);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 2px 9px;
+    border-radius: 999px;
+    line-height: 1.35;
+}
+
+.mc-status-badge.is-final {
+    background: #F1F5F9;
+    color: #475569;
+    border: 1px solid #CBD5E1;
+}
+
+.mc-status-badge.is-scheduled {
+    background: #FDF2F4;
+    color: #B91C32;
+    border: 1px solid #F3C6CD;
+}
+
+.mc-status-badge.is-live {
+    background: #D63649;
+    color: #FFFFFF;
+}
+
+.mc-live-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    animation: mcPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes mcPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.75); }
+}
+
+/* チーム＆スコア本体（終了・試合予定で完全同一の高さ・構造に統一） */
+.mc-card-matchup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 0 8px;
+    margin-bottom: 10px;
+    min-height: 54px;
+}
+
+.mc-card-teams-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.mc-team-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 23px;
+}
+
+.mc-team-ident {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    flex: 1;
+}
+
+.mc-team-ident .team-logo-inline {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin-right: 0;
+}
+
+.mc-team-name {
+    font-size: 0.89rem;
+    font-weight: 700;
+    color: #151F33;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.25;
+}
+
+.mc-team-row.is-loser .mc-team-name {
+    color: #64748B;
+    font-weight: 600;
+}
+
+.mc-ha-tag {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #94A3B8;
+    flex-shrink: 0;
+}
+
+.mc-card-score-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    min-height: 54px;
+}
+
+.mc-card-score-col.is-vs {
+    align-items: center;
+}
+
+.mc-team-score {
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 23px;
+    color: #475569;
+    font-variant-numeric: tabular-nums;
+    min-width: 34px;
+    text-align: right;
+}
+
+.mc-team-score.is-winner {
+    color: #D63649;
+}
+
+.mc-vs-pill {
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-style: italic;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #9E7E45;
+    background: #F7F2EC;
+    border: 1px solid #E5DED6;
+    border-radius: 999px;
+    padding: 4px 9px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* カードフッター（日時・会場・詳細誘導） */
+.mc-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #E5DED6;
+    font-size: 0.72rem;
+    color: #64748B;
+}
+
+.mc-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+}
+
+.mc-meta-datetime {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-weight: 700;
+    color: #334155;
+    letter-spacing: 0.02em;
+}
+
+.mc-meta-venue {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mc-card-cta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #1B2742;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.mc-empty-msg {
+    padding: 18px;
+    text-align: center;
+    color: #64748B;
+    font-size: 0.86rem;
+    width: 100%;
+}
+
+/* -------------------------------------------------------------------------
+   4. 試合詳細モーダル（専用ビュー）
+   ------------------------------------------------------------------------- */
+.mc-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 12000;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.mc-modal-backdrop[hidden] {
+    display: none;
+}
+
+.mc-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    max-height: calc(100dvh - 32px);
+    background: #FDFAF6;
+    color: #151F33;
+    border: 1px solid #DDD5CA;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: mcModalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mcModalIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.mc-modal-stripe {
+    height: 6px;
+    flex-shrink: 0;
+    background: var(--fc-stripe-horiz, repeating-linear-gradient(-45deg, #1B2742 0px, #1B2742 4px, #FDFAF6 4px, #FDFAF6 8px));
+}
+
+.mc-modal-stripe.is-future {
+    background: var(--fc-stripe-horiz-sage, repeating-linear-gradient(-45deg, #2E5E4E 0px, #2E5E4E 4px, #FDFAF6 4px, #FDFAF6 8px));
+}
+
+.mc-modal-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    border-bottom: 1px solid #E5DED6;
+    background: #F7F2EC;
+    flex-shrink: 0;
+}
+
+.mc-back-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid #D5CCC0;
+    color: #1B2742;
+    font-family: var(--fc-font-jp, sans-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.mc-back-btn:hover {
+    background: #1B2742;
+    color: #FDFAF6;
+    border-color: #1B2742;
+}
+
+.mc-modal-topbar-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mc-modal-body {
+    overflow-y: auto;
+    padding: 18px 20px 24px;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 試合詳細ヘッダー（スコアボード） */
+.mc-detail-hero {
+    background: #FFFFFF;
+    border: 1px solid #E5DED6;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+}
+
+.mc-detail-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 14px;
+    font-size: 0.78rem;
+    color: #64748B;
+    margin-bottom: 14px;
+}
+
+.mc-detail-meta-date {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-weight: 700;
+    color: #1B2742;
+}
+
+.mc-detail-scoreboard {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.mc-detail-team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+}
+
+.mc-detail-team .team-logo-inline {
+    width: 46px;
+    height: 46px;
+    margin-right: 0;
+}
+
+.mc-detail-team-name {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #151F33;
+    line-height: 1.3;
+}
+
+.mc-detail-team-sub {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.06em;
+}
+
+.mc-detail-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.mc-detail-score-pair {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.mc-detail-score-num {
+    color: #475569;
+}
+
+.mc-detail-score-num.is-winner {
+    color: #D63649;
+}
+
+.mc-detail-score-sep {
+    font-size: 1.3rem;
+    color: #94A3B8;
+}
+
+.mc-detail-preview-badge {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #9E7E45;
+    background: #F7F2EC;
+    border: 1px solid #E5DED6;
+    border-radius: 999px;
+    padding: 3px 12px;
+}
+
+.mc-detail-tipoff {
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1B2742;
+}
+
+.mc-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed #E5DED6;
+}
+
+.mc-detail-ext-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid #D5CCC0;
+    background: #F7F2EC;
+    color: #1B2742;
+    transition: all 0.15s ease;
+}
+
+.mc-detail-ext-btn:hover {
+    background: #1B2742;
+    color: #FDFAF6;
+    border-color: #1B2742;
+}
+
+.mc-detail-ext-btn.is-live {
+    background: #FDF2F4;
+    border-color: #F3C6CD;
+    color: #B91C32;
+}
+
+.mc-detail-ext-btn.is-live:hover {
+    background: #D63649;
+    color: #FFFFFF;
+    border-color: #D63649;
+}
+
+.mc-detail-ext-btn.is-preview-jump {
+    background: #1B2742;
+    border-color: #1B2742;
+    color: #FDFAF6;
+}
+
+.mc-detail-ext-btn.is-preview-jump:hover {
+    opacity: 0.9;
+}
+
+/* セクション見出し（モーダル内） */
+.mc-section-block {
+    margin-bottom: 20px;
+}
+
+.mc-section-block:last-child {
+    margin-bottom: 0;
+}
+
+.mc-block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 3px solid #1B2742;
+    box-shadow: inset 2px 0 0 0 #D63649;
+}
+
+.mc-section-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+}
+
+.mc-section-head-row .mc-block-head {
+    margin-bottom: 0;
+}
+
+.mc-block-head-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+}
+
+.mc-wimpact-link {
+    font-size: 0.76rem;
+    padding: 5px 12px;
+    white-space: nowrap;
+}
+
+/* 試合詳細モーダル上から開く WIA+ 詳細モーダルを最前面に表示 */
+#wimpact-modal.modal-overlay.open {
+    z-index: 12200;
+}
+
+.mc-block-title {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #151F33;
+}
+
+.mc-block-sub {
+    font-size: 0.72rem;
+    color: #64748B;
+}
+
+/* クォーター別得点テーブル */
+.mc-quarter-table-wrap {
+    overflow-x: auto;
+    background: #FFFFFF;
+    border: 1px solid #E5DED6;
+    border-radius: 10px;
+}
+
+.mc-quarter-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.mc-quarter-table th,
+.mc-quarter-table td {
+    padding: 9px 10px;
+    text-align: center;
+    border-bottom: 1px solid #EFE9E0;
+}
+
+.mc-quarter-table thead th {
+    background: #F7F2EC;
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #475569;
+}
+
+.mc-quarter-table th.is-team-col,
+.mc-quarter-table td.is-team-col {
+    text-align: left;
+    padding-left: 14px;
+    white-space: nowrap;
+}
+
+.mc-quarter-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.mc-q-team-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    color: #151F33;
+}
+
+.mc-q-team-cell .team-logo-inline {
+    width: 20px;
+    height: 20px;
+    margin-right: 0;
+}
+
+.mc-q-val {
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-weight: 600;
+    color: #475569;
+}
+
+.mc-q-val.is-q-lead {
+    color: #151F33;
+    font-weight: 700;
+}
+
+.mc-q-tot {
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-size: 1rem;
+    font-weight: 700;
+    background: #FAF6F0;
+    color: #334155;
+    border-left: 1px solid #E5DED6;
+}
+
+.mc-q-tot.is-winner {
+    color: #D63649;
+}
+
+/* スマホ用 縦向きクォーター別得点テーブル */
+.mc-quarter-table--vertical {
+    display: none;
+}
+
+.mc-quarter-table--vertical th.is-q-col,
+.mc-quarter-table--vertical td.is-q-col {
+    width: 64px;
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-weight: 700;
+    color: #475569;
+    background: #FAF6F0;
+    border-right: 1px solid #E5DED6;
+}
+
+.mc-quarter-table--vertical thead th .mc-q-team-cell {
+    justify-content: center;
+    font-size: 0.78rem;
+}
+
+.mc-quarter-table--vertical tr.is-tot-row td {
+    background: #FAF6F0;
+    border-top: 1px solid #DDD5CA;
+    font-weight: 700;
+}
+
+.mc-quarter-table--vertical tr.is-tot-row td.mc-q-tot {
+    border-left: none;
+}
+
+/* -------------------------------------------------------------------------
+   4c. Boxスコア トグルボタン ＆ チーム別ボックススコア表
+   ------------------------------------------------------------------------- */
+.mc-boxscore-toggle-wrap {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+}
+
+.mc-boxscore-toggle-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1.5px solid #1B2742;
+    background: #FFFFFF;
+    color: #1B2742;
+    font-family: var(--fc-font-jp, sans-serif);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    box-shadow: 0 2px 8px rgba(27, 39, 66, 0.08);
+}
+
+.mc-boxscore-toggle-btn:hover,
+.mc-boxscore-toggle-btn.is-open {
+    background: #1B2742;
+    color: #FDFAF6;
+}
+
+.mc-boxscore-chevron {
+    transition: transform 0.18s ease;
+    display: inline-block;
+    font-size: 0.75rem;
+}
+
+.mc-boxscore-toggle-btn.is-open .mc-boxscore-chevron {
+    transform: rotate(180deg);
+}
+
+.mc-boxscore-panel {
+    margin-top: 14px;
+}
+
+.mc-boxscore-panel[hidden] {
+    display: none;
+}
+
+.mc-box-team-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.mc-box-team-tab {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid #DDD5CA;
+    background: #F7F2EC;
+    color: #334155;
+    font-family: var(--fc-font-jp, sans-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-width: 0;
+}
+
+.mc-box-team-tab .team-logo-inline {
+    width: 18px;
+    height: 18px;
+    margin-right: 0;
+    flex-shrink: 0;
+}
+
+.mc-box-team-tab span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mc-box-team-tab.is-active {
+    background: #1B2742;
+    border-color: #1B2742;
+    color: #FDFAF6;
+}
+
+.mc-box-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #FFFFFF;
+    border: 1px solid #E5DED6;
+    border-radius: 10px;
+}
+
+.mc-box-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.mc-box-table th,
+.mc-box-table td {
+    padding: 7px 8px;
+    text-align: right;
+    border-bottom: 1px solid #EFE9E0;
+}
+
+.mc-box-table thead th {
+    background: #F7F2EC;
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #475569;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.mc-box-table th.is-player-col,
+.mc-box-table td.is-player-col {
+    text-align: left;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #FFFFFF;
+    border-right: 1px solid #EFE9E0;
+    padding-left: 10px;
+    padding-right: 10px;
+    min-width: 132px;
+    max-width: 185px;
+    white-space: normal;
+}
+
+.mc-box-table thead th.is-player-col {
+    background: #F7F2EC;
+    z-index: 3;
+}
+
+.mc-box-player-btn {
+    appearance: none;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #151F33;
+    font-family: var(--fc-font-jp, sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 5px;
+    text-align: left;
+    max-width: 100%;
+    line-height: 1.3;
+}
+
+.mc-box-player-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+}
+
+.mc-box-player-btn:hover {
+    color: #1B2742;
+    text-decoration: underline;
+}
+
+.mc-box-no {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.7rem;
+    color: #64748B;
+    min-width: 22px;
+    flex-shrink: 0;
+    padding-top: 1px;
+}
+
+.mc-box-starter {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #9E7E45;
+    background: #FAF3E6;
+    border: 1px solid #E5D4B3;
+    border-radius: 3px;
+    padding: 0 3px;
+    line-height: 1.4;
+}
+
+.mc-box-pts {
+    font-weight: 800;
+    color: #151F33;
+}
+
+.mc-box-wia {
+    font-weight: 700;
+    color: #1B2742;
+}
+
+.mc-box-table tbody tr.is-total-row td {
+    background: #FAF6F0;
+    border-top: 1.5px solid #DDD5CA;
+    border-bottom: none;
+    font-weight: 800;
+    color: #151F33;
+}
+
+.mc-box-table tbody tr.is-total-row td.is-player-col {
+    background: #FAF6F0;
+}
+
+.mc-box-scroll-hint {
+    margin-top: 6px;
+    font-size: 0.7rem;
+    color: #64748B;
+    text-align: right;
+}
+
+/* 今季直接対戦（Head-to-Head）セクション */
+.mc-h2h-card-wrap {
+    background: #FFFFFF;
+    border: 1px solid #E5DED6;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mc-h2h-summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 4px 4px 6px;
+    background: transparent;
+    border: none;
+}
+
+.mc-h2h-sum-team {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #151F33;
+}
+
+.mc-h2h-sum-record {
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1B2742;
+    letter-spacing: 0.02em;
+}
+
+.mc-h2h-sum-record .is-lead {
+    color: #D63649;
+}
+
+.mc-h2h-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mc-h2h-game-btn {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: #FAF7F2;
+    border: 1px solid #E5DED6;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+}
+
+.mc-h2h-game-btn:hover {
+    background: #F1EAE0;
+    border-color: #C7BDB0;
+    transform: translateY(-1px);
+}
+
+.mc-h2h-game-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.72rem;
+    color: #64748B;
+}
+
+.mc-h2h-game-date {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-weight: 700;
+    color: #334155;
+}
+
+.mc-h2h-game-venue {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mc-h2h-game-main {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.mc-h2h-side {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.mc-h2h-side.is-home {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.mc-h2h-side.is-away {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.mc-h2h-side.is-winner {
+    color: #151F33;
+    font-weight: 800;
+}
+
+.mc-h2h-side .team-logo-inline {
+    width: 18px;
+    height: 18px;
+    margin-right: 0;
+    flex-shrink: 0;
+}
+
+.mc-h2h-side-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mc-h2h-score {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #64748B;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1px solid #E5DED6;
+}
+
+.mc-h2h-score .is-winner {
+    color: #D63649;
+}
+
+.mc-h2h-cta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #1B2742;
+    white-space: nowrap;
+}
+
+.mc-h2h-first-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #64748B;
+    background: #F7F2EC;
+    border: 1px dashed #D5CCC0;
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 14px;
+}
+
+.mc-h2h-first-tag {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #9E7E45;
+}
+
+/* 試合前：今季平均比較テーブル */
+.mc-preview-compare {
+    background: #FFFFFF;
+    border: 1px solid #E5DED6;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mc-cmp-row {
+    display: grid;
+    grid-template-columns: 1fr 110px 1fr;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.mc-cmp-val {
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #334155;
+}
+
+.mc-cmp-val.is-left { text-align: right; }
+.mc-cmp-val.is-right { text-align: left; }
+.mc-cmp-val.is-better { color: #D63649; }
+
+.mc-cmp-label {
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #64748B;
+    background: #F7F2EC;
+    border-radius: 999px;
+    padding: 3px 8px;
+}
+
+/* 試合単体 チーム別 主要部門 TOP3 */
+.mc-cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.mc-cat-tab {
+    appearance: none;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #DDD5CA;
+    background: #F7F2EC;
+    color: #334155;
+    font-family: var(--fc-font-jp, sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.mc-cat-tab:hover {
+    border-color: #1B2742;
+    color: #1B2742;
+}
+
+.mc-cat-tab.is-active {
+    background: #1B2742;
+    border-color: #1B2742;
+    color: #FDFAF6;
+}
+
+.mc-top3-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.mc-top3-team-card {
+    background: #FFFFFF;
+    border: 1px solid #E5DED6;
+    border-top: 3px solid #1B2742;
+    border-radius: 10px;
+    padding: 12px 13px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mc-top3-team-card.is-away {
+    border-top-color: #9E7E45;
+}
+
+.mc-top3-team-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px dashed #E5DED6;
+}
+
+.mc-top3-team-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #151F33;
+}
+
+.mc-top3-team-title .team-logo-inline {
+    width: 20px;
+    height: 20px;
+    margin-right: 0;
+}
+
+.mc-top3-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mc-top3-list li {
+    min-width: 0;
+}
+
+.mc-top3-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: #FAF7F2;
+    border: 1px solid transparent;
+    cursor: pointer;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    text-align: left;
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+
+.mc-top3-item:hover {
+    background: #F1EAE0;
+    border-color: #D5CCC0;
+    transform: translateX(2px);
+}
+
+.mc-top3-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+/* 順位バッジ（HOMEタブ WIA+ TOP5 等の .top5-rank-badge と完全統一） */
+body.french-casual-theme .mc-rank-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-size: 11.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme .mc-rank-badge.is-r1,
+body.french-casual-theme .mc-rank-badge.rank-1 {
+    background: #9E7E45;
+    color: #FFFFFF;
+    border: none;
+    box-shadow: 0 2px 6px rgba(158, 126, 69, 0.35);
+}
+
+body.french-casual-theme .mc-rank-badge.is-r2,
+body.french-casual-theme .mc-rank-badge.rank-2 {
+    background: var(--fc-primary-soft, #EDF2F8);
+    color: var(--fc-primary, #1B2742);
+    border: 1px solid var(--fc-primary-border, #C8D4E6);
+    box-shadow: none;
+}
+
+body.french-casual-theme .mc-rank-badge.is-r3,
+body.french-casual-theme .mc-rank-badge.rank-3 {
+    background: var(--fc-accent-soft, #FDF2F4);
+    color: var(--fc-accent, #D63649);
+    border: 1px solid var(--fc-accent-border, #F3C6CD);
+    box-shadow: none;
+}
+
+.mc-player-no {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #64748B;
+    min-width: 24px;
+    flex-shrink: 0;
+}
+
+.mc-player-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #151F33;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+    flex: 1;
+}
+
+.mc-top3-item:hover .mc-player-name {
+    color: #1B2742;
+    text-decoration: underline;
+}
+
+.mc-top3-val {
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1B2742;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.mc-top3-val .mc-val-unit {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #64748B;
+    margin-left: 3px;
+}
+
+.mc-top3-empty {
+    font-size: 0.8rem;
+    color: #94A3B8;
+    text-align: center;
+    padding: 14px 8px;
+}
+
+.mc-loading-note {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.84rem;
+    color: #64748B;
+}
+
+/* -------------------------------------------------------------------------
+   4b. 月間カレンダー日付選択モーダル
+   ------------------------------------------------------------------------- */
+.mc-cal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 12100;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.mc-cal-backdrop[hidden] {
+    display: none;
+}
+
+.mc-cal-dialog {
+    width: 100%;
+    max-width: 360px;
+    background: #FDFAF6;
+    color: #151F33;
+    border: 1px solid #DDD5CA;
+    border-radius: 16px;
+    box-shadow: 0 22px 54px rgba(15, 23, 42, 0.26);
+    overflow: hidden;
+    animation: mcModalIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-cal-stripe {
+    height: 5px;
+    background: var(--fc-stripe-horiz, repeating-linear-gradient(-45deg, #1B2742 0px, #1B2742 4px, #FDFAF6 4px, #FDFAF6 8px));
+}
+
+.mc-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: #F7F2EC;
+    border-bottom: 1px solid #E5DED6;
+}
+
+.mc-cal-month-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mc-cal-nav-btn {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #D5CCC0;
+    background: #FFFFFF;
+    color: #1B2742;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.mc-cal-nav-btn:hover {
+    background: #1B2742;
+    border-color: #1B2742;
+    color: #FDFAF6;
+}
+
+.mc-cal-month-label {
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #151F33;
+    min-width: 112px;
+    text-align: center;
+}
+
+.mc-cal-close-btn {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #D5CCC0;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 1.1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.mc-cal-close-btn:hover {
+    background: #1B2742;
+    border-color: #1B2742;
+    color: #FDFAF6;
+}
+
+.mc-cal-body {
+    padding: 12px 14px 14px;
+}
+
+.mc-cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 6px;
+}
+
+.mc-cal-weekday {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748B;
+    padding: 4px 0;
+}
+
+.mc-cal-weekday.is-sun { color: #D63649; }
+.mc-cal-weekday.is-sat { color: #1B2742; }
+
+.mc-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.mc-cal-cell {
+    appearance: none;
+    position: relative;
+    height: 40px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #94A3B8;
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-size: 0.86rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0;
+}
+
+.mc-cal-cell.is-empty {
+    pointer-events: none;
+}
+
+.mc-cal-cell:disabled {
+    opacity: 0.42;
+    cursor: default;
+}
+
+.mc-cal-cell.has-games {
+    color: #151F33;
+    background: #FFFFFF;
+    border-color: #E5DED6;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.mc-cal-cell.has-games:hover {
+    border-color: #1B2742;
+    background: #EFE9E0;
+}
+
+.mc-cal-cell.is-selected {
+    background: #1B2742;
+    border-color: #1B2742;
+    color: #FDFAF6;
+    box-shadow: 0 3px 10px rgba(27, 39, 66, 0.28);
+}
+
+.mc-cal-cell-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+}
+
+.mc-cal-cell-dot.is-final { background: #64748B; }
+.mc-cal-cell-dot.is-upcoming { background: #D63649; }
+.mc-cal-cell-dot.is-live { background: #D63649; }
+
+.mc-cal-cell.is-selected .mc-cal-cell-dot.is-final { background: #CBD5E1; }
+.mc-cal-cell.is-selected .mc-cal-cell-dot.is-upcoming { background: #FB7185; }
+
+.mc-cal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #E5DED6;
+    font-size: 0.72rem;
+    color: #64748B;
+}
+
+.mc-cal-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mc-cal-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mc-cal-latest-btn {
+    appearance: none;
+    background: #F7F2EC;
+    border: 1px solid #D5CCC0;
+    color: #1B2742;
+    font-family: var(--fc-font-jp, sans-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.mc-cal-latest-btn:hover {
+    background: #1B2742;
+    border-color: #1B2742;
+    color: #FDFAF6;
+}
+
+/* -------------------------------------------------------------------------
+   5. レスポンシブ調整（スマホ 767px以下: 縦積みコンパクトリスト）
+   ------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .home-match-center {
+        padding: 14px 12px 14px;
+    }
+
+    .mc-header {
+        align-items: stretch;
+    }
+
+    .mc-header-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .mc-all-sched-btn {
+        font-size: 0.74rem;
+        padding: 5px 10px;
+    }
+
+    .mc-cal-trigger {
+        padding: 5px 10px;
+        font-size: 0.74rem;
+        gap: 4px;
+        margin-left: auto;
+    }
+
+    /* スマホ幅: 左右矢印を非表示にし、縦積みコンパクトリストへ切替 */
+    .mc-nav-btn {
+        display: none !important;
+    }
+
+    .mc-cards-track {
+        flex-direction: column;
+        gap: 8px;
+        overflow-x: visible;
+        scroll-snap-type: none;
+        padding: 2px 0 2px;
+    }
+
+    .mc-game-card {
+        flex: none;
+        width: 100%;
+        padding: 8px 10px;
+        border-top: 1px solid #E5DED6;
+        border-left: 3px solid #1B2742;
+        border-radius: 10px;
+        min-height: 64px;
+    }
+
+    .mc-game-card.is-future {
+        border-top-color: #E5DED6;
+        border-left-color: var(--fc-sage, #2E5E4E);
+    }
+
+    .mc-game-card:hover {
+        transform: none;
+    }
+
+    .mc-cards-track:not(.is-expanded) .mc-game-card.is-mobile-extra {
+        display: none;
+    }
+
+    .mc-card-desktop {
+        display: none;
+    }
+
+    .mc-card-mobile-bar {
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .mc-mb-left {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .mc-mb-left .mc-div-badge {
+        font-size: 0.56rem;
+        padding: 1px 5px;
+        letter-spacing: 0.05em;
+    }
+
+    .mc-mb-left .mc-status-badge {
+        font-size: 0.62rem;
+        padding: 1px 6px;
+        line-height: 1.3;
+    }
+
+    .mc-mb-teams {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+    }
+
+    .mc-mb-team-row {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+    }
+
+    .mc-mb-team-row .team-logo-inline {
+        width: 18px;
+        height: 18px;
+        margin-right: 0;
+        flex-shrink: 0;
+    }
+
+    .mc-mb-team-name {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #151F33;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .mc-mb-team-row.is-loser .mc-mb-team-name {
+        color: #64748B;
+        font-weight: 600;
+    }
+
+    .mc-mb-ha {
+        font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+        font-size: 0.56rem;
+        font-weight: 700;
+        color: #94A3B8;
+        flex-shrink: 0;
+    }
+
+    .mc-mb-right {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .mc-mb-scores {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 4px;
+        min-width: 28px;
+    }
+
+    .mc-mb-score-num {
+        font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.15;
+        color: #475569;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .mc-mb-score-num.is-winner {
+        color: #D63649;
+    }
+
+    .mc-mb-time {
+        font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: #1B2742;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+        min-width: 42px;
+    }
+
+    .mc-mb-arrow {
+        font-size: 1rem;
+        line-height: 1;
+        color: #94A3B8;
+        font-weight: 700;
+    }
+
+    .mc-mobile-more-wrap {
+        display: block;
+    }
+
+    .mc-modal-backdrop {
+        padding: 8px;
+        align-items: flex-end;
+    }
+
+    .mc-modal-dialog {
+        max-height: calc(100dvh - 16px);
+        border-radius: 16px 16px 12px 12px;
+    }
+
+    .mc-modal-body {
+        padding: 14px 14px 20px;
+    }
+
+    .mc-detail-score-pair {
+        font-size: 1.7rem;
+        gap: 6px;
+    }
+
+    .mc-detail-team .team-logo-inline {
+        width: 38px;
+        height: 38px;
+    }
+
+    .mc-detail-team-name {
+        font-size: 0.84rem;
+    }
+
+    .mc-top3-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mc-cmp-row {
+        grid-template-columns: 1fr 96px 1fr;
+    }
+
+    .mc-h2h-game-main {
+        grid-template-columns: 1fr auto 1fr;
+        gap: 6px;
+    }
+
+    .mc-h2h-cta {
+        display: none;
+    }
+
+    .mc-h2h-side {
+        font-size: 0.78rem;
+    }
+
+    .mc-quarter-table--wide {
+        display: none;
+    }
+
+    .mc-quarter-table--vertical {
+        display: table;
+    }
+
+    .mc-section-head-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .mc-wimpact-link {
+        white-space: normal;
+        text-align: left;
+    }
+
+    .mc-box-table th.is-player-col,
+    .mc-box-table td.is-player-col {
+        min-width: 118px;
+        max-width: 138px;
+        width: 138px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .mc-box-player-btn {
+        font-size: 0.74rem;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   6. ダークモード対応（carbon / navy 共通）
+   ------------------------------------------------------------------------- */
+html[data-theme="dark"] .home-match-center {
+    background: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .mc-count-pill {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+}
+
+html[data-theme="dark"] .mc-all-sched-btn {
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+}
+
+html[data-theme="dark"] .mc-all-sched-btn:hover {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] .mc-date-tab {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-secondary, #8B949E);
+}
+
+html[data-theme="dark"] .mc-date-tab:hover {
+    border-color: #58A6FF;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-date-tab.is-active {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+    color: #F0F6FC;
+    box-shadow: 0 2px 10px rgba(31, 78, 163, 0.35);
+}
+
+html[data-theme="dark"] .mc-nav-btn {
+    background: rgba(22, 27, 34, 0.94);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-nav-btn:hover {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+}
+
+html[data-theme="dark"] .mc-game-card {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    border-top-color: #1F4EA3;
+}
+
+html[data-theme="dark"] .mc-game-card.is-future {
+    border-top-color: #34D399;
+}
+
+html[data-theme="dark"] .mc-game-card:hover,
+html[data-theme="dark"] .mc-game-card:focus-visible {
+    border-color: #484F58;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .mc-div-badge.is-premier {
+    background: rgba(31, 78, 163, 0.25);
+    color: #93C5FD;
+}
+
+html[data-theme="dark"] .mc-div-badge.is-future {
+    background: rgba(52, 211, 153, 0.16);
+    color: #34D399;
+}
+
+html[data-theme="dark"] .mc-status-badge.is-final {
+    background: #21262D;
+    border-color: #30363D;
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .mc-status-badge.is-scheduled {
+    background: rgba(251, 113, 133, 0.14);
+    border-color: rgba(251, 113, 133, 0.35);
+    color: #FB7185;
+}
+
+html[data-theme="dark"] .mc-team-name {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-team-row.is-loser .mc-team-name {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-team-score {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-team-score.is-winner {
+    color: #FB7185;
+}
+
+@media (max-width: 767px) {
+    html[data-theme="dark"] .mc-game-card {
+        border-top-color: var(--dm-border-subtle, #30363D);
+        border-left-color: #1F4EA3;
+    }
+
+    html[data-theme="dark"] .mc-game-card.is-future {
+        border-top-color: var(--dm-border-subtle, #30363D);
+        border-left-color: #34D399;
+    }
+}
+
+html[data-theme="dark"] .mc-mb-team-name {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-mb-team-row.is-loser .mc-mb-team-name {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-mb-score-num {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-mb-score-num.is-winner {
+    color: #FB7185;
+}
+
+html[data-theme="dark"] .mc-mb-time {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-mb-arrow {
+    color: #6E7681;
+}
+
+html[data-theme="dark"] .mc-mobile-more-btn {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-mobile-more-btn:hover {
+    background: #262E3A;
+    border-color: #58A6FF;
+}
+
+html[data-theme="dark"] .mc-cal-trigger {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-cal-trigger:hover {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] .mc-cal-backdrop {
+    background: rgba(1, 4, 9, 0.72);
+}
+
+html[data-theme="dark"] .mc-cal-dialog {
+    background: var(--dm-bg-body, #0D1117);
+    color: #E6EDF3;
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] .mc-cal-head {
+    background: var(--dm-bg-card, #161B22);
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] .mc-cal-month-label {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-cal-nav-btn,
+html[data-theme="dark"] .mc-cal-close-btn {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-cal-nav-btn:hover,
+html[data-theme="dark"] .mc-cal-close-btn:hover {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+}
+
+html[data-theme="dark"] .mc-cal-weekday.is-sun { color: #FB7185; }
+html[data-theme="dark"] .mc-cal-weekday.is-sat { color: #93C5FD; }
+
+html[data-theme="dark"] .mc-cal-cell.has-games {
+    background: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-cal-cell.has-games:hover {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: #58A6FF;
+}
+
+html[data-theme="dark"] .mc-cal-cell.is-selected {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] .mc-cal-foot {
+    border-top-color: var(--dm-border-subtle, #30363D);
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-cal-latest-btn {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-cal-latest-btn:hover {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+}
+
+html[data-theme="dark"] .mc-vs-pill {
+    background: #161B22;
+    border-color: #30363D;
+    color: #FBBF24;
+}
+
+html[data-theme="dark"] .mc-card-footer {
+    border-top-color: #30363D;
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-meta-datetime {
+    color: #C9D1D9;
+}
+
+html[data-theme="dark"] .mc-card-cta {
+    color: #93C5FD;
+}
+
+/* モーダル（ダークモード） */
+html[data-theme="dark"] .mc-modal-backdrop {
+    background: rgba(1, 4, 9, 0.72);
+}
+
+html[data-theme="dark"] .mc-modal-dialog {
+    background: var(--dm-bg-body, #0D1117);
+    color: #E6EDF3;
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] .mc-modal-topbar {
+    background: var(--dm-bg-card, #161B22);
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] .mc-back-btn {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-back-btn:hover {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+}
+
+html[data-theme="dark"] .mc-detail-hero,
+html[data-theme="dark"] .mc-quarter-table-wrap,
+html[data-theme="dark"] .mc-preview-compare,
+html[data-theme="dark"] .mc-top3-team-card {
+    background: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] .mc-top3-team-card {
+    border-top-color: #1F4EA3;
+}
+
+html[data-theme="dark"] .mc-top3-team-card.is-away {
+    border-top-color: #FBBF24;
+}
+
+html[data-theme="dark"] .mc-detail-meta-date,
+html[data-theme="dark"] .mc-detail-team-name,
+html[data-theme="dark"] .mc-detail-tipoff,
+html[data-theme="dark"] .mc-block-title,
+html[data-theme="dark"] .mc-q-team-cell,
+html[data-theme="dark"] .mc-top3-team-title,
+html[data-theme="dark"] .mc-player-name {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-detail-score-num {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-detail-score-num.is-winner,
+html[data-theme="dark"] .mc-q-tot.is-winner,
+html[data-theme="dark"] .mc-cmp-val.is-better {
+    color: #FB7185;
+}
+
+html[data-theme="dark"] .mc-detail-preview-badge {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #FBBF24;
+}
+
+html[data-theme="dark"] .mc-detail-actions,
+html[data-theme="dark"] .mc-top3-team-head {
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] .mc-detail-ext-btn {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-detail-ext-btn:hover,
+html[data-theme="dark"] .mc-detail-ext-btn.is-preview-jump {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] .mc-detail-ext-btn.is-live {
+    background: rgba(251, 113, 133, 0.14);
+    border-color: rgba(251, 113, 133, 0.35);
+    color: #FB7185;
+}
+
+html[data-theme="dark"] .mc-block-head {
+    border-left-color: #1F4EA3;
+    box-shadow: inset 2px 0 0 0 #FB7185;
+}
+
+html[data-theme="dark"] .mc-quarter-table thead th {
+    background: var(--dm-thead-bg, #1C2128);
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-quarter-table th,
+html[data-theme="dark"] .mc-quarter-table td {
+    border-bottom-color: #262C36;
+}
+
+html[data-theme="dark"] .mc-q-val {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-q-val.is-q-lead {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-q-tot {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-left-color: #30363D;
+    color: #C9D1D9;
+}
+
+html[data-theme="dark"] .mc-quarter-table--vertical th.is-q-col,
+html[data-theme="dark"] .mc-quarter-table--vertical td.is-q-col,
+html[data-theme="dark"] .mc-quarter-table--vertical tr.is-tot-row td {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: #30363D;
+    color: #C9D1D9;
+}
+
+html[data-theme="dark"] .mc-boxscore-toggle-btn {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-boxscore-toggle-btn:hover,
+html[data-theme="dark"] .mc-boxscore-toggle-btn.is-open {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] .mc-box-team-tab {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-box-team-tab.is-active {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] .mc-box-table-wrap {
+    background: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] .mc-box-table th,
+html[data-theme="dark"] .mc-box-table td {
+    border-bottom-color: #262C36;
+    color: #C9D1D9;
+}
+
+html[data-theme="dark"] .mc-box-table thead th,
+html[data-theme="dark"] .mc-box-table thead th.is-player-col {
+    background: var(--dm-thead-bg, #1C2128);
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-box-table td.is-player-col {
+    background: var(--dm-bg-card, #161B22);
+    border-right-color: #262C36;
+}
+
+html[data-theme="dark"] .mc-box-player-btn,
+html[data-theme="dark"] .mc-box-pts {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-box-player-btn:hover,
+html[data-theme="dark"] .mc-box-wia {
+    color: #93C5FD;
+}
+
+html[data-theme="dark"] .mc-box-starter {
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.35);
+    color: #FBBF24;
+}
+
+html[data-theme="dark"] .mc-box-table tbody tr.is-total-row td,
+html[data-theme="dark"] .mc-box-table tbody tr.is-total-row td.is-player-col {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-top-color: #30363D;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-cmp-val {
+    color: #C9D1D9;
+}
+
+html[data-theme="dark"] .mc-cmp-label {
+    background: var(--dm-bg-subtle, #1E242C);
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-cat-tab {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-cat-tab.is-active {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] .mc-top3-item {
+    background: var(--dm-bg-subtle, #1E242C);
+}
+
+html[data-theme="dark"] .mc-top3-item:hover {
+    background: #262E3A;
+    border-color: #3B4656;
+}
+
+html[data-theme="dark"] .mc-top3-item:hover .mc-player-name {
+    color: #93C5FD;
+}
+
+/* 順位バッジは --fc-primary-soft / --fc-accent-soft がダークモード変数に自動連動（1位はゴールド固定） */
+html[data-theme="dark"] .mc-rank-badge.is-r1,
+html[data-theme="dark"] .mc-rank-badge.rank-1 {
+    background: #9E7E45;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mc-h2h-card-wrap {
+    background: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] .mc-h2h-summary {
+    background: transparent;
+    border: none;
+}
+
+html[data-theme="dark"] .mc-h2h-sum-team,
+html[data-theme="dark"] .mc-h2h-sum-record,
+html[data-theme="dark"] .mc-h2h-game-date,
+html[data-theme="dark"] .mc-h2h-side.is-winner {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-h2h-sum-record .is-lead,
+html[data-theme="dark"] .mc-h2h-score .is-winner {
+    color: #FB7185;
+}
+
+html[data-theme="dark"] .mc-h2h-game-btn {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] .mc-h2h-game-btn:hover {
+    background: #262E3A;
+    border-color: #484F58;
+}
+
+html[data-theme="dark"] .mc-h2h-side {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .mc-h2h-score {
+    background: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-h2h-cta {
+    color: #93C5FD;
+}
+
+html[data-theme="dark"] .mc-h2h-first-pill {
+    background: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .mc-h2h-first-tag {
+    color: #FBBF24;
+}
+
+html[data-theme="dark"] .mc-top3-val {
+    color: #E6EDF3;
+}
