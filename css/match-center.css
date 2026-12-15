@@ -2016,10 +2016,8 @@ body.french-casual-theme .mc-rank-badge.rank-3 {
     }
 
     .mc-header .section-title,
-    body.french-casual-theme .mc-header .section-title,
-    body.french-casual-theme:not(.font-size-small) .mc-header .section-title,
-    body.french-casual-theme.font-size-large .mc-header .section-title {
-        font-size: clamp(1rem, 4.3vw, 1.15rem);
+    body.french-casual-theme .mc-header .section-title {
+        font-size: clamp(1rem, 4.3vw, 1.12rem);
         white-space: nowrap;
         flex-shrink: 0;
     }
@@ -3464,4 +3462,844 @@ html[data-theme="dark"] .mc-mx-mark.is-win {
 
 html[data-theme="dark"] .mc-mx-mark.is-loss {
     color: #8B949E;
+}
+
+/* =========================================================================
+   8. 文字サイズ変更機能（S / M / L）との連動
+   - S (.font-size-small): ベースCSS（コンパクト）
+   - M (:not(.font-size-small)): 標準サイズ
+   - L (.font-size-large): 大きめサイズ
+   ========================================================================= */
+
+/* --- Mサイズ (:not(.font-size-small)) --- */
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-header .french-kicker {
+    font-size: 13px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-header .section-title {
+    font-size: 1.3rem;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-count-pill {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-matrix-trigger,
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-all-sched-btn {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-cal-trigger {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-date-tab {
+    font-size: 0.88rem;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-date-games-cnt {
+    font-size: 0.78rem;
+}
+
+@media (min-width: 768px) {
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-game-card {
+        flex: 0 0 296px;
+    }
+
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-card-matchup {
+        grid-template-columns: minmax(0, 1fr) 46px;
+    }
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-div-badge {
+    font-size: 0.74rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-status-badge {
+    font-size: 0.76rem;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-team-name {
+    font-size: 0.98rem;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-ha-tag {
+    font-size: 0.68rem;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-team-score {
+    font-size: 1.32rem;
+    line-height: 1.25;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-vs-pill {
+    font-size: 0.9rem;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-card-footer,
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-card-cta {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-empty-msg {
+    font-size: 0.95rem;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-match-center .mc-mobile-more-btn {
+    font-size: 0.88rem;
+}
+
+/* 試合詳細モーダル (M) */
+body.french-casual-theme:not(.font-size-small) .mc-back-btn {
+    font-size: 0.9rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-detail-meta-row {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-detail-team-name {
+    font-size: 1.06rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-detail-team-sub {
+    font-size: 0.76rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-detail-score-pair {
+    font-size: 2.3rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-detail-score-sep {
+    font-size: 1.45rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-detail-preview-badge {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-detail-tipoff {
+    font-size: 1.48rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-detail-ext-btn {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-wimpact-link {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-block-title {
+    font-size: 1.06rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-block-sub {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-quarter-table {
+    font-size: 0.92rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-quarter-table thead th {
+    font-size: 0.82rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-q-tot {
+    font-size: 1.1rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-quarter-table--vertical thead th .mc-q-team-cell {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-boxscore-toggle-btn {
+    font-size: 0.92rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-boxscore-chevron {
+    font-size: 0.82rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-team-tab {
+    font-size: 0.9rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-table {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-table thead th {
+    font-size: 0.76rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-player-btn {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-no {
+    font-size: 0.78rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-starter {
+    font-size: 0.68rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-scroll-hint {
+    font-size: 0.78rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-h2h-sum-team {
+    font-size: 0.92rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-h2h-sum-record {
+    font-size: 1.16rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-h2h-game-meta,
+body.french-casual-theme:not(.font-size-small) .mc-h2h-cta {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-h2h-side {
+    font-size: 0.92rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-h2h-score {
+    font-size: 1.15rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-h2h-first-pill {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-h2h-first-tag {
+    font-size: 0.76rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-cmp-row {
+    font-size: 0.94rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-cmp-val {
+    font-size: 1.08rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-cmp-label {
+    font-size: 0.82rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-cat-tab {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-top3-team-title {
+    font-size: 0.95rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-rank-badge {
+    width: 24px;
+    height: 24px;
+    font-size: 12.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-player-no {
+    font-size: 0.82rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-player-name {
+    font-size: 0.94rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-top3-val {
+    font-size: 1.02rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-top3-val .mc-val-unit {
+    font-size: 0.74rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-top3-empty {
+    font-size: 0.88rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-loading-note {
+    font-size: 0.92rem;
+}
+
+/* 月間カレンダーモーダル (M) */
+body.french-casual-theme:not(.font-size-small) .mc-cal-month-label {
+    font-size: 1.1rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-cal-weekday {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-cal-cell {
+    font-size: 0.95rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-cal-foot,
+body.french-casual-theme:not(.font-size-small) .mc-cal-latest-btn {
+    font-size: 0.8rem;
+}
+
+/* 星取表モーダル (M) */
+body.french-casual-theme:not(.font-size-small) .mc-mx-kicker {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-mx-title {
+    font-size: 1.18rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-mx-tab {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-mx-legend {
+    font-size: 0.82rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-mx-legend-hint {
+    font-size: 0.78rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-mx-table {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-mx-row-rank,
+body.french-casual-theme:not(.font-size-small) .mc-mx-col-rank {
+    width: 18px;
+    height: 18px;
+    font-size: 0.74rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-mx-col-name {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-mx-row-name {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-mx-row-wl {
+    font-size: 0.76rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-mx-game-btn {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-mx-mark {
+    font-size: 0.78rem;
+}
+
+/* --- Lサイズ (.font-size-large) --- */
+body.french-casual-theme.font-size-large #home-match-center .mc-header .french-kicker {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-header .section-title {
+    font-size: 1.45rem;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-count-pill {
+    font-size: 0.88rem;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-matrix-trigger,
+body.french-casual-theme.font-size-large #home-match-center .mc-all-sched-btn {
+    font-size: 0.95rem;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-cal-trigger {
+    font-size: 0.92rem;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-date-tab {
+    font-size: 0.98rem;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-date-games-cnt {
+    font-size: 0.86rem;
+}
+
+@media (min-width: 768px) {
+    body.french-casual-theme.font-size-large #home-match-center .mc-game-card {
+        flex: 0 0 318px;
+    }
+
+    body.french-casual-theme.font-size-large #home-match-center .mc-card-matchup {
+        grid-template-columns: minmax(0, 1fr) 52px;
+    }
+}
+
+body.french-casual-theme.font-size-large .mc-div-badge {
+    font-size: 0.82rem;
+}
+
+body.french-casual-theme.font-size-large .mc-status-badge {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-team-name {
+    font-size: 1.08rem;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-ha-tag {
+    font-size: 0.75rem;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-team-score {
+    font-size: 1.46rem;
+    line-height: 1.25;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-vs-pill {
+    font-size: 1rem;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-card-footer,
+body.french-casual-theme.font-size-large #home-match-center .mc-card-cta {
+    font-size: 0.88rem;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-empty-msg {
+    font-size: 1.05rem;
+}
+
+body.french-casual-theme.font-size-large #home-match-center .mc-mobile-more-btn {
+    font-size: 0.98rem;
+}
+
+/* 試合詳細モーダル (L) */
+body.french-casual-theme.font-size-large .mc-back-btn {
+    font-size: 1rem;
+}
+
+body.french-casual-theme.font-size-large .mc-detail-meta-row {
+    font-size: 0.95rem;
+}
+
+body.french-casual-theme.font-size-large .mc-detail-team-name {
+    font-size: 1.18rem;
+}
+
+body.french-casual-theme.font-size-large .mc-detail-team-sub {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme.font-size-large .mc-detail-score-pair {
+    font-size: 2.55rem;
+}
+
+body.french-casual-theme.font-size-large .mc-detail-score-sep {
+    font-size: 1.6rem;
+}
+
+body.french-casual-theme.font-size-large .mc-detail-preview-badge {
+    font-size: 0.88rem;
+}
+
+body.french-casual-theme.font-size-large .mc-detail-tipoff {
+    font-size: 1.65rem;
+}
+
+body.french-casual-theme.font-size-large .mc-detail-ext-btn {
+    font-size: 0.95rem;
+}
+
+body.french-casual-theme.font-size-large .mc-wimpact-link {
+    font-size: 0.92rem;
+}
+
+body.french-casual-theme.font-size-large .mc-block-title {
+    font-size: 1.18rem;
+}
+
+body.french-casual-theme.font-size-large .mc-block-sub {
+    font-size: 0.88rem;
+}
+
+body.french-casual-theme.font-size-large .mc-quarter-table {
+    font-size: 1.02rem;
+}
+
+body.french-casual-theme.font-size-large .mc-quarter-table thead th {
+    font-size: 0.9rem;
+}
+
+body.french-casual-theme.font-size-large .mc-q-tot {
+    font-size: 1.22rem;
+}
+
+body.french-casual-theme.font-size-large .mc-quarter-table--vertical thead th .mc-q-team-cell {
+    font-size: 0.94rem;
+}
+
+body.french-casual-theme.font-size-large .mc-boxscore-toggle-btn {
+    font-size: 1.02rem;
+}
+
+body.french-casual-theme.font-size-large .mc-boxscore-chevron {
+    font-size: 0.9rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-team-tab {
+    font-size: 1rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-table {
+    font-size: 0.95rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-table thead th {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-player-btn {
+    font-size: 0.95rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-no {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-starter {
+    font-size: 0.75rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-scroll-hint {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme.font-size-large .mc-h2h-sum-team {
+    font-size: 1.02rem;
+}
+
+body.french-casual-theme.font-size-large .mc-h2h-sum-record {
+    font-size: 1.28rem;
+}
+
+body.french-casual-theme.font-size-large .mc-h2h-game-meta,
+body.french-casual-theme.font-size-large .mc-h2h-cta {
+    font-size: 0.88rem;
+}
+
+body.french-casual-theme.font-size-large .mc-h2h-side {
+    font-size: 1.02rem;
+}
+
+body.french-casual-theme.font-size-large .mc-h2h-score {
+    font-size: 1.28rem;
+}
+
+body.french-casual-theme.font-size-large .mc-h2h-first-pill {
+    font-size: 0.95rem;
+}
+
+body.french-casual-theme.font-size-large .mc-h2h-first-tag {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme.font-size-large .mc-cmp-row {
+    font-size: 1.04rem;
+}
+
+body.french-casual-theme.font-size-large .mc-cmp-val {
+    font-size: 1.2rem;
+}
+
+body.french-casual-theme.font-size-large .mc-cmp-label {
+    font-size: 0.9rem;
+}
+
+body.french-casual-theme.font-size-large .mc-cat-tab {
+    font-size: 0.95rem;
+}
+
+body.french-casual-theme.font-size-large .mc-top3-team-title {
+    font-size: 1.05rem;
+}
+
+body.french-casual-theme.font-size-large .mc-rank-badge {
+    width: 26px;
+    height: 26px;
+    font-size: 13.5px;
+}
+
+body.french-casual-theme.font-size-large .mc-player-no {
+    font-size: 0.9rem;
+}
+
+body.french-casual-theme.font-size-large .mc-player-name {
+    font-size: 1.04rem;
+}
+
+body.french-casual-theme.font-size-large .mc-top3-val {
+    font-size: 1.12rem;
+}
+
+body.french-casual-theme.font-size-large .mc-top3-val .mc-val-unit {
+    font-size: 0.82rem;
+}
+
+body.french-casual-theme.font-size-large .mc-top3-empty {
+    font-size: 0.98rem;
+}
+
+body.french-casual-theme.font-size-large .mc-loading-note {
+    font-size: 1.02rem;
+}
+
+/* 月間カレンダーモーダル (L) */
+body.french-casual-theme.font-size-large .mc-cal-month-label {
+    font-size: 1.22rem;
+}
+
+body.french-casual-theme.font-size-large .mc-cal-weekday {
+    font-size: 0.88rem;
+}
+
+body.french-casual-theme.font-size-large .mc-cal-cell {
+    font-size: 1.05rem;
+}
+
+body.french-casual-theme.font-size-large .mc-cal-foot,
+body.french-casual-theme.font-size-large .mc-cal-latest-btn {
+    font-size: 0.88rem;
+}
+
+/* 星取表モーダル (L) */
+body.french-casual-theme.font-size-large .mc-mx-kicker {
+    font-size: 0.88rem;
+}
+
+body.french-casual-theme.font-size-large .mc-mx-title {
+    font-size: 1.3rem;
+}
+
+body.french-casual-theme.font-size-large .mc-mx-tab {
+    font-size: 0.95rem;
+}
+
+body.french-casual-theme.font-size-large .mc-mx-legend {
+    font-size: 0.9rem;
+}
+
+body.french-casual-theme.font-size-large .mc-mx-legend-hint {
+    font-size: 0.86rem;
+}
+
+body.french-casual-theme.font-size-large .mc-mx-table {
+    font-size: 0.92rem;
+}
+
+body.french-casual-theme.font-size-large .mc-mx-row-rank,
+body.french-casual-theme.font-size-large .mc-mx-col-rank {
+    width: 20px;
+    height: 20px;
+    font-size: 0.82rem;
+}
+
+body.french-casual-theme.font-size-large .mc-mx-col-name {
+    font-size: 0.88rem;
+}
+
+body.french-casual-theme.font-size-large .mc-mx-row-name {
+    font-size: 0.92rem;
+}
+
+body.french-casual-theme.font-size-large .mc-mx-row-wl {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme.font-size-large .mc-mx-game-btn {
+    font-size: 0.88rem;
+}
+
+body.french-casual-theme.font-size-large .mc-mx-mark {
+    font-size: 0.86rem;
+}
+
+/* --- スマホ幅 (767px以下) の文字サイズ M / L 連動 --- */
+@media (max-width: 767px) {
+    /* Mサイズ (スマホ) */
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-header .section-title {
+        font-size: clamp(1.1rem, 4.8vw, 1.25rem);
+    }
+
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-matrix-trigger {
+        font-size: 0.8rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-all-sched-btn,
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-cal-trigger {
+        font-size: 0.82rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-card-mobile-bar {
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+    }
+
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-mb-left .mc-div-badge {
+        font-size: 0.64rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-mb-left .mc-status-badge {
+        font-size: 0.7rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-mb-team-name {
+        font-size: 0.9rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-mb-ha {
+        font-size: 0.64rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-mb-score-num {
+        font-size: 1.12rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-mb-time {
+        font-size: 0.96rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) #home-match-center .mc-mb-arrow {
+        font-size: 1.1rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) .mc-detail-score-pair {
+        font-size: 1.9rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) .mc-detail-team-name {
+        font-size: 0.94rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) .mc-h2h-side {
+        font-size: 0.86rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) .mc-box-player-btn {
+        font-size: 0.82rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) .mc-mx-title {
+        font-size: 1.08rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) .mc-mx-tab {
+        font-size: 0.8rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) .mc-mx-legend {
+        font-size: 0.76rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) .mc-mx-legend-hint {
+        font-size: 0.74rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) .mc-mx-row-name,
+    body.french-casual-theme:not(.font-size-small) .mc-mx-col-name {
+        font-size: 0.78rem;
+    }
+
+    body.french-casual-theme:not(.font-size-small) .mc-mx-game-btn {
+        font-size: 0.76rem;
+    }
+
+    /* Lサイズ (スマホ) */
+    body.french-casual-theme.font-size-large #home-match-center .mc-header .section-title {
+        font-size: clamp(1.18rem, 5.2vw, 1.38rem);
+    }
+
+    body.french-casual-theme.font-size-large #home-match-center .mc-matrix-trigger {
+        font-size: 0.88rem;
+    }
+
+    body.french-casual-theme.font-size-large #home-match-center .mc-all-sched-btn,
+    body.french-casual-theme.font-size-large #home-match-center .mc-cal-trigger {
+        font-size: 0.9rem;
+    }
+
+    body.french-casual-theme.font-size-large #home-match-center .mc-card-mobile-bar {
+        grid-template-columns: 72px minmax(0, 1fr) auto;
+    }
+
+    body.french-casual-theme.font-size-large #home-match-center .mc-mb-left .mc-div-badge {
+        font-size: 0.72rem;
+    }
+
+    body.french-casual-theme.font-size-large #home-match-center .mc-mb-left .mc-status-badge {
+        font-size: 0.78rem;
+    }
+
+    body.french-casual-theme.font-size-large #home-match-center .mc-mb-team-name {
+        font-size: 1rem;
+    }
+
+    body.french-casual-theme.font-size-large #home-match-center .mc-mb-ha {
+        font-size: 0.72rem;
+    }
+
+    body.french-casual-theme.font-size-large #home-match-center .mc-mb-score-num {
+        font-size: 1.25rem;
+    }
+
+    body.french-casual-theme.font-size-large #home-match-center .mc-mb-time {
+        font-size: 1.06rem;
+    }
+
+    body.french-casual-theme.font-size-large #home-match-center .mc-mb-arrow {
+        font-size: 1.22rem;
+    }
+
+    body.french-casual-theme.font-size-large .mc-detail-score-pair {
+        font-size: 2.1rem;
+    }
+
+    body.french-casual-theme.font-size-large .mc-detail-team-name {
+        font-size: 1.04rem;
+    }
+
+    body.french-casual-theme.font-size-large .mc-h2h-side {
+        font-size: 0.96rem;
+    }
+
+    body.french-casual-theme.font-size-large .mc-box-player-btn {
+        font-size: 0.9rem;
+    }
+
+    body.french-casual-theme.font-size-large .mc-mx-title {
+        font-size: 1.18rem;
+    }
+
+    body.french-casual-theme.font-size-large .mc-mx-tab {
+        font-size: 0.88rem;
+    }
+
+    body.french-casual-theme.font-size-large .mc-mx-legend {
+        font-size: 0.84rem;
+    }
+
+    body.french-casual-theme.font-size-large .mc-mx-legend-hint {
+        font-size: 0.82rem;
+    }
+
+    body.french-casual-theme.font-size-large .mc-mx-row-name,
+    body.french-casual-theme.font-size-large .mc-mx-col-name {
+        font-size: 0.86rem;
+    }
+
+    body.french-casual-theme.font-size-large .mc-mx-game-btn {
+        font-size: 0.84rem;
+    }
 }

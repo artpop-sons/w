@@ -2,6 +2,15 @@
 // Wリーグ プレミア 選手・チーム総合分析ダッシュボード メインスクリプト
 // =========================================================================
 
+// 共通レスポンシブ幅判定ヘルパー（WKWebView起動直後の仮想幅980px誤判定を防止）
+// NOTE: JSで画面幅を判定する際は window.innerWidth を初期値でキャッシュせず、必ず本ヘルパーを使用すること
+window.isMobileLayout = function isMobileLayout(maxWidth = 767) {
+    if (typeof window.matchMedia === 'function') {
+        return window.matchMedia(`(max-width: ${maxWidth}px)`).matches;
+    }
+    return (window.innerWidth || document.documentElement.clientWidth || 0) <= maxWidth;
+};
+
 // Plotly.js オンデマンド遅延ロード + 非表示グラフ描画スキップ（初回通信量約1MB削減）
 (function setupLazyPlotly() {
     if (window.Plotly && !window.Plotly.__isLazyProxy) return;
@@ -2176,7 +2185,7 @@ function bindGlobalEvents() {
             const navAcc = document.getElementById('mobile-nav-accordion');
             const isAccOpen = Boolean(navAcc && navAcc.classList.contains('is-open'));
 
-            if (window.innerWidth <= 960 || isAccOpen || curY <= SHOW_NEAR_TOP) {
+            if (window.isMobileLayout(960) || isAccOpen || curY <= SHOW_NEAR_TOP) {
                 appHeader.classList.remove('is-header-hidden');
                 lastScrollY = curY;
                 return;
@@ -2199,11 +2208,14 @@ function bindGlobalEvents() {
             }
         }, { passive: true });
 
-        window.addEventListener('resize', () => {
-            if (window.innerWidth <= 960) {
+        const syncHeaderStickyState = () => {
+            if (window.isMobileLayout(960)) {
                 appHeader.classList.remove('is-header-hidden');
             }
-        }, { passive: true });
+        };
+        window.addEventListener('resize', syncHeaderStickyState, { passive: true });
+        window.addEventListener('pageshow', syncHeaderStickyState);
+        window.addEventListener('load', syncHeaderStickyState);
     }
 
     // ウィンドウリサイズ・画面回転時にアクティブタブ内の全Plotlyグラフとテーブルスクロール表示を再計算

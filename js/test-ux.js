@@ -32,7 +32,10 @@
     if (quickSearchEl && homeUtilityRow && mobileSearchSlot) {
         const mobileMq = window.matchMedia('(max-width: 640px)');
         const syncQuickSearchPlacement = () => {
-            if (mobileMq.matches) {
+            const isMobile = typeof window.isMobileLayout === 'function'
+                ? window.isMobileLayout(640)
+                : mobileMq.matches;
+            if (isMobile) {
                 if (quickSearchEl.parentElement !== mobileSearchSlot) {
                     mobileSearchSlot.appendChild(quickSearchEl);
                 }
@@ -48,6 +51,9 @@
         } else if (typeof mobileMq.addListener === 'function') {
             mobileMq.addListener(syncQuickSearchPlacement);
         }
+        window.addEventListener('resize', syncQuickSearchPlacement, { passive: true });
+        window.addEventListener('load', syncQuickSearchPlacement);
+        window.addEventListener('pageshow', syncQuickSearchPlacement);
     }
 
     // -------------------------------------------------------------------------

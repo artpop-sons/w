@@ -391,12 +391,18 @@
             } else if (typeof HEADER_MQ.removeListener === 'function') {
                 HEADER_MQ.removeListener(HEADER_MQ_HANDLER);
             }
+            window.removeEventListener('resize', HEADER_MQ_HANDLER);
+            window.removeEventListener('load', HEADER_MQ_HANDLER);
+            window.removeEventListener('pageshow', HEADER_MQ_HANDLER);
         }
 
         if (headerRight && dateBar && kickerRow && titleRow) {
             HEADER_MQ = window.matchMedia('(max-width: 767px)');
             HEADER_MQ_HANDLER = () => {
-                if (HEADER_MQ.matches) {
+                const isMobile = typeof window.isMobileLayout === 'function'
+                    ? window.isMobileLayout(767)
+                    : HEADER_MQ.matches;
+                if (isMobile) {
                     if (summaryPill && summaryPill.parentElement !== kickerRow) {
                         kickerRow.appendChild(summaryPill);
                     }
@@ -424,6 +430,9 @@
             } else if (typeof HEADER_MQ.addListener === 'function') {
                 HEADER_MQ.addListener(HEADER_MQ_HANDLER);
             }
+            window.addEventListener('resize', HEADER_MQ_HANDLER, { passive: true });
+            window.addEventListener('load', HEADER_MQ_HANDLER);
+            window.addEventListener('pageshow', HEADER_MQ_HANDLER);
         }
 
         // 日付タブクリック
