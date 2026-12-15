@@ -1561,6 +1561,11 @@ html[data-theme="dark"] body.french-casual-theme .profile-stat-box, html[data-th
 html[data-theme="dark"] body.french-casual-theme .profile-pos-badge {
     background: var(--dm-bg-card);
 }
+html[data-theme="dark"] .player-status-badge {
+    background: rgba(145, 152, 161, 0.16);
+    color: #C9D1D9;
+    border-color: rgba(145, 152, 161, 0.38);
+}
 html[data-theme="dark"] body.french-casual-theme .profile-w-years {
     background: var(--dm-bg-card);
 }

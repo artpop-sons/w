@@ -695,7 +695,8 @@ function initHomeQuickSearch() {
             const nameN = normText(p['選手名']);
             const enN = normText(p['英語名']);
             const courtN = normText(p['コートネーム']);
-            const teamN = normText(p['チーム名']) + ' ' + normText(getTeamNickname(p['チーム名']));
+            const dispTeam = getPlayerDisplayTeam(p);
+            const teamN = normText(dispTeam) + ' ' + normText(getTeamNickname(dispTeam));
             const careerN = normText(p['プレイ歴']);
             let score = 0;
             if (nameN.startsWith(q)) score = 100;
@@ -718,16 +719,18 @@ function initHomeQuickSearch() {
         }
 
         dropdown.innerHTML = currentMatches.map(({ p, div, divLabel }) => {
-            const teamNick = getTeamNickname(p['チーム名']);
+            const teamNick = getTeamNickname(getPlayerDisplayTeam(p));
             const pos = p['ポジション'] && p['ポジション'] !== '-' ? p['ポジション'] : '';
             const court = p['コートネーム'] && p['コートネーム'] !== '-' ? `(${p['コートネーム']})` : '';
             const ppg = Number(p['ポイント'] || 0).toFixed(1);
+            const statusBadge = getPlayerStatusBadgeHtml(p, true);
             return `
                 <button type="button" class="hqs-item" role="option" data-hqs-player="${escapeHtmlStr(p['選手名'])}">
                     ${getPlayerPhotoHtml(p, 'table-avatar')}
                     <div class="hqs-item-main">
                         <div class="hqs-item-name">
-                            <span>#${p['背番号']} ${escapeHtmlStr(p['選手名'])}</span>
+                            <span>${formatPlayerNumPrefix(p)}${escapeHtmlStr(p['選手名'])}</span>
+                            ${statusBadge}
                             ${court ? `<span class="hqs-item-court">${escapeHtmlStr(court)}</span>` : ''}
                             ${pos ? `<span class="hqs-item-court">${escapeHtmlStr(pos)}</span>` : ''}
                         </div>
@@ -3127,15 +3130,18 @@ function populateDetailPlayerSelect() {
     const teamVal = document.getElementById('detail-team-filter').value;
     const select = document.getElementById('detail-player-select');
     const filtered = APP_STATE.players
-        .filter(p => teamVal === 'all' || p['チーム名'] === teamVal)
+        .filter(p => teamVal === 'all' || getPlayerDisplayTeam(p) === teamVal)
         .sort((a, b) => b['ポイント'] - a['ポイント']);
 
     select.innerHTML = '';
     filtered.forEach(p => {
         const opt = document.createElement('option');
         opt.value = p['選手名'];
-        const teamNick = getTeamNickname(p['チーム名']);
-        opt.textContent = `[${teamNick}]#${p['背番号']} ${p['選手名']}`;
+        const teamNick = getTeamNickname(getPlayerDisplayTeam(p));
+        const status = getPlayerStatus(p);
+        opt.textContent = isFreeAgentPlayer(p)
+            ? `[${teamNick}・${status}] ${p['選手名']}`
+            : `[${teamNick}]#${p['背番号']} ${p['選手名']}`;
         select.appendChild(opt);
     });
 
@@ -3153,13 +3159,14 @@ function renderPlayerCheckboxList() {
 
     const sorted = [...APP_STATE.players].sort((a, b) => b['ポイント'] - a['ポイント']);
     sorted.forEach(player => {
-        const matchTeam = APP_STATE.teamFilter === 'all' || player['チーム名'] === APP_STATE.teamFilter;
+        const dispTeam = getPlayerDisplayTeam(player);
+        const matchTeam = APP_STATE.teamFilter === 'all' || dispTeam === APP_STATE.teamFilter;
         const matchCohort = APP_STATE.cohortFilter === 'all' || String(getPlayerCohortYear(player)) === APP_STATE.cohortFilter;
         const matchSchool = matchesSchoolFilter(player);
         const matchMin = player['出場時間_分'] >= APP_STATE.minMinutes;
         const matchSearch = !APP_STATE.searchQuery ||
             player['選手名'].toLowerCase().includes(APP_STATE.searchQuery) ||
-            player['チーム名'].toLowerCase().includes(APP_STATE.searchQuery);
+            dispTeam.toLowerCase().includes(APP_STATE.searchQuery);
 
         const isChecked = APP_STATE.selectedPlayers.includes(player['選手名']);
         if (!matchTeam || !matchCohort || !matchSchool || (!matchMin && !isChecked) || !matchSearch) {
@@ -3187,8 +3194,13 @@ function renderPlayerCheckboxList() {
         });
 
         const nameSpan = document.createElement('span');
-        const shortTeam = getTeamNickname(player['チーム名']);
-        nameSpan.textContent = `${player['選手名']} (${shortTeam})`;
+        const shortTeam = getTeamNickname(getPlayerDisplayTeam(player));
+        const statusBadgeHtml = getPlayerStatusBadgeHtml(player, true);
+        if (statusBadgeHtml) {
+            nameSpan.innerHTML = `${escapeHtmlStr(player['選手名'])} (${escapeHtmlStr(shortTeam)}) ${statusBadgeHtml}`;
+        } else {
+            nameSpan.textContent = `${player['選手名']} (${shortTeam})`;
+        }
 
         const metaSpan = document.createElement('span');
         metaSpan.className = 'player-meta-pill';
@@ -3207,7 +3219,7 @@ function renderPlayerCheckboxList() {
 function applyPresetSelection(presetType) {
     const pool = APP_STATE.players.filter(p =>
         p['出場時間_分'] >= APP_STATE.minMinutes &&
-        (APP_STATE.teamFilter === 'all' || p['チーム名'] === APP_STATE.teamFilter) &&
+        (APP_STATE.teamFilter === 'all' || getPlayerDisplayTeam(p) === APP_STATE.teamFilter) &&
         (APP_STATE.cohortFilter === 'all' || String(getPlayerCohortYear(p)) === APP_STATE.cohortFilter) &&
         matchesSchoolFilter(p)
     );
@@ -3297,9 +3309,41 @@ function getTeamUniformColors(teamName) {
     return { main: '#1E3A8A', sub: '#93C5FD', text: '#FFFFFF' };
 }
 
+function getPlayerDisplayTeam(player) {
+    const cur = String(player?.['現所属'] || '').trim();
+    return cur || String(player?.['チーム名'] || '');
+}
+
+function getPlayerStatus(player) {
+    return String(player?.['在籍ステータス'] || '').trim();
+}
+
+function isFreeAgentPlayer(player) {
+    return getPlayerStatus(player) === '自由契約';
+}
+
+function getPlayerStatusBadgeHtml(player, compact = false) {
+    const status = getPlayerStatus(player);
+    if (!status) return '';
+    return `<span class="player-status-badge${compact ? ' is-compact' : ''}">${escapeHtmlStr(status)}</span>`;
+}
+
+function formatPlayerNumPrefix(player) {
+    if (isFreeAgentPlayer(player)) return '';
+    const num = String(player?.['背番号'] ?? '').trim();
+    return num && num !== '-' ? `#${num} ` : '';
+}
+
 function getPlayerPhotoHtml(player, cssClass = 'table-avatar') {
-    const c = getTeamUniformColors(player['チーム名']);
-    const num = String(player['背番号'] ?? '');
+    const isFA = isFreeAgentPlayer(player);
+    const c = isFA
+        ? { main: '#FFFFFF', sub: '#000000', text: '#000000' }
+        : getTeamUniformColors(player['チーム名']);
+    const num = isFA ? '' : String(player['背番号'] ?? '');
+    const dispTeam = getPlayerDisplayTeam(player);
+    const titleText = isFA
+        ? `${getPlayerStatus(player)} ${player['選手名']} (${dispTeam})`
+        : `${dispTeam} #${num} ${player['選手名']}`;
     const isTank = ['profile-photo', 'best5-avatar', 'hot-avatar', 'kpi-leader-avatar', 'leaders-hero-avatar'].includes(cssClass);
 
     let size = 28;
@@ -3319,7 +3363,10 @@ function getPlayerPhotoHtml(player, cssClass = 'table-avatar') {
         const outerRing = (c.sub.toUpperCase() === '#FFFFFF' || c.sub.toUpperCase() === c.main.toUpperCase())
             ? `<path d="M18 8 L24 8 C25 14 39 14 40 8 L46 8 L50 22 C44 24 44 30 50 32 L50 55 C50 57 48 58 46 58 L18 58 C16 58 14 57 14 55 L14 32 C20 30 20 24 14 22 Z" fill="none" stroke="rgba(15,23,42,0.22)" stroke-width="4.2" stroke-linejoin="round"/>`
             : '';
-        return `<span class="uniform-badge uniform-tank ${cssClass}" title="${player['チーム名']} #${num} ${player['選手名']}" style="width:${size}px;height:${size}px;">
+        const numSvg = num
+            ? `<text x="32" y="44" text-anchor="middle" fill="${c.text}" stroke="${pipeColor}" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill" font-family="Impact, 'Arial Black', sans-serif" font-weight="900" font-size="${fs}" letter-spacing="-0.5">${num}</text>`
+            : '';
+        return `<span class="uniform-badge uniform-tank ${cssClass}" title="${titleText}" style="width:${size}px;height:${size}px;">
             <svg viewBox="0 0 64 64" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 ${outerRing}
                 <path d="M18 8 L24 8 C25 14 39 14 40 8 L46 8 L50 22 C44 24 44 30 50 32 L50 55 C50 57 48 58 46 58 L18 58 C16 58 14 57 14 55 L14 32 C20 30 20 24 14 22 Z"
@@ -3327,7 +3374,7 @@ function getPlayerPhotoHtml(player, cssClass = 'table-avatar') {
                 <line x1="17" y1="31" x2="17" y2="57" stroke="${c.sub}" stroke-width="2.2"/>
                 <line x1="47" y1="31" x2="47" y2="57" stroke="${c.sub}" stroke-width="2.2"/>
                 <path d="M23.5 8.5 C25 15 39 15 40.5 8.5" stroke="${c.sub}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-                <text x="32" y="44" text-anchor="middle" fill="${c.text}" stroke="${pipeColor}" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill" font-family="Impact, 'Arial Black', sans-serif" font-weight="900" font-size="${fs}" letter-spacing="-0.5">${num}</text>
+                ${numSvg}
             </svg>
         </span>`;
     } else {
@@ -3335,14 +3382,17 @@ function getPlayerPhotoHtml(player, cssClass = 'table-avatar') {
         const outerCircle = (c.sub.toUpperCase() === '#FFFFFF' || c.sub.toUpperCase() === c.main.toUpperCase())
             ? `<circle cx="32" cy="32" r="31" fill="none" stroke="rgba(15,23,42,0.25)" stroke-width="1.5"/>`
             : '';
-        return `<span class="uniform-badge uniform-circle ${cssClass}" title="${player['チーム名']} #${num} ${player['選手名']}" style="width:${size}px;height:${size}px;">
+        const numSvg = num
+            ? `<text x="32" y="44" text-anchor="middle" fill="${c.text}" stroke="${pipeColor}" stroke-width="3.0" stroke-linejoin="round" paint-order="stroke fill" font-family="Impact, 'Arial Black', sans-serif" font-weight="900" font-size="${fs}">${num}</text>`
+            : '';
+        return `<span class="uniform-badge uniform-circle ${cssClass}" title="${titleText}" style="width:${size}px;height:${size}px;">
             <svg viewBox="0 0 64 64" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 ${outerCircle}
                 <circle cx="32" cy="32" r="29.5" fill="${c.main}" stroke="${c.sub}" stroke-width="4"/>
                 <path d="M20 6.5 L32 17 L44 6.5" stroke="${c.sub}" stroke-width="4" fill="none" stroke-linejoin="round"/>
                 <path d="M9 20 L9 44" stroke="${c.sub}" stroke-width="3" stroke-linecap="round" opacity="0.78"/>
                 <path d="M55 20 L55 44" stroke="${c.sub}" stroke-width="3" stroke-linecap="round" opacity="0.78"/>
-                <text x="32" y="44" text-anchor="middle" fill="${c.text}" stroke="${pipeColor}" stroke-width="3.0" stroke-linejoin="round" paint-order="stroke fill" font-family="Impact, 'Arial Black', sans-serif" font-weight="900" font-size="${fs}">${num}</text>
+                ${numSvg}
             </svg>
         </span>`;
     }
@@ -3371,8 +3421,8 @@ function getTeamBadgeCode(teamName) {
 }
 
 function getTeamLogoHtml(objOrName, cssClass = 'team-logo-inline') {
-    const teamName = typeof objOrName === 'string' ? objOrName : (objOrName?.['チーム名'] || '');
-    if (!teamName) return '';
+    const teamName = typeof objOrName === 'string' ? objOrName : getPlayerDisplayTeam(objOrName);
+    if (!teamName || teamName === '無所属') return '';
     const c = getTeamUniformColors(teamName);
     const code = getTeamBadgeCode(teamName);
     let size = 22;
@@ -4078,8 +4128,8 @@ function renderComparisonTable() {
                 <div class="table-player-cell">
                     ${getPlayerPhotoHtml(player, 'table-avatar')}
                     <div>
-                        <a class="player-link" data-player="${player['選手名']}">${player['選手名']}</a>
-                        <span class="team-sub">${getTeamLogoHtml(player, 'team-logo-inline')}#${player['背番号']} ${getTeamNickname(player['チーム名'])}</span>
+                        <a class="player-link" data-player="${player['選手名']}">${player['選手名']}</a>${getPlayerStatusBadgeHtml(player, true)}
+                        <span class="team-sub">${getTeamLogoHtml(player, 'team-logo-inline')}${formatPlayerNumPrefix(player)}${getTeamNickname(getPlayerDisplayTeam(player))}</span>
                     </div>
                 </div>
             </td>
@@ -4397,13 +4447,14 @@ function renderLeagueRankingTable() {
     const asc = APP_STATE.rankingSortAsc;
 
     const filtered = APP_STATE.players.filter(p => {
+        const dispTeam = getPlayerDisplayTeam(p);
         const matchMin = p['出場時間_分'] >= APP_STATE.minMinutes;
-        const matchTeam = APP_STATE.teamFilter === 'all' || p['チーム名'] === APP_STATE.teamFilter;
+        const matchTeam = APP_STATE.teamFilter === 'all' || dispTeam === APP_STATE.teamFilter;
         const matchCohort = APP_STATE.cohortFilter === 'all' || String(getPlayerCohortYear(p)) === APP_STATE.cohortFilter;
         const matchSchool = matchesSchoolFilter(p);
         const matchSearch = !APP_STATE.searchQuery ||
             p['選手名'].toLowerCase().includes(APP_STATE.searchQuery) ||
-            p['チーム名'].toLowerCase().includes(APP_STATE.searchQuery);
+            dispTeam.toLowerCase().includes(APP_STATE.searchQuery);
         return matchMin && matchTeam && matchCohort && matchSchool && matchSearch;
     });
 
@@ -4427,10 +4478,10 @@ function renderLeagueRankingTable() {
             <td>
                 <div class="table-player-cell">
                     ${getPlayerPhotoHtml(p, 'table-avatar')}
-                    <a class="player-link" data-player="${p['選手名']}">#${p['背番号']} ${p['選手名']}</a>
+                    <a class="player-link" data-player="${p['選手名']}">${formatPlayerNumPrefix(p)}${p['選手名']}</a>${getPlayerStatusBadgeHtml(p, true)}
                 </div>
             </td>
-            <td style="text-align:left;">${getTeamLogoHtml(p, 'team-logo-inline')}${getTeamNickname(p['チーム名'])}</td>
+            <td style="text-align:left;">${getTeamLogoHtml(p, 'team-logo-inline')}${getTeamNickname(getPlayerDisplayTeam(p))}</td>
             <td style="text-align:center;"${cellClass('出場試合数')}>${p['出場試合数']}</td>
             <td style="text-align:center;"${cellClass('先発試合数')}>${p['先発試合数']}</td>
             <td${cellClass('出場時間_分')}>${getStatVal(p, '出場時間_分').toFixed(1)}</td>
@@ -4478,7 +4529,7 @@ function renderHighlightsPlayerRankingTable() {
     const teamFilter = teamSel ? teamSel.value : 'all';
 
     const filtered = APP_STATE.players.filter(p => {
-        return teamFilter === 'all' || p['チーム名'] === teamFilter;
+        return teamFilter === 'all' || getPlayerDisplayTeam(p) === teamFilter;
     });
 
     filtered.sort((a, b) => compareRankingPlayers(a, b, sortKey, asc, mode));
@@ -4495,10 +4546,10 @@ function renderHighlightsPlayerRankingTable() {
             <td>
                 <div class="table-player-cell">
                     ${getPlayerPhotoHtml(p, 'table-avatar')}
-                    <a class="player-link" data-player="${p['選手名']}">#${p['背番号']} ${p['選手名']}</a>
+                    <a class="player-link" data-player="${p['選手名']}">${formatPlayerNumPrefix(p)}${p['選手名']}</a>${getPlayerStatusBadgeHtml(p, true)}
                 </div>
             </td>
-            <td style="text-align:left;">${getTeamLogoHtml(p, 'team-logo-inline')}${getTeamNickname(p['チーム名'])}</td>
+            <td style="text-align:left;">${getTeamLogoHtml(p, 'team-logo-inline')}${getTeamNickname(getPlayerDisplayTeam(p))}</td>
             <td style="text-align:center;"${cellClass('出場試合数')}>${p['出場試合数']}</td>
             <td style="text-align:center;"${cellClass('先発試合数')}>${p['先発試合数']}</td>
             <td${cellClass('出場時間_分')}>${getStatVal(p, '出場時間_分', mode).toFixed(1)}</td>
@@ -4613,6 +4664,7 @@ function renderPlayerProfileCard(player) {
                             <div class="profile-name-primary">
                                 <h2 class="profile-name">${player['選手名']}</h2>
                                 ${posBadgeHtml}
+                                ${getPlayerStatusBadgeHtml(player)}
                                 ${enNameHtml}
                             </div>
                             <div class="profile-name-actions">
@@ -4624,7 +4676,7 @@ function renderPlayerProfileCard(player) {
                             </div>
                         </div>
                         <div class="profile-team">
-                            ${getTeamLogoHtml(player, 'team-logo-profile')}${player['チーム名']} | 出場: ${player['出場試合数']}試合 (先発 ${player['先発試合数']}試合 / ベンチ入り ${player['ベンチ入り試合数']}試合)
+                            ${getTeamLogoHtml(player, 'team-logo-profile')}${getPlayerDisplayTeam(player)} | 出場: ${player['出場試合数']}試合 (先発 ${player['先発試合数']}試合 / ベンチ入り ${player['ベンチ入り試合数']}試合)
                         </div>
                         ${styleBadgesHtml}
                     </div>
@@ -7390,9 +7442,9 @@ function renderPlayerConnectionsCard(player) {
                     <div class="table-player-cell">
                         ${getPlayerPhotoHtml(sp, 'table-avatar')}
                         <div>
-                            <div style="font-weight:800; font-size:13px; color:#1B2742;">${sp['選手名']}</div>
+                            <div style="font-weight:800; font-size:13px; color:#1B2742;">${sp['選手名']}${getPlayerStatusBadgeHtml(sp, true)}</div>
                             <div style="font-size:11px; color:#64748b;">
-                                ${getTeamLogoHtml(sp, 'team-logo-inline')}${getTeamNickname(sp['チーム名'])} |
+                                ${getTeamLogoHtml(sp, 'team-logo-inline')}${getTeamNickname(getPlayerDisplayTeam(sp))} |
                                 ${sp['ポイント'].toFixed(1)}P / ${sp['トータルリバウンド数'].toFixed(1)}R / ${sp['アシスト数'].toFixed(1)}A
                             </div>
                         </div>
@@ -7736,6 +7788,7 @@ function renderFanZoneBest5AndHot() {
     const hotStrict = [];
     const hotFallback = [];
     APP_STATE.players.forEach(p => {
+        if (isFreeAgentPlayer(p)) return;
         const playedLogs = (p['試合ログ'] || []).filter(g => g['出場フラグ']);
         if (playedLogs.length >= 3) {
             const last2 = playedLogs.slice(-2);
