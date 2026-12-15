@@ -20,6 +20,7 @@
 
     let DETAILS_CACHE = null;
     let DETAILS_PROMISE = null;
+    let DETAILS_CACHE_VERSION = '';
     let ACTIVE_DATE = null;
     let ACTIVE_GAME = null;
     let RETURN_TO_GAME = null;
@@ -713,22 +714,43 @@
     // -------------------------------------------------------------------------
     // 試合詳細データの遅延読み込み（Lazy Fetch）＋ クライアント側TOP3フォールバック
     // -------------------------------------------------------------------------
+    function getDetailsCacheVersion() {
+        const raw = getBundle()?.updated_at || '';
+        return String(raw).replace(/\D/g, '');
+    }
+
+    function invalidateDetailsCache() {
+        DETAILS_CACHE = null;
+        DETAILS_PROMISE = null;
+        DETAILS_CACHE_VERSION = '';
+    }
+
     function loadGameDetailsLazy() {
+        const currentVer = getDetailsCacheVersion();
+        if (currentVer && DETAILS_CACHE_VERSION && currentVer !== DETAILS_CACHE_VERSION) {
+            DETAILS_CACHE = null;
+            DETAILS_PROMISE = null;
+        }
         if (DETAILS_CACHE) return Promise.resolve(DETAILS_CACHE);
         if (DETAILS_PROMISE) return DETAILS_PROMISE;
 
-        DETAILS_PROMISE = fetch('data/w_game_details.json', { cache: 'default' })
+        const url = currentVer
+            ? `data/w_game_details.json?v=${encodeURIComponent(currentVer)}`
+            : 'data/w_game_details.json';
+
+        DETAILS_PROMISE = fetch(url, { cache: 'default' })
             .then(res => {
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 return res.json();
             })
             .then(json => {
                 DETAILS_CACHE = (json && json.games) ? json.games : {};
+                DETAILS_CACHE_VERSION = currentVer;
                 return DETAILS_CACHE;
             })
             .catch(() => {
-                DETAILS_CACHE = {};
-                return DETAILS_CACHE;
+                DETAILS_PROMISE = null;
+                return {};
             });
         return DETAILS_PROMISE;
     }
@@ -2099,6 +2121,7 @@
     window.renderHomeMatchCenter = renderMatchCenter;
     window.closeMatchCenterModal = closeMatchDetailModal;
     window.openMatchCenterMatrix = openMatrixModal;
+    window.invalidateMatchCenterDetailsCache = invalidateDetailsCache;
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', bootWhenReady);
