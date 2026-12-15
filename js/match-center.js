@@ -35,6 +35,7 @@
     let MATRIX_GAMES_REF = [];
     let HEADER_MQ = null;
     let HEADER_MQ_HANDLER = null;
+    let NAV_RESIZE_HANDLER = null;
 
     function getFavoriteTeamPriorityMaps() {
         const favTeamSet = new Set();
@@ -493,9 +494,14 @@
                 track.scrollBy({ left: Math.max(280, track.clientWidth * 0.72), behavior: 'smooth' });
             });
         }
+        if (NAV_RESIZE_HANDLER) {
+            window.removeEventListener('resize', NAV_RESIZE_HANDLER);
+            NAV_RESIZE_HANDLER = null;
+        }
         if (track) {
             track.addEventListener('scroll', updateNavVisibility, { passive: true });
-            window.addEventListener('resize', updateNavVisibility, { passive: true });
+            NAV_RESIZE_HANDLER = updateNavVisibility;
+            window.addEventListener('resize', NAV_RESIZE_HANDLER, { passive: true });
         }
 
         renderCardsForActiveDate();
@@ -738,7 +744,7 @@
             ? `data/w_game_details.json?v=${encodeURIComponent(currentVer)}`
             : 'data/w_game_details.json';
 
-        DETAILS_PROMISE = fetch(url, { cache: 'default' })
+        DETAILS_PROMISE = fetch(url, { cache: 'no-store' })
             .then(res => {
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 return res.json();

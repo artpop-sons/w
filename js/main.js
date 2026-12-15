@@ -441,6 +441,12 @@ function hydrateBundle(bundle, sourceLabel) {
     if (badge) badge.textContent = sourceLabel;
 
     applyLeagueDivision(APP_STATE.league || 'premier');
+    if (typeof window.invalidateMatchCenterDetailsCache === 'function') {
+        window.invalidateMatchCenterDetailsCache();
+    }
+    if (typeof window.renderHomeMatchCenter === 'function') {
+        window.renderHomeMatchCenter();
+    }
     initHomeQuickSearch();
     applyInitialUrlParams();
 }
