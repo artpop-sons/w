@@ -844,26 +844,56 @@ function updateHeaderLastUpdatedBadge() {
     if (!el) return;
 
     let latestDate = '';
-    let latestWeek = '';
     let latestDow = '';
+    let totalGames = 0;
+    let finishedGames = 0;
 
-    APP_STATE.players.forEach(p => {
-        (p['試合ログ'] || []).forEach(g => {
-            const d = g['試合日'];
-            if (d && d >= latestDate) {
-                if (d > latestDate) {
-                    latestDate = d;
-                    latestWeek = g['週'] || '';
-                    latestDow = g['曜日'] || '';
-                } else {
-                    if (!latestWeek && g['週']) latestWeek = g['週'];
-                    if (!latestDow && g['曜日']) latestDow = g['曜日'];
-                }
+    const allSchedule = (APP_STATE.bundle && Array.isArray(APP_STATE.bundle.schedule))
+        ? APP_STATE.bundle.schedule
+        : [];
+
+    // スケジュールデータ全体から完了済み試合の最新日を特定
+    allSchedule.forEach(s => {
+        if (!s || !s['実施済']) return;
+        const d = s['試合日'];
+        if (d && d >= latestDate) {
+            if (d > latestDate) {
+                latestDate = d;
+                latestDow = s['曜日'] || '';
+            } else if (!latestDow && s['曜日']) {
+                latestDow = s['曜日'];
             }
-        });
+        }
     });
 
+    // スケジュールから最新日が取得できなかった場合のフォールバック（選手ログ）
+    if (!latestDate) {
+        APP_STATE.players.forEach(p => {
+            (p['試合ログ'] || []).forEach(g => {
+                const d = g['試合日'];
+                if (d && d >= latestDate) {
+                    if (d > latestDate) {
+                        latestDate = d;
+                        latestDow = g['曜日'] || '';
+                    } else if (!latestDow && g['曜日']) {
+                        latestDow = g['曜日'];
+                    }
+                }
+            });
+        });
+    }
+
     if (!latestDate) return;
+
+    // 最新試合日の予定試合数と完了済み試合数を集計
+    if (allSchedule.length > 0) {
+        const dayGames = allSchedule.filter(s => s && s['試合日'] === latestDate);
+        totalGames = dayGames.length;
+        finishedGames = dayGames.filter(s => Boolean(s['実施済'])).length;
+        if (!latestDow && dayGames.length > 0 && dayGames[0]['曜日']) {
+            latestDow = dayGames[0]['曜日'];
+        }
+    }
 
     const parts = latestDate.split('/');
     let mmdd = latestDate;
@@ -880,7 +910,13 @@ function updateHeaderLastUpdatedBadge() {
     }
 
     const dowPart = formatDowHtml(latestDow);
-    el.innerHTML = `<span class="last-updated-label">試合データ：</span><span class="last-updated-val">${mmdd}${dowPart}迄</span>`;
+    const isInProgress = totalGames > 0 && finishedGames > 0 && finishedGames < totalGames;
+    const suffixHtml = isInProgress
+        ? `<span class="last-updated-progress">（${finishedGames}/${totalGames}試合）</span>`
+        : '迄';
+
+    el.classList.toggle('is-in-progress', isInProgress);
+    el.innerHTML = `<span class="last-updated-label">試合データ：</span><span class="last-updated-val">${mmdd}${dowPart}${suffixHtml}</span>`;
 }
 
 // -------------------------------------------------------------------------

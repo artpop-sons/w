@@ -14,6 +14,12 @@ body.french-casual-theme .last-updated-badge {
     box-shadow: none !important;
     padding: 0 2px !important;
     border-radius: 0 !important;
+    white-space: nowrap;
+}
+
+body.french-casual-theme .last-updated-progress {
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
 }
 
 .ha-badge {
@@ -386,6 +392,20 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
     body.french-casual-theme .last-updated-badge,
     body.french-casual-theme .admin-msg-trigger {
         font-size: 12.5px;
+    }
+
+    /* 途中経過時の消化試合数表記（例: 試合データ：12/19(土)（1/7試合））がスマホ幅で折り返さず収まるように調整 */
+    body.french-casual-theme .last-updated-badge.is-in-progress,
+    body.french-casual-theme:not(.font-size-small) .last-updated-badge.is-in-progress,
+    body.french-casual-theme.font-size-large .last-updated-badge.is-in-progress {
+        font-size: clamp(10.5px, 2.95vw, 12px);
+        letter-spacing: 0;
+    }
+
+    body.french-casual-theme .last-updated-badge.is-in-progress .last-updated-label,
+    body.french-casual-theme:not(.font-size-small) .last-updated-badge.is-in-progress .last-updated-label,
+    body.french-casual-theme.font-size-large .last-updated-badge.is-in-progress .last-updated-label {
+        font-size: inherit;
     }
 
     /* メニューボタン・ナビタブ */

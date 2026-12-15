@@ -23,12 +23,17 @@
     let ACTIVE_DATE = null;
     let ACTIVE_GAME = null;
     let RETURN_TO_GAME = null;
+    let RETURN_TO_MATRIX = false;
     let ACTIVE_CAT = 'wia';
     let DATE_GROUPS = [];
     let DATE_MAP = new Map();
     let CAL_VIEW_YEAR = null;
     let CAL_VIEW_MONTH = null; // 0-indexed (0..11)
     let MOBILE_EXPANDED = false;
+    let ACTIVE_MATRIX_DIV = 'premier';
+    let MATRIX_GAMES_REF = [];
+    let HEADER_MQ = null;
+    let HEADER_MQ_HANDLER = null;
 
     function getFavoriteTeamPriorityMaps() {
         const favTeamSet = new Set();
@@ -312,10 +317,22 @@
         host.innerHTML = `
             <div class="mc-header">
                 <div class="mc-header-left">
-                    <span class="french-kicker">Match Center</span>
-                    <div class="mc-title-row">
+                    <div id="mc-kicker-row" class="mc-kicker-row">
+                        <span class="french-kicker">Match Center</span>
+                    </div>
+                    <div id="mc-title-row" class="mc-title-row">
                         <h2 class="section-title">試合スコアボード</h2>
                         <span id="mc-day-summary" class="mc-count-pill"></span>
+                        <button type="button" id="mc-matrix-open-btn" class="mc-matrix-trigger" aria-haspopup="dialog" aria-controls="mc-matrix-backdrop">
+                            <svg class="mc-matrix-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="3" y1="15" x2="21" y2="15"></line>
+                                <line x1="9" y1="3" x2="9" y2="21"></line>
+                                <line x1="15" y1="3" x2="15" y2="21"></line>
+                            </svg>
+                            <span>星取表はこちら</span>
+                        </button>
                     </div>
                 </div>
                 <div id="mc-header-right" class="mc-header-right">
@@ -350,31 +367,62 @@
             <div id="mc-mobile-more-wrap" class="mc-mobile-more-wrap"></div>
         `;
 
-        // カレンダーボタン（スマホ幅ではヘッダー右側「全日程〜」と同じ行の右端へ配置）
+        // 星取表ボタンクリック
+        const matrixBtn = document.getElementById('mc-matrix-open-btn');
+        if (matrixBtn) {
+            matrixBtn.addEventListener('click', () => openMatrixModal('premier'));
+        }
+
+        // レスポンシブ配置同期（PC幅: 見出し行右端に星取表＋全日程 / スマホ幅: 1行目にキッカー+試合数、2行目に見出し+星取表、3行目に全日程+カレンダー）
         const calBtn = document.getElementById('mc-cal-open-btn');
         const headerRight = document.getElementById('mc-header-right');
         const dateBar = document.getElementById('mc-date-bar');
+        const kickerRow = document.getElementById('mc-kicker-row');
+        const titleRow = document.getElementById('mc-title-row');
+        const summaryPill = document.getElementById('mc-day-summary');
+
         if (calBtn) {
             calBtn.addEventListener('click', openCalendarModal);
-            if (headerRight && dateBar) {
-                const mobileMq = window.matchMedia('(max-width: 767px)');
-                const syncCalBtnPlacement = () => {
-                    if (mobileMq.matches) {
-                        if (calBtn.parentElement !== headerRight) {
-                            headerRight.appendChild(calBtn);
-                        }
-                    } else {
-                        if (calBtn.parentElement !== dateBar) {
-                            dateBar.insertBefore(calBtn, dateBar.firstChild);
-                        }
+        }
+
+        if (HEADER_MQ && HEADER_MQ_HANDLER) {
+            if (typeof HEADER_MQ.removeEventListener === 'function') {
+                HEADER_MQ.removeEventListener('change', HEADER_MQ_HANDLER);
+            } else if (typeof HEADER_MQ.removeListener === 'function') {
+                HEADER_MQ.removeListener(HEADER_MQ_HANDLER);
+            }
+        }
+
+        if (headerRight && dateBar && kickerRow && titleRow) {
+            HEADER_MQ = window.matchMedia('(max-width: 767px)');
+            HEADER_MQ_HANDLER = () => {
+                if (HEADER_MQ.matches) {
+                    if (summaryPill && summaryPill.parentElement !== kickerRow) {
+                        kickerRow.appendChild(summaryPill);
                     }
-                };
-                syncCalBtnPlacement();
-                if (typeof mobileMq.addEventListener === 'function') {
-                    mobileMq.addEventListener('change', syncCalBtnPlacement);
-                } else if (typeof mobileMq.addListener === 'function') {
-                    mobileMq.addListener(syncCalBtnPlacement);
+                    if (matrixBtn && matrixBtn.parentElement !== titleRow) {
+                        titleRow.appendChild(matrixBtn);
+                    }
+                    if (calBtn && calBtn.parentElement !== headerRight) {
+                        headerRight.appendChild(calBtn);
+                    }
+                } else {
+                    if (summaryPill && summaryPill.parentElement !== titleRow) {
+                        titleRow.appendChild(summaryPill);
+                    }
+                    if (matrixBtn && matrixBtn.parentElement !== headerRight) {
+                        headerRight.appendChild(matrixBtn);
+                    }
+                    if (calBtn && calBtn.parentElement !== dateBar) {
+                        dateBar.insertBefore(calBtn, dateBar.firstChild);
+                    }
                 }
+            };
+            HEADER_MQ_HANDLER();
+            if (typeof HEADER_MQ.addEventListener === 'function') {
+                HEADER_MQ.addEventListener('change', HEADER_MQ_HANDLER);
+            } else if (typeof HEADER_MQ.addListener === 'function') {
+                HEADER_MQ.addListener(HEADER_MQ_HANDLER);
             }
         }
 
@@ -728,14 +776,18 @@
 
         ACTIVE_GAME = game;
         RETURN_TO_GAME = options.returnToGame || null;
+        RETURN_TO_MATRIX = Boolean(options.returnToMatrix);
         ACTIVE_CAT = 'wia';
 
         if (backBtn) {
+            const backLabel = RETURN_TO_GAME
+                ? '対戦プレビューへ戻る'
+                : (RETURN_TO_MATRIX ? '星取表へ戻る' : 'HOMEへ戻る');
             const labelSpan = backBtn.querySelector('span:last-child');
             if (labelSpan) {
-                labelSpan.textContent = RETURN_TO_GAME ? '対戦プレビューへ戻る' : 'HOMEへ戻る';
+                labelSpan.textContent = backLabel;
             }
-            backBtn.setAttribute('aria-label', RETURN_TO_GAME ? '対戦プレビューへ戻る' : 'HOMEへ戻る');
+            backBtn.setAttribute('aria-label', backLabel);
         }
 
         const isFut = game['リーグ'] === 'フューチャー';
@@ -774,9 +826,15 @@
         const backdrop = document.getElementById('mc-detail-backdrop');
         if (!backdrop || backdrop.hidden) return;
         backdrop.hidden = true;
-        document.body.style.overflow = '';
+        const matrixBackdrop = document.getElementById('mc-matrix-backdrop');
+        const calBackdrop = document.getElementById('mc-cal-backdrop');
+        const otherModalOpen = (matrixBackdrop && !matrixBackdrop.hidden) || (calBackdrop && !calBackdrop.hidden);
+        if (!otherModalOpen) {
+            document.body.style.overflow = '';
+        }
         ACTIVE_GAME = null;
         RETURN_TO_GAME = null;
+        RETURN_TO_MATRIX = false;
     }
 
     function handleModalBack() {
@@ -1655,9 +1713,267 @@
         if (!backdrop || backdrop.hidden) return;
         backdrop.hidden = true;
         const detailBackdrop = document.getElementById('mc-detail-backdrop');
-        if (!detailBackdrop || detailBackdrop.hidden) {
+        const matrixBackdrop = document.getElementById('mc-matrix-backdrop');
+        const otherModalOpen = (detailBackdrop && !detailBackdrop.hidden) || (matrixBackdrop && !matrixBackdrop.hidden);
+        if (!otherModalOpen) {
             document.body.style.overflow = '';
         }
+    }
+
+    // -------------------------------------------------------------------------
+    // 星取表（対戦成績マトリクス）モーダル
+    // -------------------------------------------------------------------------
+    function ensureMatrixModalEl() {
+        let backdrop = document.getElementById('mc-matrix-backdrop');
+        if (backdrop) return backdrop;
+
+        backdrop = document.createElement('div');
+        backdrop.id = 'mc-matrix-backdrop';
+        backdrop.className = 'mc-mx-backdrop';
+        backdrop.setAttribute('role', 'dialog');
+        backdrop.setAttribute('aria-modal', 'true');
+        backdrop.setAttribute('aria-labelledby', 'mc-mx-title');
+        backdrop.hidden = true;
+        backdrop.innerHTML = `
+            <div class="mc-mx-dialog">
+                <div id="mc-mx-stripe" class="mc-mx-stripe"></div>
+                <div class="mc-mx-head">
+                    <div class="mc-mx-head-title-wrap">
+                        <span class="french-kicker mc-mx-kicker">Season Head-to-Head Matrix</span>
+                        <h3 id="mc-mx-title" class="mc-mx-title">星取表（今季対戦成績）</h3>
+                    </div>
+                    <button type="button" id="mc-mx-close-btn" class="mc-mx-close-btn" aria-label="星取表を閉じる">&times;</button>
+                </div>
+                <div class="mc-mx-toolbar">
+                    <div class="mc-mx-tabs" role="tablist" aria-label="ディビジョン切り替え">
+                        <button type="button" class="mc-mx-tab is-active" role="tab" aria-selected="true" data-mx-div="premier">W PREMIER</button>
+                        <button type="button" class="mc-mx-tab" role="tab" aria-selected="false" data-mx-div="future">W FUTURE</button>
+                    </div>
+                    <div class="mc-mx-legend" aria-hidden="true">
+                        <span class="mc-mx-legend-item"><span class="mc-mx-mark is-win">○</span>勝</span>
+                        <span class="mc-mx-legend-item"><span class="mc-mx-mark is-loss">●</span>負</span>
+                        <span class="mc-mx-legend-hint">スコアをタップで試合詳細</span>
+                    </div>
+                </div>
+                <div id="mc-mx-body" class="mc-mx-body"></div>
+            </div>
+        `;
+        document.body.appendChild(backdrop);
+
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeMatrixModal();
+        });
+        document.getElementById('mc-mx-close-btn')?.addEventListener('click', closeMatrixModal);
+
+        // ディビジョン切り替えタブ（イベント委譲）
+        backdrop.querySelector('.mc-mx-tabs')?.addEventListener('click', (e) => {
+            const tabBtn = e.target.closest('[data-mx-div]');
+            if (!tabBtn) return;
+            const nextDiv = tabBtn.dataset.mxDiv;
+            if (nextDiv && nextDiv !== ACTIVE_MATRIX_DIV) {
+                ACTIVE_MATRIX_DIV = nextDiv;
+                renderMatrixModal();
+            }
+        });
+
+        // スコアタップで試合詳細モーダルへ連携（イベント委譲でリーク防止）
+        document.getElementById('mc-mx-body')?.addEventListener('click', (e) => {
+            const gameBtn = e.target.closest('[data-mx-game-idx]');
+            if (!gameBtn) return;
+            const idx = Number(gameBtn.dataset.mxGameIdx);
+            const g = MATRIX_GAMES_REF[idx];
+            if (g) {
+                openMatchDetailModal(g, { returnToMatrix: true });
+            }
+        });
+
+        return backdrop;
+    }
+
+    function openMatrixModal(initialDiv) {
+        const backdrop = ensureMatrixModalEl();
+        if (initialDiv === 'premier' || initialDiv === 'future') {
+            ACTIVE_MATRIX_DIV = initialDiv;
+        }
+        renderMatrixModal();
+        backdrop.hidden = false;
+        document.body.style.overflow = 'hidden';
+
+        if (typeof window.trackGaEvent === 'function') {
+            window.trackGaEvent('match_center_matrix_open', {
+                league_div: ACTIVE_MATRIX_DIV
+            });
+        }
+    }
+
+    function closeMatrixModal() {
+        const backdrop = document.getElementById('mc-matrix-backdrop');
+        if (!backdrop || backdrop.hidden) return;
+        backdrop.hidden = true;
+        const detailBackdrop = document.getElementById('mc-detail-backdrop');
+        const calBackdrop = document.getElementById('mc-cal-backdrop');
+        const otherModalOpen = (detailBackdrop && !detailBackdrop.hidden) || (calBackdrop && !calBackdrop.hidden);
+        if (!otherModalOpen) {
+            document.body.style.overflow = '';
+        }
+    }
+
+    function buildMatrixData(divKey) {
+        const isFut = divKey === 'future';
+        const leagueJp = isFut ? 'フューチャー' : 'プレミア';
+        const bundle = getBundle();
+        const rawTeams = (bundle && bundle[divKey] && Array.isArray(bundle[divKey].teams))
+            ? bundle[divKey].teams
+            : [];
+
+        // 順位順（勝率降順 → 得失点差降順 → 勝利数降順）
+        const teams = [...rawTeams].sort((a, b) => {
+            const pctDiff = Number(b['勝率'] || 0) - Number(a['勝率'] || 0);
+            if (pctDiff !== 0) return pctDiff;
+            const ptDiff = Number(b['得失点差'] || 0) - Number(a['得失点差'] || 0);
+            if (ptDiff !== 0) return ptDiff;
+            return Number(b['勝利'] || 0) - Number(a['勝利'] || 0);
+        });
+
+        const teamNames = teams.map(t => t['チーム名']);
+        const teamIndexMap = new Map(teamNames.map((n, i) => [n, i]));
+
+        const matrix = teamNames.map(() => teamNames.map(() => []));
+        const records = teamNames.map(() => ({ wins: 0, losses: 0 }));
+        const gamesRef = [];
+
+        const finishedGames = getSchedule()
+            .filter(g => g && g['実施済'] && g['リーグ'] === leagueJp)
+            .sort((a, b) => String(a['試合日'] || '').localeCompare(String(b['試合日'] || '')));
+
+        finishedGames.forEach(g => {
+            const hf = g['HOME正式名'] || g['HOME'] || '';
+            const af = g['AWAY正式名'] || g['AWAY'] || '';
+            const hi = teamIndexMap.get(hf);
+            const ai = teamIndexMap.get(af);
+            if (hi === undefined || ai === undefined || hi === ai) return;
+
+            const hs = Number(g['HOME得点']);
+            const as = Number(g['AWAY得点']);
+            if (Number.isNaN(hs) || Number.isNaN(as)) return;
+
+            const refIdx = gamesRef.length;
+            gamesRef.push(g);
+
+            const homeWon = hs > as;
+            const dateShort = formatShortDate(g['試合日']);
+
+            matrix[hi][ai].push({
+                isWin: homeWon,
+                score: `${hs}-${as}`,
+                dateShort,
+                refIdx
+            });
+            matrix[ai][hi].push({
+                isWin: !homeWon,
+                score: `${as}-${hs}`,
+                dateShort,
+                refIdx
+            });
+
+            if (homeWon) {
+                records[hi].wins += 1;
+                records[ai].losses += 1;
+            } else if (as > hs) {
+                records[ai].wins += 1;
+                records[hi].losses += 1;
+            }
+        });
+
+        return { teams, teamNames, matrix, records, gamesRef };
+    }
+
+    function renderMatrixModal() {
+        const body = document.getElementById('mc-mx-body');
+        const stripe = document.getElementById('mc-mx-stripe');
+        const backdrop = document.getElementById('mc-matrix-backdrop');
+        if (!body || !backdrop) return;
+
+        const isFut = ACTIVE_MATRIX_DIV === 'future';
+        if (stripe) stripe.classList.toggle('is-future', isFut);
+
+        backdrop.querySelectorAll('[data-mx-div]').forEach(btn => {
+            const active = btn.dataset.mxDiv === ACTIVE_MATRIX_DIV;
+            btn.classList.toggle('is-active', active);
+            btn.classList.toggle('is-future', active && isFut);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        const { teams, teamNames, matrix, records, gamesRef } = buildMatrixData(ACTIVE_MATRIX_DIV);
+        MATRIX_GAMES_REF = gamesRef;
+
+        if (!teams.length) {
+            body.innerHTML = '<div class="mc-empty-msg">対戦成績データがありません。</div>';
+            return;
+        }
+
+        const headerColsHtml = teamNames.map((name, idx) => {
+            const nick = getTeamNick(name);
+            return `
+                <th scope="col" class="mc-mx-col-th" title="${esc(name)}">
+                    <span class="mc-mx-col-rank">${idx + 1}</span>
+                    <span class="mc-mx-col-name">${esc(nick)}</span>
+                </th>
+            `;
+        }).join('');
+
+        const bodyRowsHtml = teamNames.map((rowName, rIdx) => {
+            const rowNick = getTeamNick(rowName);
+            const rec = records[rIdx];
+
+            const cellsHtml = teamNames.map((colName, cIdx) => {
+                if (rIdx === cIdx) {
+                    return '<td class="mc-mx-cell is-diag" aria-label="同一チーム"></td>';
+                }
+                const list = matrix[rIdx][cIdx];
+                if (!list || list.length === 0) {
+                    return '<td class="mc-mx-cell is-empty"><span class="mc-mx-dash" aria-label="未対戦">−</span></td>';
+                }
+                const itemsHtml = list.map(item => `
+                    <button type="button" class="mc-mx-game-btn ${item.isWin ? 'is-win' : 'is-loss'}"
+                        data-mx-game-idx="${item.refIdx}"
+                        title="${esc(item.dateShort)} ${esc(rowNick)} vs ${esc(getTeamNick(colName))} (${item.score}) 試合詳細を見る">
+                        <span class="mc-mx-mark ${item.isWin ? 'is-win' : 'is-loss'}">${item.isWin ? '○' : '●'}</span>
+                        <span class="mc-mx-score">${esc(item.score)}</span>
+                    </button>
+                `).join('');
+                return `<td class="mc-mx-cell"><div class="mc-mx-cell-list">${itemsHtml}</div></td>`;
+            }).join('');
+
+            return `
+                <tr>
+                    <th scope="row" class="mc-mx-row-th" title="${esc(rowName)}">
+                        <div class="mc-mx-row-top">
+                            <span class="mc-mx-row-rank">${rIdx + 1}</span>
+                            <span class="mc-mx-row-name">${esc(rowNick)}</span>
+                        </div>
+                        <div class="mc-mx-row-wl">${rec.wins}勝${rec.losses}敗</div>
+                    </th>
+                    ${cellsHtml}
+                </tr>
+            `;
+        }).join('');
+
+        body.innerHTML = `
+            <div class="mc-mx-table-wrap">
+                <table class="mc-mx-table${isFut ? ' is-future' : ''}">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="mc-mx-corner-th">チーム</th>
+                            ${headerColsHtml}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${bodyRowsHtml}
+                    </tbody>
+                </table>
+            </div>
+        `;
     }
 
     function shiftCalendarMonth(delta) {
@@ -1744,6 +2060,11 @@
             }
             if (backdrop && !backdrop.hidden) {
                 closeMatchDetailModal();
+                return;
+            }
+            const matrixBackdrop = document.getElementById('mc-matrix-backdrop');
+            if (matrixBackdrop && !matrixBackdrop.hidden) {
+                closeMatrixModal();
             }
         });
     }
@@ -1768,6 +2089,7 @@
 
     window.renderHomeMatchCenter = renderMatchCenter;
     window.closeMatchCenterModal = closeMatchDetailModal;
+    window.openMatchCenterMatrix = openMatrixModal;
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', bootWhenReady);
