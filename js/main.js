@@ -879,7 +879,7 @@ function updateHeaderLastUpdatedBadge() {
         }
     }
 
-    const dowPart = latestDow ? `(${latestDow})` : '';
+    const dowPart = formatDowHtml(latestDow);
     el.innerHTML = `<span class="last-updated-label">試合データ：</span><span class="last-updated-val">${mmdd}${dowPart}迄</span>`;
 }
 
@@ -1383,7 +1383,7 @@ function renderHomeMatchupsBanner() {
                 </div>
                 <div class="home-mu-bottom">
                     <div class="home-mu-meta">
-                        <span class="home-mu-date">${escapeHtmlStr(dateTimeText)}</span>
+                        <span class="home-mu-date">${highlightSundayHtml(escapeHtmlStr(dateTimeText))}</span>
                         ${placeText ? `<span class="home-mu-place">${escapeHtmlStr(placeText)}</span>` : ''}
                     </div>
                     <span class="home-mu-cta" aria-hidden="true">予習 →</span>
@@ -1397,7 +1397,7 @@ function renderHomeMatchupsBanner() {
     banner.innerHTML = `
         <div class="matchups-banner-head">
             <span class="matchups-banner-title">おすすめの対戦カード</span>
-            <span class="matchups-banner-sub">全15チーム ${escapeHtmlStr(targetWeek)}・${escapeHtmlStr(weekDateSpan)} (${seriesList.length}カード)</span>
+            <span class="matchups-banner-sub">全15チーム ${escapeHtmlStr(targetWeek)}・${highlightSundayHtml(escapeHtmlStr(weekDateSpan))} (${seriesList.length}カード)</span>
             <button type="button" class="home-matchups-all-btn" id="home-matchups-all-sched-btn">全試合日程・会場を見る →</button>
         </div>
         <div class="home-matchups-list">
@@ -1784,6 +1784,16 @@ function escapeHtmlStr(str) {
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+}
+
+function formatDowHtml(dow) {
+    if (!dow) return '';
+    if (dow === '日') return '<span class="dow-sun">(日)</span>';
+    return `(${escapeHtmlStr(dow)})`;
+}
+
+function highlightSundayHtml(escapedText) {
+    return String(escapedText || '').replace(/([\(（]日[\)）])/g, '<span class="dow-sun">$1</span>');
 }
 
 function renderHomeNewsSection() {
@@ -5161,7 +5171,8 @@ function renderPlayerGameLogTable(player) {
         const efgVal = APP_STATE.rule === 'nba' ? g['eFG%_NBA'] : g['eFG%'];
         const tsVal = APP_STATE.rule === 'nba' ? g['TS%_NBA'] : g['TS%'];
 
-        const weekLabel = g['週'] ? `<small style="color:#64748b; margin-left:4px;">(${g['週']}${g['曜日'] ? '・' + g['曜日'] : ''})</small>` : '';
+        const dowInWeek = g['曜日'] ? (g['曜日'] === '日' ? '・<span class="dow-sun">日</span>' : '・' + g['曜日']) : '';
+        const weekLabel = g['週'] ? `<small style="color:#64748b; margin-left:4px;">(${g['週']}${dowInWeek})</small>` : '';
         const venueLabel = g['会場名']
             ? `<span class="venue-tag">📍${g['会場名']}${g['開催都市'] ? ` <small style="color:#64748b;">(${g['開催都市']})</small>` : ''}</span>`
             : '<span style="color:#94a3b8;">-</span>';
@@ -7782,7 +7793,7 @@ function renderFanZoneMatchup() {
         ? `<div class="matchup-sched-list">` + h2hLogs.map(g => {
             const vInfo = g['会場名'] ? `<span style="color:#475569;">📍${g['会場名']}${g['開催都市'] ? `(${g['開催都市']})` : ''}</span>` : '';
             return `<div class="matchup-sched-chip played">
-                <span class="wl-badge ${g['勝敗'] === 'W' ? 'wl-w' : 'wl-l'}">${g['試合日'].slice(5)}${g['曜日'] ? `(${g['曜日']})` : ''}: ${getTeamNickname(teamAName)} ${g['得点']} - ${g['失点']} ${getTeamNickname(teamBName)}</span>
+                <span class="wl-badge ${g['勝敗'] === 'W' ? 'wl-w' : 'wl-l'}">${g['試合日'].slice(5)}${formatDowHtml(g['曜日'])}: ${getTeamNickname(teamAName)} ${g['得点']} - ${g['失点']} ${getTeamNickname(teamBName)}</span>
                 ${vInfo}
             </div>`;
         }).join('') + `</div>`
@@ -7807,7 +7818,7 @@ function renderFanZoneMatchup() {
         return `
         <div class="matchup-sched-chip">
             <span class="matchup-sched-datetime">
-                <strong>${s['週']} ${s['試合日'].slice(5)}(${s['曜日'] === '日' ? '<span class="dow-sun">日</span>' : s['曜日']})</strong>
+                <strong>${s['週']} ${s['試合日'].slice(5)}${formatDowHtml(s['曜日'])}</strong>
                 <span class="tipoff-pill">🕒 ${s['開始時間']}</span>
             </span>
             <span>[HOME] <b>${getTeamNickname(s['HOME正式名'] || s['HOME'])}</b> vs <b>${getTeamNickname(s['AWAY正式名'] || s['AWAY'])}</b></span>
@@ -8217,7 +8228,7 @@ function createScheduleRowElement(s, teamObjMap) {
         <td style="text-align:center; font-weight:700;">${s['週']}</td>
         <td style="text-align:center;">
             <div class="sched-date-stack">
-                <span class="sched-date-main">${shortDate} (${s['曜日'] === '日' ? '<span class="dow-sun">日</span>' : s['曜日']})</span>
+                <span class="sched-date-main">${shortDate} ${formatDowHtml(s['曜日'])}</span>
                 <span class="tipoff-pill">🕒 ${s['開始時間']}</span>
             </div>
         </td>
