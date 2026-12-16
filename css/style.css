@@ -10341,6 +10341,20 @@ body.french-casual-theme .btn-matchup-jump:hover {
     box-shadow: 0 4px 10px rgba(214, 54, 73, 0.24);
 }
 
+body.french-casual-theme .btn-matchup-jump.is-result {
+    background: var(--fc-surface, #FDFAF6);
+    color: var(--fc-primary);
+    border: 1px solid var(--fc-primary);
+    box-shadow: 0 1px 3px rgba(27, 39, 66, 0.1);
+}
+
+body.french-casual-theme .btn-matchup-jump.is-result:hover {
+    background: var(--fc-primary);
+    border-color: var(--fc-primary);
+    color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(27, 39, 66, 0.2);
+}
+
 body.french-casual-theme .tipoff-pill {
     background: #FAF8F4;
     border: 1px solid var(--fc-primary-border);

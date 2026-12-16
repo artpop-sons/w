@@ -1745,6 +1745,16 @@ html[data-theme="dark"] body.french-casual-theme .hqs-div-pill.is-p {
 html[data-theme="dark"] body.french-casual-theme .btn-matchup-jump {
     background: var(--dm-primary-bg);
 }
+html[data-theme="dark"] body.french-casual-theme .btn-matchup-jump.is-result {
+    background: var(--dm-bg-elevated, #1E242C);
+    color: var(--dm-text-primary, #E6EDF3);
+    border-color: var(--dm-primary-bg, #1F4EA3);
+}
+html[data-theme="dark"] body.french-casual-theme .btn-matchup-jump.is-result:hover {
+    background: var(--dm-primary-bg, #1F4EA3);
+    border-color: var(--dm-primary-bg, #1F4EA3);
+    color: #FFFFFF;
+}
 html[data-theme="dark"] body.french-casual-theme .tipoff-pill {
     background: var(--dm-bg-card);
 }

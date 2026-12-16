@@ -8325,9 +8325,14 @@ function createScheduleRowElement(s, teamObjMap) {
 
     const canPreview = Boolean(homeTeamObj && awayTeamObj);
     const targetDiv = s['リーグ'] === 'プレミア' ? 'premier' : 'future';
-    const previewBtnHtml = canPreview
-        ? `<button type="button" class="btn-matchup-jump" data-div="${targetDiv}" data-home="${s['HOME正式名']}" data-away="${s['AWAY正式名']}">⚔️ 対戦予習</button>`
-        : `<span style="color:#94a3b8; font-size:11px;">-</span>`;
+    const homeKey = s['HOME正式名'] || s['HOME'] || '';
+    const awayKey = s['AWAY正式名'] || s['AWAY'] || '';
+    let previewBtnHtml = `<span style="color:#94a3b8; font-size:11px;">-</span>`;
+    if (s['実施済'] && s['試合日'] && homeKey && awayKey) {
+        previewBtnHtml = `<button type="button" class="btn-matchup-jump is-result" data-mc-detail-date="${escapeHtmlStr(s['試合日'])}" data-mc-detail-a="${escapeHtmlStr(homeKey)}" data-mc-detail-b="${escapeHtmlStr(awayKey)}">結果を見る</button>`;
+    } else if (canPreview) {
+        previewBtnHtml = `<button type="button" class="btn-matchup-jump" data-div="${targetDiv}" data-home="${escapeHtmlStr(s['HOME正式名'])}" data-away="${escapeHtmlStr(s['AWAY正式名'])}">⚔️ 対戦予習</button>`;
+    }
 
     const shortDate = String(s['試合日'] || '').replace(/^\d{4}[\/\-]/, '');
 
@@ -8407,14 +8412,25 @@ function renderFanZoneSchedule() {
             const btn = e.target.closest('.btn-matchup-jump');
             if (!btn) return;
             e.preventDefault();
-            const targetDiv = btn.dataset.div;
-            const homeTeam = btn.dataset.home;
-            const awayTeam = btn.dataset.away;
 
             if (typeof btn.blur === 'function') btn.blur();
             if (document.activeElement && typeof document.activeElement.blur === 'function') {
                 document.activeElement.blur();
             }
+
+            if (btn.classList.contains('is-result')) {
+                const dateStr = btn.dataset.mcDetailDate;
+                const tA = btn.dataset.mcDetailA;
+                const tB = btn.dataset.mcDetailB;
+                if (typeof window.openMatchCenterDetailByMatch === 'function') {
+                    window.openMatchCenterDetailByMatch(dateStr, tA, tB);
+                }
+                return;
+            }
+
+            const targetDiv = btn.dataset.div;
+            const homeTeam = btn.dataset.home;
+            const awayTeam = btn.dataset.away;
 
             if (targetDiv && targetDiv !== APP_STATE.league) {
                 applyLeagueDivision(targetDiv);
