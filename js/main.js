@@ -7894,14 +7894,20 @@ function renderFanZoneMatchup() {
     const teamB = APP_STATE.teams.find(t => t['チーム名'] === teamBName);
     if (!teamA || !teamB) return;
 
-    // 直接対決ログ（試合結果＋会場名・開催都市）
+    // 直接対決ログ（試合結果＋会場名・開催都市＋スコアボード詳細モーダル）
     const h2hLogs = (teamA['試合ログ'] || []).filter(g => g['対戦相手'] === teamBName);
     const h2hHtml = h2hLogs.length > 0
         ? `<div class="matchup-sched-list">` + h2hLogs.map(g => {
             const vInfo = g['会場名'] ? `<span style="color:#475569;">📍${g['会場名']}${g['開催都市'] ? `(${g['開催都市']})` : ''}</span>` : '';
+            const detailBtnHtml = g['試合日'] ? `
+                <span class="matchup-sched-ext-links">
+                    <button type="button" class="sched-ext-btn is-live" data-mc-detail-date="${escapeHtmlStr(g['試合日'])}" data-mc-detail-a="${escapeHtmlStr(teamAName)}" data-mc-detail-b="${escapeHtmlStr(teamBName)}">スコアボード詳細 →</button>
+                </span>
+            ` : '';
             return `<div class="matchup-sched-chip played">
                 <span class="wl-badge ${g['勝敗'] === 'W' ? 'wl-w' : 'wl-l'}">${g['試合日'].slice(5)}${formatDowHtml(g['曜日'])}: ${getTeamNickname(teamAName)} ${g['得点']} - ${g['失点']} ${getTeamNickname(teamBName)}</span>
                 ${vInfo}
+                ${detailBtnHtml}
             </div>`;
         }).join('') + `</div>`
         : `<span style="color:#64748b; font-size:12.5px;">今シーズンの直接対決結果データはまだありません</span>`;
@@ -8015,6 +8021,17 @@ function renderFanZoneMatchup() {
             </div>
         </div>
     `;
+
+    overviewBox.querySelectorAll('[data-mc-detail-date]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const dateStr = btn.dataset.mcDetailDate;
+            const tA = btn.dataset.mcDetailA;
+            const tB = btn.dataset.mcDetailB;
+            if (typeof window.openMatchCenterDetailByMatch === 'function') {
+                window.openMatchCenterDetailByMatch(dateStr, tA, tB);
+            }
+        });
+    });
 
     const moreBtn = document.getElementById('matchup-upcoming-toggle-btn');
     const moreBox = document.getElementById('matchup-upcoming-more');

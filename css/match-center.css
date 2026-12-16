@@ -1302,6 +1302,274 @@
     text-align: right;
 }
 
+.mc-box-pct-card {
+    margin-top: 10px;
+    background: #FDFAF6;
+    border: 1px solid #E5DED6;
+    border-top: 2px solid #1B2742;
+    border-radius: 10px;
+    padding: 10px 12px 11px;
+}
+
+.mc-box-pct-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.mc-box-pct-title {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #1B2742;
+}
+
+.mc-box-pct-sub {
+    font-size: 0.68rem;
+    color: #64748B;
+}
+
+.mc-box-pct-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.mc-box-pct-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 7px 4px;
+    border-radius: 8px;
+    background: #F7F2EC;
+    border: 1px solid #EAE2D8;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.mc-box-pct-label {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #475569;
+}
+
+.mc-box-pct-val {
+    font-family: var(--fc-font-en-num, 'Fraunces', serif);
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #151F33;
+}
+
+.mc-box-pct-ratio {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #64748B;
+    line-height: 1.2;
+}
+
+.mc-box-mix-block {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed #E5DED6;
+}
+
+.mc-box-mix-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.mc-box-mix-bar {
+    display: flex;
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #EAE2D8;
+    gap: 1.5px;
+    margin-bottom: 8px;
+}
+
+.mc-box-mix-seg {
+    display: block;
+    height: 100%;
+    min-width: 0;
+}
+
+.mc-box-mix-seg.is-2p,
+.mc-box-mix-dot.is-2p {
+    background: #1B2742;
+}
+
+.mc-box-mix-seg.is-3p,
+.mc-box-mix-dot.is-3p {
+    background: #D63649;
+}
+
+.mc-box-mix-seg.is-ft,
+.mc-box-mix-dot.is-ft {
+    background: #9E7E45;
+}
+
+.mc-box-mix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.mc-box-mix-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 6px 4px;
+    border-radius: 8px;
+    background: #F7F2EC;
+    border: 1px solid #EAE2D8;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.mc-box-mix-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #475569;
+}
+
+.mc-box-mix-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.mc-box-mix-val {
+    font-family: var(--fc-font-en-num, 'Fraunces', serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #151F33;
+}
+
+.mc-box-mix-pts {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #64748B;
+    line-height: 1.2;
+}
+
+.mc-box-substats {
+    margin-top: 10px;
+    padding-top: 2px;
+    border-top: 1px dashed #E5DED6;
+    display: flex;
+    flex-direction: column;
+}
+
+.mc-box-reb-row {
+    padding: 7px 0;
+    border-top: 1px solid #EFE9E0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mc-box-reb-row:first-child {
+    border-top: none;
+}
+
+.mc-box-reb-row:last-child {
+    padding-bottom: 0;
+}
+
+.mc-box-reb-title {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #1B2742;
+}
+
+.mc-box-reb-stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.mc-box-reb-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #F7F2EC;
+    border: 1px solid #EAE2D8;
+    font-variant-numeric: tabular-nums;
+}
+
+.mc-box-reb-k {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #475569;
+}
+
+.mc-box-reb-v {
+    font-family: var(--fc-font-en-num, 'Fraunces', serif);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #151F33;
+}
+
+.mc-box-reb-row.is-with-hint {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.mc-box-reb-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mc-box-reb-hint {
+    font-size: 0.66rem;
+    color: #64748B;
+    text-align: right;
+    line-height: 1.3;
+}
+
+.mc-box-reb-note {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #64748B;
+    font-variant-numeric: tabular-nums;
+}
+
 /* 今季直接対戦（Head-to-Head）セクション */
 .mc-h2h-card-wrap {
     background: #FFFFFF;
@@ -2750,6 +3018,98 @@ html[data-theme="dark"] .mc-box-table tbody tr.is-total-row td.is-player-col {
     color: #E6EDF3;
 }
 
+html[data-theme="dark"] .mc-box-pct-card {
+    background: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+    border-top-color: var(--dm-active-bg, #1F4EA3);
+}
+
+html[data-theme="dark"] .mc-box-pct-title {
+    color: #93C5FD;
+}
+
+html[data-theme="dark"] .mc-box-pct-sub,
+html[data-theme="dark"] .mc-box-pct-ratio {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-box-pct-item {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: #262C36;
+}
+
+html[data-theme="dark"] .mc-box-pct-label {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .mc-box-pct-val {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-box-mix-block,
+html[data-theme="dark"] .mc-box-substats {
+    border-top-color: #30363D;
+}
+
+html[data-theme="dark"] .mc-box-mix-bar {
+    background: #262C36;
+}
+
+html[data-theme="dark"] .mc-box-mix-seg.is-2p,
+html[data-theme="dark"] .mc-box-mix-dot.is-2p {
+    background: #3B82F6;
+}
+
+html[data-theme="dark"] .mc-box-mix-seg.is-3p,
+html[data-theme="dark"] .mc-box-mix-dot.is-3p {
+    background: #FB7185;
+}
+
+html[data-theme="dark"] .mc-box-mix-seg.is-ft,
+html[data-theme="dark"] .mc-box-mix-dot.is-ft {
+    background: #FBBF24;
+}
+
+html[data-theme="dark"] .mc-box-mix-item {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: #262C36;
+}
+
+html[data-theme="dark"] .mc-box-mix-label {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .mc-box-mix-val {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-box-mix-pts,
+html[data-theme="dark"] .mc-box-reb-note,
+html[data-theme="dark"] .mc-box-reb-hint {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-box-reb-row {
+    border-top-color: #262C36;
+}
+
+html[data-theme="dark"] .mc-box-reb-title {
+    color: #93C5FD;
+}
+
+html[data-theme="dark"] .mc-box-reb-chip {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: #262C36;
+}
+
+html[data-theme="dark"] .mc-box-reb-k {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .mc-box-reb-v {
+    color: #E6EDF3;
+}
+
 html[data-theme="dark"] .mc-cmp-val {
     color: #C9D1D9;
 }
@@ -3650,6 +4010,52 @@ body.french-casual-theme:not(.font-size-small) .mc-box-scroll-hint {
     font-size: 0.78rem;
 }
 
+body.french-casual-theme:not(.font-size-small) .mc-box-pct-title {
+    font-size: 0.76rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-pct-sub,
+body.french-casual-theme:not(.font-size-small) .mc-box-pct-ratio {
+    font-size: 0.74rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-pct-label {
+    font-size: 0.74rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-pct-val {
+    font-size: 1.04rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-reb-title {
+    font-size: 0.76rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-mix-label {
+    font-size: 0.73rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-mix-val {
+    font-size: 0.98rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-mix-pts,
+body.french-casual-theme:not(.font-size-small) .mc-box-reb-note {
+    font-size: 0.76rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-reb-hint {
+    font-size: 0.72rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-reb-k {
+    font-size: 0.72rem;
+}
+
+body.french-casual-theme:not(.font-size-small) .mc-box-reb-v {
+    font-size: 0.94rem;
+}
+
 body.french-casual-theme:not(.font-size-small) .mc-h2h-sum-team {
     font-size: 0.92rem;
 }
@@ -3976,6 +4382,52 @@ body.french-casual-theme.font-size-large .mc-box-starter {
 
 body.french-casual-theme.font-size-large .mc-box-scroll-hint {
     font-size: 0.86rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-pct-title {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-pct-sub,
+body.french-casual-theme.font-size-large .mc-box-pct-ratio {
+    font-size: 0.82rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-pct-label {
+    font-size: 0.82rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-pct-val {
+    font-size: 1.14rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-reb-title {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-mix-label {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-mix-val {
+    font-size: 1.08rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-mix-pts,
+body.french-casual-theme.font-size-large .mc-box-reb-note {
+    font-size: 0.84rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-reb-hint {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-reb-k {
+    font-size: 0.8rem;
+}
+
+body.french-casual-theme.font-size-large .mc-box-reb-v {
+    font-size: 1.04rem;
 }
 
 body.french-casual-theme.font-size-large .mc-h2h-sum-team {

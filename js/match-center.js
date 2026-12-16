@@ -98,12 +98,12 @@
 
     function renderStatusBadgeHtml(status) {
         if (status === 'final') {
-            return '<span class="mc-status-badge is-final">終了</span>';
+            return '<span class="mc-status-badge is-final">試合終了</span>';
         }
         if (status === 'live') {
             return '<span class="mc-status-badge is-live"><span class="mc-live-pulse" aria-hidden="true"></span>試合中</span>';
         }
-        return '<span class="mc-status-badge is-scheduled">試合予定</span>';
+        return '<span class="mc-status-badge is-scheduled">開催予定</span>';
     }
 
     function esc(str) {
@@ -627,7 +627,7 @@
                         <span class="mc-mb-score-num${aWin ? ' is-winner' : ''}">${Number.isNaN(as) ? '-' : as}</span>
                     </div>
                 `
-                : `<span class="mc-mb-time">${esc(timeStr || '試合予定')}</span>`;
+                : `<span class="mc-mb-time">${esc(timeStr || '開催予定')}</span>`;
 
             const extraCls = idx >= MOBILE_INITIAL_COUNT ? ' is-mobile-extra' : '';
 
@@ -1489,6 +1489,8 @@
                 p3a: Number(lg['3P_試投'] || 0),
                 ftm: Number(lg['FT_成功'] || 0),
                 fta: Number(lg['FT_試投'] || 0),
+                orb: Number(lg['オフェンスリバウンド数'] || 0),
+                drb: Number(lg['ディフェンスリバウンド数'] || 0),
                 reb: Number(lg['トータルリバウンド数'] || 0),
                 ast: Number(lg['アシスト数'] || 0),
                 stl: Number(lg['スティール数'] || 0),
@@ -1520,14 +1522,17 @@
             acc.p2m += r.p2m; acc.p2a += r.p2a;
             acc.p3m += r.p3m; acc.p3a += r.p3a;
             acc.ftm += r.ftm; acc.fta += r.fta;
+            acc.orb += r.orb; acc.drb += r.drb;
             acc.reb += r.reb;
             acc.ast += r.ast;
             acc.stl += r.stl;
             acc.blk += r.blk;
             acc.to += r.to;
             acc.pf += r.pf;
+            if (r.starter) acc.starterPts += r.pts;
+            else acc.benchPts += r.pts;
             return acc;
-        }, { pts: 0, p2m: 0, p2a: 0, p3m: 0, p3a: 0, ftm: 0, fta: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, pf: 0 });
+        }, { pts: 0, p2m: 0, p2a: 0, p3m: 0, p3a: 0, ftm: 0, fta: 0, orb: 0, drb: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, pf: 0, starterPts: 0, benchPts: 0 });
 
         const bodyRows = rows.map(r => `
             <tr>
@@ -1551,6 +1556,34 @@
                 <td class="mc-box-wia">${r.wia != null ? r.wia.toFixed(1) : '-'}</td>
             </tr>
         `).join('');
+
+        const fgm = tot.p2m + tot.p3m;
+        const fga = tot.p2a + tot.p3a;
+        const fmtPct = (m, a) => (a > 0 ? `${((m / a) * 100).toFixed(1)}%` : '-');
+        const pctItems = [
+            { label: '2P%', pct: fmtPct(tot.p2m, tot.p2a), ratio: `${tot.p2m}-${tot.p2a}` },
+            { label: '3P%', pct: fmtPct(tot.p3m, tot.p3a), ratio: `${tot.p3m}-${tot.p3a}` },
+            { label: 'FT%', pct: fmtPct(tot.ftm, tot.fta), ratio: `${tot.ftm}-${tot.fta}` },
+            { label: 'FG%', pct: fmtPct(fgm, fga), ratio: `${fgm}-${fga}` }
+        ];
+
+        const pctItemsHtml = pctItems.map(item => `
+            <div class="mc-box-pct-item">
+                <span class="mc-box-pct-label">${item.label}</span>
+                <span class="mc-box-pct-val">${item.pct}</span>
+                <span class="mc-box-pct-ratio">${item.ratio}</span>
+            </div>
+        `).join('');
+
+        const p2Pts = tot.p2m * 2;
+        const p3Pts = tot.p3m * 3;
+        const ftPts = tot.ftm;
+        const ptsDenom = tot.pts > 0 ? tot.pts : (p2Pts + p3Pts + ftPts);
+        const p2Share = ptsDenom > 0 ? (p2Pts / ptsDenom) * 100 : 0;
+        const p3Share = ptsDenom > 0 ? (p3Pts / ptsDenom) * 100 : 0;
+        const ftShare = ptsDenom > 0 ? (ftPts / ptsDenom) * 100 : 0;
+        const astToVal = tot.to > 0 ? (tot.ast / tot.to).toFixed(2) : (tot.ast > 0 ? '∞' : '-');
+        const benchPctStr = ptsDenom > 0 ? `${((tot.benchPts / ptsDenom) * 100).toFixed(1)}%` : '-';
 
         return `
             <div class="mc-box-table-wrap">
@@ -1593,6 +1626,71 @@
                 </table>
             </div>
             <div class="mc-box-scroll-hint">※ 表は横スクロールできます（ST = スターター）</div>
+            <div class="mc-box-pct-card" aria-label="チームシュート成功率・チーム補足スタッツ">
+                <div class="mc-box-pct-head">
+                    <span class="mc-box-pct-title">TEAM PERCENTAGES</span>
+                    <span class="mc-box-pct-sub">チーム成功率（成功-試投）</span>
+                </div>
+                <div class="mc-box-pct-grid">
+                    ${pctItemsHtml}
+                </div>
+                <div class="mc-box-mix-block" aria-label="得点構成比">
+                    <div class="mc-box-mix-head">
+                        <span class="mc-box-reb-title">SCORING MIX</span>
+                        <span class="mc-box-pct-sub">得点構成比（2P / 3P / FT）</span>
+                    </div>
+                    <div class="mc-box-mix-bar" role="img" aria-label="2P ${p2Share.toFixed(1)}%、3P ${p3Share.toFixed(1)}%、FT ${ftShare.toFixed(1)}%">
+                        <span class="mc-box-mix-seg is-2p" style="width:${p2Share.toFixed(2)}%"></span>
+                        <span class="mc-box-mix-seg is-3p" style="width:${p3Share.toFixed(2)}%"></span>
+                        <span class="mc-box-mix-seg is-ft" style="width:${ftShare.toFixed(2)}%"></span>
+                    </div>
+                    <div class="mc-box-mix-grid">
+                        <div class="mc-box-mix-item">
+                            <span class="mc-box-mix-label"><span class="mc-box-mix-dot is-2p"></span>2P</span>
+                            <span class="mc-box-mix-val">${ptsDenom > 0 ? `${p2Share.toFixed(1)}%` : '-'}</span>
+                            <span class="mc-box-mix-pts">${p2Pts}点</span>
+                        </div>
+                        <div class="mc-box-mix-item">
+                            <span class="mc-box-mix-label"><span class="mc-box-mix-dot is-3p"></span>3P</span>
+                            <span class="mc-box-mix-val">${ptsDenom > 0 ? `${p3Share.toFixed(1)}%` : '-'}</span>
+                            <span class="mc-box-mix-pts">${p3Pts}点</span>
+                        </div>
+                        <div class="mc-box-mix-item">
+                            <span class="mc-box-mix-label"><span class="mc-box-mix-dot is-ft"></span>FT</span>
+                            <span class="mc-box-mix-val">${ptsDenom > 0 ? `${ftShare.toFixed(1)}%` : '-'}</span>
+                            <span class="mc-box-mix-pts">${ftPts}点</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mc-box-substats" aria-label="チーム補足スタッツ">
+                    <div class="mc-box-reb-row" aria-label="チームリバウンド内訳">
+                        <span class="mc-box-reb-title">REBOUNDS</span>
+                        <div class="mc-box-reb-stats">
+                            <span class="mc-box-reb-chip"><span class="mc-box-reb-k">ORB</span><strong class="mc-box-reb-v">${tot.orb}</strong></span>
+                            <span class="mc-box-reb-chip"><span class="mc-box-reb-k">DRB</span><strong class="mc-box-reb-v">${tot.drb}</strong></span>
+                            <span class="mc-box-reb-chip"><span class="mc-box-reb-k">TOT</span><strong class="mc-box-reb-v">${tot.reb}</strong></span>
+                        </div>
+                    </div>
+                    <div class="mc-box-reb-row is-with-hint" aria-label="アシスト・ターンオーバー比">
+                        <div class="mc-box-reb-main">
+                            <span class="mc-box-reb-title">AST / TO</span>
+                            <div class="mc-box-reb-stats">
+                                <span class="mc-box-reb-chip"><span class="mc-box-reb-k">RATIO</span><strong class="mc-box-reb-v">${astToVal}</strong></span>
+                                <span class="mc-box-reb-note">AST ${tot.ast} / TO ${tot.to}</span>
+                            </div>
+                        </div>
+                        <div class="mc-box-reb-hint">目安：1.5以上＝優秀 ／ 1.0未満＝ミス多め</div>
+                    </div>
+                    <div class="mc-box-reb-row" aria-label="スターター得点とベンチ得点">
+                        <span class="mc-box-reb-title">STARTERS vs BENCH</span>
+                        <div class="mc-box-reb-stats">
+                            <span class="mc-box-reb-chip"><span class="mc-box-reb-k">ST</span><strong class="mc-box-reb-v">${tot.starterPts}</strong></span>
+                            <span class="mc-box-reb-chip"><span class="mc-box-reb-k">BENCH</span><strong class="mc-box-reb-v">${tot.benchPts}</strong></span>
+                            <span class="mc-box-reb-note">BENCH ${benchPctStr}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         `;
     }
 
@@ -1701,8 +1799,8 @@
                     <div id="mc-cal-grid" class="mc-cal-grid"></div>
                     <div class="mc-cal-foot">
                         <div class="mc-cal-legend">
-                            <span class="mc-cal-legend-item"><span class="mc-cal-cell-dot is-final"></span>終了</span>
-                            <span class="mc-cal-legend-item"><span class="mc-cal-cell-dot is-upcoming"></span>試合予定</span>
+                            <span class="mc-cal-legend-item"><span class="mc-cal-cell-dot is-final"></span>試合終了</span>
+                            <span class="mc-cal-legend-item"><span class="mc-cal-cell-dot is-upcoming"></span>開催予定</span>
                         </div>
                         <button type="button" id="mc-cal-latest-btn" class="mc-cal-latest-btn">直近の試合日へ</button>
                     </div>
@@ -2124,9 +2222,24 @@
         tick();
     }
 
+    function openMatchDetailByMatch(dateStr, teamA, teamB) {
+        const sched = getSchedule();
+        if (!sched.length || !dateStr) return false;
+        const game = sched.find(g => {
+            if (!g || g['試合日'] !== dateStr) return false;
+            const gh = g['HOME正式名'] || g['HOME'] || '';
+            const ga = g['AWAY正式名'] || g['AWAY'] || '';
+            return (gh === teamA && ga === teamB) || (gh === teamB && ga === teamA);
+        });
+        if (!game) return false;
+        openMatchDetailModal(game);
+        return true;
+    }
+
     window.renderHomeMatchCenter = renderMatchCenter;
     window.closeMatchCenterModal = closeMatchDetailModal;
     window.openMatchCenterMatrix = openMatrixModal;
+    window.openMatchCenterDetailByMatch = openMatchDetailByMatch;
     window.invalidateMatchCenterDetailsCache = invalidateDetailsCache;
 
     if (document.readyState === 'loading') {
