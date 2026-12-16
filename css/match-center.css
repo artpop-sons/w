@@ -724,6 +724,30 @@
     gap: 6px;
 }
 
+.mc-modal-close-btn {
+    appearance: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #DDD4C8;
+    background: #FFFFFF;
+    color: #1B2742;
+    font-size: 1.35rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.mc-modal-close-btn:hover {
+    background: #1B2742;
+    border-color: #1B2742;
+    color: #FDFAF6;
+}
+
 .mc-modal-body {
     overflow-y: auto;
     padding: 18px 20px 24px;
@@ -2843,6 +2867,18 @@ html[data-theme="dark"] .mc-back-btn {
 html[data-theme="dark"] .mc-back-btn:hover {
     background: var(--dm-active-bg, #1F4EA3);
     border-color: var(--dm-active-bg, #1F4EA3);
+}
+
+html[data-theme="dark"] .mc-modal-close-btn {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-modal-close-btn:hover {
+    background: var(--dm-active-bg, #1F4EA3);
+    border-color: var(--dm-active-bg, #1F4EA3);
+    color: #F0F6FC;
 }
 
 html[data-theme="dark"] .mc-detail-hero,

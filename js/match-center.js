@@ -2174,8 +2174,12 @@
     function setupModalEvents() {
         const backdrop = document.getElementById('mc-detail-backdrop');
         const backBtn = document.getElementById('mc-modal-back-btn');
+        const closeBtn = document.getElementById('mc-modal-close-btn');
         if (backBtn) {
             backBtn.addEventListener('click', handleModalBack);
+        }
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeMatchDetailModal);
         }
         if (backdrop) {
             backdrop.addEventListener('click', (e) => {

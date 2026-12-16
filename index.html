@@ -89,7 +89,7 @@
     <!-- モバイルUX・レイアウト調整CSS -->
     <link rel="stylesheet" href="css/test-ux.css?v=202612151045">
     <!-- HOME マッチセンター（横並び試合スコアボード）＆ 試合詳細モーダル専用CSS -->
-    <link rel="stylesheet" href="css/match-center.css?v=202612161100">
+    <link rel="stylesheet" href="css/match-center.css?v=202612161105">
     <!-- Google Analytics 4 (本番環境のみ自動有効化) -->
     <script src="js/analytics.js?v=202612041003"></script>
     <style>
@@ -3183,11 +3183,8 @@
         <div class="mc-modal-dialog">
             <div id="mc-modal-stripe" class="mc-modal-stripe"></div>
             <div class="mc-modal-topbar">
-                <button type="button" id="mc-modal-back-btn" class="mc-back-btn" aria-label="HOMEへ戻る">
-                    <span aria-hidden="true">←</span>
-                    <span>HOMEへ戻る</span>
-                </button>
                 <div id="mc-modal-topbar-badges" class="mc-modal-topbar-badges"></div>
+                <button type="button" id="mc-modal-close-btn" class="mc-modal-close-btn" aria-label="閉じる">&times;</button>
             </div>
             <div id="mc-detail-body" class="mc-modal-body"></div>
         </div>
@@ -3216,7 +3213,7 @@
     <!-- モバイルUX・選手カード最上部スクロール制御 -->
     <script src="js/test-ux.js?v=202612151120"></script>
     <!-- HOME マッチセンター ＆ 試合詳細モーダル専用JS -->
-    <script src="js/match-center.js?v=202612161100"></script>
+    <script src="js/match-center.js?v=202612161105"></script>
 </body>
 
 </html>
