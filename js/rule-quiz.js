@@ -8,6 +8,9 @@
     const DATA_URL = "data/rule45.json";
     const DATA_VERSION = "202612082100";
     const STORAGE_KEY = "w_rule_quiz_daily45_v1";
+    const EX_DATA_URL = "data/rule_ex15.json";
+    const EX_DATA_VERSION = "202612161932";
+    const EX_STORAGE_KEY = "w_rule_quiz_ex15_v1";
     const PAUSE_END_MS = 1200;
 
     // file:// 直開きなどで fetch できない環境向けの最小フォールバック
@@ -388,7 +391,14 @@
         // #42: オフェンス・ディフェンスをコート奥側へシフト＋ディフェンスをさらに離す
         "three-point-land-inside": { shiftY: -28, defOffset: { x: 0, y: -18 }, ballArc: "swish", swishReleaseT: 0.35, swishRimT: 0.86 },
         // #44: バックボード左側面（フチ）に当たってコート内へ跳ね返る軌道
-        "backboard-edge-in": { ballArc: "backboard-bounce" }
+        "backboard-edge-in": { ballArc: "backboard-bounce" },
+        // EX: エンドライン・リング・センターサークルの実座標をそのまま尊重する2D調整
+        "ex-inbound-direct-endline-oob": { keepRawBall: true },
+        "ex-tipoff-double-touch": { keepRawBall: true },
+        "ex-goaltending-ring-cylinder": { keepRawBall: true },
+        "ex-interference-net-rim": { keepRawBall: true },
+        "ex-03sec-tip-only": { keepRawBall: true },
+        "ex-last2min-boundary-reach": { keepRawBall: true }
     };
 
     function clamp2D(v, min, max) {
@@ -576,7 +586,7 @@
                 by = lerp(BOARD_LEFT_2D.y, endY, u);
                 ballArcLift = Math.sin(u * Math.PI) * 0.14;
             }
-        } else if (ballVisible && !(ov && ov.inboundOutside)) {
+        } else if (ballVisible && !(ov && (ov.inboundOutside || ov.keepRawBall))) {
             // 既存のクリアランス補正
             const vx = bx - ox;
             const vy = by - oy;
@@ -833,20 +843,29 @@
             if (parsed && Array.isArray(parsed.solved)) stats = parsed;
         } catch (_) { }
 
+        let exStats = { solved: [], celebrated: false };
+        try {
+            const parsedEx = JSON.parse(localStorage.getItem(EX_STORAGE_KEY) || '{"solved":[],"celebrated":false}');
+            if (parsedEx && Array.isArray(parsedEx.solved)) exStats = parsedEx;
+        } catch (_) { }
+
         let allCases = [];
+        let exCases = [];
         let dailyCases = [];
         let dailyDateLabel = "";
         let dailyDateKey = "";
         let currentSetIndex = 0; // 0=通常3問, 1=おかわり1回目, 2=おかわり2回目
         let currentDailyIdx = 0;
-        let activeMode = "daily"; // "daily" | "encyclopedia"
+        let activeMode = "daily"; // "daily" | "encyclopedia" | "ex"
         let currentEncIdx = 0;
+        let currentExIdx = 0;
         let isModalOpen = false;
         let isMasterModalOpen = false;
         let isRewardsInfoOpen = false;
-        let previewMasterUnlocked = false;
+        let previewMasterUnlocked = Boolean(window.__WLEAGUE_QUIZ_FORCE_MASTER_PREVIEW__);
         let encCategory = "all";
         let encQuery = "";
+        let exCategory = "all";
         let answered = false;
         let wrongCount = 0;
         let isPlaying = true;
@@ -862,6 +881,7 @@
             rtMasterBtn: document.getElementById("rq-rt-master-btn"),
             rtRewardsInfoBtn: document.getElementById("rq-rt-rewards-info-btn"),
             rtEncyclopediaBtn: document.getElementById("rq-rt-encyclopedia-btn"),
+            rtExBtn: document.getElementById("rq-rt-ex-btn"),
             rtCatPill: document.getElementById("rq-rt-cat-pill"),
             rtDailyTabs: document.getElementById("rq-rt-daily-tabs"),
             rtTotalProgress: document.getElementById("rq-rt-total-progress"),
@@ -878,6 +898,7 @@
             rtPcFooterActions: document.getElementById("rq-rt-pc-footer-actions"),
 
             backdrop: document.getElementById("rq-modal-backdrop"),
+            rmKicker: document.querySelector("#rq-modal-backdrop .rm-head-meta .french-kicker"),
             rmMasterBtn: document.getElementById("rq-rm-master-btn"),
             rmStageBox: document.getElementById("rq-rm-stage-box"),
             rmSolvedBadge: document.getElementById("rq-rm-solved-badge"),
@@ -914,6 +935,16 @@
             encSearch: document.getElementById("rq-enc-search"),
             encList: document.getElementById("rq-enc-list"),
 
+            exStatusBadge: document.getElementById("rq-ex-status-badge"),
+            exProgressText: document.getElementById("rq-ex-progress-text"),
+            exProgressRem: document.getElementById("rq-ex-progress-rem"),
+            exProgressTrack: document.getElementById("rq-ex-progress-track"),
+            exProgressBar: document.getElementById("rq-ex-progress-bar"),
+            exStartBtn: document.getElementById("rq-ex-start-btn"),
+            exShareXBtn: document.getElementById("rq-ex-share-x-btn"),
+            exCatPills: document.getElementById("rq-ex-cat-pills"),
+            exList: document.getElementById("rq-ex-list"),
+
             rewardsInfoBackdrop: document.getElementById("rq-rewards-info-backdrop"),
             rewardsInfoCloseBtn: document.getElementById("rq-rewards-info-close-btn"),
             rewardsProgressText: document.getElementById("rq-rewards-progress-text"),
@@ -949,14 +980,38 @@
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch (_) { }
         }
 
+        function saveExStats() {
+            try { localStorage.setItem(EX_STORAGE_KEY, JSON.stringify(exStats)); } catch (_) { }
+        }
+
+        function hasExUi() {
+            return Boolean(dom.exList) && exCases.length > 0;
+        }
+
+        function isExMastered() {
+            return exCases.length > 0 && exStats.solved.length >= exCases.length;
+        }
+
         function getCurrentModalCase() {
-            return activeMode === "encyclopedia" ? allCases[currentEncIdx] : dailyCases[currentDailyIdx];
+            if (activeMode === "ex") return exCases[currentExIdx];
+            if (activeMode === "encyclopedia") return allCases[currentEncIdx];
+            return dailyCases[currentDailyIdx];
         }
 
         function syncMasterBadges() {
             const mastered = isMastered();
             if (dom.rtMasterBtn) dom.rtMasterBtn.hidden = !mastered;
             if (dom.rtEncyclopediaBtn) dom.rtEncyclopediaBtn.hidden = !mastered;
+            if (dom.rtExBtn) {
+                dom.rtExBtn.hidden = !(mastered && hasExUi());
+                if (mastered && hasExUi()) {
+                    const exSolved = exStats.solved.length;
+                    const exTotal = exCases.length;
+                    dom.rtExBtn.textContent = exSolved >= exTotal
+                        ? `⚖️ 審判レベルEX（${exTotal}/${exTotal}制覇）`
+                        : `⚖️ 審判レベルEX（${exSolved}/${exTotal}）`;
+                }
+            }
             if (dom.rmMasterBtn) dom.rmMasterBtn.hidden = !mastered;
             teaserSection.classList.toggle("is-mastered", mastered);
             syncBonusControls();
@@ -1019,6 +1074,19 @@
                         eBtn.textContent = "📖 全45問ルール図鑑";
                         eBtn.addEventListener("click", () => openMasterModal("encyclopedia", false));
                         dom.rtPcFooterActions.appendChild(eBtn);
+
+                        if (hasExUi()) {
+                            const exBtn = document.createElement("button");
+                            exBtn.type = "button";
+                            exBtn.className = "rt-ex-action-btn";
+                            const exSolved = exStats.solved.length;
+                            const exTotal = exCases.length;
+                            exBtn.textContent = exSolved >= exTotal
+                                ? `⚖️ 審判レベルEX（${exTotal}/${exTotal}制覇）`
+                                : `⚖️ 審判レベルEX（${exSolved}/${exTotal}）`;
+                            exBtn.addEventListener("click", () => openMasterModal("ex", false));
+                            dom.rtPcFooterActions.appendChild(exBtn);
+                        }
                     }
                 }
             }
@@ -1198,7 +1266,32 @@
             syncPlayButton();
 
             const solvedCount = previewMasterUnlocked ? allCases.length : stats.solved.length;
-            if (activeMode === "encyclopedia") {
+            const isExMode = activeMode === "ex";
+            if (dom.backdrop) {
+                dom.backdrop.classList.toggle("is-ex-mode", isExMode);
+            }
+            if (dom.rmKicker) {
+                dom.rmKicker.textContent = isExMode ? "Referee EX · 15 Challenges" : "Daily Rule · 1 Min";
+            }
+
+            if (isExMode) {
+                const exSolvedCount = exStats.solved.length;
+                dom.rmDailyBadge.textContent = `⚖️ 審判レベルEX  #EX${String(currentExIdx + 1).padStart(2, "0")} / ${exCases.length}`;
+                dom.rmDailyTabs.innerHTML = `<button type="button" class="rt-q-tab is-active" id="rq-rm-back-ex-btn">← EX一覧に戻る</button>`;
+                const backExBtn = document.getElementById("rq-rm-back-ex-btn");
+                if (backExBtn) {
+                    backExBtn.addEventListener("click", () => {
+                        closeModal();
+                        openMasterModal("ex", false);
+                    });
+                }
+                const nextExNum = ((currentExIdx + 1) % exCases.length) + 1;
+                const exAlreadySolved = exStats.solved.includes(c.id);
+                dom.rmBtnNext.textContent = exAlreadySolved
+                    ? `✓ 正解済みなので次へ（#EX${String(nextExNum).padStart(2, "0")}） →`
+                    : `次のEX問題（#EX${String(nextExNum).padStart(2, "0")}）へ →`;
+                dom.rmTotalProgress.textContent = `EX全${exCases.length}問中 ${exSolvedCount}問正解`;
+            } else if (activeMode === "encyclopedia") {
                 dom.rmDailyBadge.textContent = `📖 全45問ルール図鑑  #${String(currentEncIdx + 1).padStart(2, "0")} / ${allCases.length}`;
                 dom.rmDailyTabs.innerHTML = `<button type="button" class="rt-q-tab is-active" id="rq-rm-back-enc-btn">← 図鑑一覧に戻る</button>`;
                 const backBtn = document.getElementById("rq-rm-back-enc-btn");
@@ -1210,6 +1303,7 @@
                 }
                 const nextEncNum = ((currentEncIdx + 1) % allCases.length) + 1;
                 dom.rmBtnNext.textContent = `図鑑の次のルール（#${String(nextEncNum).padStart(2, "0")}）へ →`;
+                dom.rmTotalProgress.textContent = `全${allCases.length}問中 ${solvedCount}問正解`;
             } else {
                 const setLabel = currentSetIndex === 0 ? `${dailyDateLabel}` : `${dailyDateLabel} おかわり${currentSetIndex}回目`;
                 dom.rmDailyBadge.textContent = `${setLabel} の第${currentDailyIdx + 1}問 / 全${dailyCases.length}問`;
@@ -1225,13 +1319,16 @@
                     : (currentSetIndex === 0
                         ? `今日の第${nextNum}問へ →`
                         : `おかわり第${nextNum}問へ →`);
+                dom.rmTotalProgress.textContent = `全${allCases.length}問中 ${solvedCount}問正解`;
             }
 
             dom.rmCatPill.textContent = c.category;
-            dom.rmTotalProgress.textContent = `全${allCases.length}問中 ${solvedCount}問正解`;
             syncMasterBadges();
             if (dom.rmSolvedBadge) {
-                dom.rmSolvedBadge.hidden = !(previewMasterUnlocked || stats.solved.includes(c.id));
+                const isSolvedCurrent = isExMode
+                    ? exStats.solved.includes(c.id)
+                    : (previewMasterUnlocked || stats.solved.includes(c.id));
+                dom.rmSolvedBadge.hidden = !isSolvedCurrent;
             }
             dom.rmCaseTitle.textContent = c.title;
             dom.rmCaseQuestion.textContent = c.question;
@@ -1359,7 +1456,19 @@
             });
 
             let justMastered = false;
-            if (isCorrect && !stats.solved.includes(c.id)) {
+            let justExMastered = false;
+            if (activeMode === "ex") {
+                if (isCorrect && !exStats.solved.includes(c.id)) {
+                    exStats.solved.push(c.id);
+                    if (exCases.length > 0 && exStats.solved.length >= exCases.length && !exStats.celebrated) {
+                        exStats.celebrated = true;
+                        justExMastered = true;
+                    }
+                    saveExStats();
+                    syncMasterBadges();
+                    dom.rmTotalProgress.textContent = `EX全${exCases.length}問中 ${exStats.solved.length}問正解`;
+                }
+            } else if (isCorrect && !stats.solved.includes(c.id)) {
                 stats.solved.push(c.id);
                 if (allCases.length > 0 && stats.solved.length >= allCases.length && !stats.celebrated) {
                     stats.celebrated = true;
@@ -1405,6 +1514,11 @@
                 setTimeout(() => {
                     closeModal();
                     openMasterModal("encyclopedia", true);
+                }, 1150);
+            } else if (justExMastered) {
+                setTimeout(() => {
+                    closeModal();
+                    openMasterModal("ex", true);
                 }, 1150);
             }
         }
@@ -1547,7 +1661,7 @@
         // ============================================================
         function syncMasterShareLink() {
             if (!dom.masterShareXBtn) return;
-            const tweet = `🏀 W+ | いつもの女子バスケ観戦に、ささやかなワクワクを「今日のバスケ1分ルール」全45問コンプリート達成！\n👑 RULE MASTER 称号＆全45問ルール図鑑をアンロックしました！\n\nhttps://artpop-sons.github.io/w/\n#Wリーグ #女子バスケ #バスケ1分ルール`;
+            const tweet = `🏀 W+ | いつもの女子バスケ観戦に、ささやかなワクワクを+「今日のバスケ1分ルール」全45問コンプリート達成！\n👑 RULE MASTER 称号＆全45問ルール図鑑をアンロックしました！\n\nhttps://artpop-sons.github.io/w/\n#Wリーグ #女子バスケ #バスケ1分ルール`;
             dom.masterShareXBtn.href = `https://x.com/intent/tweet?text=${encodeURIComponent(tweet)}`;
         }
         function renderEncyclopedia() {
@@ -1610,6 +1724,98 @@
             });
         }
 
+        function renderExChallenge() {
+            if (!dom.exList || !dom.exCatPills) return;
+            const total = exCases.length;
+            const solvedSet = new Set(exStats.solved || []);
+            const solvedCount = exCases.filter(c => solvedSet.has(c.id)).length;
+            const rem = Math.max(0, total - solvedCount);
+            const pct = total > 0 ? Math.min(100, Math.round((solvedCount / total) * 100)) : 0;
+            const completed = total > 0 && solvedCount >= total;
+
+            if (dom.exStatusBadge) {
+                dom.exStatusBadge.textContent = completed ? "👑 完全制覇" : `クリア ${solvedCount}/${total}`;
+                dom.exStatusBadge.classList.toggle("is-complete", completed);
+            }
+            if (dom.exProgressText) {
+                dom.exProgressText.textContent = `EX全${total}問中 ${solvedCount}問正解（${pct}%）`;
+            }
+            if (dom.exProgressRem) {
+                dom.exProgressRem.textContent = completed ? "🏆 審判レベルEX 完全制覇！" : `あと ${rem} 問`;
+            }
+            if (dom.exProgressBar) {
+                dom.exProgressBar.style.width = `${pct}%`;
+            }
+            if (dom.exProgressTrack) {
+                dom.exProgressTrack.setAttribute("aria-valuemax", String(total));
+                dom.exProgressTrack.setAttribute("aria-valuenow", String(solvedCount));
+            }
+            if (dom.exStartBtn) {
+                dom.exStartBtn.textContent = completed
+                    ? "⚖️ EXチャレンジを最初から復習する →"
+                    : (solvedCount > 0 ? `⚖️ 未クリアのEX問題に挑戦する（残り${rem}問） →` : "⚖️ EXチャレンジに挑戦する →");
+            }
+            if (dom.exShareXBtn) {
+                dom.exShareXBtn.hidden = !completed;
+                if (completed) {
+                    const tweet = `⚖️ W+「今日のバスケ1分ルール」審判レベル EXチャレンジ全${total}問を完全制覇！\n通常45問＋EX15問の計60問をコンプリートしました🏀\n\nhttps://artpop-sons.github.io/w/\n#Wリーグ #女子バスケ #バスケ1分ルール`;
+                    dom.exShareXBtn.href = `https://x.com/intent/tweet?text=${encodeURIComponent(tweet)}`;
+                }
+            }
+
+            const cats = ["all"];
+            exCases.forEach(c => {
+                if (c.category && !cats.includes(c.category)) cats.push(c.category);
+            });
+
+            dom.exCatPills.innerHTML = "";
+            cats.forEach(cat => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `rq-enc-cat-btn${exCategory === cat ? " active" : ""}`;
+                btn.textContent = cat === "all" ? `すべて (${total})` : cat;
+                btn.addEventListener("click", () => {
+                    exCategory = cat;
+                    renderExChallenge();
+                });
+                dom.exCatPills.appendChild(btn);
+            });
+
+            const filtered = exCases
+                .map((c, idx) => ({ c, idx }))
+                .filter(({ c }) => exCategory === "all" || c.category === exCategory);
+
+            if (filtered.length === 0) {
+                dom.exList.innerHTML = `<div class="rq-enc-empty">該当するEX問題が見つかりませんでした。</div>`;
+                return;
+            }
+
+            dom.exList.innerHTML = "";
+            filtered.forEach(({ c, idx }) => {
+                const solved = solvedSet.has(c.id);
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = `rq-enc-item rq-ex-item${solved ? " is-solved" : ""}`;
+                card.innerHTML = `
+                    <div class="rq-enc-item-top">
+                        <span class="rq-enc-num rq-ex-num">#EX${String(idx + 1).padStart(2, "0")}</span>
+                        <span class="rq-enc-cat"></span>
+                        <span class="rq-ex-item-status${solved ? " is-solved" : ""}">${solved ? "✓ 正解済み" : "▶ 挑戦する"}</span>
+                    </div>
+                    <div class="rq-enc-item-title"></div>
+                `;
+                card.querySelector(".rq-enc-cat").textContent = c.category || "";
+                card.querySelector(".rq-enc-item-title").textContent = c.title || "";
+                card.addEventListener("click", () => {
+                    activeMode = "ex";
+                    currentExIdx = idx;
+                    closeMasterModal();
+                    openModal("ex");
+                });
+                dom.exList.appendChild(card);
+            });
+        }
+
         function switchMasterTab(tabName) {
             document.querySelectorAll(".rq-master-tab").forEach(btn => {
                 const active = btn.dataset.masterTab === tabName;
@@ -1627,6 +1833,8 @@
             if (tabName === "encyclopedia") {
                 renderEncyclopedia();
                 syncMasterShareLink();
+            } else if (tabName === "ex") {
+                renderExChallenge();
             }
         }
 
@@ -1646,7 +1854,7 @@
                 cancelAnimationFrame(celebRaf);
                 celebRaf = null;
             }
-            const canvas = dom.masterConfettiCanvas;
+            const canvas = dom.celebCanvas;
             if (canvas) {
                 const ctx = canvas.getContext("2d");
                 if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1858,6 +2066,18 @@
         if (dom.rtEncyclopediaBtn) {
             dom.rtEncyclopediaBtn.addEventListener("click", () => openMasterModal("encyclopedia", false));
         }
+        if (dom.rtExBtn) {
+            dom.rtExBtn.addEventListener("click", () => openMasterModal("ex", false));
+        }
+        if (dom.exStartBtn) {
+            dom.exStartBtn.addEventListener("click", () => {
+                if (!exCases.length) return;
+                const firstUnsolvedIdx = exCases.findIndex(c => !exStats.solved.includes(c.id));
+                currentExIdx = firstUnsolvedIdx >= 0 ? firstUnsolvedIdx : 0;
+                closeMasterModal();
+                openModal("ex");
+            });
+        }
         if (dom.rmMasterBtn) {
             dom.rmMasterBtn.addEventListener("click", () => {
                 closeModal();
@@ -1917,7 +2137,19 @@
         });
 
         dom.rmBtnNext.addEventListener("click", () => {
-            if (activeMode === "encyclopedia") {
+            if (activeMode === "ex") {
+                if (!exCases.length) return;
+                let nextIdx = (currentExIdx + 1) % exCases.length;
+                for (let offset = 1; offset <= exCases.length; offset++) {
+                    const cand = (currentExIdx + offset) % exCases.length;
+                    if (!exStats.solved.includes(exCases[cand].id)) {
+                        nextIdx = cand;
+                        break;
+                    }
+                }
+                currentExIdx = nextIdx;
+                syncModalCase();
+            } else if (activeMode === "encyclopedia") {
                 currentEncIdx = (currentEncIdx + 1) % allCases.length;
                 syncModalCase();
             } else {
@@ -1943,12 +2175,42 @@
             openMasterModal(tabName, true);
         };
 
-        // 誤り報告ボタン：管理人のXを開く際、該当問題のID・タイトルをクリップボードへ自動コピー
+        // 誤り報告ボタン：お問い合わせフォームを開く（ご利用ガイドモーダル内フォームへ遷移＆問題ID自動入力）
         if (dom.rmReportLink) {
-            dom.rmReportLink.addEventListener("click", () => {
+            dom.rmReportLink.addEventListener("click", (e) => {
                 const c = getCurrentModalCase();
+                const label = activeMode === "ex" ? "【EXルール報告】" : "【1分ルール報告】";
+                const memo = c ? `${label}\n問題ID: ${c.id}\nタイトル: ${c.title}\n内容: ` : "";
+
+                if (dom.rmReportLink.dataset.reportAction === "contact-form") {
+                    e.preventDefault();
+                    closeModal();
+                    if (typeof window.openNoticeModal === "function") {
+                        window.openNoticeModal();
+                    } else {
+                        const openNoticeBtn = document.getElementById("open-notice-btn");
+                        if (openNoticeBtn) openNoticeBtn.click();
+                    }
+                    setTimeout(() => {
+                        const contactForm = document.getElementById("notice-contact-form");
+                        const messageInput = document.getElementById("notice-contact-message");
+                        if (contactForm) {
+                            contactForm.scrollIntoView({ behavior: "smooth", block: "center" });
+                        }
+                        if (messageInput && memo) {
+                            const current = (messageInput.value || "").trim();
+                            if (!current || current.startsWith("【1分ルール報告】") || current.startsWith("【EXルール報告】")) {
+                                messageInput.value = memo;
+                            }
+                            messageInput.focus();
+                            const len = messageInput.value.length;
+                            try { messageInput.setSelectionRange(len, len); } catch (_) { }
+                        }
+                    }, 180);
+                    return;
+                }
+
                 if (!c || !navigator.clipboard) return;
-                const memo = `【1分ルール報告】\n問題ID: ${c.id}\nタイトル: ${c.title}\n内容: `;
                 navigator.clipboard.writeText(memo).then(() => {
                     if (!dom.rmReportNote) return;
                     const orig = dom.rmReportNote.textContent;
@@ -1960,7 +2222,7 @@
             });
         }
 
-        fetch(`${DATA_URL}?v=${DATA_VERSION}`, { cache: "default" })
+        const fetchMain = fetch(`${DATA_URL}?v=${DATA_VERSION}`, { cache: "default" })
             .then(res => {
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 return res.json();
@@ -1970,22 +2232,38 @@
             })
             .catch(() => {
                 allCases = FALLBACK_CASES;
-            })
-            .finally(() => {
-                initOrRestoreDailySession();
-                currentDailyIdx = 0;
-                teaserSection.hidden = false;
-                syncTeaser();
-                syncPlayButton();
-                requestAnimationFrame(tick);
-
-                try {
-                    const params = new URLSearchParams(window.location.search);
-                    if (params.get("quiz_preview") === "master") {
-                        setTimeout(() => window.__previewRuleMaster("encyclopedia"), 450);
-                    }
-                } catch (_) { }
             });
+
+        const fetchEx = fetch(`${EX_DATA_URL}?v=${EX_DATA_VERSION}`, { cache: "default" })
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then(data => {
+                exCases = Array.isArray(data) ? data : [];
+            })
+            .catch(() => {
+                exCases = [];
+            });
+
+        Promise.all([fetchMain, fetchEx]).finally(() => {
+            initOrRestoreDailySession();
+            currentDailyIdx = 0;
+            teaserSection.hidden = false;
+            syncTeaser();
+            syncPlayButton();
+            requestAnimationFrame(tick);
+
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const previewParam = params.get("quiz_preview");
+                if (previewParam === "master") {
+                    setTimeout(() => window.__previewRuleMaster("encyclopedia"), 450);
+                } else if (previewParam === "ex") {
+                    setTimeout(() => window.__previewRuleMaster("ex"), 450);
+                }
+            } catch (_) { }
+        });
     }
 
     if (document.readyState === "loading") {

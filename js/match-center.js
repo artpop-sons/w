@@ -303,17 +303,20 @@
         const activeGrp = DATE_MAP.get(ACTIVE_DATE) || DATE_GROUPS[0];
         const dateTabsHtml = DATE_GROUPS.map(gr => {
             const isActive = gr.date === activeGrp.date;
-            const dotCls = gr.hasLive ? 'is-live' : (gr.hasScheduled ? 'is-upcoming' : 'is-final');
             return `
                 <button type="button" class="mc-date-tab${isActive ? ' is-active' : ''}"
                     role="tab" aria-selected="${isActive ? 'true' : 'false'}"
                     data-mc-date="${esc(gr.date)}">
-                    <span class="mc-date-dot ${dotCls}" aria-hidden="true"></span>
                     <span>${esc(gr.shortDate)}${fmtDow(gr.dow)}</span>
                     <span class="mc-date-games-cnt">${gr.games.length}</span>
                 </button>
             `;
         }).join('');
+
+        const showLatestGameDate = host.dataset.showLatestGameDate === 'true';
+        const titleMetaHtml = showLatestGameDate
+            ? `<span id="mc-latest-game-date" class="leaders-latest-game-text mc-latest-game-text"></span>`
+            : `<span id="mc-day-summary" class="mc-count-pill"></span>`;
 
         host.hidden = false;
         host.innerHTML = `
@@ -324,7 +327,7 @@
                     </div>
                     <div id="mc-title-row" class="mc-title-row">
                         <h2 class="section-title">試合スコアボード</h2>
-                        <span id="mc-day-summary" class="mc-count-pill"></span>
+                        ${titleMetaHtml}
                         <button type="button" id="mc-matrix-open-btn" class="mc-matrix-trigger" aria-haspopup="dialog" aria-controls="mc-matrix-backdrop">
                             <svg class="mc-matrix-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="3" y="3" width="18" height="18" rx="2"></rect>
@@ -337,9 +340,7 @@
                         </button>
                     </div>
                 </div>
-                <div id="mc-header-right" class="mc-header-right">
-                    <button type="button" id="mc-all-sched-btn" class="mc-all-sched-btn">全日程・会場を見る →</button>
-                </div>
+                <div id="mc-header-right" class="mc-header-right"></div>
             </div>
 
             <div id="mc-date-bar" class="mc-date-bar">
@@ -382,6 +383,8 @@
         const kickerRow = document.getElementById('mc-kicker-row');
         const titleRow = document.getElementById('mc-title-row');
         const summaryPill = document.getElementById('mc-day-summary');
+        const latestGameDateEl = document.getElementById('mc-latest-game-date');
+        const subInfoEl = latestGameDateEl || summaryPill;
 
         if (calBtn) {
             calBtn.addEventListener('click', openCalendarModal);
@@ -405,8 +408,8 @@
                     ? window.isMobileLayout(767)
                     : HEADER_MQ.matches;
                 if (isMobile) {
-                    if (summaryPill && summaryPill.parentElement !== kickerRow) {
-                        kickerRow.appendChild(summaryPill);
+                    if (subInfoEl && subInfoEl.parentElement !== kickerRow) {
+                        kickerRow.appendChild(subInfoEl);
                     }
                     if (matrixBtn && matrixBtn.parentElement !== titleRow) {
                         titleRow.appendChild(matrixBtn);
@@ -415,11 +418,11 @@
                         headerRight.appendChild(calBtn);
                     }
                 } else {
-                    if (summaryPill && summaryPill.parentElement !== titleRow) {
-                        titleRow.appendChild(summaryPill);
-                    }
                     if (matrixBtn && matrixBtn.parentElement !== headerRight) {
                         headerRight.appendChild(matrixBtn);
+                    }
+                    if (subInfoEl && subInfoEl.parentElement !== titleRow) {
+                        titleRow.appendChild(subInfoEl);
                     }
                     if (calBtn && calBtn.parentElement !== dateBar) {
                         dateBar.insertBefore(calBtn, dateBar.firstChild);
@@ -437,6 +440,10 @@
             window.addEventListener('pageshow', HEADER_MQ_HANDLER);
         }
 
+        if (showLatestGameDate && typeof window.updateHeaderLastUpdatedBadge === 'function') {
+            window.updateHeaderLastUpdatedBadge();
+        }
+
         // 日付タブクリック
         const tabsEl = document.getElementById('mc-date-tabs');
         tabsEl.querySelectorAll('.mc-date-tab').forEach(btn => {
@@ -445,27 +452,6 @@
                 if (d) selectMatchCenterDate(d, true);
             });
         });
-
-        // 全日程ボタン
-        const allBtn = document.getElementById('mc-all-sched-btn');
-        if (allBtn) {
-            allBtn.addEventListener('click', () => {
-                if (typeof window.switchTab === 'function') {
-                    window.switchTab('tab-fanzone');
-                }
-                const leagueSel = document.getElementById('fanzone-sched-league');
-                if (leagueSel) {
-                    leagueSel.value = 'all';
-                    if (typeof window.populateFanZoneSchedTeamSelect === 'function') window.populateFanZoneSchedTeamSelect();
-                    if (typeof window.renderFanZoneSchedule === 'function') window.renderFanZoneSchedule();
-                }
-                setTimeout(() => {
-                    const tbl = document.getElementById('fanzone-schedule-table');
-                    const card = tbl ? tbl.closest('.card-section') : null;
-                    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 80);
-            });
-        }
 
         // 左右ナビボタン
         const track = document.getElementById('mc-cards-track');
@@ -943,7 +929,7 @@
         if (status === 'final' && (vodUrl || liveUrl)) {
             extBtns.push(`<a href="${esc(vodUrl || liveUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn is-live">見逃し配信（バスケットLIVE）↗</a>`);
         }
-        extBtns.push(`<button type="button" id="mc-jump-preview-btn" class="mc-detail-ext-btn is-preview-jump">対戦予習・相性を見る →</button>`);
+        extBtns.push(`<button type="button" id="mc-jump-preview-btn" class="mc-detail-ext-btn is-preview-jump">対戦予習・見どころを見る →</button>`);
 
         // 本体コンテンツ
         let contentSectionsHtml = '';
@@ -1241,7 +1227,7 @@
                     <div class="mc-block-head">
                         <h3 class="mc-block-title">対戦プレビュー</h3>
                     </div>
-                    <div class="mc-loading-note">「対戦予習・相性を見る」ボタンから詳しいチーム比較・注目選手を確認できます。</div>
+                    <div class="mc-loading-note">「対戦予習・見どころを見る」ボタンから詳しいチーム比較・注目選手を確認できます。</div>
                 </section>
             `;
         }

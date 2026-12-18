@@ -1,0 +1,1004 @@
+/* =========================================================
+   W+ サイトの更新履歴モーダル (update-history.css)
+   French Casual Light / Carbon Dark 両対応
+   ========================================================= */
+
+/* ヘッダーの「更新情報：M/D(曜) ⓘ」バッジをクリック可能な導線に拡張 */
+#header-last-updated.is-history-trigger {
+    cursor: pointer;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    transition: color 0.16s ease, opacity 0.16s ease;
+}
+
+#header-last-updated.is-history-trigger .last-updated-val {
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
+#header-last-updated.is-history-trigger .uh-header-info-icon {
+    width: 13px;
+    height: 13px;
+    margin-left: 3px;
+    flex-shrink: 0;
+    color: #1B2742;
+    opacity: 0.78;
+    transition: transform 0.16s ease, opacity 0.16s ease, color 0.16s ease;
+}
+
+#header-last-updated.is-history-trigger:hover {
+    color: var(--fc-primary, #1B2742);
+}
+
+#header-last-updated.is-history-trigger:hover .uh-header-info-icon {
+    opacity: 1;
+    color: #D63649;
+    transform: translateY(-0.5px);
+}
+
+#header-last-updated.is-history-trigger:focus-visible {
+    outline: 2px solid var(--fc-primary, #1B2742);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+html[data-theme="dark"] #header-last-updated.is-history-trigger .uh-header-info-icon {
+    color: #93C5FD;
+    opacity: 0.85;
+}
+
+html[data-theme="dark"] #header-last-updated.is-history-trigger:hover {
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] #header-last-updated.is-history-trigger:hover .uh-header-info-icon {
+    color: #FB7185;
+    opacity: 1;
+}
+
+/* HOME「各主要部門リーダー TOP 5」タイトル横の最終試合データ表記 */
+.home-leaders-title-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 3px 12px;
+}
+
+.home-leaders-title-row > .french-kicker {
+    flex: 0 0 100%;
+    margin-bottom: 0;
+}
+
+.leaders-latest-game-text {
+    display: inline-flex;
+    align-items: baseline;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--fc-ink-sub, #5C6577);
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+html[data-theme="dark"] .leaders-latest-game-text {
+    color: #9198A1;
+}
+
+/* モーダル外枠 */
+.uh-modal-content {
+    max-width: 780px;
+    width: min(94vw, 780px);
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: min(88vh, 860px);
+    border-top: none !important;
+    background: var(--fc-card, #FDFAF6);
+}
+
+.uh-modal-stripe {
+    height: 6px;
+    width: 100%;
+    flex-shrink: 0;
+    background: repeating-linear-gradient(
+        -45deg,
+        #1B2742 0px,
+        #1B2742 6px,
+        #FDFAF6 6px,
+        #FDFAF6 12px
+    );
+}
+
+.uh-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--fc-border, #E5DED6);
+    background: var(--fc-card, #FDFAF6);
+    flex-shrink: 0;
+}
+
+.uh-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.uh-kicker {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: #D63649;
+    line-height: 1.1;
+}
+
+.uh-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.uh-title {
+    margin: 0;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #151F33;
+    line-height: 1.3;
+    padding-left: 11px;
+    position: relative;
+}
+
+.uh-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 3px;
+    bottom: 3px;
+    width: 3px;
+    background: #1B2742;
+    box-shadow: 4px 0 0 #D63649;
+}
+
+.uh-sample-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9E7E45;
+    background: rgba(158, 126, 69, 0.11);
+    border: 1px dashed rgba(158, 126, 69, 0.55);
+    border-radius: 3px;
+}
+
+.uh-subtitle {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #5C6577;
+    line-height: 1.5;
+}
+
+.uh-modal-body {
+    padding: 16px 22px 22px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #F3EFEA;
+    flex: 1 1 auto;
+}
+
+/* サマリーKPIバー */
+.uh-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.uh-kpi-card {
+    background: #FDFAF6;
+    border: 1px solid #E5DED6;
+    border-top: 3px solid #1B2742;
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.uh-kpi-card--accent {
+    border-top-color: #D63649;
+}
+
+.uh-kpi-card--gold {
+    border-top-color: #9E7E45;
+}
+
+.uh-kpi-label {
+    font-family: 'Josefin Sans', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #6B7280;
+    text-transform: uppercase;
+}
+
+.uh-kpi-value {
+    font-family: 'Fraunces', 'Zen Kaku Gothic New', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #151F33;
+    line-height: 1.25;
+}
+
+.uh-kpi-sub {
+    font-size: 11px;
+    color: #64748B;
+    line-height: 1.3;
+}
+
+/* フィルタツールバー */
+.uh-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    background: #FDFAF6;
+    border: 1px solid #E5DED6;
+    border-radius: 6px;
+}
+
+.uh-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.uh-filter-btn {
+    appearance: none;
+    border: 1px solid #D8CFC4;
+    background: #F7F2EC;
+    color: #374151;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    line-height: 1.2;
+}
+
+.uh-filter-btn:hover {
+    border-color: #1B2742;
+    color: #1B2742;
+}
+
+.uh-filter-btn.is-active {
+    background: #1B2742;
+    border-color: #1B2742;
+    color: #FDFAF6;
+}
+
+.uh-div-filter {
+    display: inline-flex;
+    align-items: center;
+    background: #F3EFEA;
+    border: 1px solid #DFD7CE;
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+}
+
+.uh-div-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: #4B5563;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.uh-div-btn.is-active {
+    background: #1B2742;
+    color: #FDFAF6;
+}
+
+.uh-div-btn[data-div="future"].is-active {
+    background: #2E5E4E;
+}
+
+/* タイムライン */
+.uh-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+}
+
+.uh-entry-card {
+    background: #FDFAF6;
+    border: 1px solid #E5DED6;
+    border-left: 3px solid #1B2742;
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.uh-entry-card.is-revision-only {
+    border-left-color: #9E7E45;
+}
+
+.uh-entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #E5DED6;
+}
+
+.uh-entry-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.uh-entry-time {
+    font-family: 'Fraunces', 'Zen Kaku Gothic New', serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #151F33;
+    letter-spacing: 0.01em;
+}
+
+.uh-entry-trigger {
+    font-size: 11.5px;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.uh-entry-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.uh-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+}
+
+.uh-badge--new {
+    background: rgba(27, 39, 66, 0.1);
+    color: #1B2742;
+    border: 1px solid rgba(27, 39, 66, 0.25);
+}
+
+.uh-badge--revised {
+    background: rgba(158, 126, 69, 0.14);
+    color: #7D6231;
+    border: 1px solid rgba(158, 126, 69, 0.38);
+}
+
+.uh-badge--links {
+    background: rgba(46, 94, 78, 0.1);
+    color: #2E5E4E;
+    border: 1px solid rgba(46, 94, 78, 0.28);
+}
+
+.uh-entry-summary {
+    margin: 0;
+    font-size: 13px;
+    color: #243047;
+    font-weight: 500;
+    line-height: 1.55;
+}
+
+/* 試合リスト */
+.uh-game-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.uh-game-row {
+    background: #F7F2EC;
+    border: 1px solid #E9E2D9;
+    border-radius: 5px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.uh-game-main {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.uh-div-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.uh-div-tag--premier {
+    background: #1B2742;
+    color: #FDFAF6;
+}
+
+.uh-div-tag--future {
+    background: #2E5E4E;
+    color: #FDFAF6;
+}
+
+.uh-game-date {
+    font-family: 'Josefin Sans', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.uh-game-matchup {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+    color: #151F33;
+    font-weight: 600;
+    min-width: 0;
+}
+
+.uh-team-name.is-winner {
+    font-weight: 700;
+    color: #151F33;
+}
+
+.uh-team-name.is-loser {
+    color: #5C6577;
+    font-weight: 500;
+}
+
+.uh-score-box {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #1B2742;
+    white-space: nowrap;
+}
+
+.uh-action-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.uh-action-tag--new {
+    color: #D63649;
+    background: rgba(214, 54, 73, 0.08);
+    border: 1px solid rgba(214, 54, 73, 0.25);
+}
+
+.uh-action-tag--revised {
+    color: #7D6231;
+    background: rgba(158, 126, 69, 0.14);
+    border: 1px solid rgba(158, 126, 69, 0.35);
+}
+
+.uh-game-sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    font-size: 11.5px;
+    color: #64748B;
+    padding-left: 2px;
+}
+
+.uh-revision-note {
+    color: #7D6231;
+    font-weight: 600;
+}
+
+.uh-link-note {
+    font-size: 12px;
+    color: #2E5E4E;
+    background: rgba(46, 94, 78, 0.07);
+    border-left: 2px solid #2E5E4E;
+    padding: 6px 10px;
+    border-radius: 0 4px 4px 0;
+}
+
+/* 更新対象データタグ */
+.uh-entry-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 2px;
+}
+
+.uh-foot-label {
+    font-size: 11px;
+    color: #6B7280;
+    font-weight: 600;
+}
+
+.uh-artifact-chip {
+    font-size: 10.5px;
+    color: #475569;
+    background: #F3EFEA;
+    border: 1px solid #DFD7CE;
+    padding: 1px 7px;
+    border-radius: 3px;
+}
+
+/* 空状態・読み込み中 */
+.uh-empty,
+.uh-loading {
+    text-align: center;
+    padding: 28px 16px;
+    background: #FDFAF6;
+    border: 1px dashed #D8CFC4;
+    border-radius: 6px;
+    color: #64748B;
+    font-size: 13px;
+}
+
+/* ページング（「次の5件を表示」） */
+.uh-pagination {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.uh-pagination-status,
+.uh-pagination-end {
+    font-size: 11.5px;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.uh-load-more-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 210px;
+    padding: 9px 22px;
+    border-radius: 999px;
+    border: 1.5px solid #1B2742;
+    background: #FDFAF6;
+    color: #1B2742;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}
+
+.uh-load-more-btn:hover:not(:disabled) {
+    background: #1B2742;
+    color: #FDFAF6;
+}
+
+.uh-load-more-btn:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+/* =========================================================
+   ダークモード (Carbon Dark: #0D1117 / #161B22 / #1E242C)
+   ========================================================= */
+html[data-theme="dark"] .uh-modal-content {
+    background: #161B22;
+    border-color: #2D3542;
+}
+
+html[data-theme="dark"] .uh-modal-stripe {
+    background: repeating-linear-gradient(
+        -45deg,
+        #1F3A68 0px,
+        #1F3A68 6px,
+        #161B22 6px,
+        #161B22 12px
+    );
+}
+
+html[data-theme="dark"] .uh-modal-header {
+    background: #161B22;
+    border-bottom-color: #2D3542;
+}
+
+html[data-theme="dark"] .uh-kicker {
+    color: #FB7185;
+}
+
+html[data-theme="dark"] .uh-title {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .uh-title::before {
+    background: #3B82F6;
+    box-shadow: 4px 0 0 #FB7185;
+}
+
+html[data-theme="dark"] .uh-sample-pill {
+    color: #FBBF24;
+    background: rgba(251, 191, 36, 0.12);
+    border-color: rgba(251, 191, 36, 0.45);
+}
+
+html[data-theme="dark"] .uh-subtitle {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .uh-modal-body {
+    background: #0D1117;
+}
+
+html[data-theme="dark"] .uh-kpi-card {
+    background: #161B22;
+    border-color: #2D3542;
+    border-top-color: #1F4EA3;
+}
+
+html[data-theme="dark"] .uh-kpi-card--accent {
+    border-top-color: #FB7185;
+}
+
+html[data-theme="dark"] .uh-kpi-card--gold {
+    border-top-color: #FBBF24;
+}
+
+html[data-theme="dark"] .uh-kpi-label,
+html[data-theme="dark"] .uh-kpi-sub {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .uh-kpi-value {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .uh-toolbar {
+    background: #161B22;
+    border-color: #2D3542;
+}
+
+html[data-theme="dark"] .uh-filter-btn {
+    background: #1E242C;
+    border-color: #303846;
+    color: #C9D1D9;
+}
+
+html[data-theme="dark"] .uh-filter-btn:hover {
+    border-color: #60A5FA;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .uh-filter-btn.is-active {
+    background: #1F4EA3;
+    border-color: #3B82F6;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .uh-div-filter {
+    background: #0D1117;
+    border-color: #303846;
+}
+
+html[data-theme="dark"] .uh-div-btn {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .uh-div-btn.is-active {
+    background: #1F4EA3;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .uh-div-btn[data-div="future"].is-active {
+    background: #1F6F58;
+}
+
+html[data-theme="dark"] .uh-entry-card {
+    background: #161B22;
+    border-color: #2D3542;
+    border-left-color: #3B82F6;
+}
+
+html[data-theme="dark"] .uh-entry-card.is-revision-only {
+    border-left-color: #FBBF24;
+}
+
+html[data-theme="dark"] .uh-entry-head {
+    border-bottom-color: #2D3542;
+}
+
+html[data-theme="dark"] .uh-entry-time {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .uh-entry-trigger {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .uh-badge--new {
+    background: rgba(59, 130, 246, 0.18);
+    color: #93C5FD;
+    border-color: rgba(59, 130, 246, 0.38);
+}
+
+html[data-theme="dark"] .uh-badge--revised {
+    background: rgba(251, 191, 36, 0.14);
+    color: #FDE68A;
+    border-color: rgba(251, 191, 36, 0.36);
+}
+
+html[data-theme="dark"] .uh-badge--links {
+    background: rgba(52, 211, 153, 0.14);
+    color: #6EE7B7;
+    border-color: rgba(52, 211, 153, 0.34);
+}
+
+html[data-theme="dark"] .uh-entry-summary {
+    color: #D8E0E8;
+}
+
+html[data-theme="dark"] .uh-game-row {
+    background: #1E242C;
+    border-color: #2D3542;
+}
+
+html[data-theme="dark"] .uh-div-tag--premier {
+    background: #1F4EA3;
+    color: #EFF6FF;
+}
+
+html[data-theme="dark"] .uh-div-tag--future {
+    background: #1F6F58;
+    color: #ECFDF5;
+}
+
+html[data-theme="dark"] .uh-game-date {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .uh-game-matchup,
+html[data-theme="dark"] .uh-team-name.is-winner {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .uh-team-name.is-loser {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .uh-score-box {
+    color: #93C5FD;
+}
+
+html[data-theme="dark"] .uh-action-tag--new {
+    color: #FDA4AF;
+    background: rgba(251, 113, 133, 0.15);
+    border-color: rgba(251, 113, 133, 0.36);
+}
+
+html[data-theme="dark"] .uh-action-tag--revised {
+    color: #FDE68A;
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.34);
+}
+
+html[data-theme="dark"] .uh-game-sub {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .uh-revision-note {
+    color: #FCD34D;
+}
+
+html[data-theme="dark"] .uh-link-note {
+    color: #6EE7B7;
+    background: rgba(52, 211, 153, 0.1);
+    border-left-color: #34D399;
+}
+
+html[data-theme="dark"] .uh-foot-label {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .uh-artifact-chip {
+    background: #0D1117;
+    border-color: #2D3542;
+    color: #B6C0CC;
+}
+
+html[data-theme="dark"] .uh-empty,
+html[data-theme="dark"] .uh-loading {
+    background: #161B22;
+    border-color: #303846;
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .uh-pagination-status,
+html[data-theme="dark"] .uh-pagination-end {
+    color: #9198A1;
+}
+
+html[data-theme="dark"] .uh-load-more-btn {
+    background: #161B22;
+    border-color: #3B82F6;
+    color: #93C5FD;
+}
+
+html[data-theme="dark"] .uh-load-more-btn:hover:not(:disabled) {
+    background: #1F4EA3;
+    border-color: #60A5FA;
+    color: #FFFFFF;
+}
+
+/* =========================================================
+   レスポンシブ対応 (スマホ)
+   ========================================================= */
+@media (max-width: 640px) {
+    .uh-modal-content {
+        width: 96vw;
+        max-height: 90vh;
+    }
+
+    .uh-modal-header {
+        padding: 14px 16px 12px;
+    }
+
+    .uh-title {
+        font-size: 16.5px;
+    }
+
+    .uh-modal-body {
+        padding: 12px 14px 18px;
+    }
+
+    .uh-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .uh-kpi-card {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        padding: 8px 11px;
+    }
+
+    .uh-toolbar {
+        padding: 8px 10px;
+    }
+
+    .uh-game-main {
+        grid-template-columns: auto auto 1fr;
+        gap: 5px 7px;
+    }
+
+    .uh-game-matchup {
+        grid-column: 1 / -1;
+        font-size: 12.5px;
+    }
+
+    .uh-action-tag {
+        justify-self: end;
+    }
+}
+
+/* 文字サイズ切替（M / L）連動 */
+body.french-casual-theme:not(.font-size-small) .leaders-latest-game-text { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .uh-kicker { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) .uh-title { font-size: 20.5px; }
+body.french-casual-theme:not(.font-size-small) .uh-subtitle,
+body.french-casual-theme:not(.font-size-small) .uh-filter-btn,
+body.french-casual-theme:not(.font-size-small) .uh-game-date,
+body.french-casual-theme:not(.font-size-small) .uh-link-note { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) .uh-kpi-label,
+body.french-casual-theme:not(.font-size-small) .uh-sample-pill,
+body.french-casual-theme:not(.font-size-small) .uh-div-tag,
+body.french-casual-theme:not(.font-size-small) .uh-action-tag,
+body.french-casual-theme:not(.font-size-small) .uh-artifact-chip { font-size: 11.5px; }
+body.french-casual-theme:not(.font-size-small) .uh-kpi-value { font-size: 17.5px; }
+body.french-casual-theme:not(.font-size-small) .uh-kpi-sub,
+body.french-casual-theme:not(.font-size-small) .uh-badge,
+body.french-casual-theme:not(.font-size-small) .uh-foot-label { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) .uh-div-btn,
+body.french-casual-theme:not(.font-size-small) .uh-entry-trigger,
+body.french-casual-theme:not(.font-size-small) .uh-game-sub,
+body.french-casual-theme:not(.font-size-small) .uh-pagination-status,
+body.french-casual-theme:not(.font-size-small) .uh-pagination-end { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .uh-entry-time { font-size: 15.5px; }
+body.french-casual-theme:not(.font-size-small) .uh-entry-summary,
+body.french-casual-theme:not(.font-size-small) .uh-game-matchup,
+body.french-casual-theme:not(.font-size-small) .uh-empty,
+body.french-casual-theme:not(.font-size-small) .uh-loading { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) .uh-score-box { font-size: 15px; }
+body.french-casual-theme:not(.font-size-small) .uh-load-more-btn { font-size: 13.5px; }
+
+body.french-casual-theme.font-size-large .leaders-latest-game-text { font-size: 14px; }
+body.french-casual-theme.font-size-large .uh-kicker { font-size: 15.5px; }
+body.french-casual-theme.font-size-large .uh-title { font-size: 22.5px; }
+body.french-casual-theme.font-size-large .uh-subtitle,
+body.french-casual-theme.font-size-large .uh-filter-btn,
+body.french-casual-theme.font-size-large .uh-game-date,
+body.french-casual-theme.font-size-large .uh-link-note { font-size: 14.5px; }
+body.french-casual-theme.font-size-large .uh-kpi-label,
+body.french-casual-theme.font-size-large .uh-sample-pill,
+body.french-casual-theme.font-size-large .uh-div-tag,
+body.french-casual-theme.font-size-large .uh-action-tag,
+body.french-casual-theme.font-size-large .uh-artifact-chip { font-size: 13px; }
+body.french-casual-theme.font-size-large .uh-kpi-value { font-size: 19.5px; }
+body.french-casual-theme.font-size-large .uh-kpi-sub,
+body.french-casual-theme.font-size-large .uh-badge,
+body.french-casual-theme.font-size-large .uh-foot-label { font-size: 13.5px; }
+body.french-casual-theme.font-size-large .uh-div-btn,
+body.french-casual-theme.font-size-large .uh-entry-trigger,
+body.french-casual-theme.font-size-large .uh-game-sub,
+body.french-casual-theme.font-size-large .uh-pagination-status,
+body.french-casual-theme.font-size-large .uh-pagination-end { font-size: 14px; }
+body.french-casual-theme.font-size-large .uh-entry-time { font-size: 17px; }
+body.french-casual-theme.font-size-large .uh-entry-summary,
+body.french-casual-theme.font-size-large .uh-game-matchup,
+body.french-casual-theme.font-size-large .uh-empty,
+body.french-casual-theme.font-size-large .uh-loading { font-size: 15.5px; }
+body.french-casual-theme.font-size-large .uh-score-box { font-size: 16.5px; }
+body.french-casual-theme.font-size-large .uh-load-more-btn { font-size: 15px; }

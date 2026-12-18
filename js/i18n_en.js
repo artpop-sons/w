@@ -1,5 +1,5 @@
 // =========================================================================
-// W+ | いつもの女子バスケ観戦に、ささやかなワクワクを — オンデマンド英語切替モジュール (EN押下時のみ読込)
+// W+ | いつもの女子バスケ観戦に、ささやかなワクワクを+ — オンデマンド英語切替モジュール (EN押下時のみ読込)
 // 仕組み: 選手公式英語名・全15チーム名・主要UI/バスケ用語を自前辞書＋notranslateで
 //         正確に英語化し、残りのニュース・長文解説はGoogle翻訳へ委ねるハイブリッド構成
 // =========================================================================
@@ -71,9 +71,12 @@
     const UI_EXACT_EN = {
         // ヘッダー・ナビ
         'いつもの女子バスケ観戦に、ささやかなワクワクを': "A Little Extra Spark for Every Women's Basketball Game",
+        'いつもの女子バスケ観戦に、ささやかなワクワクを+': "A Little Extra Spark for Every Women's Basketball Game+",
         'W+ | いつもの女子バスケ観戦に、ささやかなワクワクを': "W+ | A Little Extra Spark for Every Women's Basketball Game",
+        'W+ | いつもの女子バスケ観戦に、ささやかなワクワクを+': "W+ | A Little Extra Spark for Every Women's Basketball Game+",
         'W+ | いつもの女子バスケ観戦に、': "W+ | A Little Extra Spark ",
         'ささやかなワクワクを': "for Every Women's Basketball Game",
+        'ささやかなワクワクを+': "for Every Women's Basketball Game+",
         'ファンサイト': 'Fan Site',
         '管理人からのメッセージ': 'Note from Admin',
         '最終更新：': 'Updated: ',
@@ -98,7 +101,7 @@
         '⛹️‍♀️ 選手プロフィール＆成績': 'Player Profiles',
         '記録達成クラブ': 'Career Club',
         'ご利用ガイド': 'User Guide',
-        'W+ | いつもの女子バスケ観戦に、ささやかなワクワクを｜ファンサイト': "W+ | A Little Extra Spark for Every Women's Basketball Game",
+        'W+ | いつもの女子バスケ観戦に、ささやかなワクワクを+｜ファンサイト': "W+ | A Little Extra Spark for Every Women's Basketball Game+",
 
         // HOME 主要セクション
         '今週のバースデー': 'Birthdays This Week',

@@ -94,13 +94,13 @@ body.french-casual-theme #home-rule-teaser .rt-head .section-title::before {
 .rt-daily-sub {
     display: inline-flex;
     align-items: center;
-    padding: 1px 8px;
-    border-radius: 999px;
-    background: var(--fc-primary-soft, #EFECE6);
-    border: 1px solid var(--fc-primary-border, #D2C9BE);
-    color: var(--fc-primary, #1B2742);
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--fc-ink-sub, #5C6577);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.5;
     white-space: nowrap;
 }
@@ -1074,10 +1074,12 @@ body.french-casual-theme #home-rule-teaser .rt-head .section-title::before {
     border: 1.5px solid var(--fc-primary, #1B2742);
     background: var(--fc-bg-card, #FDFAF6);
     color: var(--fc-primary, #1B2742);
+    font-family: inherit;
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
+    cursor: pointer;
     box-shadow: 0 1px 4px rgba(27, 39, 66, 0.08);
     transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.14s ease;
 }
@@ -2054,6 +2056,7 @@ body.french-casual-theme.font-size-large #home-rule-teaser .rt-head .section-tit
 /* S：コンパクト */
 body.french-casual-theme.font-size-small #home-rule-teaser .rt-daily-sub,
 body.french-casual-theme.font-size-small #home-rule-teaser .rt-rewards-info-btn,
+body.french-casual-theme.font-size-small #home-rule-teaser .rt-master-badge-btn,
 body.french-casual-theme.font-size-small #home-rule-teaser .rt-cat-pill,
 body.french-casual-theme.font-size-small #home-rule-teaser .rt-q-tab {
     font-size: 10px;
@@ -2075,8 +2078,9 @@ body.french-casual-theme.font-size-small #home-rule-teaser .rt-case-lead {
 body.french-casual-theme.font-size-small #home-rule-teaser .rt-cta-btn,
 body.french-casual-theme.font-size-small #home-rule-teaser .rt-switch-btn,
 body.french-casual-theme.font-size-small #home-rule-teaser .rt-bonus-btn,
-body.french-casual-theme.font-size-small #home-rule-teaser .rt-master-action-btn {
-    font-size: 11px;
+body.french-casual-theme.font-size-small #home-rule-teaser .rt-master-action-btn,
+body.french-casual-theme.font-size-small #home-rule-teaser .rt-ex-action-btn {
+    font-size: 10.5px;
 }
 
 body.french-casual-theme.font-size-small #home-rule-teaser .rt-credit-note {
@@ -2109,6 +2113,7 @@ body.french-casual-theme.font-size-small #rq-modal-backdrop .rm-btn-bonus {
 }
 
 body.french-casual-theme.font-size-small #rq-master-backdrop .rq-master-title,
+body.french-casual-theme.font-size-small #rq-master-backdrop .rq-ex-hero-title,
 body.french-casual-theme.font-size-small #rq-rewards-info-backdrop .rq-rewards-info-title {
     font-size: 17px;
 }
@@ -2116,8 +2121,19 @@ body.french-casual-theme.font-size-small #rq-rewards-info-backdrop .rq-rewards-i
 body.french-casual-theme.font-size-small #rq-master-backdrop .rq-master-sub,
 body.french-casual-theme.font-size-small #rq-master-backdrop .rq-enc-item-title,
 body.french-casual-theme.font-size-small #rq-master-backdrop .rq-ex-desc,
+body.french-casual-theme.font-size-small #rq-master-backdrop .rq-ex-hero-desc,
+body.french-casual-theme.font-size-small #rq-master-backdrop .rq-ex-progress-head,
 body.french-casual-theme.font-size-small #rq-master-backdrop .rq-ex-preview-list,
 body.french-casual-theme.font-size-small #rq-rewards-info-backdrop .rq-rewards-feature-item p {
+    font-size: 11.5px;
+}
+
+body.french-casual-theme.font-size-small #rq-master-backdrop .rq-ex-status-badge,
+body.french-casual-theme.font-size-small #rq-master-backdrop .rq-ex-item-status {
+    font-size: 10px;
+}
+
+body.french-casual-theme.font-size-small #rq-master-backdrop .rq-ex-hero-actions .rq-btn-gold {
     font-size: 11.5px;
 }
 
@@ -2128,9 +2144,10 @@ body.french-casual-theme.font-size-small #rq-rewards-info-backdrop .rq-rewards-f
 /* L：大きめ */
 body.french-casual-theme.font-size-large #home-rule-teaser .rt-daily-sub,
 body.french-casual-theme.font-size-large #home-rule-teaser .rt-rewards-info-btn,
+body.french-casual-theme.font-size-large #home-rule-teaser .rt-master-badge-btn,
 body.french-casual-theme.font-size-large #home-rule-teaser .rt-cat-pill,
 body.french-casual-theme.font-size-large #home-rule-teaser .rt-q-tab {
-    font-size: 12.5px;
+    font-size: 13px;
 }
 
 body.french-casual-theme.font-size-large #home-rule-teaser .rt-total-progress,
@@ -2149,7 +2166,8 @@ body.french-casual-theme.font-size-large #home-rule-teaser .rt-case-lead {
 body.french-casual-theme.font-size-large #home-rule-teaser .rt-cta-btn,
 body.french-casual-theme.font-size-large #home-rule-teaser .rt-switch-btn,
 body.french-casual-theme.font-size-large #home-rule-teaser .rt-bonus-btn,
-body.french-casual-theme.font-size-large #home-rule-teaser .rt-master-action-btn {
+body.french-casual-theme.font-size-large #home-rule-teaser .rt-master-action-btn,
+body.french-casual-theme.font-size-large #home-rule-teaser .rt-ex-action-btn {
     font-size: 14px;
 }
 
@@ -2195,6 +2213,7 @@ body.french-casual-theme.font-size-large #rq-modal-backdrop .rm-report-btn {
 }
 
 body.french-casual-theme.font-size-large #rq-master-backdrop .rq-master-title,
+body.french-casual-theme.font-size-large #rq-master-backdrop .rq-ex-hero-title,
 body.french-casual-theme.font-size-large #rq-rewards-info-backdrop .rq-rewards-info-title {
     font-size: 24px;
 }
@@ -2204,7 +2223,18 @@ body.french-casual-theme.font-size-large #rq-master-backdrop .rq-master-tab,
 body.french-casual-theme.font-size-large #rq-master-backdrop .rq-enc-search,
 body.french-casual-theme.font-size-large #rq-master-backdrop .rq-enc-item-title,
 body.french-casual-theme.font-size-large #rq-master-backdrop .rq-ex-desc,
+body.french-casual-theme.font-size-large #rq-master-backdrop .rq-ex-hero-desc,
+body.french-casual-theme.font-size-large #rq-master-backdrop .rq-ex-progress-head,
 body.french-casual-theme.font-size-large #rq-master-backdrop .rq-ex-preview-list {
+    font-size: 15px;
+}
+
+body.french-casual-theme.font-size-large #rq-master-backdrop .rq-ex-status-badge,
+body.french-casual-theme.font-size-large #rq-master-backdrop .rq-ex-item-status {
+    font-size: 13px;
+}
+
+body.french-casual-theme.font-size-large #rq-master-backdrop .rq-ex-hero-actions .rq-btn-gold {
     font-size: 15px;
 }
 
@@ -2345,32 +2375,58 @@ body.french-casual-theme.font-size-large #rq-rewards-info-backdrop .rq-rewards-p
         font-size: 11px;
     }
 
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 #rq-rt-rewards-info-btn,
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 .rt-master-badge-btn {
+        font-size: 9.5px;
+        padding: 2.5px 7px 2.5px 6px;
+    }
+
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 .rt-cat-pill {
+        font-size: 9.5px;
+        padding: 1.5px 7px;
+    }
+
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 .rt-daily-sub {
+        font-size: 9px;
+        padding: 1.5px 6px;
+    }
+
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 .rt-q-tab {
+        font-size: 9.5px;
+        padding: 0 5px;
+    }
+
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 #rq-rt-total-progress {
+        font-size: 10px;
+    }
+
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .french-kicker {
         font-size: 17px;
     }
 
-    body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 #rq-rt-rewards-info-btn {
-        font-size: 11px;
-        padding: 3px 8px 3px 7px;
+    body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 #rq-rt-rewards-info-btn,
+    body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .rt-master-badge-btn {
+        font-size: 12.5px;
+        padding: 3.5px 9px 3.5px 8px;
     }
 
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .rt-cat-pill {
-        font-size: 11px;
-        padding: 2px 7px;
+        font-size: 12px;
+        padding: 2.5px 8px;
     }
 
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .rt-daily-sub {
-        font-size: 10.5px;
-        padding: 2px 7px;
+        font-size: 11.5px;
+        padding: 2px 8px;
     }
 
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .rt-q-tab {
-        font-size: 11px;
-        padding: 0 5px;
+        font-size: 12px;
+        padding: 0 6px;
     }
 
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 #rq-rt-total-progress {
-        font-size: 11.5px;
+        font-size: 12.5px;
     }
 }
 
@@ -2380,12 +2436,25 @@ body.french-casual-theme.font-size-large #rq-rewards-info-backdrop .rq-rewards-p
     }
 
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .french-kicker {
-        font-size: 16px;
+        font-size: 16.5px;
     }
 
-    #home-rule-teaser .rt-head.rt-head--v2 .rt-rewards-info-btn,
-    body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 #rq-rt-rewards-info-btn {
+    #home-rule-teaser .rt-head.rt-head--v2 .rt-rewards-info-btn {
         font-size: 10.5px;
+        padding: 3px 8px 3px 6px;
+        gap: 3px;
+    }
+
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 #rq-rt-rewards-info-btn,
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 .rt-master-badge-btn {
+        font-size: 9px;
+        padding: 2.5px 6px 2.5px 5px;
+        gap: 3px;
+    }
+
+    body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 #rq-rt-rewards-info-btn,
+    body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .rt-master-badge-btn {
+        font-size: 12px;
         padding: 3px 8px 3px 6px;
         gap: 3px;
     }
@@ -2417,22 +2486,289 @@ body.french-casual-theme.font-size-large #rq-rewards-info-backdrop .rq-rewards-p
         font-size: 10.5px;
     }
 
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 .rt-cat-pill,
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 .rt-q-tab {
+        font-size: 9px;
+    }
+
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 .rt-daily-sub {
+        font-size: 8.5px;
+    }
+
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-head.rt-head--v2 #rq-rt-total-progress {
+        font-size: 9.5px;
+    }
+
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .rt-cat-pill {
-        font-size: 10.5px;
-        padding: 1.5px 7px;
+        font-size: 11.5px;
+        padding: 2px 7px;
     }
 
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .rt-daily-sub {
-        font-size: 10px;
-        padding: 1.5px 6px;
+        font-size: 11px;
+        padding: 2px 7px;
     }
 
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .rt-q-tab {
-        font-size: 10.5px;
+        font-size: 11.5px;
         padding: 0 5px;
     }
 
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 #rq-rt-total-progress {
-        font-size: 11px;
+        font-size: 12px;
     }
 }
+
+/* =========================================================================
+   審判レベル EXチャレンジ（全15問・2Dクイズ）
+   ========================================================================= */
+.rt-ex-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #1B2742;
+    background: linear-gradient(135deg, #151F33 0%, #243659 100%);
+    color: #F7E3AA;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.rt-ex-action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(21, 31, 51, 0.22);
+    filter: brightness(1.06);
+}
+
+.rt-ex-action-btn[hidden] {
+    display: none !important;
+}
+
+#rq-master-pane-ex {
+    gap: 12px;
+}
+
+.rq-ex-hero-card {
+    flex-shrink: 0;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #151F33 0%, #233354 100%);
+    color: #FFFFFF;
+    border: 1px solid rgba(238, 212, 142, 0.42);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rq-ex-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rq-ex-hero-top .rq-ex-pill {
+    margin-bottom: 0;
+}
+
+.rq-ex-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #E2E8F0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.rq-ex-status-badge.is-complete {
+    background: rgba(238, 212, 142, 0.22);
+    border-color: rgba(238, 212, 142, 0.65);
+    color: #FCEAB2;
+}
+
+.rq-ex-hero-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.3;
+}
+
+.rq-ex-hero-desc {
+    margin: 0;
+    font-size: 12.8px;
+    line-height: 1.55;
+    color: #CBD5E1;
+}
+
+.rq-ex-progress-box {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rq-ex-progress-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.rq-ex-progress-text {
+    color: #F8FAFC;
+}
+
+.rq-ex-progress-rem {
+    color: #F7E3AA;
+}
+
+.rq-ex-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+}
+
+.rq-ex-progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #C9A457 0%, #F7E3AA 60%, #E5B95C 100%);
+    transition: width 0.35s ease;
+}
+
+.rq-ex-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+}
+
+.rq-ex-hero-actions .rq-btn-gold {
+    padding: 9px 16px;
+    font-size: 13px;
+}
+
+.rq-ex-toolbar {
+    flex-shrink: 0;
+}
+
+.rq-ex-list {
+    flex: none;
+    overflow-y: visible;
+    padding-right: 0;
+}
+
+.rq-ex-item.is-solved {
+    border-color: #B8D4C9;
+    background: #F6FBF8;
+}
+
+.rq-ex-num {
+    color: #9E7E45;
+}
+
+.rq-ex-item-status {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    color: #D63649;
+}
+
+.rq-ex-item-status.is-solved {
+    color: #2E5E4E;
+}
+
+/* EXモード時のクイズモーダルアクセント */
+.rule-modal-backdrop.is-ex-mode .rule-modal-stripe {
+    background: linear-gradient(90deg, #151F33 0%, #C9A457 42%, #F3DE9E 52%, #C9A457 62%, #D63649 100%);
+}
+
+.rule-modal-backdrop.is-ex-mode .rm-daily-badge {
+    background: #151F33;
+    border-color: #C9A457;
+    color: #F7E3AA;
+}
+
+@media (max-width: 640px) {
+    .rq-ex-hero-card {
+        padding: 15px 14px;
+    }
+
+    .rq-ex-hero-title {
+        font-size: 17px;
+    }
+
+    .rq-ex-hero-actions .rq-btn-gold,
+    .rq-ex-hero-actions .rq-btn-x {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ルールクイズ補助UIの文字サイズ（M / L）連動補完 */
+body.french-casual-theme:not(.font-size-small) .rt-stage-hint { font-size: 10.5px; }
+body.french-casual-theme:not(.font-size-small) .rm-solved-badge,
+body.french-casual-theme:not(.font-size-small) .rm-ctrl-btn,
+body.french-casual-theme:not(.font-size-small) .rm-choice-badge,
+body.french-casual-theme:not(.font-size-small) .rm-verdict-tag,
+body.french-casual-theme:not(.font-size-small) .rq-enc-play-tag,
+body.french-casual-theme:not(.font-size-small) .rq-ex-pill { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) .rm-choice-idx,
+body.french-casual-theme:not(.font-size-small) .rm-report-x,
+body.french-casual-theme:not(.font-size-small) .rq-master-kicker,
+body.french-casual-theme:not(.font-size-small) .rq-enc-cat-btn,
+body.french-casual-theme:not(.font-size-small) .rq-enc-num,
+body.french-casual-theme:not(.font-size-small) .rq-ex-note,
+body.french-casual-theme:not(.font-size-small) .rm-bonus-done-note { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) .rm-legend,
+body.french-casual-theme:not(.font-size-small) .rq-gift-mode-btn,
+body.french-casual-theme:not(.font-size-small) .rq-btn-subtle { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) .rq-gift-field span { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .rq-gift-field input,
+body.french-casual-theme:not(.font-size-small) .rq-gift-field select,
+body.french-casual-theme:not(.font-size-small) .rq-enc-empty { font-size: 14.5px; }
+body.french-casual-theme:not(.font-size-small) .rq-btn-x { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) .rq-enc-cat { font-size: 11.5px; }
+body.french-casual-theme:not(.font-size-small) .rq-ex-title { font-size: 22.5px; }
+
+body.french-casual-theme.font-size-large .rt-stage-hint { font-size: 12px; }
+body.french-casual-theme.font-size-large .rm-solved-badge,
+body.french-casual-theme.font-size-large .rm-ctrl-btn,
+body.french-casual-theme.font-size-large .rm-choice-badge,
+body.french-casual-theme.font-size-large .rm-verdict-tag,
+body.french-casual-theme.font-size-large .rq-enc-play-tag,
+body.french-casual-theme.font-size-large .rq-ex-pill { font-size: 13.5px; }
+body.french-casual-theme.font-size-large .rm-choice-idx,
+body.french-casual-theme.font-size-large .rm-report-x,
+body.french-casual-theme.font-size-large .rq-master-kicker,
+body.french-casual-theme.font-size-large .rq-enc-cat-btn,
+body.french-casual-theme.font-size-large .rq-enc-num,
+body.french-casual-theme.font-size-large .rq-ex-note,
+body.french-casual-theme.font-size-large .rm-bonus-done-note { font-size: 14.5px; }
+body.french-casual-theme.font-size-large .rm-legend,
+body.french-casual-theme.font-size-large .rq-gift-mode-btn,
+body.french-casual-theme.font-size-large .rq-btn-subtle { font-size: 15px; }
+body.french-casual-theme.font-size-large .rq-gift-field span { font-size: 14px; }
+body.french-casual-theme.font-size-large .rq-gift-field input,
+body.french-casual-theme.font-size-large .rq-gift-field select,
+body.french-casual-theme.font-size-large .rq-enc-empty { font-size: 16px; }
+body.french-casual-theme.font-size-large .rq-btn-x { font-size: 15.5px; }
+body.french-casual-theme.font-size-large .rq-enc-cat { font-size: 13px; }
+body.french-casual-theme.font-size-large .rq-ex-title { font-size: 24.5px; }

@@ -12,6 +12,35 @@
     margin-bottom: 10px;
 }
 
+.vt-title-row,
+.home-video-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px 10px;
+}
+
+.vt-title-row > .french-kicker,
+.home-video-title-row > .french-kicker {
+    flex: 0 0 100%;
+    margin-bottom: 0;
+}
+
+/* 動画シアターの最終更新表記（枠なし文字のみ） */
+.vt-updated-text {
+    display: inline-flex;
+    align-items: baseline;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--fc-ink-sub, #5C6577);
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+}
+
+html[data-theme="dark"] .vt-updated-text {
+    color: #9198A1;
+}
+
 .vt-header-meta {
     display: flex;
     flex-wrap: wrap;
@@ -1430,3 +1459,62 @@ body.french-casual-theme.font-size-large #tab-videos .vt-spot-tab,
 body.french-casual-theme.font-size-large #tab-videos .vt-channel-link {
     font-size: 15px;
 }
+
+/* 動画シアター追加要素の M / L 文字サイズ連動補完 */
+body.french-casual-theme:not(.font-size-small) .vt-updated-text { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .vt-meta-pill,
+body.french-casual-theme:not(.font-size-small) .vt-pop-subtab,
+body.french-casual-theme:not(.font-size-small) .vt-count-sub,
+body.french-casual-theme:not(.font-size-small) .vt-reset-btn { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) .vt-lead-text,
+body.french-casual-theme:not(.font-size-small) .vt-search-input,
+body.french-casual-theme:not(.font-size-small) .vt-more-btn,
+body.french-casual-theme:not(.font-size-small) .vt-retry-btn { font-size: 15px; }
+body.french-casual-theme:not(.font-size-small) .vt-spotlight-label,
+body.french-casual-theme:not(.font-size-small) .vt-spot-empty,
+body.french-casual-theme:not(.font-size-small) .vt-select,
+body.french-casual-theme:not(.font-size-small) .vt-status-bar { font-size: 14.5px; }
+body.french-casual-theme:not(.font-size-small) .vt-toggle-chip,
+body.french-casual-theme:not(.font-size-small) .vt-state-sub,
+body.french-casual-theme:not(.font-size-small) .vt-modal-meta,
+body.french-casual-theme:not(.font-size-small) .vt-modal-yt-link { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) .vt-hot-label,
+body.french-casual-theme:not(.font-size-small) .vt-hot-player-btn { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) .vt-scroll-hint-pill,
+body.french-casual-theme:not(.font-size-small) .vt-spot-rank,
+body.french-casual-theme:not(.font-size-small) .vt-pill-cnt,
+body.french-casual-theme:not(.font-size-small) .vt-chip-more,
+body.french-casual-theme:not(.font-size-small) .vt-hot-cnt,
+body.french-casual-theme:not(.font-size-small) .vt-badge-close,
+body.french-casual-theme:not(.font-size-small) .vt-badge-score { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .hv-slot-pill { font-size: 11.5px; }
+body.french-casual-theme:not(.font-size-small) .vt-modal-title { font-size: 18px; }
+
+body.french-casual-theme.font-size-large .vt-updated-text { font-size: 14px; }
+body.french-casual-theme.font-size-large .vt-meta-pill,
+body.french-casual-theme.font-size-large .vt-pop-subtab,
+body.french-casual-theme.font-size-large .vt-count-sub,
+body.french-casual-theme.font-size-large .vt-reset-btn { font-size: 15px; }
+body.french-casual-theme.font-size-large .vt-lead-text,
+body.french-casual-theme.font-size-large .vt-search-input,
+body.french-casual-theme.font-size-large .vt-more-btn,
+body.french-casual-theme.font-size-large .vt-retry-btn { font-size: 16.5px; }
+body.french-casual-theme.font-size-large .vt-spotlight-label,
+body.french-casual-theme.font-size-large .vt-spot-empty,
+body.french-casual-theme.font-size-large .vt-select,
+body.french-casual-theme.font-size-large .vt-status-bar { font-size: 16px; }
+body.french-casual-theme.font-size-large .vt-toggle-chip,
+body.french-casual-theme.font-size-large .vt-state-sub,
+body.french-casual-theme.font-size-large .vt-modal-meta,
+body.french-casual-theme.font-size-large .vt-modal-yt-link { font-size: 15.5px; }
+body.french-casual-theme.font-size-large .vt-hot-label,
+body.french-casual-theme.font-size-large .vt-hot-player-btn { font-size: 14.5px; }
+body.french-casual-theme.font-size-large .vt-scroll-hint-pill,
+body.french-casual-theme.font-size-large .vt-spot-rank,
+body.french-casual-theme.font-size-large .vt-pill-cnt,
+body.french-casual-theme.font-size-large .vt-chip-more,
+body.french-casual-theme.font-size-large .vt-hot-cnt,
+body.french-casual-theme.font-size-large .vt-badge-close,
+body.french-casual-theme.font-size-large .vt-badge-score { font-size: 14px; }
+body.french-casual-theme.font-size-large .hv-slot-pill { font-size: 13px; }
+body.french-casual-theme.font-size-large .vt-modal-title { font-size: 20px; }

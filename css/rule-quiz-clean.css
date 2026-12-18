@@ -1,0 +1,303 @@
+/* =========================================================================
+   W+ | 今日のバスケ1分ルール：ボタン過多解消・スッキリ整理オーバーライド
+   - 既存 rule-quiz.css / test-ux.css / rule-quiz.js を無改変のまま上書き
+   - ロールバック時はこのCSSの読込解除と index-test.html の #rq-rt-master-btn
+     位置復元だけで完全に元に戻せる設計
+   ========================================================================= */
+
+/* 1. 重複ボタンの統合：中段は「クイズに挑戦」のみ残し、図鑑・EXは下段へ集約 */
+#home-rule-teaser .rt-actions #rq-rt-encyclopedia-btn,
+#home-rule-teaser .rt-actions #rq-rt-ex-btn {
+    display: none !important;
+}
+
+/* 2. コート図解右下の「TAP TO QUIZ」カプセルを非表示（コート自体のタップは維持） */
+#home-rule-teaser .rt-stage-hint {
+    display: none !important;
+}
+
+/* 4. 下段「全45問 攻略進捗」ヘッダー左グループ ＋ 枠なし RULE MASTER テキストバッジ */
+#home-rule-teaser .rt-pc-progress-title-group {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    min-width: 0;
+}
+
+#home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #9E7E45 !important;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: opacity 0.16s ease;
+}
+
+#home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn[hidden] {
+    display: none !important;
+}
+
+#home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn:hover {
+    opacity: 0.78;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+html[data-theme="dark"] #home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn {
+    color: #FBBF24 !important;
+}
+
+/* 5. Q1〜Q3 リスト（選択カード）：囲み枠を廃止し、細い下線＋選択行のみ左3pxルージュラインの端正なリストへ */
+.home-rule-news-row #home-rule-teaser .rt-pc-list {
+    gap: 0 !important;
+    border-top: 1px solid #E8E1D8;
+}
+
+.home-rule-news-row #home-rule-teaser .rt-pc-item {
+    gap: 4px 8px;
+    padding: 9px 10px 9px 11px !important;
+    border: none !important;
+    border-bottom: 1px solid #E8E1D8 !important;
+    border-left: 3px solid transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.home-rule-news-row #home-rule-teaser .rt-pc-item:hover {
+    background: rgba(27, 39, 66, 0.035) !important;
+    border-left-color: rgba(27, 39, 66, 0.28) !important;
+}
+
+.home-rule-news-row #home-rule-teaser .rt-pc-item.is-active {
+    background: rgba(214, 54, 73, 0.045) !important;
+    border-left-color: #D63649 !important;
+    box-shadow: none !important;
+}
+
+.home-rule-news-row #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
+    background: transparent !important;
+}
+
+.home-rule-news-row #home-rule-teaser .rt-pc-qnum {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    color: #64748B !important;
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+}
+
+.home-rule-news-row #home-rule-teaser .rt-pc-qnum::after {
+    content: " ·";
+    margin-left: 2px;
+    opacity: 0.65;
+}
+
+.home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
+    background: transparent !important;
+    color: #D63649 !important;
+    font-weight: 700;
+}
+
+.home-rule-news-row #home-rule-teaser .rt-pc-cat {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    color: #64748B !important;
+    font-size: 0.71rem;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-cat {
+    color: #475569 !important;
+}
+
+.home-rule-news-row #home-rule-teaser .rt-pc-title {
+    color: #151F33;
+    font-weight: 700;
+    margin-left: 2px;
+}
+
+.home-rule-news-row #home-rule-teaser .rt-pc-item:not(.is-active) .rt-pc-title {
+    color: #243047;
+    font-weight: 600;
+}
+
+html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-list {
+    border-top-color: #262D38;
+}
+
+html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item {
+    background: transparent !important;
+    border-bottom-color: #262D38 !important;
+    border-left-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item:hover {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border-left-color: rgba(147, 197, 253, 0.4) !important;
+}
+
+html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active {
+    background: rgba(251, 113, 133, 0.08) !important;
+    border-left-color: #FB7185 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
+    background: transparent !important;
+}
+
+html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-qnum,
+html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+    background: transparent !important;
+    border: none !important;
+    color: #8B949E !important;
+}
+
+html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
+    background: transparent !important;
+    color: #FB7185 !important;
+}
+
+html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-cat {
+    color: #B6C0CC !important;
+}
+
+html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-title {
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item:not(.is-active) .rt-pc-title {
+    color: #D0D7DE;
+}
+
+/* 5.5. 「全45問 攻略進捗」エリア：背景・囲み枠を撤去してスッキリ表示 */
+.home-rule-news-row #home-rule-teaser .rt-pc-progress,
+#home-rule-teaser .rt-pc-progress {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 4px 0 2px !important;
+    box-shadow: none !important;
+}
+
+/* 6. スマホ幅（767px以下）でも下段の進捗バー＆図鑑・EXボタンを崩れず表示 */
+@media (max-width: 767px) {
+    #home-rule-teaser .rt-pc-progress {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 12px;
+    }
+
+    #home-rule-teaser .rt-pc-progress-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        font-size: 0.75rem;
+        line-height: 1.3;
+    }
+
+    #home-rule-teaser .rt-pc-progress-label {
+        font-weight: 700;
+        color: #151F33;
+    }
+
+    #home-rule-teaser .rt-pc-progress-value {
+        font-weight: 600;
+        color: #4B5870;
+        font-variant-numeric: tabular-nums;
+    }
+
+    #home-rule-teaser .rt-pc-progress-track {
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: #E2D9CE;
+        overflow: hidden;
+    }
+
+    #home-rule-teaser .rt-pc-progress-bar {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #1B2742 0%, #2E5E4E 100%);
+        transition: width 0.35s ease;
+    }
+
+    #home-rule-teaser .rt-pc-footer-actions:not([hidden]) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    #home-rule-teaser .rt-pc-footer-actions > button {
+        flex: 1 1 calc(50% - 4px);
+        min-width: 136px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-progress {
+        background: #1E242C;
+        border-color: #30363D;
+    }
+
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-progress-label {
+        color: #E6EDF3;
+    }
+
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-progress-value {
+        color: #AEB8C5;
+    }
+
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-progress-track {
+        background: #0D1117;
+    }
+}
+
+/* 文字サイズ切替（M / L）連動 */
+body.french-casual-theme:not(.font-size-small) #home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn,
+body.french-casual-theme:not(.font-size-small) .home-rule-news-row #home-rule-teaser .rt-pc-qnum,
+body.french-casual-theme:not(.font-size-small) .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+    font-size: 12.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-rule-teaser .rt-pc-progress-head {
+    font-size: 13px;
+}
+
+body.french-casual-theme.font-size-large #home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn,
+body.french-casual-theme.font-size-large .home-rule-news-row #home-rule-teaser .rt-pc-qnum,
+body.french-casual-theme.font-size-large .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+    font-size: 14px;
+}
+
+body.french-casual-theme.font-size-large #home-rule-teaser .rt-pc-progress-head {
+    font-size: 14.5px;
+}

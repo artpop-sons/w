@@ -1,5 +1,5 @@
 /* =========================================================================
-   W+ | いつもの女子バスケ観戦に、ささやかなワクワクを — 視認性重視ダークモード (css/dark-mode.css)
+   W+ | いつもの女子バスケ観戦に、ささやかなワクワクを+ — 視認性重視ダークモード (css/dark-mode.css)
    - ミッドナイトスレート階層パレット（ネイビー #1B2742 と調和）
    - ライトモード（デフォルト）の見た目・レイアウトには一切影響しません
    - OS設定（prefers-color-scheme: dark）自動連動 ＋ 手動切替（data-theme="dark"）
@@ -15,8 +15,8 @@
     --bg-elevated: #F8FAFC;
     --bg-header: rgba(253, 250, 246, 0.94);
     --text-primary: #1E293B;
-    --text-secondary: #64748B;
-    --text-muted: #94A3B8;
+    --text-secondary: #4B5870;
+    --text-muted: #5D6B82;
     --accent-primary: #1B2742;
 }
 
@@ -66,8 +66,8 @@ html[data-theme="dark"][data-dark-variant="carbon"] {
     --bg-elevated: #1E242C;              /* rgb(30, 36, 44) */
     --bg-header: rgba(13, 17, 23, 0.94);
     --text-primary: #E6EDF3;             /* rgb(230, 237, 243) */
-    --text-secondary: #8B949E;           /* rgb(139, 148, 158) */
-    --text-muted: #6E7681;               /* rgb(110, 118, 129) */
+    --text-secondary: #A5B1BF;           /* rgb(165, 177, 191) 視認性を確保したサブ文字色 */
+    --text-muted: #8F9AA8;               /* rgb(143, 154, 168) 視認性を確保した控えめ文字色 */
     --border-color: rgba(240, 246, 252, 0.10);
     --dm-border-subtle: #30363D;         /* rgb(48, 54, 61) */
     --accent-primary: #9198A1;           /* rgb(145, 152, 161) 落ち着いたニュートラルスレートグレー */
@@ -603,9 +603,9 @@ html[data-theme="dark"] .home-news-title-row .section-title {
     color: var(--fc-ink);
 }
 html[data-theme="dark"] .news-updated-pill {
-    background: var(--dm-bg-card);
-    border: 1px solid var(--fc-primary-border);
-    color: #8AB4F8;
+    background: transparent;
+    border: none;
+    color: #9198A1;
 }
 html[data-theme="dark"] .news-filter-btn {
     border: 1px solid var(--fc-border);
@@ -1135,82 +1135,82 @@ html[data-theme="dark"] .q-winrate-card.highlight-ht {
 html[data-theme="dark"] .q-winrate-row {
     border-bottom: 1px dashed var(--fc-border);
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .nav-accordion-toggle {
     border: 1.5px solid var(--fc-primary-border);
     background: var(--dm-bg-card);
     color: var(--fc-ink);
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .nav-accordion-toggle:hover, html[data-theme="dark"] .nav-accordion-toggle[aria-expanded="true"] {
     background: var(--dm-bg-card);
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .nav-accordion-label {
     color: var(--fc-ink-muted);
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .nav-accordion-current {
     background: var(--dm-bg-card);
     border: 1px solid var(--fc-primary-border);
     color: #8AB4F8;
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .nav-accordion-arrow {
     color: var(--fc-ink-muted);
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .tab-nav {
     background: var(--dm-bg-card);
     border: 1px solid var(--fc-border);
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .tab-btn {
     background: var(--dm-bg-card);
     border: 1px solid var(--fc-border);
     color: var(--fc-ink-sub);
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .tab-btn:hover {
     background: var(--dm-bg-card);
     border-color: var(--fc-primary-border);
     color: #8AB4F8;
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .nav-extra-btn.nav-extra-nba {
     background: var(--dm-bg-subtle);
     border: 1px solid var(--fc-primary-border);
     color: #8AB4F8;
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .nav-extra-btn.nav-extra-nba:hover {
     background: var(--dm-primary-soft);
     color: #8AB4F8;
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .nav-extra-btn.nav-extra-glossary {
     background: var(--dm-bg-card);
     border: 1px solid var(--fc-primary-border);
     color: #8AB4F8;
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] .nav-extra-btn.nav-extra-glossary:hover {
     background: var(--dm-primary-soft);
     color: #8AB4F8;
 }
 }
-@media (max-width: 1023px) and (min-width: 641px) {
+@media (max-width: 1032px) and (min-width: 641px) {
 html[data-theme="dark"] .nav-accordion-extras {
     border-top: 1px dashed var(--fc-border);
 }
@@ -1278,17 +1278,17 @@ html[data-theme="dark"] body.french-casual-theme .btn-nba-trigger.active {
 html[data-theme="dark"] body.french-casual-theme .tab-btn:hover {
     background: var(--dm-bg-card);
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] body.french-casual-theme .tab-btn.active {
     background: var(--dm-primary-bg);
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] body.french-casual-theme .nav-extra-btn.nav-extra-nba, html[data-theme="dark"] body.french-casual-theme .nav-extra-btn.nav-extra-glossary {
     background: var(--dm-bg-card);
 }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1032px) {
 html[data-theme="dark"] body.french-casual-theme .nav-extra-btn.nav-extra-nba.active {
     background: var(--dm-primary-bg);
 }
@@ -1498,6 +1498,12 @@ html[data-theme="dark"] .artpop-brand-footer {
 }
 html[data-theme="dark"] .artpop-brand-footer--compact {
     border-top-color: var(--fc-border);
+}
+html[data-theme="dark"] .ap-footer-ghost-btn {
+    color: var(--ap-ink-secondary, #B8C1CC);
+}
+html[data-theme="dark"] .ap-footer-ghost-btn:hover {
+    color: var(--ap-ink, #E6EDF3);
 }
 html[data-theme="dark"] .notice-support-btn {
     background: var(--dm-primary-bg) !important;
@@ -2043,7 +2049,9 @@ html[data-theme="dark"] .rt-head {
     border-bottom: 1px solid var(--fc-border, var(--fc-border));
 }
 html[data-theme="dark"] .rt-daily-sub {
-    border: 1px solid var(--fc-primary-border, var(--fc-border));
+    border: none !important;
+    background: transparent !important;
+    color: #9198A1;
 }
 html[data-theme="dark"] .rt-cat-pill {
     border: 1px solid var(--fc-primary-border, var(--fc-border));
@@ -2199,6 +2207,27 @@ html[data-theme="dark"] .rq-enc-item-title {
 }
 html[data-theme="dark"] .rq-enc-empty {
     color: var(--fc-ink-muted);
+}
+html[data-theme="dark"] .rt-ex-action-btn {
+    border-color: var(--dm-amber-border);
+    background: linear-gradient(135deg, #121B2E 0%, #1E2D4A 100%);
+    color: #F7E3AA;
+}
+html[data-theme="dark"] .rq-ex-hero-card {
+    background: linear-gradient(145deg, #101725 0%, #1B2842 100%);
+    border-color: var(--dm-amber-border);
+}
+html[data-theme="dark"] .rq-ex-item.is-solved {
+    border-color: rgba(52, 211, 153, 0.36);
+    background: rgba(52, 211, 153, 0.08);
+}
+html[data-theme="dark"] .rq-ex-item-status.is-solved {
+    color: #34D399;
+}
+html[data-theme="dark"] .rule-modal-backdrop.is-ex-mode .rm-daily-badge {
+    background: #101725;
+    border-color: var(--dm-amber-border);
+    color: #F7E3AA;
 }
 html[data-theme="dark"] .rt-rewards-info-btn {
     border: 1px solid var(--dm-amber-border);
@@ -2659,19 +2688,132 @@ html[data-theme="dark"] .js-plotly-plot .modebar-btn:hover path {
     fill: #FFFFFF !important;
 }
 
-/* スクロールバーのダーク化（WebKit） */
-html[data-theme="dark"] ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+/* =========================================================================
+   ニュースSection：フィルタタブ下線化 ＆ カテゴリ表記の文字のみ統一 (Dark)
+   ========================================================================= */
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-filter-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    border-radius: 0;
+    color: var(--text-secondary, #8B949E);
+    box-shadow: none;
 }
-html[data-theme="dark"] ::-webkit-scrollbar-track {
-    background: var(--bg-base);
+
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-filter-btn:hover {
+    background: transparent;
+    border-bottom-color: rgba(147, 197, 253, 0.38);
+    color: #E6EDF3;
 }
-html[data-theme="dark"] ::-webkit-scrollbar-thumb {
-    background: var(--dm-scrollbar-thumb);
-    border-radius: 999px;
-    border: 2px solid var(--bg-base);
+
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-filter-btn.active {
+    background: transparent;
+    border-bottom-color: #FB7185;
+    color: #F0F6FC;
+    box-shadow: none;
 }
-html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
-    background: var(--dm-scrollbar-thumb-hover);
+
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-cat-pill {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    color: #9198A1;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-cat-pill.cat-wleague,
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-cat-pill.cat-official,
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-cat-pill.cat-official-news,
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-cat-pill.cat-official-press {
+    background: transparent;
+    border: none;
+    color: #93C5FD;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-cat-pill.cat-fiba,
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-cat-pill.cat-official-game {
+    background: transparent;
+    border: none;
+    color: #FB7185;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-cat-pill.cat-women,
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-cat-pill.cat-official-event {
+    background: transparent;
+    border: none;
+    color: #34D399;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-news-section .news-cat-pill.cat-official-feature {
+    background: transparent;
+    border: none;
+    color: #FBBF24;
+}
+
+/* =========================================================================
+   記録達成カウントダウン：選手枠のフラット＆スッキリ整理 (Dark)
+   ========================================================================= */
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-chip,
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achieved-chip {
+    background: #1E242C;
+    border: 1px solid transparent;
+    border-left: 2.5px solid #485366;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-chip.is-imminent {
+    border-left-color: #FB7185;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achieved-chip {
+    background: #242B35;
+    border-left-color: #FBBF24;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-chip:hover,
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achieved-chip:hover {
+    background: #252D38;
+    border-color: #354052;
+    border-left-color: #60A5FA;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achieved-chip:hover {
+    background: #2C3542;
+    border-left-color: #FBBF24;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-chip.is-imminent:hover {
+    border-left-color: #FB7185;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-status-badge {
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-status-badge.is-imminent {
+    background: transparent;
+    color: #FB7185;
+}
+
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-status-badge.is-upcoming {
+    background: transparent;
+    color: #93C5FD;
+}
+
+/* 新設クラスのダークモード視認性調整 */
+html[data-theme="dark"] .similar-player-name,
+html[data-theme="dark"] .matchup-player-name {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .conn-former-teams {
+    color: #FBBF24;
+}
+
+html[data-theme="dark"] .matchup-pair-tag.is-hot {
+    color: #FB7185;
 }

@@ -527,7 +527,7 @@ function buildPlayerShareUrl(playerName) {
 }
 
 const SEO_SITE_ORIGIN = 'https://artpop-sons.github.io/w/';
-const SEO_BASE_TITLE = 'W+ | いつもの女子バスケ観戦に、ささやかなワクワクを';
+const SEO_BASE_TITLE = 'W+ | いつもの女子バスケ観戦に、ささやかなワクワクを+';
 const SEO_BASE_DESC = 'Wリーグ（プレミア・フューチャー）2026-27シーズンの最新ニュース・試合日程＆見どころ・チーム順位・選手プロフィール＆公式戦通算 記録達成クラブをまとめた Wリーグ 応援ファンサイト。';
 
 function updateSeoMetadata() {
@@ -859,7 +859,31 @@ function resizeActiveTabPlots() {
 
 function updateHeaderLastUpdatedBadge() {
     const el = document.getElementById('header-last-updated');
-    if (!el) return;
+    const leadersDateEl = document.getElementById('leaders-latest-game-date');
+    const mcDateEl = document.getElementById('mc-latest-game-date');
+    if (!el && !leadersDateEl && !mcDateEl) return;
+
+    const isHistoryHeader = Boolean(el && el.dataset.historyHeader === 'true');
+
+    // テスト環境・更新情報モード: 既に読み込み済みの bundle.updated_at のみを使い追加通信なしでヘッダー描画
+    if (isHistoryHeader) {
+        const rawUpd = (APP_STATE.bundle && APP_STATE.bundle.updated_at) ? String(APP_STATE.bundle.updated_at) : '';
+        const m = rawUpd.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+        if (m) {
+            const yy = Number(m[1]);
+            const mm = parseInt(m[2], 10);
+            const dd = parseInt(m[3], 10);
+            const dt = new Date(yy, mm - 1, dd);
+            const dow = isNaN(dt.getTime()) ? '' : ['日', '月', '火', '水', '木', '金', '土'][dt.getDay()];
+            const dowPart = formatDowHtml(dow);
+            el.innerHTML =
+                `<span class="last-updated-label">更新情報：</span>` +
+                `<span class="last-updated-val">${mm}/${dd}${dowPart}</span>` +
+                `<svg class="uh-header-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+                `<circle cx="12" cy="12" r="9.5"></circle><line x1="12" y1="10.5" x2="12" y2="16"></line><circle cx="12" cy="7.5" r="0.6" fill="currentColor"></circle></svg>`;
+        }
+        if (!leadersDateEl && !mcDateEl) return;
+    }
 
     let latestDate = '';
     let latestDow = '';
@@ -930,12 +954,25 @@ function updateHeaderLastUpdatedBadge() {
     const dowPart = formatDowHtml(latestDow);
     const isInProgress = totalGames > 0 && finishedGames > 0 && finishedGames < totalGames;
     const suffixHtml = isInProgress
-        ? `<span class="last-updated-progress">（${finishedGames}/${totalGames}試合）</span>`
+        ? `<span class="last-updated-progress">(${finishedGames}/${totalGames}試合)</span>`
         : '迄';
 
-    el.classList.toggle('is-in-progress', isInProgress);
-    el.innerHTML = `<span class="last-updated-label">試合データ：</span><span class="last-updated-val">${mmdd}${dowPart}${suffixHtml}</span>`;
+    const gameDataHtml = `<span class="last-updated-label">試合データ：</span><span class="last-updated-val">${mmdd}${dowPart}${suffixHtml}</span>`;
+
+    if (el && !isHistoryHeader) {
+        el.classList.toggle('is-in-progress', isInProgress);
+        el.innerHTML = gameDataHtml;
+    }
+    if (leadersDateEl) {
+        leadersDateEl.classList.toggle('is-in-progress', isInProgress);
+        leadersDateEl.innerHTML = gameDataHtml;
+    }
+    if (mcDateEl) {
+        mcDateEl.classList.toggle('is-in-progress', isInProgress);
+        mcDateEl.innerHTML = gameDataHtml.replace('試合データ：', 'スコアデータ：');
+    }
 }
+window.updateHeaderLastUpdatedBadge = updateHeaderLastUpdatedBadge;
 
 // -------------------------------------------------------------------------
 // 2. イベントバインディング
@@ -1862,7 +1899,7 @@ function renderHomeNewsSection() {
 
     if (updatedEl) {
         updatedEl.textContent = bundle?.updated_short
-            ? `自動更新: ${bundle.updated_short}`
+            ? `最終更新: ${bundle.updated_short}`
             : 'ニュース準備中';
     }
 
@@ -2178,7 +2215,7 @@ function bindGlobalEvents() {
         });
     }
 
-    // タブメニュー表示時（961px以上）のスマートヘッダー自動非表示
+    // タブメニュー表示時（1033px以上）のスマートヘッダー自動非表示
     // ある程度下へスクロールするとヘッダーを隠し、上へスクロールまたは最上部付近で再表示
     const appHeader = document.querySelector('.app-header');
     if (appHeader) {
@@ -2194,7 +2231,7 @@ function bindGlobalEvents() {
             const navAcc = document.getElementById('mobile-nav-accordion');
             const isAccOpen = Boolean(navAcc && navAcc.classList.contains('is-open'));
 
-            if (window.isMobileLayout(960) || isAccOpen || curY <= SHOW_NEAR_TOP) {
+            if (window.isMobileLayout(1032) || isAccOpen || curY <= SHOW_NEAR_TOP) {
                 appHeader.classList.remove('is-header-hidden');
                 lastScrollY = curY;
                 return;
@@ -2218,7 +2255,7 @@ function bindGlobalEvents() {
         }, { passive: true });
 
         const syncHeaderStickyState = () => {
-            if (window.isMobileLayout(960)) {
+            if (window.isMobileLayout(1032)) {
                 appHeader.classList.remove('is-header-hidden');
             }
         };
@@ -6771,7 +6808,7 @@ function renderPbpTab() {
         const cls = lu.pm >= 0 ? 'diff-pos' : 'diff-neg';
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td style="font-size:12px; font-weight:600;">${lu.label}</td>
+            <td style="font-weight:600;">${lu.label}</td>
             <td>${lu.time_str}</td>
             <td style="text-align:center;">${lu.gf} - ${lu.ga}</td>
             <td class="${cls}">${fmtSigned(lu.pm)}</td>
@@ -6853,7 +6890,7 @@ function renderPbpTab() {
             <td>${fd.non_shooting}回</td>
             <td>${fd.off_foul_drawn}回</td>
             <td class="diff-pos">+${fd.ft_pts}点</td>
-            <td style="text-align:left; font-size:12px;">${opps}</td>
+            <td style="text-align:left;">${opps}</td>
         `;
         foulTbody.appendChild(tr);
     });
@@ -7053,7 +7090,7 @@ function renderPbpQuarterWinRateSection() {
             <div class="q-winrate-card ${s.isHighlight ? 'highlight-ht' : ''}">
                 <div class="q-winrate-title">
                     <span>${s.isHighlight ? '🔥 ' : '⏱ '}${s.label}</span>
-                    <span class="${diffCls}" style="font-size:12px;">平均 ${fmtSigned(s.avgDiff, 1)}点</span>
+                    <span class="${diffCls} q-winrate-diff">平均 ${fmtSigned(s.avgDiff, 1)}点</span>
                 </div>
                 <div class="q-winrate-row">
                     <span>🟢 リード時:</span>
@@ -7063,7 +7100,7 @@ function renderPbpQuarterWinRateSection() {
                     <span>🔴 ビハインド時:</span>
                     <strong style="color:${trailColor};">${s.trailW}勝${s.trailL}敗 (${s.trailPct})</strong>
                 </div>
-                <div class="q-winrate-row" style="color:#64748b; font-size:11.5px;">
+                <div class="q-winrate-row is-sub">
                     <span>平均スコア:</span>
                     <span>${teamNick} ${s.avgE.toFixed(1)} - ${s.avgO.toFixed(1)}</span>
                 </div>
@@ -7246,7 +7283,7 @@ function renderSeason5ManTable() {
         const p10Highlight = sortKey === 'per10' ? ' highlight-col' : '';
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td style="font-size:12px; font-weight:600;"${cellClass('label')}>${lu.label}</td>
+            <td style="font-weight:600;"${cellClass('label')}>${lu.label}</td>
             <td style="text-align:center;"${cellClass('games')}>${lu.games}/${totalGames}試合</td>
             <td${cellClass('avg_sec')}><b>${fmtSecToMinSec(lu.avg_sec)}</b> <small style="color:#64748b;">(計${lu.time_str})</small></td>
             <td style="text-align:center;"${cellClass('avg_gf')}><b>${lu.avg_gf.toFixed(1)} - ${lu.avg_ga.toFixed(1)}</b> <small style="color:#64748b;">(${lu.gf}-${lu.ga})</small></td>
@@ -7277,7 +7314,7 @@ function renderPlayerQuarterAndStints(gData, player, suffix) {
             <td>${qd.ast}</td>
             <td>${qd.to}</td>
             <td class="${cls}">${fmtSigned(qd.pm)}</td>
-            <td style="text-align:left; font-size:11.5px;">${qd.note}</td>
+            <td style="text-align:left;">${qd.note}</td>
         `;
         qTbody.appendChild(tr);
     });
@@ -7442,8 +7479,8 @@ function renderPlayerConnectionsCard(player) {
                     <div class="table-player-cell">
                         ${getPlayerPhotoHtml(sp, 'table-avatar')}
                         <div>
-                            <div style="font-weight:800; font-size:13px; color:#1B2742;">${sp['選手名']}${getPlayerStatusBadgeHtml(sp, true)}</div>
-                            <div style="font-size:11px; color:#64748b;">
+                            <div class="similar-player-name">${sp['選手名']}${getPlayerStatusBadgeHtml(sp, true)}</div>
+                            <div class="similar-player-meta">
                                 ${getTeamLogoHtml(sp, 'team-logo-inline')}${getTeamNickname(getPlayerDisplayTeam(sp))} |
                                 ${sp['ポイント'].toFixed(1)}P / ${sp['トータルリバウンド数'].toFixed(1)}R / ${sp['アシスト数'].toFixed(1)}A
                             </div>
@@ -7453,7 +7490,7 @@ function renderPlayerConnectionsCard(player) {
                 </div>
             `;
         }).join('')
-        : `<div style="font-size:12px; color:#6E7484;">出場データが蓄積されると類似タイプが表示されます</div>`;
+        : `<div class="conn-empty-note">出場データが蓄積されると類似タイプが表示されます</div>`;
 
     // 2. 同じ高校・大学出身の同窓選手
     const hs = player['出身高校'];
@@ -7477,16 +7514,16 @@ function renderPlayerConnectionsCard(player) {
         schoolHtml += `<div class="chip-group-label">🏫 ${hs} 出身の同窓 (${sameHs.length}名)</div>`;
         schoolHtml += sameHs.length > 0
             ? `<div class="alumni-chips">${sameHs.map(makeChip).join('')}</div>`
-            : `<div style="font-size:12px; color:#94a3b8;">プレミア他に該当なし</div>`;
+            : `<div class="conn-empty-note">プレミア他に該当なし</div>`;
     }
     if (univ && univ !== '-') {
         schoolHtml += `<div class="chip-group-label">🎓 ${univ} 出身の同窓 (${sameUniv.length}名)</div>`;
         schoolHtml += sameUniv.length > 0
             ? `<div class="alumni-chips">${sameUniv.map(makeChip).join('')}</div>`
-            : `<div style="font-size:12px; color:#94a3b8;">プレミア他に該当なし</div>`;
+            : `<div class="conn-empty-note">プレミア他に該当なし</div>`;
     }
     if (!schoolHtml) {
-        schoolHtml = `<div style="font-size:12px; color:#94a3b8;">国内高校・大学データなし</div>`;
+        schoolHtml = `<div class="conn-empty-note">国内高校・大学データなし</div>`;
     }
 
     // 3. 同じ学年の同期 & 古巣チームメイト
@@ -7501,11 +7538,11 @@ function renderPlayerConnectionsCard(player) {
         cohortHtml += `<div class="chip-group-label">🌸 ${cohortYr}年度世代の同期 (${sameCohort.length}名)</div>`;
         cohortHtml += sameCohort.length > 0
             ? `<div class="alumni-chips">${sameCohort.map(makeChip).join('')}</div>`
-            : `<div style="font-size:12px; color:#94a3b8;">プレミア他に該当なし</div>`;
+            : `<div class="conn-empty-note">プレミア他に該当なし</div>`;
     }
     if (formerTeams.length > 0) {
         cohortHtml += `<div class="chip-group-label" style="margin-top:10px;">🔄 過去に所属した古巣チーム</div>`;
-        cohortHtml += `<div style="font-size:12.5px; font-weight:700; color:#b45309;">${formerTeams.join(' → ')}</div>`;
+        cohortHtml += `<div class="conn-former-teams">${formerTeams.join(' → ')}</div>`;
     }
 
     container.innerHTML = `
@@ -7898,19 +7935,42 @@ function renderFanZoneMatchup() {
     const h2hLogs = (teamA['試合ログ'] || []).filter(g => g['対戦相手'] === teamBName);
     const h2hHtml = h2hLogs.length > 0
         ? `<div class="matchup-sched-list">` + h2hLogs.map(g => {
-            const vInfo = g['会場名'] ? `<span style="color:#475569;">📍${g['会場名']}${g['開催都市'] ? `(${g['開催都市']})` : ''}</span>` : '';
+            const ptsA = Number(g['得点']);
+            const ptsB = Number(g['失点']);
+            const aWon = g['勝敗'] === 'W' || (Number.isFinite(ptsA) && Number.isFinite(ptsB) && ptsA > ptsB);
+            const bWon = g['勝敗'] === 'L' || (Number.isFinite(ptsA) && Number.isFinite(ptsB) && ptsB > ptsA);
+            const vInfo = g['会場名']
+                ? `<span class="h2h-venue">${escapeHtmlStr(g['会場名'])}${g['開催都市'] ? `(${escapeHtmlStr(g['開催都市'])})` : ''}</span>`
+                : '';
             const detailBtnHtml = g['試合日'] ? `
                 <span class="matchup-sched-ext-links">
                     <button type="button" class="sched-ext-btn is-live" data-mc-detail-date="${escapeHtmlStr(g['試合日'])}" data-mc-detail-a="${escapeHtmlStr(teamAName)}" data-mc-detail-b="${escapeHtmlStr(teamBName)}">スコアボード詳細 →</button>
                 </span>
             ` : '';
-            return `<div class="matchup-sched-chip played">
-                <span class="wl-badge ${g['勝敗'] === 'W' ? 'wl-w' : 'wl-l'}">${g['試合日'].slice(5)}${formatDowHtml(g['曜日'])}: ${getTeamNickname(teamAName)} ${g['得点']} - ${g['失点']} ${getTeamNickname(teamBName)}</span>
-                ${vInfo}
+            return `<div class="matchup-sched-chip played h2h-result-row">
+                <div class="h2h-main-info">
+                    <span class="h2h-date">${escapeHtmlStr(String(g['試合日'] || '').slice(5))}${formatDowHtml(g['曜日'])}</span>
+                    <span class="h2h-matchup-line">
+                        <span class="h2h-team ${aWon ? 'is-winner' : 'is-loser'}">
+                            ${aWon ? '<span class="h2h-win-tag">WIN</span>' : ''}
+                            <span class="h2h-team-name">${escapeHtmlStr(getTeamNickname(teamAName))}</span>
+                        </span>
+                        <span class="h2h-score-group">
+                            <span class="h2h-score ${aWon ? 'is-winner' : 'is-loser'}">${escapeHtmlStr(String(g['得点'] ?? ''))}</span>
+                            <span class="h2h-score-sep">-</span>
+                            <span class="h2h-score ${bWon ? 'is-winner' : 'is-loser'}">${escapeHtmlStr(String(g['失点'] ?? ''))}</span>
+                        </span>
+                        <span class="h2h-team ${bWon ? 'is-winner' : 'is-loser'}">
+                            <span class="h2h-team-name">${escapeHtmlStr(getTeamNickname(teamBName))}</span>
+                            ${bWon ? '<span class="h2h-win-tag">WIN</span>' : ''}
+                        </span>
+                    </span>
+                    ${vInfo}
+                </div>
                 ${detailBtnHtml}
             </div>`;
         }).join('') + `</div>`
-        : `<span style="color:#64748b; font-size:12.5px;">今シーズンの直接対決結果データはまだありません</span>`;
+        : `<span class="matchup-empty-note">今シーズンの直接対決結果データはまだありません</span>`;
 
     // 今後の対戦スケジュール（開始時間・会場名・開催都市）
     const upcomingH2H = (APP_STATE.schedule || [])
@@ -7928,21 +7988,34 @@ function renderFanZoneMatchup() {
                 ${s['ライブ配信URL'] ? `<a href="${escapeHtmlStr(s['ライブ配信URL'])}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-live">バスケットLIVEで観る ↗</a>` : ''}
             </span>
         ` : '';
+        const rawTipoff = String(s['開始時間'] || '').trim();
+        const isClockTime = /^\d{1,2}:\d{2}/.test(rawTipoff);
+        const tipoffHtml = rawTipoff
+            ? `<span class="upcoming-tipoff">${isClockTime ? `<span class="upcoming-tipoff-time">${escapeHtmlStr(rawTipoff)}</span><span class="upcoming-tipoff-label">TIP OFF</span>` : `<span class="upcoming-tipoff-time">${escapeHtmlStr(rawTipoff)}</span>`}</span>`
+            : '';
         return `
-        <div class="matchup-sched-chip">
-            <span class="matchup-sched-datetime">
-                <strong>${s['週']} ${s['試合日'].slice(5)}${formatDowHtml(s['曜日'])}</strong>
-                <span class="tipoff-pill">🕒 ${s['開始時間']}</span>
-            </span>
-            <span>[HOME] <b>${getTeamNickname(s['HOME正式名'] || s['HOME'])}</b> vs <b>${getTeamNickname(s['AWAY正式名'] || s['AWAY'])}</b></span>
-            <span class="venue-tag">📍${s['会場名']} <span class="city-pill">${s['開催都市']}</span></span>
-            ${s['備考'] ? `<small style="color:#b45309;">(${s['備考']})</small>` : ''}
+        <div class="matchup-sched-chip upcoming-sched-row">
+            <div class="upcoming-main-info">
+                <span class="matchup-sched-datetime upcoming-datetime">
+                    ${s['週'] ? `<span class="upcoming-week">${escapeHtmlStr(s['週'])}</span>` : ''}
+                    <strong class="upcoming-date">${escapeHtmlStr(String(s['試合日'] || '').slice(5))}${formatDowHtml(s['曜日'])}</strong>
+                    ${tipoffHtml}
+                </span>
+                <span class="upcoming-card-match">
+                    <span class="upcoming-home-tag">[HOME]</span>
+                    <strong class="upcoming-team-name">${escapeHtmlStr(getTeamNickname(s['HOME正式名'] || s['HOME']))}</strong>
+                    <span class="upcoming-vs">vs</span>
+                    <strong class="upcoming-team-name">${escapeHtmlStr(getTeamNickname(s['AWAY正式名'] || s['AWAY']))}</strong>
+                </span>
+                <span class="venue-tag upcoming-venue">${escapeHtmlStr(s['会場名'] || '')}${s['開催都市'] ? ` <span class="city-pill upcoming-city">${escapeHtmlStr(s['開催都市'])}</span>` : ''}</span>
+                ${s['備考'] ? `<small class="upcoming-note">(${escapeHtmlStr(s['備考'])})</small>` : ''}
+            </div>
             ${extLinks}
         </div>
     `;
     };
 
-    let upcomingHtml = `<span style="color:#64748b; font-size:12.5px;">今後の予定カードはありません</span>`;
+    let upcomingHtml = `<span class="matchup-empty-note">今後の予定カードはありません</span>`;
     let hiddenUpcomingCount = 0;
     let visibleUpcoming = [];
     if (upcomingH2H.length > 0) {
@@ -8180,15 +8253,15 @@ function renderFanZoneMatchup() {
                 <div class="table-player-cell" style="cursor:pointer;" data-jump="${pa['選手名']}">
                     ${getPlayerPhotoHtml(pa, 'table-avatar')}
                     <div>
-                        <div style="font-weight:800; font-size:12.5px;">#${pa['背番号']} ${pa['選手名']}</div>
-                        <div style="font-size:11px; color:#64748b;"><b>${pa['ポイント'].toFixed(1)}P</b> / ${pa['トータルリバウンド数'].toFixed(1)}R / ${pa['アシスト数'].toFixed(1)}A</div>
+                        <div class="matchup-player-name">#${pa['背番号']} ${pa['選手名']}</div>
+                        <div class="matchup-player-stats"><b>${pa['ポイント'].toFixed(1)}P</b> / ${pa['トータルリバウンド数'].toFixed(1)}R / ${pa['アシスト数'].toFixed(1)}A</div>
                     </div>
                 </div>
-                <span style="font-size:11px; font-weight:800; color:#94a3b8;">#${i + 1} Scorer</span>
+                <span class="matchup-pair-tag">#${i + 1} Scorer</span>
                 <div class="table-player-cell" style="justify-content:flex-end; text-align:right; cursor:pointer;" data-jump="${pb['選手名']}">
                     <div>
-                        <div style="font-weight:800; font-size:12.5px;">#${pb['背番号']} ${pb['選手名']}</div>
-                        <div style="font-size:11px; color:#64748b;"><b>${pb['ポイント'].toFixed(1)}P</b> / ${pb['トータルリバウンド数'].toFixed(1)}R / ${pb['アシスト数'].toFixed(1)}A</div>
+                        <div class="matchup-player-name">#${pb['背番号']} ${pb['選手名']}</div>
+                        <div class="matchup-player-stats"><b>${pb['ポイント'].toFixed(1)}P</b> / ${pb['トータルリバウンド数'].toFixed(1)}R / ${pb['アシスト数'].toFixed(1)}A</div>
                     </div>
                     ${getPlayerPhotoHtml(pb, 'table-avatar')}
                 </div>
@@ -8233,12 +8306,12 @@ function renderFanZoneMatchup() {
             return `<span style="color:#64748b;">(${d.toFixed(2)})</span>`;
         };
         const renderHotCell = (item, alignRight) => {
-            if (!item) return `<div style="font-size:11px; color:#94a3b8; ${alignRight ? 'text-align:right;' : ''}">該当なし</div>`;
+            if (!item) return `<div class="matchup-empty-inline" ${alignRight ? 'style="text-align:right;"' : ''}>該当なし</div>`;
             const p = item.player;
             const metaHtml = `
                 <div>
-                    <div style="font-weight:800; font-size:12.5px;">#${p['背番号']} ${p['選手名']}</div>
-                    <div style="font-size:11px; color:#64748b;">直近WIA+ <b style="color:#9E7E45;">${fmtHotWi(item.last2Wi)}</b> ${fmtHotDiff(item.diffWi)}</div>
+                    <div class="matchup-player-name">#${p['背番号']} ${p['選手名']}</div>
+                    <div class="matchup-player-stats">直近WIA+ <b style="color:#9E7E45;">${fmtHotWi(item.last2Wi)}</b> ${fmtHotDiff(item.diffWi)}</div>
                 </div>
             `;
             return alignRight
@@ -8252,12 +8325,12 @@ function renderFanZoneMatchup() {
             hotPairsHtml += `
                 <div class="matchup-pair-row">
                     ${renderHotCell(hotA[i], false)}
-                    <span style="font-size:11px; font-weight:800; color:#D63649;">🔥 Hot #${i + 1}</span>
+                    <span class="matchup-pair-tag is-hot">🔥 Hot #${i + 1}</span>
                     ${renderHotCell(hotB[i], true)}
                 </div>
             `;
         }
-        hotPlayersBox.innerHTML = hotPairsHtml || `<div style="font-size:12px; color:#64748b;">直近2試合のデータが不足しています</div>`;
+        hotPlayersBox.innerHTML = hotPairsHtml || `<div class="matchup-empty-inline">直近2試合のデータが不足しています</div>`;
         hotPlayersBox.querySelectorAll('[data-jump]').forEach(el => {
             el.addEventListener('click', () => jumpToPlayerDetail(el.dataset.jump));
         });
@@ -8317,17 +8390,17 @@ function createScheduleRowElement(s, teamObjMap) {
     const homeLogo = getTeamLogoHtml(homeTeamObj || s['HOME正式名'] || s['HOME'], 'team-logo-inline');
     const awayLogo = getTeamLogoHtml(awayTeamObj || s['AWAY正式名'] || s['AWAY'], 'team-logo-inline');
 
-    let scoreHtml = `<span style="color:#64748b; font-size:11.5px; font-weight:700;">開催予定</span>`;
+    let scoreHtml = `<span class="sched-upcoming-label">開催予定</span>`;
     if (s['実施済']) {
         const hWin = (s['HOME得点'] || 0) > (s['AWAY得点'] || 0);
-        scoreHtml = `<span class="wl-badge ${hWin ? 'wl-w' : 'wl-l'}" style="font-size:12px;">${s['HOME得点']} - ${s['AWAY得点']}</span>`;
+        scoreHtml = `<span class="wl-badge ${hWin ? 'wl-w' : 'wl-l'}">${s['HOME得点']} - ${s['AWAY得点']}</span>`;
     }
 
     const canPreview = Boolean(homeTeamObj && awayTeamObj);
     const targetDiv = s['リーグ'] === 'プレミア' ? 'premier' : 'future';
     const homeKey = s['HOME正式名'] || s['HOME'] || '';
     const awayKey = s['AWAY正式名'] || s['AWAY'] || '';
-    let previewBtnHtml = `<span style="color:#94a3b8; font-size:11px;">-</span>`;
+    let previewBtnHtml = `<span class="sched-dash-placeholder">-</span>`;
     if (s['実施済'] && s['試合日'] && homeKey && awayKey) {
         previewBtnHtml = `<button type="button" class="btn-matchup-jump is-result" data-mc-detail-date="${escapeHtmlStr(s['試合日'])}" data-mc-detail-a="${escapeHtmlStr(homeKey)}" data-mc-detail-b="${escapeHtmlStr(awayKey)}">結果を見る</button>`;
     } else if (canPreview) {
@@ -8349,7 +8422,7 @@ function createScheduleRowElement(s, teamObjMap) {
     }
     const watchCellHtml = extBtns.length > 0
         ? `<div class="sched-ext-wrap">${extBtns.join('')}</div>`
-        : `<span style="color:#94a3b8; font-size:11px;">-</span>`;
+        : `<span class="sched-dash-placeholder">-</span>`;
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
@@ -8607,7 +8680,7 @@ function renderClutchSection() {
                         <a class="player-link" data-jump="${cp['選手名']}">#${cp['背番号']} ${cp['選手名']}</a>
                     </div>
                 </td>
-                <td style="text-align:left; font-size:12px;">${getTeamNickname(cp['チーム名'])}</td>
+                <td style="text-align:left;">${getTeamNickname(cp['チーム名'])}</td>
                 <td style="text-align:center;">${cp['クラッチ出場試合']}</td>
                 <td>${cp['クラッチ時間']}</td>
                 <td style="font-weight:800; color:#D63649;">${cp['総得点']}点 <small style="color:#64748b;">(${cp['平均得点'].toFixed(1)})</small></td>
@@ -8768,10 +8841,10 @@ function renderLeagueHotlineSection() {
                     </span>
                 </div>
             </td>
-            <td style="text-align:left; font-size:12px; font-weight:700;">${getTeamNickname(h['チーム名'])}</td>
+            <td style="text-align:left; font-weight:700;">${getTeamNickname(h['チーム名'])}</td>
             <td style="font-weight:800;">${h['AST数']}本</td>
             <td style="font-weight:800; color:#1B2742;">${h['創出得点']}点</td>
-            <td style="text-align:center; font-size:12px;">2P×${h['2P_AST']} / 3P×${h['3P_AST']}${h['FT_AST'] > 0 ? ` / FT×${h['FT_AST']}` : ''}</td>
+            <td style="text-align:center;">2P×${h['2P_AST']} / 3P×${h['3P_AST']}${h['FT_AST'] > 0 ? ` / FT×${h['FT_AST']}` : ''}</td>
         `;
         tr.querySelectorAll('[data-jump]').forEach(el => {
             el.addEventListener('click', () => jumpToPlayerDetail(el.dataset.jump));
@@ -8886,7 +8959,7 @@ function renderSixthManSection() {
                     <a class="player-link" data-jump="${p['選手名']}">#${p['背番号']} ${p['選手名']}</a>
                 </div>
             </td>
-            <td style="text-align:left; font-size:12px;">${getTeamNickname(p['チーム名'])}</td>
+            <td style="text-align:left;">${getTeamNickname(p['チーム名'])}</td>
             <td style="text-align:center;">${item.benchGames}試合</td>
             <td>${item.avgMin.toFixed(1)}分</td>
             <td style="font-weight:800; color:#D63649;">${item.avgPts.toFixed(1)} PPG</td>
@@ -8960,7 +9033,7 @@ function renderPositionAndSizeSection() {
         const wiNum = hasWi ? Number(wiVal) : 0;
         const isQual = Boolean(p['W_IMPACT_対象']);
         const wiText = hasWi
-            ? `${wiNum.toFixed(1)}${isQual ? '' : '<small style="font-size:10px; font-weight:700; color:#64748b; margin-left:2px;">※参考</small>'}`
+            ? `${wiNum.toFixed(1)}${isQual ? '' : '<small style="font-size:0.8em; font-weight:700; color:var(--fc-ink-muted, #56637A); margin-left:2px;">※参考</small>'}`
             : '-';
         const wiColor = !hasWi ? '#94a3b8' : (!isQual ? '#64748b' : (wiNum >= 100 ? '#9E7E45' : '#475569'));
         const tr = document.createElement('tr');
@@ -8972,7 +9045,7 @@ function renderPositionAndSizeSection() {
                     <a class="player-link" data-jump="${p['選手名']}">#${p['背番号']} ${p['選手名']}</a>
                 </div>
             </td>
-            <td style="text-align:left; font-size:12px;">${getTeamNickname(p['チーム名'])}</td>
+            <td style="text-align:left;">${getTeamNickname(p['チーム名'])}</td>
             <td style="text-align:center; font-weight:700;">${p['ポジション'] || '-'}</td>
             <td style="text-align:center;">${p['身長'] || '-'}</td>
             <td style="text-align:center;">${age ? `${age}歳` : '-'}</td>

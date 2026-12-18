@@ -1,0 +1,1341 @@
+/* ==========================================================================
+   W+ App Promotion UI (初回アクセス時モーダル & 画面下部常設ボトムバナー)
+   - ARTPOP & SONS デザインガイドライン (Editorial × Tailored) 準拠
+   - W+ ライトモード / ダークモード (html[data-theme="dark"]) 両対応
+   - iOSネイティブアプリ内 (body.capacitor-ios-app) では自動非表示
+   ========================================================================== */
+
+:root {
+    --ap-bg: #F8F8F6;
+    --ap-surface: #FFFFFF;
+    --ap-surface-tint: #F2F1EC;
+    --ap-ink: #141416;
+    --ap-ink-secondary: #49494F;
+    --ap-ink-muted: #7C7C85;
+    --ap-hairline: rgba(20, 20, 22, 0.12);
+    --ap-hairline-strong: rgba(20, 20, 22, 0.24);
+
+    /* ARTPOP & SONS Product Accents */
+    --ap-navy: #1A2C50;
+    --ap-royal: #25488A;
+    --ap-navy-soft: rgba(26, 44, 80, 0.06);
+    --ap-vermilion: #D94E24;
+    --ap-vermilion-deep: #A83A18;
+    --ap-vermilion-soft: rgba(217, 78, 36, 0.07);
+    --ap-forest: #1F5E43;
+    --ap-forest-deep: #164732;
+    --ap-forest-soft: rgba(31, 94, 67, 0.08);
+
+    --ap-font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    --ap-font-jp: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    --ap-font-mono: ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+    --ap-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --ap-banner-bg: rgba(248, 248, 246, 0.94);
+    --ap-banner-shadow: 0 -6px 24px rgba(20, 20, 22, 0.10);
+    --ap-modal-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+}
+
+/* ダークモード (W+ Carbon / Legacy Navy 共通) */
+html[data-theme="dark"] {
+    --ap-bg: #0D1117;
+    --ap-surface: #161B22;
+    --ap-surface-tint: #1E242C;
+    --ap-ink: #E6EDF3;
+    --ap-ink-secondary: #B8C1CC;
+    --ap-ink-muted: #8B949E;
+    --ap-hairline: rgba(230, 237, 243, 0.12);
+    --ap-hairline-strong: rgba(230, 237, 243, 0.24);
+
+    --ap-navy: #2A5BC4;
+    --ap-royal: #3B73E6;
+    --ap-navy-soft: rgba(59, 115, 230, 0.14);
+    --ap-vermilion: #EE6C45;
+    --ap-vermilion-deep: #F48C6A;
+    --ap-vermilion-soft: rgba(238, 108, 69, 0.14);
+    --ap-forest: #34B37A;
+    --ap-forest-deep: #4DD096;
+    --ap-forest-soft: rgba(52, 179, 122, 0.14);
+
+    --ap-banner-bg: rgba(22, 27, 34, 0.94);
+    --ap-banner-shadow: 0 -8px 28px rgba(0, 0, 0, 0.48);
+    --ap-modal-shadow: 0 28px 68px rgba(0, 0, 0, 0.65);
+}
+
+/* iOSネイティブアプリ内ではアプリ誘導UI（モーダル・バナー・フッターバッジ）を一切表示しない */
+body.capacitor-ios-app #app-promo-modal-backdrop,
+body.capacitor-ios-app #app-promo-bottom-banner,
+body.capacitor-ios-app #app-promo-footer-badge-wrap,
+body.capacitor-ios-app #app-promo-toast {
+    display: none !important;
+}
+
+/* ボトムバナー表示中の下部余白確保 & 既存フローティングボタンとの干渉回避 */
+body.has-app-promo-banner:not(.capacitor-ios-app) {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+
+body.has-app-promo-banner:not(.capacitor-ios-app) .app-footer {
+    padding-bottom: 24px;
+}
+
+body.has-app-promo-banner:not(.capacitor-ios-app) .back-to-top-btn {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+}
+
+/* モーダル表示中の背面スクロール抑止 */
+body.app-promo-modal-open {
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   1. 初回アクセス時 アプリ紹介モーダル
+   ========================================================================== */
+.ap-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 13000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(16px, env(safe-area-inset-top, 16px)) 16px max(16px, env(safe-area-inset-bottom, 16px));
+    background: rgba(13, 17, 23, 0.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s var(--ap-ease), visibility 0.28s var(--ap-ease);
+}
+
+.ap-modal-backdrop[hidden] {
+    display: none;
+}
+
+.ap-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.ap-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    background: var(--ap-surface);
+    color: var(--ap-ink);
+    border: 1px solid var(--ap-hairline-strong);
+    box-shadow: var(--ap-modal-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: var(--ap-font-jp);
+    transform: translateY(14px) scale(0.985);
+    transition: transform 0.32s var(--ap-ease);
+}
+
+.ap-modal-backdrop.is-open .ap-modal-dialog {
+    transform: translateY(0) scale(1);
+}
+
+/* ARTPOP & SONS 上端レジメンタルストライプ (3px) */
+.ap-modal-stripe {
+    height: 3px;
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 1fr 24px 16px 10px;
+    background: #1A2C50;
+}
+
+.ap-modal-stripe span:nth-child(1) { background: #1A2C50; }
+.ap-modal-stripe span:nth-child(2) { background: #F8F8F6; }
+.ap-modal-stripe span:nth-child(3) { background: #D94E24; }
+.ap-modal-stripe span:nth-child(4) { background: #1A2C50; }
+
+/* モーダルヘッダー */
+.ap-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px 12px 20px;
+    border-bottom: 1px solid var(--ap-hairline);
+    background: var(--ap-bg);
+    flex-shrink: 0;
+}
+
+.ap-modal-brand {
+    margin: 0;
+    min-width: 0;
+    line-height: 1;
+}
+
+.ap-modal-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--ap-font-serif);
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--ap-ink);
+    text-decoration: none;
+    line-height: 1;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.ap-modal-brand-link:hover {
+    opacity: 0.72;
+}
+
+.ap-modal-brand-mark {
+    width: 28px;
+    height: 28px;
+    display: block;
+    flex-shrink: 0;
+}
+
+html[data-theme="dark"] .ap-modal-brand-mark {
+    filter: invert(1) brightness(1.06);
+}
+
+.ap-modal-brand-text {
+    display: inline-flex;
+    align-items: baseline;
+    line-height: 1;
+}
+
+.ap-modal-brand .ap-amp {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.18em;
+    margin: 0 4px;
+    line-height: 1;
+}
+
+.ap-modal-close {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--ap-hairline);
+    color: var(--ap-ink-secondary);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ap-modal-close:hover {
+    background: var(--ap-surface-tint);
+    border-color: var(--ap-hairline-strong);
+    color: var(--ap-ink);
+}
+
+/* モーダル本文（スクロール領域） */
+.ap-modal-body {
+    padding: 16px 20px 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ヘッダー下：管理人コメント */
+.ap-admin-note {
+    margin: 0;
+    padding: 11px 14px;
+    background: var(--ap-surface-tint);
+    border: 1px solid var(--ap-hairline);
+    border-left: 3px solid var(--ap-navy);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ap-admin-note-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ap-ink-muted);
+    line-height: 1.3;
+}
+
+.ap-admin-note-text {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ap-ink-secondary);
+}
+
+/* メイン紹介カード：W+ iOSアプリ版 */
+.ap-featured-card {
+    position: relative;
+    background: var(--ap-bg);
+    border: 1px solid var(--ap-hairline);
+    border-top: 3px solid var(--ap-navy);
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ap-featured-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ap-track-label {
+    font-family: var(--ap-font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    color: var(--ap-ink-muted);
+}
+
+.ap-platform-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.ap-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    font-family: var(--ap-font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--ap-ink);
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-hairline);
+}
+
+.ap-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ap-navy);
+    flex-shrink: 0;
+}
+
+.ap-badge--muted {
+    color: var(--ap-ink-muted);
+    background: transparent;
+}
+
+.ap-featured-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ap-featured-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 15px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid var(--ap-hairline);
+    box-shadow: 0 6px 16px rgba(20, 20, 22, 0.14);
+}
+
+.ap-featured-titles {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ap-featured-name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ap-featured-name {
+    margin: 0;
+    font-family: var(--ap-font-serif);
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--ap-ink);
+}
+
+.ap-featured-reading {
+    font-size: 12.5px;
+    color: var(--ap-ink-muted);
+    letter-spacing: 0.04em;
+}
+
+.ap-featured-tagline {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ap-navy);
+    line-height: 1.45;
+}
+
+html[data-theme="dark"] .ap-featured-tagline {
+    color: #7AA7FF;
+}
+
+.ap-featured-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ap-ink-secondary);
+}
+
+/* スマホ以外：左に01〜03縦並び、右に3Dクイズサンプル動画 */
+.ap-featured-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 14px;
+    align-items: stretch;
+}
+
+.ap-featured-points {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ap-featured-points li {
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-hairline);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+}
+
+.ap-point-num {
+    font-family: var(--ap-font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ap-ink-muted);
+    flex-shrink: 0;
+}
+
+.ap-point-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ap-ink);
+    line-height: 1.4;
+}
+
+.ap-featured-points li.ap-point-with-video {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+}
+
+.ap-point-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.ap-mobile-video-wrap {
+    display: none;
+}
+
+.ap-featured-video-wrap {
+    padding: 10px;
+    background: var(--ap-surface-tint);
+    border: 1px solid var(--ap-hairline);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.ap-featured-video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 230px;
+    background: #0F131A;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(20, 20, 22, 0.18);
+}
+
+.ap-featured-video--mobile {
+    display: none;
+}
+
+.ap-featured-video-caption {
+    font-family: var(--ap-font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ap-ink-muted);
+    text-align: center;
+    line-height: 1.3;
+}
+
+.ap-featured-cta-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Apple マーケティングガイドライン準拠：バッジ周囲に高さの25%以上の余白を確保 */
+.ap-badge-cta-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 14px;
+}
+
+.ap-badge-cta-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    line-height: 0;
+    transition: opacity 0.2s ease, transform 0.16s ease;
+}
+
+.ap-badge-cta-link:hover {
+    opacity: 0.86;
+    transform: translateY(-1px);
+}
+
+.ap-badge-cta-link:active {
+    transform: translateY(0);
+}
+
+.ap-badge-cta-img {
+    display: block;
+    height: 44px;
+    width: auto;
+    aspect-ratio: 144 / 42;
+}
+
+.ap-pricing-note {
+    margin: 0;
+    padding-left: 8px;
+    border-left: 2px solid var(--ap-navy);
+    font-size: 12.5px;
+    color: var(--ap-ink-muted);
+    line-height: 1.45;
+    align-self: flex-start;
+}
+
+.ap-pricing-note strong {
+    color: var(--ap-ink-secondary);
+}
+
+/* 区切り・関連アプリセクション（Kuu / avant） */
+.ap-related-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ap-hairline);
+}
+
+.ap-related-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ap-related-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ap-ink-secondary);
+}
+
+.ap-related-studio {
+    font-family: var(--ap-font-serif);
+    font-size: 13.5px;
+    letter-spacing: 0.1em;
+    color: var(--ap-ink-muted);
+}
+
+.ap-related-studio .ap-amp {
+    font-style: italic;
+    margin: 0 2px;
+}
+
+.ap-related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ap-mini-card {
+    background: var(--ap-bg);
+    border: 1px solid var(--ap-hairline);
+    border-top: 2px solid var(--ap-hairline-strong);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ap-mini-card--kuu {
+    border-top-color: var(--ap-vermilion);
+}
+
+.ap-mini-card--avant {
+    border-top-color: var(--ap-forest);
+}
+
+.ap-mini-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ap-mini-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid var(--ap-hairline);
+}
+
+.ap-mini-titles {
+    min-width: 0;
+}
+
+.ap-mini-name {
+    margin: 0;
+    font-family: var(--ap-font-serif);
+    font-size: 20.5px;
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ap-ink);
+}
+
+.ap-mini-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--ap-ink-muted);
+    line-height: 1.2;
+}
+
+.ap-mini-desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ap-ink-secondary);
+}
+
+.ap-mini-cta {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ap-mini-pricing {
+    margin: 0;
+    padding-left: 7px;
+    border-left: 2px solid var(--ap-hairline-strong);
+    font-size: 12px;
+    color: var(--ap-ink-muted);
+    line-height: 1.4;
+}
+
+.ap-mini-pricing strong {
+    color: var(--ap-ink-secondary);
+}
+
+.ap-mini-card--kuu .ap-mini-pricing {
+    border-left-color: var(--ap-vermilion);
+}
+
+.ap-mini-card--avant .ap-mini-pricing {
+    border-left-color: var(--ap-forest);
+}
+
+.ap-apple-svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+/* 関連アプリ（Kuu / avant）用：コンパクトな自作ピル型ボタン */
+.ap-mini-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    align-self: flex-start;
+    min-height: 32px;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    font-family: var(--ap-font-jp);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: var(--ap-ink);
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-hairline-strong);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ap-mini-card--kuu .ap-mini-pill-btn:hover {
+    border-color: var(--ap-vermilion);
+    background: var(--ap-vermilion-soft);
+    color: var(--ap-vermilion-deep);
+}
+
+.ap-mini-card--avant .ap-mini-pill-btn:hover {
+    border-color: var(--ap-forest);
+    background: var(--ap-forest-soft);
+    color: var(--ap-forest-deep);
+}
+
+/* モーダルフッター（「今後は表示しない」＋ウェブサイトリンク＋閉じる） */
+.ap-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--ap-hairline);
+    background: var(--ap-bg);
+    flex-shrink: 0;
+}
+
+.ap-modal-footer-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.ap-modal-site-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 6px 13px;
+    background: transparent;
+    color: var(--ap-navy);
+    border: 1px solid var(--ap-navy);
+    text-decoration: none;
+    font-family: var(--ap-font-jp);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ap-modal-site-btn:hover {
+    background: var(--ap-navy-soft);
+    color: var(--ap-royal);
+    border-color: var(--ap-royal);
+}
+
+html[data-theme="dark"] .ap-modal-site-btn {
+    color: #8AB4FF;
+    border-color: rgba(138, 180, 255, 0.45);
+}
+
+html[data-theme="dark"] .ap-modal-site-btn:hover {
+    background: rgba(59, 115, 230, 0.16);
+    color: #B4D0FF;
+    border-color: #8AB4FF;
+}
+
+.ap-dont-show-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 13.5px;
+    color: var(--ap-ink-secondary);
+}
+
+.ap-dont-show-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    position: relative;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    background-color: var(--ap-surface);
+    border: 1.5px solid var(--ap-hairline-strong);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ap-dont-show-checkbox:hover {
+    border-color: var(--ap-ink-secondary);
+}
+
+.ap-dont-show-checkbox:focus-visible {
+    outline: 2px solid var(--ap-navy);
+    outline-offset: 2px;
+}
+
+.ap-dont-show-checkbox:checked {
+    background-color: #1A2C50;
+    border-color: #1A2C50;
+}
+
+.ap-dont-show-checkbox:checked::after {
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 5px;
+    height: 9px;
+    border: solid #FFFFFF;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+html[data-theme="dark"] .ap-dont-show-checkbox:checked {
+    background-color: #3B82F6;
+    border-color: #3B82F6;
+}
+
+html[data-theme="dark"] .ap-dont-show-checkbox:focus-visible {
+    outline-color: #3B82F6;
+}
+
+.ap-modal-close-text {
+    min-height: 36px;
+    padding: 6px 18px;
+    background: var(--ap-surface);
+    color: var(--ap-ink);
+    border: 1px solid var(--ap-hairline-strong);
+    font-family: var(--ap-font-jp);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ap-modal-close-text:hover {
+    background: var(--ap-surface-tint);
+    border-color: var(--ap-ink);
+}
+
+/* ==========================================================================
+   2. 画面下部 常設 App Store 誘導バナー（ボトムバナー）
+   ========================================================================== */
+.ap-bottom-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1050;
+    background: var(--ap-banner-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 2px solid var(--ap-navy);
+    box-shadow: var(--ap-banner-shadow);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color: var(--ap-ink);
+    font-family: var(--ap-font-jp);
+    transform: translateY(0);
+    transition: transform 0.26s var(--ap-ease), opacity 0.26s var(--ap-ease);
+}
+
+.ap-bottom-banner[hidden] {
+    display: none;
+}
+
+.ap-bottom-banner.is-closing {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ap-banner-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ap-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.ap-banner-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid var(--ap-hairline);
+}
+
+.ap-banner-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.ap-banner-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ap-ink);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ap-banner-sub {
+    font-size: 11px;
+    color: var(--ap-ink-secondary);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ap-banner-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.ap-banner-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 6px 15px;
+    border-radius: 9999px;
+    background: #1A2C50;
+    color: #FFFFFF;
+    border: 1px solid #1A2C50;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ap-banner-cta:hover {
+    background: #25488A;
+    border-color: #25488A;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .ap-banner-cta {
+    background: #2563EB;
+    border-color: #2563EB;
+}
+
+html[data-theme="dark"] .ap-banner-cta:hover {
+    background: #3B82F6;
+    border-color: #3B82F6;
+}
+
+.ap-banner-cta-short {
+    display: none;
+}
+
+.ap-banner-close {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--ap-hairline);
+    color: var(--ap-ink-muted);
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ap-banner-close:hover {
+    background: var(--ap-surface-tint);
+    border-color: var(--ap-hairline-strong);
+    color: var(--ap-ink);
+}
+
+/* ==========================================================================
+   3. 準備中リンククリック時の控えめなトースト通知
+   ========================================================================== */
+.ap-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 10px);
+    z-index: 13100;
+    padding: 9px 16px;
+    background: #141416;
+    color: #F8F8F6;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: var(--ap-font-jp);
+    font-size: 12.5px;
+    line-height: 1.4;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s var(--ap-ease), transform 0.22s var(--ap-ease);
+}
+
+.ap-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   4. レスポンシブ調整（375px〜430px モバイル端末での崩れ防止）
+   ========================================================================== */
+@media (max-width: 560px) {
+    .ap-modal-backdrop {
+        padding: max(12px, env(safe-area-inset-top, 12px)) 12px max(12px, env(safe-area-inset-bottom, 12px));
+    }
+
+    .ap-modal-header {
+        padding: 11px 14px 10px 16px;
+    }
+
+    .ap-modal-brand-link {
+        font-size: 19px;
+        letter-spacing: 0.12em;
+        gap: 8px;
+    }
+
+    .ap-modal-brand-mark {
+        width: 24px;
+        height: 24px;
+    }
+
+    .ap-modal-body {
+        padding: 12px 14px 16px;
+        gap: 12px;
+    }
+
+    .ap-admin-note {
+        padding: 10px 12px;
+    }
+
+    .ap-admin-note-text {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .ap-featured-card {
+        padding: 14px 14px 13px;
+        gap: 12px;
+    }
+
+    .ap-featured-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 13px;
+    }
+
+    .ap-featured-name {
+        font-size: 30px;
+    }
+
+    .ap-featured-tagline {
+        font-size: 13.5px;
+    }
+
+    .ap-featured-desc {
+        font-size: 13.5px;
+    }
+
+    .ap-featured-showcase {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ap-featured-video-wrap {
+        display: none;
+    }
+
+    .ap-featured-points {
+        gap: 6px;
+    }
+
+    .ap-featured-points li {
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .ap-featured-points li.ap-point-with-video {
+        gap: 8px;
+    }
+
+    .ap-point-row {
+        gap: 8px;
+    }
+
+    .ap-mobile-video-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px;
+        background: var(--ap-surface-tint);
+        border: 1px solid var(--ap-hairline);
+    }
+
+    .ap-featured-video--mobile {
+        display: block;
+        max-height: 210px;
+    }
+
+    .ap-point-title {
+        font-size: 13px;
+    }
+
+    .ap-related-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .ap-mini-card {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .ap-modal-footer {
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .ap-dont-show-label {
+        font-size: 13px;
+        min-height: 28px;
+    }
+
+    .ap-modal-footer-actions {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+    }
+
+    .ap-modal-site-btn {
+        flex: 1 1 auto;
+        padding: 6px 10px;
+        font-size: 12.5px;
+    }
+
+    .ap-modal-close-text {
+        padding: 6px 14px;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 430px) {
+    .ap-banner-inner {
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .ap-banner-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .ap-banner-title {
+        font-size: 12.5px;
+    }
+
+    .ap-banner-sub {
+        font-size: 10.5px;
+    }
+
+    .ap-banner-cta {
+        padding: 6px 10px;
+        font-size: 11.5px;
+    }
+
+    .ap-banner-cta-full {
+        display: none;
+    }
+
+    .ap-banner-cta-short {
+        display: inline;
+    }
+
+    .ap-banner-close {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+    }
+}
+
+/* ==========================================================================
+   5. フッター連動 App Store バッジ
+   ========================================================================== */
+/* ボトムバナー閉鎖時のみ表示されるフッター用 W+ アプリ案内行（横並びレイアウト） */
+.ap-footer-badge-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+}
+
+.ap-footer-badge-wrap[hidden] {
+    display: none !important;
+}
+
+.ap-footer-app-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ap-ink);
+    font-family: var(--ap-font-jp);
+}
+
+.ap-footer-app-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid var(--ap-hairline);
+}
+
+.ap-footer-app-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.ap-footer-badge-wrap .ap-badge-cta-img {
+    height: 38px;
+}
+
+/* モーション軽減設定への配慮 */
+@media (prefers-reduced-motion: reduce) {
+    .ap-modal-backdrop,
+    .ap-modal-dialog,
+    .ap-bottom-banner,
+    .ap-toast {
+        transition: none !important;
+    }
+}
+
+/* 文字サイズ切替（M / L）連動 */
+body.french-casual-theme:not(.font-size-small) .ap-admin-note-label,
+body.french-casual-theme:not(.font-size-small) .ap-point-num,
+body.french-casual-theme:not(.font-size-small) .ap-mini-pricing,
+body.french-casual-theme:not(.font-size-small) .ap-banner-cta { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) .ap-admin-note-text,
+body.french-casual-theme:not(.font-size-small) .ap-point-title,
+body.french-casual-theme:not(.font-size-small) .ap-related-studio,
+body.french-casual-theme:not(.font-size-small) .ap-dont-show-label,
+body.french-casual-theme:not(.font-size-small) .ap-modal-close-text { font-size: 14.5px; }
+body.french-casual-theme:not(.font-size-small) .ap-track-label,
+body.french-casual-theme:not(.font-size-small) .ap-badge,
+body.french-casual-theme:not(.font-size-small) .ap-mini-sub { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .ap-featured-reading,
+body.french-casual-theme:not(.font-size-small) .ap-pricing-note,
+body.french-casual-theme:not(.font-size-small) .ap-mini-desc,
+body.french-casual-theme:not(.font-size-small) .ap-mini-pill-btn { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) .ap-featured-tagline { font-size: 15.5px; }
+body.french-casual-theme:not(.font-size-small) .ap-featured-desc { font-size: 15px; }
+body.french-casual-theme:not(.font-size-small) .ap-featured-video-caption { font-size: 11.5px; }
+body.french-casual-theme:not(.font-size-small) .ap-related-title,
+body.french-casual-theme:not(.font-size-small) .ap-modal-site-btn,
+body.french-casual-theme:not(.font-size-small) .ap-banner-title,
+body.french-casual-theme:not(.font-size-small) .ap-footer-app-title { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) .ap-banner-sub { font-size: 12px; }
+
+body.french-casual-theme.font-size-large .ap-admin-note-label,
+body.french-casual-theme.font-size-large .ap-point-num,
+body.french-casual-theme.font-size-large .ap-mini-pricing,
+body.french-casual-theme.font-size-large .ap-banner-cta { font-size: 14.5px; }
+body.french-casual-theme.font-size-large .ap-admin-note-text,
+body.french-casual-theme.font-size-large .ap-point-title,
+body.french-casual-theme.font-size-large .ap-related-studio,
+body.french-casual-theme.font-size-large .ap-dont-show-label,
+body.french-casual-theme.font-size-large .ap-modal-close-text { font-size: 16px; }
+body.french-casual-theme.font-size-large .ap-track-label,
+body.french-casual-theme.font-size-large .ap-badge,
+body.french-casual-theme.font-size-large .ap-mini-sub { font-size: 14px; }
+body.french-casual-theme.font-size-large .ap-featured-reading,
+body.french-casual-theme.font-size-large .ap-pricing-note,
+body.french-casual-theme.font-size-large .ap-mini-desc,
+body.french-casual-theme.font-size-large .ap-mini-pill-btn { font-size: 15px; }
+body.french-casual-theme.font-size-large .ap-featured-tagline { font-size: 17px; }
+body.french-casual-theme.font-size-large .ap-featured-desc { font-size: 16.5px; }
+body.french-casual-theme.font-size-large .ap-featured-video-caption { font-size: 13px; }
+body.french-casual-theme.font-size-large .ap-related-title,
+body.french-casual-theme.font-size-large .ap-modal-site-btn,
+body.french-casual-theme.font-size-large .ap-banner-title,
+body.french-casual-theme.font-size-large .ap-footer-app-title { font-size: 15.5px; }
+body.french-casual-theme.font-size-large .ap-banner-sub { font-size: 13.5px; }

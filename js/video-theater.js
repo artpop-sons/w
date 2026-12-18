@@ -91,8 +91,8 @@
     function formatUpdatedAt(isoStr) {
         if (!isoStr) return '';
         const m = String(isoStr).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
-        if (m) return `更新: ${m[1]}/${m[2]}/${m[3]} ${m[4]}:${m[5]}`;
-        return `更新: ${formatDateJP(isoStr)}`;
+        if (m) return `最終更新: ${parseInt(m[2], 10)}/${parseInt(m[3], 10)} ${m[4]}:${m[5]}`;
+        return `最終更新: ${formatDateJP(isoStr)}`;
     }
 
     function formatViews(cnt) {
@@ -247,6 +247,7 @@
             applyFiltersAndRender();
         } else {
             STATE.homeVideos = incoming;
+            updateHeaderBadges();
         }
 
         renderHomeFromState();
@@ -300,10 +301,17 @@
         if (totalBadge) {
             totalBadge.textContent = `全 ${STATE.allVideos.length.toLocaleString('ja-JP')} 本`;
         }
+        const updSource = STATE.updatedAt || STATE.homeUpdatedAt;
         const updBadge = document.getElementById('vt-updated-badge');
-        if (updBadge && STATE.updatedAt) {
-            updBadge.textContent = formatUpdatedAt(STATE.updatedAt);
+        if (updBadge && updSource) {
+            updBadge.textContent = formatUpdatedAt(updSource);
             updBadge.hidden = false;
+        }
+        const homeUpdSource = STATE.homeUpdatedAt || STATE.updatedAt;
+        const homeUpdBadge = document.getElementById('home-video-updated');
+        if (homeUpdBadge && homeUpdSource) {
+            homeUpdBadge.textContent = formatUpdatedAt(homeUpdSource);
+            homeUpdBadge.hidden = false;
         }
     }
 

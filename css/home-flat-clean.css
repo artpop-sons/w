@@ -1,0 +1,1480 @@
+/* =========================================================================
+   W+ | HOMEタブ 非リンク長丸枠（ピル）のフラット化オーバーライド
+   - リンク・アクションボタンの長丸枠は維持し、静的なステータス／カテゴリ／
+     ラベル系の長丸枠のみをスッキリしたフラット表現へ統一
+   - 既存CSSは無改変。ロールバック時はこのCSSと index-test.html の <link> 1行を
+     削除するだけで完全に元に戻せる設計
+   ========================================================================= */
+
+/* 1. 今週のバースデー：ステータス表記（「今日!」「あと◯日」等） */
+#tab-home #home-birthday-banner .bday-status-badge {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-weight: 700;
+    color: #1B2742;
+}
+
+#tab-home #home-birthday-banner .bday-status-badge.is-today {
+    color: #D63649 !important;
+}
+
+html[data-theme="dark"] #tab-home #home-birthday-banner .bday-status-badge {
+    color: #93C5FD;
+}
+
+html[data-theme="dark"] #tab-home #home-birthday-banner .bday-status-badge.is-today {
+    color: #FB7185 !important;
+}
+
+/* 2. 試合スコアボード：「開催予定」「試合終了」「試合中」・vs・ディビジョン表記 */
+#tab-home #home-match-center .mc-status-badge {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-weight: 700;
+}
+
+#tab-home #home-match-center .mc-status-badge.is-final {
+    color: #475569 !important;
+}
+
+#tab-home #home-match-center .mc-status-badge.is-scheduled {
+    color: #B91C32 !important;
+}
+
+#tab-home #home-match-center .mc-status-badge.is-live {
+    color: #D63649 !important;
+}
+
+#tab-home #home-match-center .mc-status-badge.is-live .mc-live-pulse {
+    background: #D63649 !important;
+}
+
+#tab-home #home-match-center .mc-vs-pill {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 2px !important;
+    color: #9E7E45 !important;
+}
+
+#tab-home #home-match-center .mc-div-badge {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+}
+
+html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-final {
+    color: #AEB8C5 !important;
+}
+
+html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-scheduled {
+    color: #FDA4AF !important;
+}
+
+html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-live {
+    color: #FB7185 !important;
+}
+
+html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-live .mc-live-pulse {
+    background: #FB7185 !important;
+}
+
+html[data-theme="dark"] #tab-home #home-match-center .mc-vs-pill {
+    color: #FBBF24 !important;
+}
+
+html[data-theme="dark"] #tab-home #home-match-center .mc-div-badge.is-premier {
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] #tab-home #home-match-center .mc-div-badge.is-future {
+    color: #34D399 !important;
+}
+
+/* 3. Wリーグ 公式動画ピックアップ：サブ枠ラベル（「ハイライト」「人気」等） */
+#tab-home #home-video-section .hv-slot-pill {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    color: #9E7E45 !important;
+    font-weight: 700;
+}
+
+html[data-theme="dark"] #tab-home #home-video-section .hv-slot-pill {
+    color: #FBBF24 !important;
+}
+
+/* 4. 今日のバスケ1分ルール：ヘッダー内カテゴリラベル */
+#tab-home #home-rule-teaser .rt-cat-pill {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    color: #475569 !important;
+    font-weight: 600;
+}
+
+html[data-theme="dark"] #tab-home #home-rule-teaser .rt-cat-pill {
+    color: #AEB8C5 !important;
+}
+
+/* 5. 最新ニュース：「NEW」表記 */
+#tab-home #home-news-section .news-new-badge {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    color: #D63649 !important;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+html[data-theme="dark"] #tab-home #home-news-section .news-new-badge {
+    color: #FB7185 !important;
+}
+
+/* 6. 各主要部門リーダー TOP 5：独自指標ラベル */
+#tab-home #kpi-summary-bar .leaders-top5-orig-pill {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    color: #9E7E45 !important;
+    font-weight: 700;
+}
+
+html[data-theme="dark"] #tab-home #kpi-summary-bar .leaders-top5-orig-pill {
+    color: #FBBF24 !important;
+}
+
+/* =========================================================================
+   試合日程＆見どころタブ (#tab-fanzone)：非リンク長丸枠のフラット化
+   - 対戦予習・結果・観戦/配信リンク・選手リンクの長丸枠は維持
+   ========================================================================= */
+
+/* 1. 対戦カード予習ヘッダー「VS」・チーム比較 KPI ピル */
+#tab-fanzone .vs-badge {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 4px !important;
+    box-shadow: none !important;
+    color: #9E7E45 !important;
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-style: italic;
+    font-weight: 700;
+}
+
+#tab-fanzone .matchup-kpi-pill {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: #243047 !important;
+}
+
+#tab-fanzone .matchup-kpi-pill.is-record strong {
+    color: #1B2742;
+}
+
+html[data-theme="dark"] #tab-fanzone .vs-badge {
+    color: #FBBF24 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .matchup-kpi-pill {
+    color: #C9D1D9 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .matchup-kpi-pill.is-record strong {
+    color: #93C5FD;
+}
+
+/* 2. 直接対決結果・今後のスケジュール・公式試合日程テーブルの静的ピル */
+#tab-fanzone .matchup-sched-chip {
+    border-radius: 6px !important;
+    background: #F7F2EC !important;
+    border: 1px solid transparent !important;
+    border-left: 2.5px solid #1B2742 !important;
+    box-shadow: none !important;
+}
+
+#tab-fanzone .matchup-sched-chip.played {
+    border-left-color: #94A3B8 !important;
+}
+
+#tab-fanzone .wl-badge {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-weight: 800;
+}
+
+#tab-fanzone .wl-badge.wl-w {
+    color: #1B2742 !important;
+}
+
+#tab-fanzone .wl-badge.wl-l {
+    color: #B91C32 !important;
+}
+
+#tab-fanzone .tipoff-pill,
+#tab-fanzone .city-pill {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: #475569 !important;
+    font-weight: 600;
+}
+
+html[data-theme="dark"] #tab-fanzone .matchup-sched-chip {
+    background: #1E242C !important;
+    border-color: transparent !important;
+    border-left-color: #3B82F6 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .matchup-sched-chip.played {
+    border-left-color: #485366 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .wl-badge.wl-w {
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .wl-badge.wl-l {
+    color: #FB7185 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .tipoff-pill,
+html[data-theme="dark"] #tab-fanzone .city-pill {
+    color: #AEB8C5 !important;
+}
+
+/* 2-b. 今季の直接対決結果（Head-to-Head）＆ 今後の直接対決スケジュール（Upcoming Games）視認性改善 */
+#tab-fanzone #matchup-overview-box .matchup-sched-chip.h2h-result-row,
+#tab-fanzone #matchup-overview-box .matchup-sched-chip.upcoming-sched-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 10px 14px;
+}
+
+#tab-fanzone #matchup-overview-box .h2h-main-info,
+#tab-fanzone #matchup-overview-box .upcoming-main-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 14px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#tab-fanzone #matchup-overview-box .h2h-result-row .matchup-sched-ext-links,
+#tab-fanzone #matchup-overview-box .upcoming-sched-row .matchup-sched-ext-links {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* Head-to-Head（今季の直接対決結果） */
+#tab-fanzone .h2h-date {
+    color: #243247;
+    font-weight: 600;
+    font-size: 0.92em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+#tab-fanzone .h2h-matchup-line {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+}
+
+#tab-fanzone .h2h-team {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#tab-fanzone .h2h-team.is-winner .h2h-team-name {
+    font-weight: 700;
+    color: #151F33;
+}
+
+#tab-fanzone .h2h-team.is-loser .h2h-team-name {
+    font-weight: 400;
+    color: #556275;
+}
+
+#tab-fanzone .h2h-win-tag {
+    display: inline-block;
+    font-family: var(--fc-font-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.74em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    padding: 2px 5px;
+    border-radius: 3px;
+    color: #1B2742;
+    background: rgba(27, 39, 66, 0.11);
+    vertical-align: middle;
+}
+
+#tab-fanzone .h2h-score-group {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    margin: 0 2px;
+}
+
+#tab-fanzone .h2h-score {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.12em;
+    line-height: 1.1;
+}
+
+#tab-fanzone .h2h-score.is-winner {
+    font-weight: 700;
+    color: #151F33;
+}
+
+#tab-fanzone .h2h-score.is-loser {
+    font-weight: 400;
+    color: #556275;
+}
+
+#tab-fanzone .h2h-score-sep {
+    color: #64748B;
+    font-weight: 500;
+    font-size: 0.92em;
+}
+
+#tab-fanzone .h2h-venue {
+    font-size: 0.86em;
+    color: #4E5B70;
+    font-weight: 400;
+}
+
+/* Upcoming Games（今後の直接対決スケジュール） */
+#tab-fanzone .upcoming-datetime {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 6px;
+}
+
+#tab-fanzone .upcoming-week {
+    font-size: 0.86em;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+}
+
+#tab-fanzone .upcoming-date {
+    font-weight: 700;
+    color: #151F33;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+#tab-fanzone .upcoming-tipoff {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-left: 3px;
+    padding-left: 8px;
+    border-left: 1.5px solid rgba(27, 39, 66, 0.28);
+    white-space: nowrap;
+}
+
+#tab-fanzone .upcoming-tipoff-time {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.04em;
+    color: #1B2742;
+}
+
+#tab-fanzone .upcoming-tipoff-label {
+    font-family: var(--fc-font-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.74em;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #3E4C63;
+}
+
+#tab-fanzone .upcoming-card-match {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 5px;
+}
+
+#tab-fanzone .upcoming-home-tag {
+    font-size: 0.82em;
+    font-weight: 600;
+    color: #4E5B70;
+    letter-spacing: 0.02em;
+}
+
+#tab-fanzone .upcoming-team-name {
+    font-weight: 700;
+    color: #151F33;
+}
+
+#tab-fanzone .upcoming-vs {
+    font-size: 0.86em;
+    font-weight: 500;
+    color: #4E5B70;
+}
+
+#tab-fanzone .upcoming-venue {
+    font-size: 0.86em !important;
+    color: #4E5B70 !important;
+    font-weight: 400 !important;
+}
+
+#tab-fanzone .upcoming-city {
+    font-size: 1em !important;
+    color: #4E5B70 !important;
+    font-weight: 400 !important;
+}
+
+#tab-fanzone .upcoming-note {
+    font-size: 0.84em;
+    color: #B45309;
+}
+
+/* ダークモード対応 */
+html[data-theme="dark"] #tab-fanzone .h2h-date {
+    color: #D5DCE4;
+}
+
+html[data-theme="dark"] #tab-fanzone .h2h-team.is-winner .h2h-team-name,
+html[data-theme="dark"] #tab-fanzone .h2h-score.is-winner {
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] #tab-fanzone .h2h-team.is-loser .h2h-team-name,
+html[data-theme="dark"] #tab-fanzone .h2h-score.is-loser {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] #tab-fanzone .h2h-win-tag {
+    color: #93C5FD;
+    background: rgba(147, 197, 253, 0.17);
+}
+
+html[data-theme="dark"] #tab-fanzone .h2h-score-sep {
+    color: #8F9AA8;
+}
+
+html[data-theme="dark"] #tab-fanzone .h2h-venue {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] #tab-fanzone .upcoming-week {
+    color: #A8B3C1;
+}
+
+html[data-theme="dark"] #tab-fanzone .upcoming-date,
+html[data-theme="dark"] #tab-fanzone .upcoming-tipoff-time {
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] #tab-fanzone .upcoming-tipoff {
+    border-left-color: rgba(174, 184, 197, 0.42);
+}
+
+html[data-theme="dark"] #tab-fanzone .upcoming-tipoff-label {
+    color: #B8C3D1;
+}
+
+html[data-theme="dark"] #tab-fanzone .upcoming-home-tag,
+html[data-theme="dark"] #tab-fanzone .upcoming-vs {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] #tab-fanzone .upcoming-team-name {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] #tab-fanzone .upcoming-venue,
+html[data-theme="dark"] #tab-fanzone .upcoming-city {
+    color: #A5B1BF !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .upcoming-note {
+    color: #FBBF24;
+}
+
+/* スマホ幅レスポンシブ調整 */
+@media (max-width: 768px) {
+    #tab-fanzone #matchup-overview-box .matchup-sched-chip.h2h-result-row,
+    #tab-fanzone #matchup-overview-box .matchup-sched-chip.upcoming-sched-row {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    #tab-fanzone #matchup-overview-box .h2h-main-info,
+    #tab-fanzone #matchup-overview-box .upcoming-main-info {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    #tab-fanzone #matchup-overview-box .upcoming-datetime {
+        flex-direction: row !important;
+        align-items: baseline !important;
+        justify-content: flex-start !important;
+        gap: 4px 6px;
+    }
+
+    #tab-fanzone #matchup-overview-box .h2h-result-row .matchup-sched-ext-links,
+    #tab-fanzone #matchup-overview-box .upcoming-sched-row .matchup-sched-ext-links {
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 6px;
+    }
+}
+
+/* 3. 凱旋・地元選手 / 誕生日が近い選手 / 記録達成カウントダウン（見出し補足＆選手チップ） */
+#tab-fanzone .hometown-banner-sub,
+#tab-fanzone .bday-banner-sub,
+#tab-fanzone .ms-banner-sub {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    color: var(--fc-ink-sub, #475569) !important;
+    font-weight: 600;
+}
+
+#tab-fanzone .hometown-chip,
+#tab-fanzone .bday-chip,
+#tab-fanzone .ms-chip,
+#tab-fanzone .ms-achieved-chip {
+    padding: 5px 10px 5px 8px !important;
+    border-radius: 6px !important;
+    background: #F7F2EC !important;
+    border: 1px solid transparent !important;
+    border-left: 2.5px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+#tab-fanzone .hometown-chip {
+    border-left-color: #2E5E4E !important;
+}
+
+#tab-fanzone .bday-chip.is-today,
+#tab-fanzone .ms-chip.is-imminent {
+    border-left-color: #D63649 !important;
+}
+
+#tab-fanzone .ms-achieved-chip {
+    border-left-color: #9E7E45 !important;
+}
+
+#tab-fanzone .hometown-chip:hover,
+#tab-fanzone .bday-chip:hover,
+#tab-fanzone .ms-chip:hover,
+#tab-fanzone .ms-achieved-chip:hover {
+    background: #EFE9E0 !important;
+    border-color: #DED5C8 !important;
+    border-left-color: #1B2742 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+#tab-fanzone .hometown-pref-badge,
+#tab-fanzone .bday-status-badge,
+#tab-fanzone .ms-status-badge {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-weight: 700;
+}
+
+#tab-fanzone .hometown-pref-badge {
+    color: #2E5E4E !important;
+}
+
+#tab-fanzone .bday-status-badge {
+    color: #1B2742 !important;
+}
+
+#tab-fanzone .bday-status-badge.is-today,
+#tab-fanzone .ms-status-badge.is-imminent {
+    color: #D63649 !important;
+}
+
+#tab-fanzone .ms-status-badge.is-upcoming {
+    color: #1B2742 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .hometown-banner-sub,
+html[data-theme="dark"] #tab-fanzone .bday-banner-sub,
+html[data-theme="dark"] #tab-fanzone .ms-banner-sub {
+    color: #AEB8C5 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .hometown-chip,
+html[data-theme="dark"] #tab-fanzone .bday-chip,
+html[data-theme="dark"] #tab-fanzone .ms-chip,
+html[data-theme="dark"] #tab-fanzone .ms-achieved-chip {
+    background: #1E242C !important;
+    border-color: transparent !important;
+    border-left-color: #485366 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .hometown-chip {
+    border-left-color: #34D399 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .bday-chip.is-today,
+html[data-theme="dark"] #tab-fanzone .ms-chip.is-imminent {
+    border-left-color: #FB7185 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .ms-achieved-chip {
+    border-left-color: #FBBF24 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .hometown-chip:hover,
+html[data-theme="dark"] #tab-fanzone .bday-chip:hover,
+html[data-theme="dark"] #tab-fanzone .ms-chip:hover,
+html[data-theme="dark"] #tab-fanzone .ms-achieved-chip:hover {
+    background: #252D38 !important;
+    border-color: #354052 !important;
+    border-left-color: #60A5FA !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .hometown-pref-badge {
+    color: #34D399 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .bday-status-badge,
+html[data-theme="dark"] #tab-fanzone .ms-status-badge.is-upcoming {
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] #tab-fanzone .bday-status-badge.is-today,
+html[data-theme="dark"] #tab-fanzone .ms-status-badge.is-imminent {
+    color: #FB7185 !important;
+}
+
+/* 4. 学閥パワーランキング＆現役選手一覧：選手カード (.alumni-chip) */
+#tab-fanzone #fanzone-school-table .alumni-chips {
+    gap: 6px 7px;
+}
+
+#tab-fanzone #fanzone-school-table .alumni-chip {
+    padding: 4px 9px 4px 7px !important;
+    border-radius: 6px !important;
+    background: #F7F2EC !important;
+    border: 1px solid transparent !important;
+    border-left: 2.5px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    color: var(--fc-ink, #151F33) !important;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+#tab-fanzone #fanzone-school-table .alumni-chip:hover {
+    background: #EFE9E0 !important;
+    border-color: #DED5C8 !important;
+    border-left-color: #1B2742 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+html[data-theme="dark"] #tab-fanzone #fanzone-school-table .alumni-chip {
+    background: #1E242C !important;
+    border-color: transparent !important;
+    border-left-color: #485366 !important;
+    color: #E6EDF3 !important;
+}
+
+html[data-theme="dark"] #tab-fanzone #fanzone-school-table .alumni-chip:hover {
+    background: #252D38 !important;
+    border-color: #354052 !important;
+    border-left-color: #60A5FA !important;
+}
+
+html[data-theme="dark"] #tab-fanzone #fanzone-school-table .alumni-chip small {
+    color: #AEB8C5 !important;
+}
+
+/* =========================================================================
+   1. チーム順位＆個人成績タブ (#tab-highlights)
+   ========================================================================= */
+#tab-highlights .title-badge,
+#tab-highlights .leader-mvp-badge,
+#tab-highlights .wimpact-pill-badge,
+#tab-highlights .best5-rank-ribbon,
+.table-scroll-hint-pill {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+#tab-highlights .title-badge,
+#tab-highlights .wimpact-pill-badge {
+    color: #1B2742 !important;
+    font-weight: 700;
+}
+
+#tab-highlights .leader-mvp-badge,
+#tab-highlights .best5-rank-ribbon {
+    color: #9E7E45 !important;
+    font-weight: 800;
+}
+
+.table-scroll-hint-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    line-height: 1.4;
+}
+
+body.french-casual-theme:not(.font-size-small) .table-scroll-hint-pill {
+    font-size: 12px;
+}
+
+body.french-casual-theme.font-size-large .table-scroll-hint-pill {
+    font-size: 13.5px;
+}
+
+html[data-theme="dark"] #tab-highlights .title-badge,
+html[data-theme="dark"] #tab-highlights .wimpact-pill-badge {
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] #tab-highlights .leader-mvp-badge,
+html[data-theme="dark"] #tab-highlights .best5-rank-ribbon {
+    color: #FBBF24 !important;
+}
+
+html[data-theme="dark"] .table-scroll-hint-pill {
+    color: #AEB8C5 !important;
+}
+
+/* =========================================================================
+   2. 選手プロフィール＆成績タブ (#tab-player)
+   ========================================================================= */
+#tab-player .career-ms-note-pill,
+#tab-player .career-ms-rem-badge,
+#tab-player .wl-badge,
+#tab-player .sim-score-pill,
+#tab-player .jersey-badge-mini {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+#tab-player .career-ms-note-pill {
+    color: #475569 !important;
+    font-weight: 600;
+}
+
+#tab-player .career-ms-rem-badge,
+#tab-player .sim-score-pill,
+#tab-player .jersey-badge-mini {
+    color: #1B2742 !important;
+    font-weight: 700;
+}
+
+#tab-player .career-ms-rem-badge.is-imminent {
+    color: #D63649 !important;
+    font-weight: 800;
+}
+
+#tab-player .wl-badge.wl-w {
+    color: #1B2742 !important;
+    font-weight: 800;
+}
+
+#tab-player .wl-badge.wl-l {
+    color: #B91C32 !important;
+    font-weight: 800;
+}
+
+/* 選手プロフィール：似ている選手 TOP3 / 同窓選手 / 同期ライバルの選手カードを学閥ランキングと同等デザインに統一 */
+#tab-player .alumni-chip,
+#tab-player .similar-item {
+    border-radius: 6px !important;
+    background: #F7F2EC !important;
+    border: 1px solid transparent !important;
+    border-left: 2.5px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+#tab-player .alumni-chip {
+    padding: 4px 9px 4px 7px !important;
+    color: var(--fc-ink, #151F33) !important;
+}
+
+#tab-player .similar-item {
+    padding: 8px 11px 8px 9px !important;
+    border-left-color: #1B2742 !important;
+}
+
+#tab-player .alumni-chip:hover,
+#tab-player .similar-item:hover {
+    background: #EFE9E0 !important;
+    border-color: #DED5C8 !important;
+    border-left-color: #1B2742 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+html[data-theme="dark"] #tab-player .career-ms-note-pill {
+    color: #AEB8C5 !important;
+}
+
+html[data-theme="dark"] #tab-player .alumni-chip,
+html[data-theme="dark"] #tab-player .similar-item {
+    background: #1E242C !important;
+    border-color: transparent !important;
+    border-left-color: #485366 !important;
+    color: #E6EDF3 !important;
+}
+
+html[data-theme="dark"] #tab-player .similar-item {
+    border-left-color: #3B82F6 !important;
+}
+
+html[data-theme="dark"] #tab-player .alumni-chip:hover,
+html[data-theme="dark"] #tab-player .similar-item:hover {
+    background: #252D38 !important;
+    border-color: #354052 !important;
+    border-left-color: #60A5FA !important;
+}
+
+html[data-theme="dark"] #tab-player .alumni-chip small {
+    color: #AEB8C5 !important;
+}
+
+html[data-theme="dark"] #tab-player .career-ms-rem-badge,
+html[data-theme="dark"] #tab-player .sim-score-pill,
+html[data-theme="dark"] #tab-player .jersey-badge-mini,
+html[data-theme="dark"] #tab-player .wl-badge.wl-w {
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] #tab-player .career-ms-rem-badge.is-imminent,
+html[data-theme="dark"] #tab-player .wl-badge.wl-l {
+    color: #FB7185 !important;
+}
+
+/* =========================================================================
+   3. 記録達成クラブタブ (#tab-club)
+   ========================================================================= */
+#tab-club .cc-tier-count,
+#tab-club .career-club-tab .cct-count {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: #64748B !important;
+    font-weight: 600;
+}
+
+#tab-club .career-club-tab {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2.5px solid transparent !important;
+    border-radius: 0 !important;
+    padding: 6px 4px 7px !important;
+    box-shadow: none !important;
+    color: #475569 !important;
+    transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+#tab-club .career-club-tab:hover {
+    color: #1B2742 !important;
+    border-bottom-color: rgba(27, 39, 66, 0.28) !important;
+}
+
+#tab-club .career-club-tab.active {
+    background: transparent !important;
+    border-bottom-color: #D63649 !important;
+    color: #1B2742 !important;
+}
+
+#tab-club .career-club-tab.active .cct-code,
+#tab-club .career-club-tab.active .cct-count {
+    color: #1B2742 !important;
+}
+
+#tab-club .career-club-member-chip {
+    padding: 5px 10px 5px 8px !important;
+    border-radius: 6px !important;
+    background: #FDFAF6 !important;
+    border: 1px solid #EAE3D9 !important;
+    border-left: 2.5px solid #9E7E45 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+#tab-club .career-club-member-chip:hover {
+    background: #F4EFE7 !important;
+    border-color: #DED5C8 !important;
+    border-left-color: #1B2742 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+html[data-theme="dark"] #tab-club .cc-tier-count,
+html[data-theme="dark"] #tab-club .career-club-tab .cct-count {
+    color: #AEB8C5 !important;
+}
+
+html[data-theme="dark"] #tab-club .career-club-tab {
+    color: #AEB8C5 !important;
+}
+
+html[data-theme="dark"] #tab-club .career-club-tab:hover {
+    color: #E6EDF3 !important;
+    border-bottom-color: rgba(147, 197, 253, 0.38) !important;
+}
+
+html[data-theme="dark"] #tab-club .career-club-tab.active {
+    border-bottom-color: #FB7185 !important;
+    color: #F0F6FC !important;
+}
+
+html[data-theme="dark"] #tab-club .career-club-tab.active .cct-code,
+html[data-theme="dark"] #tab-club .career-club-tab.active .cct-count {
+    color: #F0F6FC !important;
+}
+
+html[data-theme="dark"] #tab-club .career-club-member-chip {
+    background: #242B35 !important;
+    border-color: #323B48 !important;
+    border-left-color: #FBBF24 !important;
+}
+
+html[data-theme="dark"] #tab-club .career-club-member-chip:hover {
+    background: #2C3542 !important;
+    border-color: #3E4A5C !important;
+    border-left-color: #60A5FA !important;
+}
+
+/* =========================================================================
+   4. 動画シアタータブ (#tab-videos)
+   ========================================================================= */
+#tab-videos .vt-meta-pill,
+#tab-videos .vt-pill-cnt,
+#tab-videos .vt-scroll-hint-pill {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: #475569 !important;
+}
+
+#tab-videos .vt-spotlight-tabs,
+#tab-videos .vt-cat-pills {
+    gap: 12px;
+}
+
+#tab-videos .vt-spot-tab,
+#tab-videos .vt-cat-pill {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2.5px solid transparent !important;
+    border-radius: 0 !important;
+    padding: 5px 2px 6px !important;
+    box-shadow: none !important;
+    color: #475569 !important;
+    font-weight: 600;
+    transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+#tab-videos .vt-spot-tab:hover,
+#tab-videos .vt-cat-pill:hover {
+    background: transparent !important;
+    border-bottom-color: rgba(27, 39, 66, 0.28) !important;
+    color: #1B2742 !important;
+}
+
+#tab-videos .vt-spot-tab.active,
+#tab-videos .vt-spot-tab.is-active,
+#tab-videos .vt-cat-pill.active,
+#tab-videos .vt-cat-pill.is-active {
+    background: transparent !important;
+    border-bottom-color: #D63649 !important;
+    color: #1B2742 !important;
+    font-weight: 700;
+    box-shadow: none !important;
+}
+
+#tab-videos .vt-cat-pill.active .vt-pill-cnt {
+    color: #D63649 !important;
+}
+
+html[data-theme="dark"] #tab-videos .vt-meta-pill,
+html[data-theme="dark"] #tab-videos .vt-pill-cnt,
+html[data-theme="dark"] #tab-videos .vt-scroll-hint-pill {
+    color: #AEB8C5 !important;
+}
+
+html[data-theme="dark"] #tab-videos .vt-spot-tab,
+html[data-theme="dark"] #tab-videos .vt-cat-pill {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: #8B949E !important;
+}
+
+html[data-theme="dark"] #tab-videos .vt-spot-tab:hover,
+html[data-theme="dark"] #tab-videos .vt-cat-pill:hover {
+    background: transparent !important;
+    border-bottom-color: rgba(147, 197, 253, 0.38) !important;
+    color: #E6EDF3 !important;
+}
+
+html[data-theme="dark"] #tab-videos .vt-spot-tab.active,
+html[data-theme="dark"] #tab-videos .vt-spot-tab.is-active,
+html[data-theme="dark"] #tab-videos .vt-cat-pill.active,
+html[data-theme="dark"] #tab-videos .vt-cat-pill.is-active {
+    background: transparent !important;
+    border-bottom-color: #FB7185 !important;
+    color: #F0F6FC !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] #tab-videos .vt-cat-pill.active .vt-pill-cnt {
+    color: #FB7185 !important;
+}
+
+/* 動画シアタータブ：チェックボックスのデフォルト背景色をサイト基本色（クリーム / ダーク基調）に統一 */
+#tab-videos .vt-toggle-chip input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    border-radius: 3px;
+    border: 1.5px solid #B8AEA2;
+    background-color: #F3EFEA;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+#tab-videos .vt-toggle-chip input[type="checkbox"]:checked {
+    background-color: #D63649;
+    border-color: #D63649;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10' fill='none' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='1.5 5.2 4.5 8.2 10.5 1.8'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 10px 8px;
+}
+
+html[data-theme="dark"] #tab-videos .vt-toggle-chip input[type="checkbox"] {
+    background-color: #161B22;
+    border-color: #485366;
+}
+
+html[data-theme="dark"] #tab-videos .vt-toggle-chip input[type="checkbox"]:checked {
+    background-color: #FB7185;
+    border-color: #FB7185;
+}
+
+/* =========================================================================
+   5. 観戦・公式リンクタブ (#tab-links)
+   ========================================================================= */
+#tab-links .official-link-badge,
+#tab-links .team-links-div-badge {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-weight: 700;
+}
+
+#tab-links .official-link-badge {
+    color: #9E7E45 !important;
+}
+
+#tab-links .team-links-div-badge {
+    color: #1B2742 !important;
+}
+
+#tab-links .team-links-div-badge.is-future {
+    color: #2E5E4E !important;
+}
+
+html[data-theme="dark"] #tab-links .official-link-badge {
+    color: #FBBF24 !important;
+}
+
+html[data-theme="dark"] #tab-links .team-links-div-badge {
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] #tab-links .team-links-div-badge.is-future {
+    color: #34D399 !important;
+}
+
+/* =========================================================================
+   6. 各種モーダル（試合詳細・星取表・1分ルール・バースデー・更新履歴・ガイド）
+   ========================================================================= */
+
+/* 6-1. 試合詳細・星取表モーダル */
+.mc-detail-preview-badge,
+.mc-h2h-first-pill,
+.mc-cmp-label,
+.mc-box-reb-chip {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-weight: 700;
+}
+
+.mc-detail-preview-badge {
+    color: #B91C32 !important;
+}
+
+.mc-h2h-first-pill,
+.mc-cmp-label,
+.mc-box-reb-chip {
+    color: #475569 !important;
+}
+
+.mc-cat-tab,
+.mc-mx-tab {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2.5px solid transparent !important;
+    border-radius: 0 !important;
+    padding: 5px 4px 6px !important;
+    box-shadow: none !important;
+    color: #475569 !important;
+    font-weight: 600;
+    transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.mc-mx-tabs {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    gap: 14px;
+}
+
+.mc-cat-tab:hover,
+.mc-mx-tab:hover {
+    color: #1B2742 !important;
+    border-bottom-color: rgba(27, 39, 66, 0.28) !important;
+}
+
+.mc-cat-tab.is-active,
+.mc-mx-tab.is-active {
+    background: transparent !important;
+    border-bottom-color: #D63649 !important;
+    color: #1B2742 !important;
+    font-weight: 700;
+}
+
+.mc-mx-tab.is-active.is-future {
+    border-bottom-color: #2E5E4E !important;
+    color: #2E5E4E !important;
+}
+
+html[data-theme="dark"] .mc-detail-preview-badge {
+    color: #FDA4AF !important;
+}
+
+html[data-theme="dark"] .mc-h2h-first-pill,
+html[data-theme="dark"] .mc-cmp-label,
+html[data-theme="dark"] .mc-box-reb-chip {
+    color: #AEB8C5 !important;
+}
+
+html[data-theme="dark"] .mc-cat-tab,
+html[data-theme="dark"] .mc-mx-tab {
+    color: #8B949E !important;
+}
+
+html[data-theme="dark"] .mc-cat-tab:hover,
+html[data-theme="dark"] .mc-mx-tab:hover {
+    color: #E6EDF3 !important;
+    border-bottom-color: rgba(147, 197, 253, 0.38) !important;
+}
+
+html[data-theme="dark"] .mc-cat-tab.is-active,
+html[data-theme="dark"] .mc-mx-tab.is-active {
+    border-bottom-color: #FB7185 !important;
+    color: #F0F6FC !important;
+}
+
+html[data-theme="dark"] .mc-mx-tab.is-active.is-future {
+    border-bottom-color: #34D399 !important;
+    color: #34D399 !important;
+}
+
+/* 6-2. 1分ルールクイズ・ルール図鑑・EXモーダル */
+.rm-daily-badge,
+.rm-solved-badge,
+.rm-verdict-tag,
+.rm-bonus-done-note,
+.rm-legend,
+.rq-enc-cat,
+.rq-ex-pill,
+.rq-ex-status-badge {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+.rm-daily-badge,
+.rq-enc-cat,
+.rm-legend {
+    color: #475569 !important;
+    font-weight: 600;
+}
+
+.rm-solved-badge,
+.rq-ex-pill,
+.rq-ex-status-badge,
+.rm-bonus-done-note {
+    color: #9E7E45 !important;
+    font-weight: 700;
+}
+
+.rq-enc-cat-pills {
+    gap: 12px;
+}
+
+.rq-enc-cat-btn {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2.5px solid transparent !important;
+    border-radius: 0 !important;
+    padding: 4px 2px 5px !important;
+    box-shadow: none !important;
+    color: #475569 !important;
+    font-weight: 600;
+}
+
+.rq-enc-cat-btn:hover {
+    color: #1B2742 !important;
+    border-bottom-color: rgba(27, 39, 66, 0.28) !important;
+}
+
+.rq-enc-cat-btn.active {
+    background: transparent !important;
+    border-bottom-color: #D63649 !important;
+    color: #1B2742 !important;
+    font-weight: 700;
+}
+
+html[data-theme="dark"] .rm-daily-badge,
+html[data-theme="dark"] .rq-enc-cat,
+html[data-theme="dark"] .rm-legend {
+    color: #AEB8C5 !important;
+}
+
+html[data-theme="dark"] .rm-solved-badge,
+html[data-theme="dark"] .rq-ex-pill,
+html[data-theme="dark"] .rq-ex-status-badge,
+html[data-theme="dark"] .rm-bonus-done-note {
+    color: #FBBF24 !important;
+}
+
+html[data-theme="dark"] .rq-enc-cat-btn {
+    color: #8B949E !important;
+}
+
+html[data-theme="dark"] .rq-enc-cat-btn:hover {
+    color: #E6EDF3 !important;
+    border-bottom-color: rgba(147, 197, 253, 0.38) !important;
+}
+
+html[data-theme="dark"] .rq-enc-cat-btn.active {
+    border-bottom-color: #FB7185 !important;
+    color: #F0F6FC !important;
+}
+
+/* 6-3. 今週のバースデー一覧モーダル ＆ ご利用ガイドモーダル */
+.bday-modal-card .bday-status-badge,
+.bday-modal-group-count,
+.notice-form-badge {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-weight: 700;
+}
+
+.bday-modal-group-count,
+.notice-form-badge {
+    color: #475569 !important;
+}
+
+.bday-modal-card .bday-status-badge {
+    color: #1B2742 !important;
+}
+
+.bday-modal-card .bday-status-badge.is-today {
+    color: #D63649 !important;
+}
+
+html[data-theme="dark"] .bday-modal-group-count,
+html[data-theme="dark"] .notice-form-badge {
+    color: #AEB8C5 !important;
+}
+
+html[data-theme="dark"] .bday-modal-card .bday-status-badge {
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] .bday-modal-card .bday-status-badge.is-today {
+    color: #FB7185 !important;
+}
+
+/* 6-4. サイトの更新履歴モーダル：種別フィルタを下線タブに統一 */
+#update-history-modal .uh-filter-group {
+    gap: 12px;
+}
+
+#update-history-modal .uh-filter-btn {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2.5px solid transparent !important;
+    border-radius: 0 !important;
+    padding: 4px 2px 5px !important;
+    color: #475569 !important;
+    font-weight: 600;
+}
+
+#update-history-modal .uh-filter-btn:hover {
+    color: #1B2742 !important;
+    border-bottom-color: rgba(27, 39, 66, 0.28) !important;
+}
+
+#update-history-modal .uh-filter-btn.is-active {
+    background: transparent !important;
+    border-bottom-color: #D63649 !important;
+    color: #1B2742 !important;
+    font-weight: 700;
+}
+
+html[data-theme="dark"] #update-history-modal .uh-filter-btn {
+    color: #8B949E !important;
+}
+
+html[data-theme="dark"] #update-history-modal .uh-filter-btn:hover {
+    color: #E6EDF3 !important;
+    border-bottom-color: rgba(147, 197, 253, 0.38) !important;
+}
+
+html[data-theme="dark"] #update-history-modal .uh-filter-btn.is-active {
+    border-bottom-color: #FB7185 !important;
+    color: #F0F6FC !important;
+}
+
+/* =========================================================================
+   7. テスト環境専用タブ (#tab-compare / #tab-pbp / #tab-nba)
+   ========================================================================= */
+#tab-pbp .pbp-launcher-div-pill,
+#tab-pbp .pbp-cached-pill,
+#tab-compare .player-selector-badge,
+#tab-compare .badge-count,
+#tab-nba .beta-badge,
+.beta-badge {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-weight: 700;
+}
+
+#tab-pbp .pbp-launcher-div-pill,
+#tab-compare .player-selector-badge,
+#tab-compare .badge-count {
+    color: #1B2742 !important;
+}
+
+#tab-pbp .pbp-launcher-div-pill.future {
+    color: #2E5E4E !important;
+}
+
+#tab-pbp .pbp-cached-pill {
+    color: #2E5E4E !important;
+}
+
+.beta-badge {
+    color: #9E7E45 !important;
+}
+
+html[data-theme="dark"] #tab-pbp .pbp-launcher-div-pill,
+html[data-theme="dark"] #tab-compare .player-selector-badge,
+html[data-theme="dark"] #tab-compare .badge-count {
+    color: #93C5FD !important;
+}
+
+html[data-theme="dark"] #tab-pbp .pbp-launcher-div-pill.future,
+html[data-theme="dark"] #tab-pbp .pbp-cached-pill {
+    color: #34D399 !important;
+}
+
+html[data-theme="dark"] .beta-badge {
+    color: #FBBF24 !important;
+}
+
+/* =========================================================================
+   8. サイト全体のスクロールバー：試合スコアボード下の標準スクロールバー色に統一
+   ========================================================================= */
+html:not([data-theme="dark"]) {
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
