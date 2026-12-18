@@ -20,6 +20,11 @@ img/*
 !img/ogp_card.png
 !img/brand-logo-wplus.png
 !img/brand-logo-wplus-light.png
+!img/app-icon-wplus.png
+!img/app-icon-avant.png
+!img/app-icon-kuu.png
+!img/app-store-badge-ja.svg
+!img/brand-logo-artpop.png
 Default_icon.png
 Default_dark_icon.png
 Default_light_icon.png
@@ -51,3 +56,4 @@ index-local.html
 js/pbp/
 data/w_premire_player_data.json
 private_updater/
+rule-ex-preview.html
