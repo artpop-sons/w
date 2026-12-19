@@ -325,7 +325,7 @@
         }
 
         const latestTime = latest ? latest.updated_at_label.replace(' JST', '') : '-';
-        const latestSub = latest ? latest.trigger_label : '更新記録なし';
+        const latestSubHtml = latest ? '' : '<span class="uh-kpi-sub">更新記録なし</span>';
         const coveredGameText = state.latestGameDate
             ? (formatShortDate(state.latestGameDate, state.latestGameDow) + ' 迄')
             : '-';
@@ -335,7 +335,7 @@
             '<div class="uh-kpi-card">' +
                 '<span class="uh-kpi-label">Latest Sync</span>' +
                 '<span class="uh-kpi-value">' + escapeHtml(latestTime) + '</span>' +
-                '<span class="uh-kpi-sub">' + escapeHtml(latestSub) + '</span>' +
+                latestSubHtml +
             '</div>' +
             '<div class="uh-kpi-card uh-kpi-card--accent">' +
                 '<span class="uh-kpi-label">Covered Games</span>' +
@@ -437,7 +437,6 @@
                     '<div class="uh-entry-head">' +
                         '<div class="uh-entry-meta">' +
                             '<time class="uh-entry-time" datetime="' + escapeHtml(entry.updated_at || '') + '">' + escapeHtml(entry.updated_at_label || '') + '</time>' +
-                            '<span class="uh-entry-trigger">' + escapeHtml(entry.trigger_label || '') + '</span>' +
                         '</div>' +
                         '<div class="uh-entry-badges">' + badges.join('') + '</div>' +
                     '</div>' +
