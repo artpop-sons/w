@@ -7821,13 +7821,37 @@ function renderFanZoneBest5AndHot() {
         `;
     }).join('');
 
-    // 直近2試合のブレイク選手 (Hot Players: WIA+ の上昇幅で選出)
+    // 直近2試合のブレイク選手 (Hot Players: 自チームの最新終了試合に出場した選手から WIA+ の上昇幅で選出)
+    const teamLatestGameDate = {};
+    const updateTeamLatestDate = (teamName, dateStr) => {
+        if (!teamName || !dateStr) return;
+        if (!teamLatestGameDate[teamName] || dateStr > teamLatestGameDate[teamName]) {
+            teamLatestGameDate[teamName] = dateStr;
+        }
+    };
+    (APP_STATE.schedule || []).forEach(g => {
+        if (!g || !g['実施済'] || !g['試合日']) return;
+        updateTeamLatestDate(g['HOME正式名'] || g['HOME'], g['試合日']);
+        updateTeamLatestDate(g['AWAY正式名'] || g['AWAY'], g['試合日']);
+    });
+    APP_STATE.players.forEach(p => {
+        if (isFreeAgentPlayer(p)) return;
+        const logs = p['試合ログ'] || [];
+        if (logs.length > 0) {
+            updateTeamLatestDate(p['チーム名'], logs[logs.length - 1]['試合日']);
+        }
+    });
+
     const hotStrict = [];
     const hotFallback = [];
     APP_STATE.players.forEach(p => {
         if (isFreeAgentPlayer(p)) return;
         const playedLogs = (p['試合ログ'] || []).filter(g => g['出場フラグ']);
         if (playedLogs.length >= 3) {
+            const latestTeamDate = teamLatestGameDate[p['チーム名']] || '';
+            const playerLatestDate = playedLogs[playedLogs.length - 1]['試合日'] || '';
+            if (latestTeamDate && playerLatestDate !== latestTeamDate) return;
+
             const last2 = playedLogs.slice(-2);
             const last2Min = (Number(last2[0]['出場時間_分'] || 0) + Number(last2[1]['出場時間_分'] || 0)) / 2.0;
             const last2Pts = (Number(last2[0]['ポイント'] || 0) + Number(last2[1]['ポイント'] || 0)) / 2.0;
