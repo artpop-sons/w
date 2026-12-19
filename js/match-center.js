@@ -17,6 +17,8 @@
     ];
 
     const MOBILE_INITIAL_COUNT = 4;
+    const LIVE_DURATION_MS = 150 * 60 * 1000;      // ティップオフ〜2時間30分を「試合中」目安
+    const PENDING_MAX_MS = 24 * 60 * 60 * 1000;    // 2時間30分超過〜24時間以内（結果未反映）を「結果集計中」
 
     let DETAILS_CACHE = null;
     let DETAILS_PROMISE = null;
@@ -36,6 +38,9 @@
     let HEADER_MQ = null;
     let HEADER_MQ_HANDLER = null;
     let NAV_RESIZE_HANDLER = null;
+    let STATUS_REFRESH_TIMER = null;
+    let LAST_STATUS_SNAPSHOT = '';
+    let LIFECYCLE_BOUND = false;
 
     function getFavoriteTeamPriorityMaps() {
         const favTeamSet = new Set();
@@ -102,6 +107,9 @@
         }
         if (status === 'live') {
             return '<span class="mc-status-badge is-live"><span class="mc-live-pulse" aria-hidden="true"></span>試合中</span>';
+        }
+        if (status === 'pending') {
+            return '<span class="mc-status-badge is-pending">結果集計中</span>';
         }
         return '<span class="mc-status-badge is-scheduled">開催予定</span>';
     }
@@ -194,10 +202,90 @@
         if (dt) {
             const now = Date.now();
             const start = dt.getTime();
-            const end = start + 150 * 60 * 1000; // ティップオフ〜2時間30分をLIVE目安
-            if (now >= start && now <= end) return 'live';
+            const liveEnd = start + LIVE_DURATION_MS;
+            const pendingEnd = start + PENDING_MAX_MS;
+            if (now >= start && now <= liveEnd) return 'live';
+            if (now > liveEnd && now <= pendingEnd) return 'pending';
         }
         return 'scheduled';
+    }
+
+    function computeActiveDateStatusSnapshot() {
+        const grp = DATE_MAP.get(ACTIVE_DATE);
+        if (!grp || !grp.games.length) return '';
+        return grp.games.map(g => `${makeGameKey(g)}:${getGameStatus(g)}`).join('|');
+    }
+
+    function clearStatusRefreshTimer() {
+        if (STATUS_REFRESH_TIMER) {
+            clearTimeout(STATUS_REFRESH_TIMER);
+            STATUS_REFRESH_TIMER = null;
+        }
+    }
+
+    function scheduleNextStatusRefresh() {
+        clearStatusRefreshTimer();
+        if (typeof document !== 'undefined' && document.hidden) return;
+
+        const schedule = getSchedule();
+        if (!schedule.length) return;
+
+        const now = Date.now();
+        const horizon = now + PENDING_MAX_MS;
+        let nextTransition = Infinity;
+
+        for (let i = 0; i < schedule.length; i++) {
+            const g = schedule[i];
+            if (!g || g['実施済']) continue;
+            const dt = parseGameDateTime(g['試合日'], g['開始時間']);
+            if (!dt) continue;
+            const start = dt.getTime();
+            const candidates = [start, start + LIVE_DURATION_MS + 1000, start + PENDING_MAX_MS + 1000];
+            for (let j = 0; j < candidates.length; j++) {
+                const t = candidates[j];
+                if (t > now && t <= horizon && t < nextTransition) {
+                    nextTransition = t;
+                }
+            }
+        }
+
+        if (!Number.isFinite(nextTransition)) return;
+        const delay = Math.max(1000, Math.min(nextTransition - now + 1000, 60 * 60 * 1000));
+        STATUS_REFRESH_TIMER = setTimeout(() => {
+            STATUS_REFRESH_TIMER = null;
+            refreshStatusesIfChanged();
+        }, delay);
+    }
+
+    function refreshStatusesIfChanged() {
+        const schedule = getSchedule();
+        if (!schedule.length || !ACTIVE_DATE || !DATE_MAP.has(ACTIVE_DATE)) {
+            scheduleNextStatusRefresh();
+            return false;
+        }
+
+        const nextSnapshot = computeActiveDateStatusSnapshot();
+        const changed = nextSnapshot !== LAST_STATUS_SNAPSHOT;
+        if (changed) {
+            // DATE_MAP の hasLive / hasPending / hasScheduled も最新化
+            const built = buildDateGroups(schedule);
+            DATE_GROUPS = built.groups;
+            DATE_MAP = built.map;
+            renderCardsForActiveDate();
+
+            // 試合詳細モーダルが開いていれば上部ステータスバッジも同期更新
+            const backdrop = document.getElementById('mc-detail-backdrop');
+            if (ACTIVE_GAME && backdrop && !backdrop.hidden) {
+                const topBadges = document.getElementById('mc-detail-top-badges');
+                if (topBadges) {
+                    const isFut = ACTIVE_GAME['リーグ'] === 'フューチャー';
+                    const divHtml = `<span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${isFut ? 'FUTURE' : 'PREMIER'}</span>`;
+                    topBadges.innerHTML = divHtml + renderStatusBadgeHtml(getGameStatus(ACTIVE_GAME));
+                }
+            }
+        }
+        scheduleNextStatusRefresh();
+        return changed;
     }
 
     function makeGameKey(g) {
@@ -252,6 +340,7 @@
                     games: [],
                     hasFinal: false,
                     hasLive: false,
+                    hasPending: false,
                     hasScheduled: false
                 });
             }
@@ -259,6 +348,7 @@
             const st = getGameStatus(g);
             if (st === 'final') grp.hasFinal = true;
             else if (st === 'live') grp.hasLive = true;
+            else if (st === 'pending') grp.hasPending = true;
             else grp.hasScheduled = true;
             grp.games.push(g);
         });
@@ -701,6 +791,9 @@
             prevBtn.classList.add('is-hidden');
             nextBtn.classList.toggle('is-hidden', maxScroll <= 4);
         });
+
+        LAST_STATUS_SNAPSHOT = computeActiveDateStatusSnapshot();
+        scheduleNextStatusRefresh();
     }
 
     // -------------------------------------------------------------------------
@@ -2127,7 +2220,7 @@
             const grp = DATE_MAP.get(ymd);
             if (grp && grp.games.length > 0) {
                 const isSel = ymd === ACTIVE_DATE;
-                const dotCls = grp.hasLive ? 'is-live' : (grp.hasScheduled ? 'is-upcoming' : 'is-final');
+                const dotCls = (grp.hasLive || grp.hasPending) ? 'is-live' : (grp.hasScheduled ? 'is-upcoming' : 'is-final');
                 cells.push(`
                     <button type="button" class="mc-cal-cell has-games${isSel ? ' is-selected' : ''}"
                         data-cal-ymd="${esc(ymd)}"
@@ -2194,8 +2287,23 @@
         });
     }
 
+    function setupLifecycleEvents() {
+        if (LIFECYCLE_BOUND) return;
+        LIFECYCLE_BOUND = true;
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                clearStatusRefreshTimer();
+            } else {
+                refreshStatusesIfChanged();
+            }
+        });
+        window.addEventListener('pageshow', () => refreshStatusesIfChanged());
+        window.addEventListener('focus', () => refreshStatusesIfChanged());
+    }
+
     function bootWhenReady() {
         setupModalEvents();
+        setupLifecycleEvents();
         window.addEventListener('wleague:favoritePlayersChanged', () => {
             if (ACTIVE_DATE) renderCardsForActiveDate();
         });
@@ -2227,6 +2335,7 @@
     }
 
     window.renderHomeMatchCenter = renderMatchCenter;
+    window.refreshMatchCenterStatuses = refreshStatusesIfChanged;
     window.closeMatchCenterModal = closeMatchDetailModal;
     window.openMatchCenterMatrix = openMatrixModal;
     window.openMatchCenterDetailByMatch = openMatchDetailByMatch;

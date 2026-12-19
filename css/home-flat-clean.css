@@ -55,6 +55,10 @@ html[data-theme="dark"] #tab-home #home-birthday-banner .bday-status-badge.is-to
     background: #D63649 !important;
 }
 
+#tab-home #home-match-center .mc-status-badge.is-pending {
+    color: #9E7E45 !important;
+}
+
 #tab-home #home-match-center .mc-vs-pill {
     background: transparent !important;
     border: none !important;
@@ -84,6 +88,10 @@ html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-live {
 
 html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-live .mc-live-pulse {
     background: #FB7185 !important;
+}
+
+html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-pending {
+    color: #FBBF24 !important;
 }
 
 html[data-theme="dark"] #tab-home #home-match-center .mc-vs-pill {
