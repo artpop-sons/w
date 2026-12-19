@@ -60,7 +60,7 @@ html[data-theme="dark"] #header-last-updated.is-history-trigger:hover .uh-header
     opacity: 1;
 }
 
-/* HOME「各主要部門リーダー TOP 5」タイトル横の最終試合データ表記 */
+/* HOME 各ランキングセクション タイトル横の最終試合データ表記 */
 .home-leaders-title-row {
     display: flex;
     align-items: baseline;
@@ -71,6 +71,18 @@ html[data-theme="dark"] #header-last-updated.is-history-trigger:hover .uh-header
 .home-leaders-title-row > .french-kicker {
     flex: 0 0 100%;
     margin-bottom: 0;
+}
+
+.home-section-title-row,
+.home-top5-title-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+}
+
+.home-section-title-row {
+    align-items: center;
 }
 
 .leaders-latest-game-text {

@@ -80,7 +80,7 @@
         rel="stylesheet">
     <!-- Plotly.js はグラフ表示時（折りたたみ展開・分析タブ切替時）に js/main.js からオンデマンド遅延読込 -->
     <!-- 外部CSS -->
-    <link rel="stylesheet" href="css/style.css?v=202612191810">
+    <link rel="stylesheet" href="css/style.css?v=202612191906">
     <!-- 動画シアター専用CSS -->
     <link rel="stylesheet" href="css/video-theater.css?v=202612171305">
     <!-- 今日のバスケ1分ルール専用CSS -->
@@ -96,7 +96,7 @@
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー専用CSS -->
     <link rel="stylesheet" href="css/app-promo.css?v=202612171305">
     <!-- サイトの更新履歴モーダル専用CSS -->
-    <link rel="stylesheet" href="css/update-history.css?v=202612171305">
+    <link rel="stylesheet" href="css/update-history.css?v=202612191908">
     <!-- サイト全体 非リンク長丸枠フラット化オーバーライドCSS -->
     <link rel="stylesheet" href="css/home-flat-clean.css?v=202612191720">
     <!-- Google Analytics 4 (本番環境のみ自動有効化) -->
@@ -569,18 +569,21 @@
                 <div class="section-header">
                     <div class="french-best5-head">
                         <span class="french-kicker">Game Spotlight</span>
-                        <h2 id="fanzone-best5-title" class="section-title best5-title-bar">
-                            <span class="best5-title-lead">
-                                <label class="best5-date-picker" for="fanzone-date-select">
-                                    <span class="best5-date-picker-label">対象Game</span>
-                                    <span class="best5-date-select-wrap">
-                                        <select id="fanzone-date-select" class="best5-date-select"
-                                            aria-label="対象Game"></select>
-                                    </span>
-                                </label>
-                            </span>
-                            <span class="best5-title-suffix">の活躍選手 <span class="french-en-num">BEST 5</span></span>
-                        </h2>
+                        <div class="home-section-title-row">
+                            <h2 id="fanzone-best5-title" class="section-title best5-title-bar">
+                                <span class="best5-title-lead">
+                                    <label class="best5-date-picker" for="fanzone-date-select">
+                                        <span class="best5-date-picker-label">対象Game</span>
+                                        <span class="best5-date-select-wrap">
+                                            <select id="fanzone-date-select" class="best5-date-select"
+                                                aria-label="対象Game"></select>
+                                        </span>
+                                    </label>
+                                </span>
+                                <span class="best5-title-suffix">の活躍選手 <span class="french-en-num">BEST 5</span></span>
+                            </h2>
+                            <span class="leaders-latest-game-text js-latest-game-date"></span>
+                        </div>
                     </div>
                 </div>
 
@@ -593,9 +596,10 @@
                         class="leader-original-badge"><span class="orig-sub">ここだけの</span><span
                             class="orig-main">オリジナル</span><span class="orig-main">Ranking</span></span></span>
                 <div class="section-header">
-                    <div>
+                    <div class="home-leaders-title-row">
                         <span class="french-kicker">Rising Players</span>
                         <h2 class="section-title">直近2試合のブレイク選手 <span class="french-en-num">TOP 6</span></h2>
+                        <span class="leaders-latest-game-text js-latest-game-date"></span>
                     </div>
                 </div>
                 <div id="fanzone-hot-grid" class="hot-players-grid"></div>
@@ -609,7 +613,10 @@
                                 class="orig-main">オリジナル</span><span class="orig-main">Ranking</span></span></span>
                     <div class="home-top5-header">
                         <span class="french-kicker">Clutch Time</span>
-                        <h2 class="home-top5-title">クラッチタイム ランキング <span class="french-en-num">TOP 5</span></h2>
+                        <div class="home-top5-title-row">
+                            <h2 class="home-top5-title">クラッチタイム ランキング <span class="french-en-num">TOP 5</span></h2>
+                            <span class="leaders-latest-game-text js-latest-game-date"></span>
+                        </div>
                         <span class="home-top5-sub">4Q/OT残り5分・5点差以内</span>
                     </div>
                     <div id="home-clutch-top5" class="home-top5-list"></div>
@@ -627,7 +634,10 @@
                                 class="orig-main">オリジナル</span><span class="orig-main">Ranking</span></span></span>
                     <div class="home-top5-header">
                         <span class="french-kicker">Golden Hotline</span>
-                        <h2 class="home-top5-title">ホットライン ランキング <span class="french-en-num">TOP 5</span></h2>
+                        <div class="home-top5-title-row">
+                            <h2 class="home-top5-title">ホットライン ランキング <span class="french-en-num">TOP 5</span></h2>
+                            <span class="leaders-latest-game-text js-latest-game-date"></span>
+                        </div>
                         <span class="home-top5-sub">パサー ➔ スコアラー創出得点</span>
                     </div>
                     <div id="home-hotline-top5" class="home-top5-list"></div>
@@ -3524,11 +3534,11 @@
     <!-- APP_PROMO_UI_END -->
 
     <!-- ローカル file:// プロトコルでも動作するデータバンドル (PBPデータはチーム選択時にオンデマンド読込) -->
-    <script src="js/data.js?v=202612191844"></script>
+    <script src="js/data.js?v=202612191906"></script>
     <!-- Google翻訳用非表示コンテナ (EN選択時のみオンデマンド初期化) -->
     <div id="google_translate_element" class="gt-hidden-host" aria-hidden="true"></div>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=202612191855"></script>
+    <script src="js/main.js?v=202612191908"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
     <script src="js/video-theater.js?v=202612170955"></script>
     <!-- 今日のバスケ1分ルール専用JS -->

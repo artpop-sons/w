@@ -859,9 +859,9 @@ function resizeActiveTabPlots() {
 
 function updateHeaderLastUpdatedBadge() {
     const el = document.getElementById('header-last-updated');
-    const leadersDateEl = document.getElementById('leaders-latest-game-date');
+    const latestGameDateEls = Array.from(document.querySelectorAll('#leaders-latest-game-date, .js-latest-game-date'));
     const mcDateEl = document.getElementById('mc-latest-game-date');
-    if (!el && !leadersDateEl && !mcDateEl) return;
+    if (!el && latestGameDateEls.length === 0 && !mcDateEl) return;
 
     const isHistoryHeader = Boolean(el && el.dataset.historyHeader === 'true');
 
@@ -882,7 +882,7 @@ function updateHeaderLastUpdatedBadge() {
                 `<svg class="uh-header-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
                 `<circle cx="12" cy="12" r="9.5"></circle><line x1="12" y1="10.5" x2="12" y2="16"></line><circle cx="12" cy="7.5" r="0.6" fill="currentColor"></circle></svg>`;
         }
-        if (!leadersDateEl && !mcDateEl) return;
+        if (latestGameDateEls.length === 0 && !mcDateEl) return;
     }
 
     let latestDate = '';
@@ -963,9 +963,11 @@ function updateHeaderLastUpdatedBadge() {
         el.classList.toggle('is-in-progress', isInProgress);
         el.innerHTML = gameDataHtml;
     }
-    if (leadersDateEl) {
-        leadersDateEl.classList.toggle('is-in-progress', isInProgress);
-        leadersDateEl.innerHTML = gameDataHtml;
+    if (latestGameDateEls.length > 0) {
+        latestGameDateEls.forEach(node => {
+            node.classList.toggle('is-in-progress', isInProgress);
+            node.innerHTML = gameDataHtml;
+        });
     }
     if (mcDateEl) {
         mcDateEl.classList.toggle('is-in-progress', isInProgress);
