@@ -3,11 +3,43 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 1,
   "per_page": 5,
-  "total_entries": 6,
+  "total_entries": 7,
   "total_pages": 2,
   "has_next": true,
-  "generated_at": "2026-12-19T16:20:59+09:00",
+  "generated_at": "2026-12-19T16:51:58+09:00",
   "entries": [
+    {
+      "id": "20261219-165158",
+      "updated_at": "2026-12-19T16:51:58+09:00",
+      "updated_at_label": "2026/12/19(土) 16:51 JST",
+      "trigger_label": "手動実行",
+      "summary": "新規終了試合を1試合（フューチャー1）取り込みました。",
+      "counts": {
+        "new_games": 1,
+        "revised_games": 0,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "new",
+          "division": "future",
+          "division_label": "フューチャー",
+          "date": "2026/12/19",
+          "dow": "土",
+          "home": "アランマーレ秋田",
+          "away": "山梨QB",
+          "home_score": 89,
+          "away_score": 65,
+          "venue": "",
+          "pbp_file": "20261219_03"
+        }
+      ]
+    },
     {
       "id": "20261219-162059",
       "updated_at": "2026-12-19T16:20:59+09:00",
@@ -257,122 +289,12 @@
           "pbp_file": "20261213_01"
         }
       ]
-    },
-    {
-      "id": "20261212-2054",
-      "updated_at": "2026-12-12T20:54:00+09:00",
-      "updated_at_label": "2026/12/12(土) 20:54 JST",
-      "trigger_label": "試合日 定期自動取得・ナイター回収",
-      "summary": "新規終了試合を7試合（プレミア4・フューチャー3）取り込みました。",
-      "counts": {
-        "new_games": 7,
-        "revised_games": 0,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/12",
-          "dow": "土",
-          "home": "日立ハイテク",
-          "away": "トヨタ紡織",
-          "home_score": 58,
-          "away_score": 67,
-          "venue": "ほねごりスカイアリーナ（座間市立市民体育館）",
-          "pbp_file": "20261212_07"
-        },
-        {
-          "action": "new",
-          "division": "future",
-          "division_label": "フューチャー",
-          "date": "2026/12/12",
-          "dow": "土",
-          "home": "三菱電機",
-          "away": "東京羽田",
-          "home_score": 69,
-          "away_score": 63,
-          "venue": "IGアリーナ",
-          "pbp_file": "20261212_06"
-        },
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/12",
-          "dow": "土",
-          "home": "富士通",
-          "away": "シャンソン",
-          "home_score": 74,
-          "away_score": 62,
-          "venue": "ほねごりスカイアリーナ（座間市立市民体育館）",
-          "pbp_file": "20261212_05"
-        },
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/12",
-          "dow": "土",
-          "home": "アイシン",
-          "away": "ENEOS",
-          "home_score": 69,
-          "away_score": 83,
-          "venue": "東山総合体育館",
-          "pbp_file": "20261212_04"
-        },
-        {
-          "action": "new",
-          "division": "future",
-          "division_label": "フューチャー",
-          "date": "2026/12/12",
-          "dow": "土",
-          "home": "山梨QB",
-          "away": "SMBC",
-          "home_score": 92,
-          "away_score": 96,
-          "venue": "東京エレクトロン 韮崎アリーナ（韮崎中央体育館）",
-          "pbp_file": "20261212_03"
-        },
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/12",
-          "dow": "土",
-          "home": "デンソー",
-          "away": "トヨタ自動車",
-          "home_score": 58,
-          "away_score": 65,
-          "venue": "ダイハツ九州アリーナ",
-          "pbp_file": "20261212_02"
-        },
-        {
-          "action": "new",
-          "division": "future",
-          "division_label": "フューチャー",
-          "date": "2026/12/12",
-          "dow": "土",
-          "home": "広島",
-          "away": "新潟",
-          "home_score": 87,
-          "away_score": 76,
-          "venue": "エフピコアリーナふくやま",
-          "pbp_file": "20261212_01"
-        }
-      ]
     }
   ],
   "latest_game_date": "2026/12/19",
   "latest_game_dow": "土",
   "summary_totals": {
-    "new_games": 16,
+    "new_games": 17,
     "revised_games": 16
   }
 }
