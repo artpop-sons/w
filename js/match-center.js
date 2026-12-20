@@ -104,7 +104,7 @@
     function renderStatusBadgeHtml(status, isProvisional = false) {
         if (status === 'final') {
             return isProvisional
-                ? '<span class="mc-status-badge is-final is-provisional">試合終了（暫定）</span>'
+                ? '<span class="mc-status-badge is-final is-provisional">試合終了<span class="mc-provisional-note">(暫定)</span></span>'
                 : '<span class="mc-status-badge is-final">試合終了</span>';
         }
         if (status === 'live') {

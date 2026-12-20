@@ -423,9 +423,16 @@
 }
 
 .mc-status-badge.is-final.is-provisional {
+    gap: 1px;
     background: #FEF9EC;
     color: #8A6A2F;
     border: 1px dashed #D9B86C;
+}
+
+.mc-provisional-note {
+    font-size: 0.82em;
+    font-weight: 600;
+    opacity: 0.92;
 }
 
 .mc-status-badge.is-scheduled {
