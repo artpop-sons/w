@@ -533,6 +533,53 @@
             `;
         }).join('');
 
+        const rosterMap = new Map(roster.map(r => [r.name, r]));
+        const bundle = (typeof APP_STATE !== 'undefined' && APP_STATE && APP_STATE.bundle) || window.W_LEAGUE_BUNDLE || null;
+        const divKey = (team && team.division) ? team.division : '';
+        const rawClutchList = bundle
+            ? (divKey && bundle[divKey]?.clutch_players
+                ? bundle[divKey].clutch_players
+                : [...(bundle.premier?.clutch_players || []), ...(bundle.future?.clutch_players || [])])
+            : [];
+        const clutchTop3 = rawClutchList
+            .filter(cp => cp['チーム名'] === (team && team.team_name) && (Number(cp['総得点'] || 0) > 0 || Number(cp['クラッチ秒'] || 0) >= 60))
+            .sort((a, b) => {
+                const ptsDiff = Number(b['総得点'] || 0) - Number(a['総得点'] || 0);
+                if (ptsDiff !== 0) return ptsDiff;
+                const pmDiff = Number(b['plus_minus'] || 0) - Number(a['plus_minus'] || 0);
+                if (pmDiff !== 0) return pmDiff;
+                return Number(b['クラッチ秒'] || 0) - Number(a['クラッチ秒'] || 0);
+            })
+            .slice(0, 3);
+
+        const clutchRowsHtml = clutchTop3.length > 0
+            ? clutchTop3.map((cp, idx) => {
+                const rInfo = rosterMap.get(cp['選手名']);
+                const dispName = (rInfo && rInfo.surname) || String(cp['選手名'] || '').split(/[\s\u3000]+/)[0] || cp['選手名'];
+                const num = (rInfo && rInfo.num) || cp['背番号'] || '-';
+                const pts = Number(cp['総得点'] || 0);
+                return `
+                    <button type="button" class="tp-leader-row${idx === 0 ? ' is-first' : ''}" data-tp-player="${esc(cp['選手名'])}"
+                        title="#${esc(num)} ${esc(cp['選手名'])} (${pts}点 / ${esc(cp['クラッチ時間'] || '0:00')}) の選手詳細を見る">
+                        <span class="tp-leader-rank">${idx + 1}</span>
+                        <span class="tp-leader-num">#${esc(num)}</span>
+                        <span class="tp-leader-name">${esc(dispName)}</span>
+                        <span class="tp-leader-val">${pts}点</span>
+                    </button>
+                `;
+            }).join('')
+            : '<div style="font-size:11px;color:var(--text-muted);padding:4px;">データなし</div>';
+
+        const clutchCardHtml = `
+            <div class="tp-leader-card">
+                <div class="tp-leader-head">
+                    <span class="tp-leader-cat">クラッチタイム</span>
+                    <span class="tp-leader-unit">CLUTCH PTS</span>
+                </div>
+                <div class="tp-leader-list">${clutchRowsHtml}</div>
+            </div>
+        `;
+
         const hotlines = Array.isArray(team && team.hotlines) ? team.hotlines.slice(0, 3) : [];
         const hotlineRowsHtml = hotlines.length > 0
             ? hotlines.map((h, idx) => `
@@ -558,7 +605,7 @@
             </div>
         `;
 
-        return `<div class="tp-leaders-grid">${cardsHtml}${hotlineCardHtml}</div>`;
+        return `<div class="tp-leaders-grid">${cardsHtml}${clutchCardHtml}${hotlineCardHtml}</div>`;
     }
 
     function renderRosterSection() {
