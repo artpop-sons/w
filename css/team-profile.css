@@ -658,7 +658,67 @@ html[data-theme="dark"] .tp-chip-circle {
     }
 
     .tp-chip-num {
+        font-size: 12.5px;
+    }
+
+    .tp-header-kicker {
         font-size: 12px;
+    }
+
+    .tp-div-badge {
+        font-size: 11px;
+    }
+
+    .tp-copy-url-btn {
+        font-size: 12px;
+    }
+
+    .tp-record-pill {
+        font-size: 13.5px;
+    }
+
+    .tp-card-head {
+        flex-wrap: wrap;
+    }
+
+    .tp-card-title {
+        font-size: 15px;
+    }
+
+    .tp-card-sub {
+        font-size: 12px;
+    }
+
+    .tp-radar-legend {
+        font-size: 12px;
+    }
+
+    .tp-dna-mini-lbl {
+        font-size: 11.5px;
+    }
+
+    .tp-dna-mini-val {
+        font-size: 13.5px;
+    }
+
+    .tp-lineup-tab {
+        font-size: 12.5px;
+    }
+
+    .tp-chip-name {
+        font-size: 11.5px;
+    }
+
+    .tp-chip-metric {
+        font-size: 10.5px;
+    }
+
+    .tp-pos-filter-btn {
+        font-size: 12px;
+    }
+
+    .tp-roster-table {
+        font-size: 13px;
     }
 }
 
@@ -1332,28 +1392,54 @@ html[data-theme="dark"] .tp-leader-row:hover {
     }
 
     .tp-leader-card {
-        padding: 8px 8px;
+        padding: 10px 10px;
+    }
+
+    .tp-leader-cat {
+        font-size: 14.5px;
+    }
+
+    .tp-leader-unit {
+        font-size: 12px;
     }
 
     .tp-leader-row {
-        grid-template-columns: 14px 26px 1fr auto;
-        font-size: 12.5px;
-        padding: 3px 2px;
+        grid-template-columns: 16px 28px 1fr auto;
+        font-size: 13.5px;
+        padding: 4px 2px;
     }
 
     .tp-leader-hotline-row {
-        grid-template-columns: 14px 1fr auto;
+        grid-template-columns: 16px 1fr auto;
+        font-size: 13.5px;
+        padding: 4px 2px;
+    }
+
+    .tp-leader-rank,
+    .tp-leader-num {
         font-size: 12.5px;
-        padding: 3px 2px;
     }
 
     .tp-leader-val {
-        font-size: 13px;
+        font-size: 14px;
+    }
+
+    .tp-leader-pair-arrow {
+        font-size: 12px;
     }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 540px) {
     .tp-leaders-grid {
         grid-template-columns: 1fr;
+    }
+
+    .tp-leader-row,
+    .tp-leader-hotline-row {
+        font-size: 14px;
+    }
+
+    .tp-leader-val {
+        font-size: 14.5px;
     }
 }
