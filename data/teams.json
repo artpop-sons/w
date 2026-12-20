@@ -1,0 +1,212 @@
+{
+  "12": {
+    "name": "デンソー アイリス",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=12",
+    "sns": {
+      "x": "https://twitter.com/IRIS_DENSO",
+      "x_handle": "IRIS_DENSO",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "https://iris.denso.com/"
+    }
+  },
+  "13": {
+    "name": "トヨタ自動車アンテロープス",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=13",
+    "sns": {
+      "x": "https://twitter.com/antelopes_1",
+      "x_handle": "antelopes_1",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "http://sports.gazoo.com/antelopes/"
+    }
+  },
+  "30": {
+    "name": "富士通レッドウェーブ",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=30",
+    "sns": {
+      "x": "https://twitter.com/Fujitsu_Basket",
+      "x_handle": "Fujitsu_Basket",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "http://sports.jp.fujitsu.com/redwave/"
+    }
+  },
+  "31": {
+    "name": "トヨタ紡織 サンシャインラビッツ",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=31",
+    "sns": {
+      "x": "https://twitter.com/tb_rabbits",
+      "x_handle": "tb_rabbits",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "https://www.tb-athlete.jp/basket/"
+    }
+  },
+  "8": {
+    "name": "ＥＮＥＯＳサンフラワーズ",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=8",
+    "sns": {
+      "x": "https://twitter.com/eneossunflowers",
+      "x_handle": "eneossunflowers",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "https://www.eneos.jp/sunflowers/"
+    }
+  },
+  "11": {
+    "name": "シャンソン化粧品 シャンソンVマジック",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=11",
+    "sns": {
+      "x": "https://twitter.com/chansonvmagic/",
+      "x_handle": "chansonvmagic",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "https://chansoncosmetics.jp/vmagic/"
+    }
+  },
+  "10": {
+    "name": "アイシン ウィングス",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=10",
+    "sns": {
+      "x": "https://twitter.com/aisinwings",
+      "x_handle": "aisinwings",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "https://www.aisin.com/jp/sports/wings/"
+    }
+  },
+  "26": {
+    "name": "日立ハイテク クーガーズ",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=26",
+    "sns": {
+      "x": "https://twitter.com/CougarsHightech",
+      "x_handle": "CougarsHightech",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "https://cougars.hitachi-hightech.com/"
+    }
+  },
+  "14": {
+    "name": "東京羽田ヴィッキーズ",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=14",
+    "sns": {
+      "x": "https://twitter.com/VickiesStaff",
+      "x_handle": "VickiesStaff",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "http://vickies.jp/"
+    }
+  },
+  "16": {
+    "name": "山梨クィーンビーズ",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=16",
+    "sns": {
+      "x": "https://twitter.com/yamanashiqb",
+      "x_handle": "yamanashiqb",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "http://www.yamanashi-queenbees.com/"
+    }
+  },
+  "204": {
+    "name": "プレステージ・インターナショナル アランマーレ",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=204",
+    "sns": {
+      "x": "https://twitter.com/aranmare_basket",
+      "x_handle": "aranmare_basket",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "https://www.aranmare.jp/basketball/"
+    }
+  },
+  "18": {
+    "name": "三菱電機　コアラーズ",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=18",
+    "sns": {
+      "x": "https://twitter.com/Koalas_1956",
+      "x_handle": "Koalas_1956",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "https://www.mitsubishielectric.co.jp/basket/koalas/index.html"
+    }
+  },
+  "357": {
+    "name": "SMBC TOKYO SOLUA",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=357",
+    "sns": {
+      "x": null,
+      "x_handle": null,
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "https://www.smbc.co.jp/solua/"
+    }
+  },
+  "232": {
+    "name": "広島イーグレッツ",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=232",
+    "sns": {
+      "x": "https://twitter.com/himeji_egrets",
+      "x_handle": "himeji_egrets",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "https://egrets.jp/"
+    }
+  },
+  "36": {
+    "name": "新潟アルビレックスＢＢラビッツ",
+    "short_name": null,
+    "home_arena": null,
+    "color": null,
+    "roster_url": "https://www.wjbl.org/team/roster/?team_id=36",
+    "sns": {
+      "x": "https://twitter.com/nabb_rabbits",
+      "x_handle": "nabb_rabbits",
+      "instagram": null,
+      "tiktok": null,
+      "official_site": "https://www.albirexbb-rabbits.com/"
+    }
+  }
+}

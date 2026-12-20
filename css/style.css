@@ -13742,3 +13742,71 @@ body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-ribbo
 body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-ribbon-script { font-size: 20px; }
 body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-mini-ribbon { font-size: 13.5px; }
 body.french-casual-theme.font-size-large #fanzone-hot-grid .hot-card b { font-size: 16px; }
+
+/* チーム公式SNS & 欠場・不帯同X検索ピル */
+.mc-detail-team-sns {
+    margin-top: 6px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.matchup-team-sns {
+    margin-top: 2px;
+}
+
+.team-sns-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+}
+
+.team-sns-actions.is-compact {
+    justify-content: center;
+    gap: 4px;
+}
+
+.team-sns-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--fc-border, #E5DED6);
+    background: var(--fc-bg-subtle, #F7F2EC);
+    color: var(--fc-primary, #1B2742);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.team-sns-actions.is-compact .team-sns-pill {
+    padding: 3px 7px;
+    font-size: 10.5px;
+}
+
+.team-sns-pill:hover {
+    background: #FFFFFF;
+    border-color: var(--fc-primary, #1B2742);
+    transform: translateY(-1px);
+}
+
+.team-sns-pill.is-absence {
+    background: rgba(214, 54, 73, 0.08);
+    border-color: rgba(214, 54, 73, 0.3);
+    color: #B91C2E;
+}
+
+.team-sns-pill.is-absence:hover {
+    background: rgba(214, 54, 73, 0.14);
+    border-color: #D63649;
+}
+
+.team-sns-glyph {
+    font-size: 1em;
+    line-height: 1;
+}

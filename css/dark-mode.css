@@ -2817,3 +2817,26 @@ html[data-theme="dark"] .conn-former-teams {
 html[data-theme="dark"] .matchup-pair-tag.is-hot {
     color: #FB7185;
 }
+
+/* チーム公式SNS & 欠場・不帯同X検索ピル（ダークモード） */
+html[data-theme="dark"] .team-sns-pill {
+    background: #1E242C;
+    border-color: #30363D;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .team-sns-pill:hover {
+    background: #262E38;
+    border-color: #58A6FF;
+}
+
+html[data-theme="dark"] .team-sns-pill.is-absence {
+    background: rgba(251, 113, 133, 0.12);
+    border-color: rgba(251, 113, 133, 0.38);
+    color: #FB7185;
+}
+
+html[data-theme="dark"] .team-sns-pill.is-absence:hover {
+    background: rgba(251, 113, 133, 0.2);
+    border-color: #FB7185;
+}

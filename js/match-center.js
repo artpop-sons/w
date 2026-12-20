@@ -1041,6 +1041,13 @@
             contentSectionsHtml = h2hRes.html + renderPreviewCompareHtml(homeObj, awayObj, homeNick, awayNick);
         }
 
+        const renderSnsSlot = (teamName, slotId) => {
+            const inner = (window.WLeagueTeamSns && typeof window.WLeagueTeamSns.renderTeamSnsLinksHtml === 'function')
+                ? window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamName, { compact: true })
+                : '';
+            return `<div id="${slotId}" class="mc-detail-team-sns">${inner}</div>`;
+        };
+
         body.innerHTML = `
             <div class="mc-detail-hero">
                 <div class="mc-detail-meta-row">
@@ -1052,6 +1059,7 @@
                         ${homeLogo}
                         <div class="mc-detail-team-name">${esc(homeNick)}</div>
                         <div class="mc-detail-team-sub">HOME${homeRank ? ` · ${homeRank}位` : ''}</div>
+                        ${renderSnsSlot(homeFull, 'mc-detail-home-sns')}
                     </div>
                     <div class="mc-detail-center">
                         ${centerHtml}
@@ -1060,6 +1068,7 @@
                         ${awayLogo}
                         <div class="mc-detail-team-name">${esc(awayNick)}</div>
                         <div class="mc-detail-team-sub">AWAY${awayRank ? ` · ${awayRank}位` : ''}</div>
+                        ${renderSnsSlot(awayFull, 'mc-detail-away-sns')}
                     </div>
                 </div>
                 <div class="mc-detail-actions">
@@ -1068,6 +1077,20 @@
             </div>
             ${contentSectionsHtml}
         `;
+
+        // teams.json 未ロード時の遅延反映
+        if (window.WLeagueTeamSns && typeof window.WLeagueTeamSns.loadTeamsMaster === 'function') {
+            window.WLeagueTeamSns.loadTeamsMaster().then(() => {
+                const homeSlot = document.getElementById('mc-detail-home-sns');
+                const awaySlot = document.getElementById('mc-detail-away-sns');
+                if (homeSlot && !homeSlot.innerHTML) {
+                    homeSlot.innerHTML = window.WLeagueTeamSns.renderTeamSnsLinksHtml(homeFull, { compact: true });
+                }
+                if (awaySlot && !awaySlot.innerHTML) {
+                    awaySlot.innerHTML = window.WLeagueTeamSns.renderTeamSnsLinksHtml(awayFull, { compact: true });
+                }
+            });
+        }
 
         // 対戦予習タブへのジャンプ
         const jumpBtn = document.getElementById('mc-jump-preview-btn');

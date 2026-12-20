@@ -8070,6 +8070,12 @@ function renderFanZoneMatchup() {
 
     const teamAColor = TEAM_COLORS[teamA['チーム名']] || '#1B2742';
     const teamBColor = TEAM_COLORS[teamB['チーム名']] || '#D63649';
+    const renderMatchupSnsSlot = (teamName, slotId) => {
+        const inner = (window.WLeagueTeamSns && typeof window.WLeagueTeamSns.renderTeamSnsLinksHtml === 'function')
+            ? window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamName)
+            : '';
+        return `<div id="${slotId}" class="matchup-team-sns">${inner}</div>`;
+    };
 
     overviewBox.innerHTML = `
         <div class="matchup-header-vs">
@@ -8086,6 +8092,7 @@ function renderFanZoneMatchup() {
                     <span class="matchup-kpi-pill"><small>得/失</small><strong>${teamA['得点'].toFixed(1)}</strong><span class="kpi-sep">/</span>${teamA['失点'].toFixed(1)}</span>
                     <span class="matchup-kpi-pill"><small>eFG%</small><strong>${teamA[getRuleKey('eFG%')].toFixed(1)}%</strong></span>
                 </div>
+                ${renderMatchupSnsSlot(teamA['チーム名'], 'matchup-team-a-sns')}
             </div>
             <div class="matchup-vs-medallion" aria-hidden="true"><span>VS</span></div>
             <div class="matchup-team-block" style="--team-accent:${teamBColor};">
@@ -8101,6 +8108,7 @@ function renderFanZoneMatchup() {
                     <span class="matchup-kpi-pill"><small>得/失</small><strong>${teamB['得点'].toFixed(1)}</strong><span class="kpi-sep">/</span>${teamB['失点'].toFixed(1)}</span>
                     <span class="matchup-kpi-pill"><small>eFG%</small><strong>${teamB[getRuleKey('eFG%')].toFixed(1)}%</strong></span>
                 </div>
+                ${renderMatchupSnsSlot(teamB['チーム名'], 'matchup-team-b-sns')}
             </div>
         </div>
         <div class="matchup-sub-sections">
@@ -8120,6 +8128,19 @@ function renderFanZoneMatchup() {
             </div>
         </div>
     `;
+
+    if (window.WLeagueTeamSns && typeof window.WLeagueTeamSns.loadTeamsMaster === 'function') {
+        window.WLeagueTeamSns.loadTeamsMaster().then(() => {
+            const slotA = document.getElementById('matchup-team-a-sns');
+            const slotB = document.getElementById('matchup-team-b-sns');
+            if (slotA && !slotA.innerHTML) {
+                slotA.innerHTML = window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamA['チーム名']);
+            }
+            if (slotB && !slotB.innerHTML) {
+                slotB.innerHTML = window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamB['チーム名']);
+            }
+        });
+    }
 
     overviewBox.querySelectorAll('[data-mc-detail-date]').forEach(btn => {
         btn.addEventListener('click', () => {
