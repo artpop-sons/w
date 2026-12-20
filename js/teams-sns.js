@@ -58,11 +58,12 @@
         const ver = (typeof global.__WLEAGUE_DATA_VERSION__ === 'string' && global.__WLEAGUE_DATA_VERSION__)
             ? global.__WLEAGUE_DATA_VERSION__
             : '';
-        const url = ver
+        const baseUrl = ver
             ? `data/teams.json?v=${encodeURIComponent(ver)}`
             : 'data/teams.json';
+        const url = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${Date.now()}`;
 
-        TEAMS_MASTER_PROMISE = fetch(url, { cache: 'no-cache' })
+        TEAMS_MASTER_PROMISE = fetch(url, { cache: 'no-store' })
             .then(resp => {
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                 return resp.json();
@@ -166,12 +167,20 @@
         loadTeamsMaster();
     }
 
+    function resetTeamsMasterCache() {
+        TEAMS_MASTER_CACHE = null;
+        TEAMS_MASTER_PROMISE = null;
+        NORMALIZED_INDEX = null;
+    }
+
     global.ABSENCE_SEARCH_KEYWORDS = ABSENCE_SEARCH_KEYWORDS;
+    global.resetTeamsMasterCache = resetTeamsMasterCache;
     global.WLeagueTeamSns = {
         ABSENCE_SEARCH_KEYWORDS,
         loadTeamsMaster,
         getTeamMaster,
         buildAbsenceSearchUrl,
-        renderTeamSnsLinksHtml
+        renderTeamSnsLinksHtml,
+        resetCache: resetTeamsMasterCache
     };
 })(window);

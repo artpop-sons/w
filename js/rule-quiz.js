@@ -2222,31 +2222,44 @@
             });
         }
 
-        const fetchMain = fetch(`${DATA_URL}?v=${DATA_VERSION}`, { cache: "default" })
-            .then(res => {
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                return res.json();
-            })
-            .then(data => {
-                allCases = Array.isArray(data) && data.length ? data : FALLBACK_CASES;
-            })
-            .catch(() => {
-                allCases = FALLBACK_CASES;
-            });
+        function loadCasesFromServer() {
+            const cb = Date.now();
+            const fetchMain = fetch(`${DATA_URL}?v=${DATA_VERSION}&t=${cb}`, { cache: "no-store" })
+                .then(res => {
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return res.json();
+                })
+                .then(data => {
+                    allCases = Array.isArray(data) && data.length ? data : FALLBACK_CASES;
+                })
+                .catch(() => {
+                    if (!allCases.length) allCases = FALLBACK_CASES;
+                });
 
-        const fetchEx = fetch(`${EX_DATA_URL}?v=${EX_DATA_VERSION}`, { cache: "default" })
-            .then(res => {
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                return res.json();
-            })
-            .then(data => {
-                exCases = Array.isArray(data) ? data : [];
-            })
-            .catch(() => {
-                exCases = [];
-            });
+            const fetchEx = fetch(`${EX_DATA_URL}?v=${EX_DATA_VERSION}&t=${cb}`, { cache: "no-store" })
+                .then(res => {
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return res.json();
+                })
+                .then(data => {
+                    exCases = Array.isArray(data) ? data : [];
+                })
+                .catch(() => {
+                    if (!exCases.length) exCases = [];
+                });
 
-        Promise.all([fetchMain, fetchEx]).finally(() => {
+            return Promise.all([fetchMain, fetchEx]);
+        }
+
+        window.refreshRuleQuizCases = function () {
+            return loadCasesFromServer().then(() => {
+                initOrRestoreDailySession();
+                syncTeaser();
+                syncPlayButton();
+            });
+        };
+
+        loadCasesFromServer().finally(() => {
             initOrRestoreDailySession();
             currentDailyIdx = 0;
             teaserSection.hidden = false;

@@ -163,11 +163,12 @@
         const ver = (typeof global.__WLEAGUE_DATA_VERSION__ === 'string' && global.__WLEAGUE_DATA_VERSION__)
             ? global.__WLEAGUE_DATA_VERSION__
             : '';
-        const url = ver
+        const baseUrl = ver
             ? `data/team_stats.json?v=${encodeURIComponent(ver)}`
             : 'data/team_stats.json';
+        const url = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${Date.now()}`;
 
-        TEAM_STATS_PROMISE = fetch(url, { cache: 'no-cache' })
+        TEAM_STATS_PROMISE = fetch(url, { cache: 'no-store' })
             .then(resp => {
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                 return resp.json();
@@ -1107,15 +1108,22 @@
         checkDeepLinkOnLoad();
     }
 
+    function resetTeamStatsCache() {
+        TEAM_STATS_CACHE = null;
+        TEAM_STATS_PROMISE = null;
+    }
+
     global.openTeamProfileModal = openTeamProfileModal;
     global.closeTeamProfileModal = closeTeamProfileModal;
     global.buildTeamShareUrl = buildTeamShareUrl;
     global.setTeamPlayerHubMode = setTeamPlayerHubMode;
+    global.resetTeamStatsCache = resetTeamStatsCache;
     global.WLeagueTeamProfile = {
         open: openTeamProfileModal,
         close: closeTeamProfileModal,
         buildShareUrl: buildTeamShareUrl,
         setHubMode: setTeamPlayerHubMode,
-        loadTeamStats
+        loadTeamStats,
+        resetCache: resetTeamStatsCache
     };
 })(window);

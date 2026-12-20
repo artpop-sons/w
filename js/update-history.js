@@ -227,10 +227,10 @@
     }
 
     async function fetchPageData(pageNum) {
-        const url = HISTORY_DIR + '/page_' + pageNum + '.json?v=' + getHistoryCacheKey();
+        const url = HISTORY_DIR + '/page_' + pageNum + '.json?v=' + getHistoryCacheKey() + '&t=' + Date.now();
         try {
             if (window.location.protocol !== 'file:') {
-                const res = await fetch(url, { cache: 'no-cache' });
+                const res = await fetch(url, { cache: 'no-store' });
                 if (res.ok) {
                     const json = await res.json();
                     if (json && Array.isArray(json.entries)) {
@@ -586,6 +586,23 @@
         });
     }
 
+    function resetHistoryState() {
+        state.entries = [];
+        state.loadedPage = 0;
+        state.totalEntries = 0;
+        state.totalPages = 0;
+        state.hasNext = false;
+        state.loading = false;
+        state.latestGameDate = '';
+        state.latestGameDow = '';
+        state.summaryTotals = null;
+
+        const modal = document.getElementById('update-history-modal');
+        if (modal && modal.classList.contains('open')) {
+            loadNextPage();
+        }
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', bindEvents);
     } else {
@@ -593,4 +610,5 @@
     }
 
     window.openUpdateHistoryModal = openModal;
+    window.resetUpdateHistoryCache = resetHistoryState;
 })();
