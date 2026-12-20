@@ -37,6 +37,7 @@ html[data-theme="dark"] #tab-home #home-birthday-banner .bday-status-badge.is-to
     padding: 0 !important;
     box-shadow: none !important;
     font-weight: 700;
+    white-space: nowrap !important;
 }
 
 #tab-home #home-match-center .mc-status-badge.is-final {
@@ -49,6 +50,8 @@ html[data-theme="dark"] #tab-home #home-birthday-banner .bday-status-badge.is-to
 
 #tab-home #home-match-center .mc-status-badge.is-live {
     color: #D63649 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.05em;
 }
 
 #tab-home #home-match-center .mc-status-badge.is-live .mc-live-pulse {

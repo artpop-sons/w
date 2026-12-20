@@ -2041,6 +2041,10 @@ function bindGlobalEvents() {
     document.querySelectorAll('.tab-btn, #open-nba-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             if (btn.dataset.tab) {
+                // 「チーム＆選手」タブはメニュークリック時に常に「チーム一覧」を初期表示
+                if (btn.dataset.tab === 'tab-player' && typeof window.setTeamPlayerHubMode === 'function') {
+                    window.setTeamPlayerHubMode('teams');
+                }
                 switchTab(btn.dataset.tab);
             }
         });
@@ -2868,7 +2872,7 @@ function getTabDisplayLabel(tabId) {
         'tab-home': '🏠 HOME',
         'tab-highlights': '🏆 チーム順位＆個人成績',
         'tab-fanzone': '🌟 試合日程＆見どころ',
-        'tab-player': '⛹️‍♀️ 選手プロフィール＆成績',
+        'tab-player': '⛹️‍♀️ チーム＆選手',
         'tab-club': '記録達成クラブ',
         'tab-compare': '📊 分析：選手比較',
         'tab-pbp': '⚡ 分析：起用・戦術',
@@ -3016,6 +3020,9 @@ function initTableScrollHints() {
 }
 
 function jumpToPlayerDetail(playerName) {
+    if (typeof window.setTeamPlayerHubMode === 'function') {
+        window.setTeamPlayerHubMode('players');
+    }
     APP_STATE.detailPlayerName = playerName;
     const teamFilter = document.getElementById('detail-team-filter');
     if (teamFilter) teamFilter.value = 'all';
@@ -4715,7 +4722,7 @@ function renderPlayerProfileCard(player) {
                             </div>
                         </div>
                         <div class="profile-team">
-                            ${getTeamLogoHtml(player, 'team-logo-profile')}${getPlayerDisplayTeam(player)} | 出場: ${player['出場試合数']}試合 (先発 ${player['先発試合数']}試合 / ベンチ入り ${player['ベンチ入り試合数']}試合)
+                            ${getTeamLogoHtml(player, 'team-logo-profile')}<span class="tp-team-trigger" data-tp-team="${escapeHtmlStr(player['チーム名'])}" data-tp-div="${escapeHtmlStr(APP_STATE.league)}" title="${escapeHtmlStr(player['チーム名'])} のチーム紹介を見る">${getPlayerDisplayTeam(player)}</span> | 出場: ${player['出場試合数']}試合 (先発 ${player['先発試合数']}試合 / ベンチ入り ${player['ベンチ入り試合数']}試合)
                         </div>
                         ${styleBadgesHtml}
                     </div>
@@ -5584,7 +5591,7 @@ function renderTeamStatsTable() {
 
         tr.innerHTML = `
             <td style="text-align:center; font-weight:800;">${i + 1}</td>
-            <td style="text-align:left; font-weight:700;"${cellClass('チーム名')}>${getTeamLogoHtml(t, 'team-logo-inline')}${t['チーム名']}</td>
+            <td style="text-align:left; font-weight:700;"${cellClass('チーム名')}>${getTeamLogoHtml(t, 'team-logo-inline')}<span class="tp-team-trigger" data-tp-team="${escapeHtmlStr(t['チーム名'])}" data-tp-div="${escapeHtmlStr(APP_STATE.league)}" title="${escapeHtmlStr(t['チーム名'])} のチーム紹介を見る">${t['チーム名']}</span></td>
             <td style="text-align:center;"${cellClass('試合数')}>${t['試合数']}</td>
             <td style="text-align:center; font-weight:700;"${cellClass('勝利')}>${t['勝利']}勝 ${t['敗戦']}敗</td>
             <td${cellClass('勝率')}>${t['勝率'].toFixed(1)}%</td>
@@ -7927,7 +7934,7 @@ function injectOfficialLinksTeamLogos() {
         if (!nickEl || !fullEl) return;
 
         const fullName = fullEl.textContent.trim();
-        const teamColor = TEAM_COLORS[fullName];
+        const teamColor = getTeamUniformColors(fullName).main;
         if (teamColor) {
             nickEl.style.color = teamColor;
         }

@@ -412,6 +412,8 @@
     padding: 2px 9px;
     border-radius: 999px;
     line-height: 1.35;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .mc-status-badge.is-final {
@@ -429,6 +431,8 @@
 .mc-status-badge.is-live {
     background: #D63649;
     color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 0.05em;
 }
 
 .mc-status-badge.is-pending {

@@ -92,13 +92,15 @@
     <!-- 今日のバスケ1分ルール スッキリ整理オーバーライドCSS -->
     <link rel="stylesheet" href="css/rule-quiz-clean.css?v=202612171305">
     <!-- HOME マッチセンター（横並び試合スコアボード）＆ 試合詳細モーダル専用CSS -->
-    <link rel="stylesheet" href="css/match-center.css?v=202612191720">
+    <link rel="stylesheet" href="css/match-center.css?v=202612201520">
+    <!-- チーム紹介（チームDNA＆コート図）モーダル専用CSS -->
+    <link rel="stylesheet" href="css/team-profile.css?v=202612201520">
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー専用CSS -->
     <link rel="stylesheet" href="css/app-promo.css?v=202612171305">
     <!-- サイトの更新履歴モーダル専用CSS -->
     <link rel="stylesheet" href="css/update-history.css?v=202612191908">
     <!-- サイト全体 非リンク長丸枠フラット化オーバーライドCSS -->
-    <link rel="stylesheet" href="css/home-flat-clean.css?v=202612191720">
+    <link rel="stylesheet" href="css/home-flat-clean.css?v=202612201520">
     <!-- Google Analytics 4 (本番環境のみ自動有効化) -->
     <script src="js/analytics.js?v=202612041003"></script>
     <style>
@@ -330,7 +332,7 @@
                     🏆 チーム順位＆個人成績
                 </button>
                 <button class="tab-btn" data-tab="tab-player">
-                    ⛹️‍♀️ 選手プロフィール＆成績
+                    ⛹️‍♀️ チーム＆選手
                 </button>
                 <button class="tab-btn" data-tab="tab-club">
                     記録達成クラブ
@@ -1329,6 +1331,14 @@
              TAB 2: 選手プロフィール＆成績ページ
              ========================================================= -->
         <section id="tab-player" class="tab-panel">
+            <div class="tp-hub-segment-wrap">
+                <div class="tp-hub-segment" role="tablist" aria-label="チーム＆選手表示切替">
+                    <button type="button" class="tp-hub-seg-btn is-active" data-tp-hub="teams" role="tab" aria-selected="true">チーム一覧</button>
+                    <button type="button" class="tp-hub-seg-btn" data-tp-hub="players" role="tab" aria-selected="false">選手検索</button>
+                </div>
+            </div>
+            <div id="tp-hub-teams-pane" class="tp-hub-pane"></div>
+            <div id="tp-hub-players-pane" class="tp-hub-pane" hidden>
             <div class="player-selector-bar">
                 <div class="player-selector-head">
                     <span class="player-selector-badge">🔍 選手を切り替え</span>
@@ -1438,6 +1448,7 @@
                     </div>
                 </div>
             </div>
+            </div><!-- /#tp-hub-players-pane -->
         </section>
 
         <!-- =========================================================
@@ -3540,7 +3551,7 @@
     <!-- チームマスタ連携（公式SNS・欠場/不帯同X検索） -->
     <script src="js/teams-sns.js?v=202612201236"></script>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=202612201236"></script>
+    <script src="js/main.js?v=202612201520"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
     <script src="js/video-theater.js?v=202612170955"></script>
     <!-- 今日のバスケ1分ルール専用JS -->
@@ -3550,7 +3561,9 @@
     <!-- モバイルUX・選手カード最上部スクロール制御 -->
     <script src="js/test-ux.js?v=202612151120"></script>
     <!-- HOME マッチセンター ＆ 試合詳細モーダル専用JS -->
-    <script src="js/match-center.js?v=202612201236"></script>
+    <script src="js/match-center.js?v=202612201520"></script>
+    <!-- チーム紹介（チームDNA＆コート図）モーダル専用JS -->
+    <script src="js/team-profile.js?v=202612201520"></script>
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー制御JS -->
     <script src="js/app-promo.js?v=202612161843"></script>
     <!-- サイトの更新履歴モーダル制御JS -->

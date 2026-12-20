@@ -101,12 +101,14 @@
         return `(${esc(dow)})`;
     }
 
-    function renderStatusBadgeHtml(status) {
+    function renderStatusBadgeHtml(status, isProvisional = false) {
         if (status === 'final') {
-            return '<span class="mc-status-badge is-final">試合終了</span>';
+            return isProvisional
+                ? '<span class="mc-status-badge is-final is-provisional">試合終了（暫定）</span>'
+                : '<span class="mc-status-badge is-final">試合終了</span>';
         }
         if (status === 'live') {
-            return '<span class="mc-status-badge is-live"><span class="mc-live-pulse" aria-hidden="true"></span>試合中</span>';
+            return '<span class="mc-status-badge is-live"><span class="mc-live-pulse" aria-hidden="true"></span>LIVE</span>';
         }
         if (status === 'pending') {
             return '<span class="mc-status-badge is-pending">結果集計中</span>';
@@ -280,7 +282,7 @@
                 if (topBadges) {
                     const isFut = ACTIVE_GAME['リーグ'] === 'フューチャー';
                     const divHtml = `<span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${isFut ? 'FUTURE' : 'PREMIER'}</span>`;
-                    topBadges.innerHTML = divHtml + renderStatusBadgeHtml(getGameStatus(ACTIVE_GAME));
+                    topBadges.innerHTML = divHtml + renderStatusBadgeHtml(getGameStatus(ACTIVE_GAME), Boolean(ACTIVE_GAME && ACTIVE_GAME['is_provisional']));
                 }
             }
         }
@@ -639,6 +641,7 @@
 
         track.innerHTML = displayGames.map((g, idx) => {
             const isFut = g['リーグ'] === 'フューチャー';
+            const divKey = isFut ? 'future' : 'premier';
             const divLabel = isFut ? 'FUTURE' : 'PREMIER';
             const status = getGameStatus(g);
             const homeFull = g['HOME正式名'] || g['HOME'] || '';
@@ -648,7 +651,7 @@
             const homeLogo = getTeamLogo(teamObjMap[homeFull] || homeFull);
             const awayLogo = getTeamLogo(teamObjMap[awayFull] || awayFull);
 
-            const statusBadgeHtml = renderStatusBadgeHtml(status);
+            const statusBadgeHtml = renderStatusBadgeHtml(status, Boolean(g['is_provisional']));
 
             const isFinal = status === 'final';
             const hs = isFinal ? Number(g['HOME得点']) : NaN;
@@ -675,14 +678,14 @@
                         <div class="mc-team-row ${hWin ? 'is-winner' : (aWin ? 'is-loser' : '')}">
                             <div class="mc-team-ident">
                                 ${homeLogo}
-                                <span class="mc-team-name">${esc(homeNick)}</span>
+                                <span class="mc-team-name tp-team-trigger" data-tp-team="${esc(homeFull)}" data-tp-div="${esc(divKey)}" title="${esc(homeNick)} のチーム紹介を見る">${esc(homeNick)}</span>
                                 <span class="mc-ha-tag">H</span>
                             </div>
                         </div>
                         <div class="mc-team-row ${aWin ? 'is-winner' : (hWin ? 'is-loser' : '')}">
                             <div class="mc-team-ident">
                                 ${awayLogo}
-                                <span class="mc-team-name">${esc(awayNick)}</span>
+                                <span class="mc-team-name tp-team-trigger" data-tp-team="${esc(awayFull)}" data-tp-div="${esc(divKey)}" title="${esc(awayNick)} のチーム紹介を見る">${esc(awayNick)}</span>
                                 <span class="mc-ha-tag">A</span>
                             </div>
                         </div>
@@ -732,12 +735,12 @@
                         <div class="mc-mb-teams">
                             <div class="mc-mb-team-row ${hWin ? 'is-winner' : (aWin ? 'is-loser' : '')}">
                                 ${homeLogo}
-                                <span class="mc-mb-team-name">${esc(homeNick)}</span>
+                                <span class="mc-mb-team-name tp-team-trigger" data-tp-team="${esc(homeFull)}" data-tp-div="${esc(divKey)}" title="${esc(homeNick)} のチーム紹介を見る">${esc(homeNick)}</span>
                                 <span class="mc-mb-ha">H</span>
                             </div>
                             <div class="mc-mb-team-row ${aWin ? 'is-winner' : (hWin ? 'is-loser' : '')}">
                                 ${awayLogo}
-                                <span class="mc-mb-team-name">${esc(awayNick)}</span>
+                                <span class="mc-mb-team-name tp-team-trigger" data-tp-team="${esc(awayFull)}" data-tp-div="${esc(divKey)}" title="${esc(awayNick)} のチーム紹介を見る">${esc(awayNick)}</span>
                                 <span class="mc-mb-ha">A</span>
                             </div>
                         </div>
@@ -912,7 +915,7 @@
         if (stripe) stripe.classList.toggle('is-future', isFut);
         if (topBadges) {
             const divHtml = `<span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${isFut ? 'FUTURE' : 'PREMIER'}</span>`;
-            topBadges.innerHTML = divHtml + renderStatusBadgeHtml(status);
+            topBadges.innerHTML = divHtml + renderStatusBadgeHtml(status, Boolean(game['is_provisional']));
         }
 
         backdrop.hidden = false;
@@ -1057,7 +1060,7 @@
                 <div class="mc-detail-scoreboard">
                     <div class="mc-detail-team">
                         ${homeLogo}
-                        <div class="mc-detail-team-name">${esc(homeNick)}</div>
+                        <div class="mc-detail-team-name tp-team-trigger" data-tp-team="${esc(homeFull)}" data-tp-div="${esc(divKey)}" title="${esc(homeNick)} のチーム紹介を見る">${esc(homeNick)}</div>
                         <div class="mc-detail-team-sub">HOME${homeRank ? ` · ${homeRank}位` : ''}</div>
                         ${renderSnsSlot(homeFull, 'mc-detail-home-sns')}
                     </div>
@@ -1066,7 +1069,7 @@
                     </div>
                     <div class="mc-detail-team">
                         ${awayLogo}
-                        <div class="mc-detail-team-name">${esc(awayNick)}</div>
+                        <div class="mc-detail-team-name tp-team-trigger" data-tp-team="${esc(awayFull)}" data-tp-div="${esc(divKey)}" title="${esc(awayNick)} のチーム紹介を見る">${esc(awayNick)}</div>
                         <div class="mc-detail-team-sub">AWAY${awayRank ? ` · ${awayRank}位` : ''}</div>
                         ${renderSnsSlot(awayFull, 'mc-detail-away-sns')}
                     </div>
@@ -2154,7 +2157,7 @@
             return `
                 <th scope="col" class="mc-mx-col-th" title="${esc(name)}">
                     <span class="mc-mx-col-rank">${idx + 1}</span>
-                    <span class="mc-mx-col-name">${esc(nick)}</span>
+                    <span class="mc-mx-col-name tp-team-trigger" data-tp-team="${esc(name)}" data-tp-div="${esc(ACTIVE_MATRIX_DIV)}" title="${esc(name)} のチーム紹介を見る">${esc(nick)}</span>
                 </th>
             `;
         }).join('');
@@ -2187,7 +2190,7 @@
                     <th scope="row" class="mc-mx-row-th" title="${esc(rowName)}">
                         <div class="mc-mx-row-top">
                             <span class="mc-mx-row-rank">${rIdx + 1}</span>
-                            <span class="mc-mx-row-name">${esc(rowNick)}</span>
+                            <span class="mc-mx-row-name tp-team-trigger" data-tp-team="${esc(rowName)}" data-tp-div="${esc(ACTIVE_MATRIX_DIV)}" title="${esc(rowName)} のチーム紹介を見る">${esc(rowNick)}</span>
                         </div>
                         <div class="mc-mx-row-wl">${rec.wins}勝${rec.losses}敗</div>
                     </th>
