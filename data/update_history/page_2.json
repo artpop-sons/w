@@ -3,11 +3,57 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 2,
   "per_page": 5,
-  "total_entries": 16,
+  "total_entries": 17,
   "total_pages": 4,
   "has_next": true,
-  "generated_at": "2026-12-20T17:43:52+09:00",
+  "generated_at": "2026-12-20T18:04:04+09:00",
   "entries": [
+    {
+      "id": "20261220-160359",
+      "updated_at": "2026-12-20T16:03:59+09:00",
+      "updated_at_label": "2026/12/20(日) 16:03 JST",
+      "trigger_label": "試合日 定期自動取得 (30分間隔)",
+      "summary": "新規終了試合を1試合（フューチャー1）取り込みました。公式記録の訂正を1試合に反映しました。",
+      "counts": {
+        "new_games": 1,
+        "revised_games": 1,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "revised",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/20",
+          "dow": "日",
+          "home": "デンソー",
+          "away": "富士通",
+          "home_score": 76,
+          "away_score": 46,
+          "venue": "",
+          "pbp_file": "20261220_02",
+          "revision_note": "Play-by-Play記録の公式訂正を反映"
+        },
+        {
+          "action": "new",
+          "division": "future",
+          "division_label": "フューチャー",
+          "date": "2026/12/20",
+          "dow": "日",
+          "home": "アランマーレ秋田",
+          "away": "山梨QB",
+          "home_score": 54,
+          "away_score": 56,
+          "venue": "",
+          "pbp_file": "20261220_05"
+        }
+      ]
+    },
     {
       "id": "20261220-155338",
       "updated_at": "2026-12-20T15:53:38+09:00",
@@ -185,38 +231,6 @@
           "away_score": 77,
           "venue": "",
           "pbp_file": "20261219_05"
-        }
-      ]
-    },
-    {
-      "id": "20261219-165158",
-      "updated_at": "2026-12-19T16:51:58+09:00",
-      "updated_at_label": "2026/12/19(土) 16:51 JST",
-      "trigger_label": "手動実行",
-      "summary": "新規終了試合を1試合（フューチャー1）取り込みました。",
-      "counts": {
-        "new_games": 1,
-        "revised_games": 0,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "new",
-          "division": "future",
-          "division_label": "フューチャー",
-          "date": "2026/12/19",
-          "dow": "土",
-          "home": "アランマーレ秋田",
-          "away": "山梨QB",
-          "home_score": 89,
-          "away_score": 65,
-          "venue": "",
-          "pbp_file": "20261219_03"
         }
       ]
     }
