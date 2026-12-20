@@ -491,30 +491,45 @@
 
         const getPctTop3 = (pctKey, madeKey, attKey, perGameRate) => {
             const minMade = Math.ceil(teamGames * perGameRate);
-            const qual = list.filter(p => Number(p[attKey] || 0) > 0 && Number(p[madeKey] || 0) >= minMade);
-            const pool = qual.length > 0 ? qual : list.filter(p => Number(p[attKey] || 0) > 0);
-            return [...pool].sort((a, b) => {
+            const sortFn = (a, b) => {
                 const diff = Number(b[pctKey] || 0) - Number(a[pctKey] || 0);
                 if (diff !== 0) return diff;
                 return Number(b[madeKey] || 0) - Number(a[madeKey] || 0);
-            }).slice(0, 3);
+            };
+            const qual = list.filter(p => Number(p[attKey] || 0) > 0 && Number(p[madeKey] || 0) >= minMade).sort(sortFn);
+            if (qual.length >= 3) return qual.slice(0, 3);
+            const qualSet = new Set(qual);
+            let fallback = [];
+            for (const factor of [0.5, 0.25, 0]) {
+                const th = factor > 0 ? Math.ceil(minMade * factor) : 0;
+                const cand = list.filter(p => !qualSet.has(p) && Number(p[attKey] || 0) > 0 && Number(p[madeKey] || 0) >= th);
+                if (qual.length + cand.length >= 3 || factor === 0) {
+                    fallback = cand.sort(sortFn).map(p => ({ ...p, _tpNonQual: true }));
+                    break;
+                }
+            }
+            return [...qual, ...fallback].slice(0, 3);
         };
 
-        const wiaQual = list.filter(p => p.wia_qualified && p.wia != null);
-        const wiaPool = wiaQual.length > 0 ? wiaQual : list.filter(p => p.wia != null);
-        const wiaTop3 = [...wiaPool].sort((a, b) => Number(b.wia || -999) - Number(a.wia || -999)).slice(0, 3);
+        const wiaSort = (a, b) => Number(b.wia || -999) - Number(a.wia || -999);
+        const wiaQual = list.filter(p => p.wia_qualified && p.wia != null).sort(wiaSort);
+        const wiaQualSet = new Set(wiaQual);
+        const wiaFallback = wiaQual.length >= 3
+            ? []
+            : list.filter(p => p.wia != null && !wiaQualSet.has(p)).sort(wiaSort).map(p => ({ ...p, _tpNonQual: true }));
+        const wiaTop3 = [...wiaQual, ...wiaFallback].slice(0, 3);
 
         const categories = [
-            { label: 'WIA+', unit: 'WIA+', list: wiaTop3, fmt: p => Number(p.wia || 0).toFixed(1) },
+            { label: 'WIA+', unit: 'WIA+', list: wiaTop3, fmt: p => `${Number(p.wia || 0).toFixed(1)}${p._tpNonQual ? '*' : ''}` },
             { label: '得点', unit: 'PPG', list: [...list].sort((a, b) => Number(b.pts || 0) - Number(a.pts || 0)).slice(0, 3), fmt: p => Number(p.pts || 0).toFixed(1) },
             { label: 'リバウンド', unit: 'RPG', list: [...list].sort((a, b) => Number(b.reb || 0) - Number(a.reb || 0)).slice(0, 3), fmt: p => Number(p.reb || 0).toFixed(1) },
             { label: 'アシスト', unit: 'APG', list: [...list].sort((a, b) => Number(b.ast || 0) - Number(a.ast || 0)).slice(0, 3), fmt: p => Number(p.ast || 0).toFixed(1) },
             { label: 'スティール', unit: 'SPG', list: [...list].sort((a, b) => Number(b.stl || 0) - Number(a.stl || 0)).slice(0, 3), fmt: p => Number(p.stl || 0).toFixed(1) },
             { label: 'ブロック', unit: 'BPG', list: [...list].sort((a, b) => Number(b.blk || 0) - Number(a.blk || 0)).slice(0, 3), fmt: p => Number(p.blk || 0).toFixed(1) },
             { label: '3P成功数', unit: '3PM', list: [...list].sort((a, b) => Number(b.fg3m || 0) - Number(a.fg3m || 0)).slice(0, 3), fmt: p => Number(p.fg3m || 0).toFixed(1) },
-            { label: 'FG成功率', unit: 'FG%', list: getPctTop3('fg_pct', 'fgm_total', 'fga_total', 4.0), fmt: p => `${Number(p.fg_pct || 0).toFixed(1)}%` },
-            { label: '3P成功率', unit: '3P%', list: getPctTop3('fg3_pct', 'fg3m_total', 'fg3a_total', 1.0), fmt: p => `${Number(p.fg3_pct || 0).toFixed(1)}%` },
-            { label: 'FT成功率', unit: 'FT%', list: getPctTop3('ft_pct', 'ftm_total', 'fta_total', 1.5), fmt: p => `${Number(p.ft_pct || 0).toFixed(1)}%` }
+            { label: 'FG成功率', unit: 'FG%', list: getPctTop3('fg_pct', 'fgm_total', 'fga_total', 4.0), fmt: p => `${Number(p.fg_pct || 0).toFixed(1)}%${p._tpNonQual ? '*' : ''}` },
+            { label: '3P成功率', unit: '3P%', list: getPctTop3('fg3_pct', 'fg3m_total', 'fg3a_total', 1.0), fmt: p => `${Number(p.fg3_pct || 0).toFixed(1)}%${p._tpNonQual ? '*' : ''}` },
+            { label: 'FT成功率', unit: 'FT%', list: getPctTop3('ft_pct', 'ftm_total', 'fta_total', 1.5), fmt: p => `${Number(p.ft_pct || 0).toFixed(1)}%${p._tpNonQual ? '*' : ''}` }
         ];
 
         const cardsHtml = categories.map(cat => {
@@ -617,7 +632,7 @@
             </div>
         `;
 
-        return `<div class="tp-leaders-grid">${cardsHtml}${clutchCardHtml}${hotlineCardHtml}</div>`;
+        return `<div class="tp-leaders-grid">${cardsHtml}${clutchCardHtml}${hotlineCardHtml}</div><p class="tp-leaders-note">※ * は規定試合数・試投数未満の参考記録（補充枠）</p>`;
     }
 
     function renderRosterSection() {
