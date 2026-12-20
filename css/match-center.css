@@ -422,6 +422,12 @@
     border: 1px solid #CBD5E1;
 }
 
+.mc-status-badge.is-final.is-provisional {
+    background: #FEF9EC;
+    color: #8A6A2F;
+    border: 1px dashed #D9B86C;
+}
+
 .mc-status-badge.is-scheduled {
     background: #FDF2F4;
     color: #B91C32;
@@ -2668,6 +2674,12 @@ html[data-theme="dark"] .mc-status-badge.is-final {
     background: #21262D;
     border-color: #30363D;
     color: #9198A1;
+}
+
+html[data-theme="dark"] .mc-status-badge.is-final.is-provisional {
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px dashed rgba(251, 191, 36, 0.45);
+    color: #FBBF24;
 }
 
 html[data-theme="dark"] .mc-status-badge.is-scheduled {

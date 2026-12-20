@@ -44,6 +44,10 @@ html[data-theme="dark"] #tab-home #home-birthday-banner .bday-status-badge.is-to
     color: #475569 !important;
 }
 
+#tab-home #home-match-center .mc-status-badge.is-final.is-provisional {
+    color: #8A6A2F !important;
+}
+
 #tab-home #home-match-center .mc-status-badge.is-scheduled {
     color: #B91C32 !important;
 }
@@ -79,6 +83,10 @@ html[data-theme="dark"] #tab-home #home-birthday-banner .bday-status-badge.is-to
 
 html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-final {
     color: #AEB8C5 !important;
+}
+
+html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-final.is-provisional {
+    color: #FBBF24 !important;
 }
 
 html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-scheduled {
