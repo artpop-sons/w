@@ -3,11 +3,44 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 2,
   "per_page": 5,
-  "total_entries": 17,
+  "total_entries": 18,
   "total_pages": 4,
   "has_next": true,
-  "generated_at": "2026-12-20T18:04:04+09:00",
+  "generated_at": "2026-12-20T18:34:02+09:00",
   "entries": [
+    {
+      "id": "20261220-163335",
+      "updated_at": "2026-12-20T16:33:35+09:00",
+      "updated_at_label": "2026/12/20(日) 16:33 JST",
+      "trigger_label": "試合日 定期自動取得 (30分間隔)",
+      "summary": "公式記録の訂正を1試合に反映しました。",
+      "counts": {
+        "new_games": 0,
+        "revised_games": 1,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "revised",
+          "division": "future",
+          "division_label": "フューチャー",
+          "date": "2026/12/20",
+          "dow": "日",
+          "home": "アランマーレ秋田",
+          "away": "山梨QB",
+          "home_score": 54,
+          "away_score": 56,
+          "venue": "",
+          "pbp_file": "20261220_05",
+          "revision_note": "2P試投/成功・ターンオーバー等の公式訂正を反映（10選手）"
+        }
+      ]
+    },
     {
       "id": "20261220-160359",
       "updated_at": "2026-12-20T16:03:59+09:00",
@@ -186,51 +219,6 @@
           "away_score": 71,
           "venue": "",
           "pbp_file": "20261219_07"
-        }
-      ]
-    },
-    {
-      "id": "20261219-172811",
-      "updated_at": "2026-12-19T17:28:11+09:00",
-      "updated_at_label": "2026/12/19(土) 17:28 JST",
-      "trigger_label": "手動実行",
-      "summary": "新規終了試合を2試合（プレミア2）取り込みました。",
-      "counts": {
-        "new_games": 2,
-        "revised_games": 0,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/19",
-          "dow": "土",
-          "home": "シャンソン",
-          "away": "ENEOS",
-          "home_score": 78,
-          "away_score": 70,
-          "venue": "",
-          "pbp_file": "20261219_04"
-        },
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/19",
-          "dow": "土",
-          "home": "アイシン",
-          "away": "日立ハイテク",
-          "home_score": 80,
-          "away_score": 77,
-          "venue": "",
-          "pbp_file": "20261219_05"
         }
       ]
     }
