@@ -756,7 +756,8 @@
         track.scrollTo({ left: 0, behavior: 'auto' });
 
         track.querySelectorAll('.mc-game-card').forEach(card => {
-            card.addEventListener('click', () => {
+            card.addEventListener('click', (e) => {
+                if (e.target && e.target.closest && e.target.closest('[data-tp-team]')) return;
                 const i = parseInt(card.dataset.mcIdx, 10);
                 const game = displayGames[i];
                 if (game) openMatchDetailModal(game);

@@ -252,16 +252,27 @@
     function navigateToPlayer(playerName) {
         if (!playerName) return;
         closeTeamProfileModal();
-        const mcDetail = document.getElementById('mc-detail-modal');
-        if (mcDetail && mcDetail.classList.contains('is-open')) {
-            const closeBtn = document.getElementById('mc-detail-close-btn');
-            if (closeBtn) closeBtn.click();
+        if (typeof global.closeMatchCenterModal === 'function') {
+            global.closeMatchCenterModal();
+        } else {
+            const mcDetail = document.getElementById('mc-detail-backdrop');
+            if (mcDetail && !mcDetail.hidden) {
+                mcDetail.hidden = true;
+            }
         }
-        const mcMx = document.getElementById('mc-mx-modal');
-        if (mcMx && mcMx.classList.contains('is-open')) {
+        const mcMatrix = document.getElementById('mc-matrix-backdrop');
+        if (mcMatrix && !mcMatrix.hidden) {
             const closeBtn = document.getElementById('mc-mx-close-btn');
             if (closeBtn) closeBtn.click();
+            else mcMatrix.hidden = true;
         }
+        const mcCal = document.getElementById('mc-cal-backdrop');
+        if (mcCal && !mcCal.hidden) {
+            const closeBtn = document.getElementById('mc-cal-close-btn');
+            if (closeBtn) closeBtn.click();
+            else mcCal.hidden = true;
+        }
+        document.body.style.overflow = '';
 
         if (typeof global.jumpToPlayerAcrossDivisions === 'function') {
             global.jumpToPlayerAcrossDivisions(playerName);
@@ -466,7 +477,8 @@
         });
 
         host.querySelectorAll('[data-tp-player]').forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
                 navigateToPlayer(btn.getAttribute('data-tp-player'));
             });
         });
@@ -710,7 +722,8 @@
         });
 
         host.querySelectorAll('[data-tp-player]').forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
                 navigateToPlayer(btn.getAttribute('data-tp-player'));
             });
         });
@@ -835,7 +848,8 @@
         renderRosterSection();
 
         body.querySelectorAll('.tp-leader-row[data-tp-player], .tp-leader-pair-btn[data-tp-player]').forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
                 navigateToPlayer(btn.getAttribute('data-tp-player'));
             });
         });
@@ -1053,6 +1067,7 @@
     }
 
     // グローバルクリックデリゲーション（[data-tp-team] を持つ要素からチーム紹介モーダルを開く）
+    // キャプチャフェーズで先に捕捉し、親の試合カード（.mc-game-card）等の click 発火を防ぐ
     document.addEventListener('click', (e) => {
         const trigger = e.target && e.target.closest ? e.target.closest('[data-tp-team]') : null;
         if (!trigger) return;
@@ -1062,7 +1077,7 @@
         e.stopPropagation();
         const divHint = trigger.getAttribute('data-tp-div') || undefined;
         openTeamProfileModal(teamName, divHint);
-    });
+    }, true);
 
     // ページ初期ロード時にプリフェッチ＋ハブ初期化＋ディープリンク確認
     if (document.readyState === 'loading') {
