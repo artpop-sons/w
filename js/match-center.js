@@ -23,6 +23,12 @@
     let DETAILS_CACHE = null;
     let DETAILS_PROMISE = null;
     let DETAILS_CACHE_VERSION = '';
+    let EMPRESS_GAMES = [];
+    let EMPRESS_BRACKET = [];
+    let EMPRESS_PROMISE = null;
+    let EMPRESS_DETAILS_CACHE = null;
+    let EMPRESS_DETAILS_PROMISE = null;
+    let EMPRESS_DETAILS_CACHE_VERSION = '';
     let ACTIVE_DATE = null;
     let ACTIVE_GAME = null;
     let RETURN_TO_GAME = null;
@@ -146,6 +152,65 @@
         return (b && Array.isArray(b.schedule)) ? b.schedule : [];
     }
 
+    function normalizeEmpressGame(g) {
+        const homeDiv = g.home_div || '';
+        const awayDiv = g.away_div || '';
+        const leagueLabel = (homeDiv === 'future' && awayDiv !== 'premier') || (awayDiv === 'future' && homeDiv !== 'premier')
+            ? 'フューチャー'
+            : 'プレミア';
+        return {
+            is_empress_cup: true,
+            empress_game_id: g.game_id || '',
+            empress_round: g.round_label || '',
+            empress_match_code: g.match_code || '',
+            home_is_w_league: Boolean(g.home_is_w_league),
+            away_is_w_league: Boolean(g.away_is_w_league),
+            home_div: homeDiv,
+            away_div: awayDiv,
+            'リーグ': leagueLabel,
+            '節': `皇后杯 ${g.round_label || ''}`.trim(),
+            '試合日': g.date || '',
+            '曜日': g.dow || '',
+            '開始時間': g.start_time || '',
+            '会場名': g.venue || '',
+            '開催都市': g.court || '',
+            'HOME': g.home_short || g.home_team || '',
+            'HOME正式名': g.home_team || '',
+            'HOME得点': g.home_score,
+            'AWAY': g.away_short || g.away_team || '',
+            'AWAY正式名': g.away_team || '',
+            'AWAY得点': g.away_score,
+            '実施済': g.status === 'final',
+            '公式URL': g.url || ''
+        };
+    }
+
+    function loadEmpressCupSchedule(forceReload = false) {
+        if (!forceReload && EMPRESS_PROMISE) return EMPRESS_PROMISE;
+        EMPRESS_PROMISE = fetch('data/empress_cup_93.json', { cache: 'no-store' })
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then(json => {
+                const list = Array.isArray(json?.games) ? json.games : [];
+                EMPRESS_GAMES = list.map(normalizeEmpressGame);
+                EMPRESS_BRACKET = Array.isArray(json?.bracket) ? json.bracket : [];
+                return EMPRESS_GAMES;
+            })
+            .catch(() => {
+                EMPRESS_GAMES = [];
+                EMPRESS_BRACKET = [];
+                return [];
+            });
+        return EMPRESS_PROMISE;
+    }
+
+    function getMergedSchedule() {
+        const base = getSchedule();
+        return EMPRESS_GAMES.length ? base.concat(EMPRESS_GAMES) : base;
+    }
+
     function getTeamNick(name) {
         if (typeof window.getTeamNickname === 'function') {
             return window.getTeamNickname(name);
@@ -229,7 +294,7 @@
         clearStatusRefreshTimer();
         if (typeof document !== 'undefined' && document.hidden) return;
 
-        const schedule = getSchedule();
+        const schedule = getMergedSchedule();
         if (!schedule.length) return;
 
         const now = Date.now();
@@ -260,7 +325,7 @@
     }
 
     function refreshStatusesIfChanged() {
-        const schedule = getSchedule();
+        const schedule = getMergedSchedule();
         if (!schedule.length || !ACTIVE_DATE || !DATE_MAP.has(ACTIVE_DATE)) {
             scheduleNextStatusRefresh();
             return false;
@@ -374,7 +439,7 @@
         const host = document.getElementById('home-match-center');
         if (!host) return;
 
-        const schedule = getSchedule();
+        const schedule = getMergedSchedule();
         if (!schedule.length) {
             host.hidden = true;
             return;
@@ -430,6 +495,17 @@
                             </svg>
                             <span>星取表はこちら</span>
                         </button>
+                        <button type="button" id="mc-empress-bracket-btn" class="mc-empress-bracket-trigger" aria-controls="tab-empress-bracket">
+                            <svg class="mc-empress-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                                <path d="M4 22h16"></path>
+                                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                            </svg>
+                            <span>皇后杯トーナメント表はこちら</span>
+                        </button>
                     </div>
                 </div>
                 <div id="mc-header-right" class="mc-header-right"></div>
@@ -466,6 +542,10 @@
         const matrixBtn = document.getElementById('mc-matrix-open-btn');
         if (matrixBtn) {
             matrixBtn.addEventListener('click', () => openMatrixModal('premier'));
+        }
+        const bracketBtn = document.getElementById('mc-empress-bracket-btn');
+        if (bracketBtn) {
+            bracketBtn.addEventListener('click', openEmpressBracketView);
         }
 
         // レスポンシブ配置同期（PC幅: 見出し行右端に星取表＋全日程 / スマホ幅: 1行目にキッカー+試合数、2行目に見出し+星取表、3行目に全日程+カレンダー）
@@ -640,16 +720,27 @@
         track.classList.toggle('is-expanded', MOBILE_EXPANDED);
 
         track.innerHTML = displayGames.map((g, idx) => {
-            const isFut = g['リーグ'] === 'フューチャー';
+            const isEmpress = Boolean(g.is_empress_cup);
+            const isFut = !isEmpress && g['リーグ'] === 'フューチャー';
             const divKey = isFut ? 'future' : 'premier';
-            const divLabel = isFut ? 'FUTURE' : 'PREMIER';
+            const divLabel = isEmpress
+                ? `皇后杯${g.empress_round ? ' ' + g.empress_round : ''}`
+                : (isFut ? 'FUTURE' : 'PREMIER');
+            const badgeCls = isEmpress ? 'is-empress' : (isFut ? 'is-future' : 'is-premier');
+            const homeIsWL = isEmpress ? Boolean(g.home_is_w_league) : true;
+            const awayIsWL = isEmpress ? Boolean(g.away_is_w_league) : true;
+            const homeDivAttr = (isEmpress && g.home_div) ? g.home_div : divKey;
+            const awayDivAttr = (isEmpress && g.away_div) ? g.away_div : divKey;
             const status = getGameStatus(g);
             const homeFull = g['HOME正式名'] || g['HOME'] || '';
             const awayFull = g['AWAY正式名'] || g['AWAY'] || '';
             const homeNick = getTeamNick(homeFull);
             const awayNick = getTeamNick(awayFull);
-            const homeLogo = getTeamLogo(teamObjMap[homeFull] || homeFull);
-            const awayLogo = getTeamLogo(teamObjMap[awayFull] || awayFull);
+            const homeLogo = homeIsWL ? getTeamLogo(teamObjMap[homeFull] || homeFull) : '';
+            const awayLogo = awayIsWL ? getTeamLogo(teamObjMap[awayFull] || awayFull) : '';
+            const renderCardTeamName = (cls, full, nick, isWL, tDiv) => isWL
+                ? `<span class="${cls} tp-team-trigger" data-tp-team="${esc(full)}" data-tp-div="${esc(tDiv)}" title="${esc(nick)} のチーム紹介を見る">${esc(nick)}</span>`
+                : `<span class="${cls} is-non-wleague">${esc(nick)}</span>`;
 
             const statusBadgeHtml = renderStatusBadgeHtml(status, Boolean(g['is_provisional']));
 
@@ -678,14 +769,14 @@
                         <div class="mc-team-row ${hWin ? 'is-winner' : (aWin ? 'is-loser' : '')}">
                             <div class="mc-team-ident">
                                 ${homeLogo}
-                                <span class="mc-team-name tp-team-trigger" data-tp-team="${esc(homeFull)}" data-tp-div="${esc(divKey)}" title="${esc(homeNick)} のチーム紹介を見る">${esc(homeNick)}</span>
+                                ${renderCardTeamName('mc-team-name', homeFull, homeNick, homeIsWL, homeDivAttr)}
                                 <span class="mc-ha-tag">H</span>
                             </div>
                         </div>
                         <div class="mc-team-row ${aWin ? 'is-winner' : (hWin ? 'is-loser' : '')}">
                             <div class="mc-team-ident">
                                 ${awayLogo}
-                                <span class="mc-team-name tp-team-trigger" data-tp-team="${esc(awayFull)}" data-tp-div="${esc(divKey)}" title="${esc(awayNick)} のチーム紹介を見る">${esc(awayNick)}</span>
+                                ${renderCardTeamName('mc-team-name', awayFull, awayNick, awayIsWL, awayDivAttr)}
                                 <span class="mc-ha-tag">A</span>
                             </div>
                         </div>
@@ -715,7 +806,7 @@
                     aria-label="${esc(homeNick)} 対 ${esc(awayNick)} の試合詳細を開く">
                     <div class="mc-card-desktop">
                         <div class="mc-card-top">
-                            <span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${divLabel}</span>
+                            <span class="mc-div-badge ${badgeCls}">${esc(divLabel)}</span>
                             ${statusBadgeHtml}
                         </div>
                         ${bodyHtml}
@@ -729,18 +820,18 @@
                     </div>
                     <div class="mc-card-mobile-bar">
                         <div class="mc-mb-left">
-                            <span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${divLabel}</span>
+                            <span class="mc-div-badge ${badgeCls}">${esc(divLabel)}</span>
                             ${statusBadgeHtml}
                         </div>
                         <div class="mc-mb-teams">
                             <div class="mc-mb-team-row ${hWin ? 'is-winner' : (aWin ? 'is-loser' : '')}">
                                 ${homeLogo}
-                                <span class="mc-mb-team-name tp-team-trigger" data-tp-team="${esc(homeFull)}" data-tp-div="${esc(divKey)}" title="${esc(homeNick)} のチーム紹介を見る">${esc(homeNick)}</span>
+                                ${renderCardTeamName('mc-mb-team-name', homeFull, homeNick, homeIsWL, homeDivAttr)}
                                 <span class="mc-mb-ha">H</span>
                             </div>
                             <div class="mc-mb-team-row ${aWin ? 'is-winner' : (hWin ? 'is-loser' : '')}">
                                 ${awayLogo}
-                                <span class="mc-mb-team-name tp-team-trigger" data-tp-team="${esc(awayFull)}" data-tp-div="${esc(divKey)}" title="${esc(awayNick)} のチーム紹介を見る">${esc(awayNick)}</span>
+                                ${renderCardTeamName('mc-mb-team-name', awayFull, awayNick, awayIsWL, awayDivAttr)}
                                 <span class="mc-mb-ha">A</span>
                             </div>
                         </div>
@@ -812,6 +903,35 @@
         DETAILS_CACHE = null;
         DETAILS_PROMISE = null;
         DETAILS_CACHE_VERSION = '';
+        EMPRESS_DETAILS_CACHE = null;
+        EMPRESS_DETAILS_PROMISE = null;
+        EMPRESS_DETAILS_CACHE_VERSION = '';
+    }
+
+    function loadEmpressDetailsLazy() {
+        const currentVer = getDetailsCacheVersion();
+        if (currentVer && EMPRESS_DETAILS_CACHE_VERSION && currentVer !== EMPRESS_DETAILS_CACHE_VERSION) {
+            EMPRESS_DETAILS_CACHE = null;
+            EMPRESS_DETAILS_PROMISE = null;
+        }
+        if (EMPRESS_DETAILS_CACHE) return Promise.resolve(EMPRESS_DETAILS_CACHE);
+        if (EMPRESS_DETAILS_PROMISE) return EMPRESS_DETAILS_PROMISE;
+
+        EMPRESS_DETAILS_PROMISE = fetch('data/empress_cup_93_details.json', { cache: 'no-store' })
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then(json => {
+                EMPRESS_DETAILS_CACHE = (json && json.games) ? json.games : {};
+                EMPRESS_DETAILS_CACHE_VERSION = currentVer;
+                return EMPRESS_DETAILS_CACHE;
+            })
+            .catch(() => {
+                EMPRESS_DETAILS_PROMISE = null;
+                return {};
+            });
+        return EMPRESS_DETAILS_PROMISE;
     }
 
     function loadGameDetailsLazy() {
@@ -894,10 +1014,11 @@
         const backBtn = document.getElementById('mc-modal-back-btn');
         if (!backdrop || !body) return;
 
+        const isEmpress = Boolean(game.is_empress_cup);
         ACTIVE_GAME = game;
         RETURN_TO_GAME = options.returnToGame || null;
         RETURN_TO_MATRIX = Boolean(options.returnToMatrix);
-        ACTIVE_CAT = 'wia';
+        ACTIVE_CAT = isEmpress ? 'pts' : 'wia';
 
         if (backBtn) {
             const backLabel = RETURN_TO_GAME
@@ -910,12 +1031,14 @@
             backBtn.setAttribute('aria-label', backLabel);
         }
 
-        const isFut = game['リーグ'] === 'フューチャー';
+        const isFut = !isEmpress && game['リーグ'] === 'フューチャー';
         const status = getGameStatus(game);
 
         if (stripe) stripe.classList.toggle('is-future', isFut);
         if (topBadges) {
-            const divHtml = `<span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${isFut ? 'FUTURE' : 'PREMIER'}</span>`;
+            const divHtml = isEmpress
+                ? `<span class="mc-div-badge is-empress">皇后杯${game.empress_round ? ' ' + esc(game.empress_round) : ''}</span>`
+                : `<span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${isFut ? 'FUTURE' : 'PREMIER'}</span>`;
             topBadges.innerHTML = divHtml + renderStatusBadgeHtml(status, Boolean(game['is_provisional']));
         }
 
@@ -924,11 +1047,19 @@
 
         if (status === 'final') {
             renderDetailShell(game, null, true);
-            loadGameDetailsLazy().then(allDetails => {
-                if (ACTIVE_GAME !== game) return;
-                const detail = allDetails[makeGameKey(game)] || null;
-                renderDetailShell(game, detail, false);
-            });
+            if (isEmpress) {
+                loadEmpressDetailsLazy().then(allDetails => {
+                    if (ACTIVE_GAME !== game) return;
+                    const detail = allDetails[game.empress_game_id] || null;
+                    renderDetailShell(game, detail, false);
+                });
+            } else {
+                loadGameDetailsLazy().then(allDetails => {
+                    if (ACTIVE_GAME !== game) return;
+                    const detail = allDetails[makeGameKey(game)] || null;
+                    renderDetailShell(game, detail, false);
+                });
+            }
         } else {
             renderDetailShell(game, null, false);
         }
@@ -971,20 +1102,25 @@
         const body = document.getElementById('mc-detail-body');
         if (!body) return;
 
-        const isFut = game['リーグ'] === 'フューチャー';
+        const isEmpress = Boolean(game.is_empress_cup);
+        const isFut = !isEmpress && game['リーグ'] === 'フューチャー';
         const divKey = isFut ? 'future' : 'premier';
+        const homeIsWL = isEmpress ? Boolean(game.home_is_w_league) : true;
+        const awayIsWL = isEmpress ? Boolean(game.away_is_w_league) : true;
+        const homeDivAttr = (isEmpress && game.home_div) ? game.home_div : divKey;
+        const awayDivAttr = (isEmpress && game.away_div) ? game.away_div : divKey;
         const status = getGameStatus(game);
         const homeFull = game['HOME正式名'] || game['HOME'] || '';
         const awayFull = game['AWAY正式名'] || game['AWAY'] || '';
         const homeNick = getTeamNick(homeFull);
         const awayNick = getTeamNick(awayFull);
         const { teamObjMap, rankMap } = buildTeamMaps();
-        const homeObj = teamObjMap[homeFull];
-        const awayObj = teamObjMap[awayFull];
-        const homeLogo = getTeamLogo(homeObj || homeFull);
-        const awayLogo = getTeamLogo(awayObj || awayFull);
-        const homeRank = rankMap[homeFull];
-        const awayRank = rankMap[awayFull];
+        const homeObj = homeIsWL ? teamObjMap[homeFull] : null;
+        const awayObj = awayIsWL ? teamObjMap[awayFull] : null;
+        const homeLogo = homeIsWL ? getTeamLogo(homeObj || homeFull) : '';
+        const awayLogo = awayIsWL ? getTeamLogo(awayObj || awayFull) : '';
+        const homeRank = (!isEmpress && homeIsWL) ? rankMap[homeFull] : null;
+        const awayRank = (!isEmpress && awayIsWL) ? rankMap[awayFull] : null;
 
         const dtHtml = `${esc(game['試合日'])}${fmtDow(game['曜日'])}${game['開始時間'] ? ' | ' + esc(game['開始時間']) : ''}`;
         const venueStr = [game['会場名'], game['開催都市']].filter(Boolean).join(' · ');
@@ -1026,31 +1162,49 @@
         if (status === 'final' && (vodUrl || liveUrl)) {
             extBtns.push(`<a href="${esc(vodUrl || liveUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn is-live">見逃し配信（バスケットLIVE）↗</a>`);
         }
-        extBtns.push(`<button type="button" id="mc-jump-preview-btn" class="mc-detail-ext-btn is-preview-jump">対戦予習・見どころを見る →</button>`);
+        if (isEmpress && game['公式URL']) {
+            extBtns.push(`<a href="${esc(game['公式URL'])}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn">JBA大会公式ページ ↗</a>`);
+        }
+        if (!isEmpress || (homeIsWL && awayIsWL)) {
+            extBtns.push(`<button type="button" id="mc-jump-preview-btn" class="mc-detail-ext-btn is-preview-jump">対戦予習・見どころを見る →</button>`);
+        }
 
         // 本体コンテンツ
         let contentSectionsHtml = '';
         let h2hGames = [];
+        const empressNoteHtml = isEmpress
+            ? `<p class="mc-empress-pbp-note">※ 皇后杯はPBP非公開のため、Q別スコア・チーム比較・BOXSCOREのみ表示（WIA+は対象外）</p>`
+            : '';
         if (status === 'final') {
             if (isLoading) {
                 contentSectionsHtml = `<div class="mc-loading-note">試合詳細データを読み込んでいます...</div>`;
             } else {
-                contentSectionsHtml = renderQuarterSectionHtml(game, detail, homeLogo, awayLogo, homeNick, awayNick)
+                contentSectionsHtml = empressNoteHtml
+                    + renderQuarterSectionHtml(game, detail, homeLogo, awayLogo, homeNick, awayNick)
+                    + (isEmpress ? renderTeamCompareSectionHtml(detail, homeNick, awayNick) : '')
                     + renderTop3SectionHtml(game, detail, divKey, homeFull, awayFull, homeLogo, awayLogo, homeNick, awayNick)
                     + renderBoxScoreSectionShellHtml(homeLogo, awayLogo, homeNick, awayNick);
             }
+        } else if (isEmpress && !(homeIsWL && awayIsWL)) {
+            contentSectionsHtml = empressNoteHtml
+                + `<div class="mc-loading-note">皇后杯（対 他カテゴリーチーム）の対戦カードです。試合終了後にQ別スコア・チーム比較・BOXSCOREを掲載します。</div>`;
         } else {
             const h2hRes = buildHeadToHeadSection(game, homeFull, awayFull, homeNick, awayNick, teamObjMap);
             h2hGames = h2hRes.games;
-            contentSectionsHtml = h2hRes.html + renderPreviewCompareHtml(homeObj, awayObj, homeNick, awayNick);
+            contentSectionsHtml = (isEmpress ? empressNoteHtml : '') + h2hRes.html + renderPreviewCompareHtml(homeObj, awayObj, homeNick, awayNick);
         }
 
-        const renderSnsSlot = (teamName, slotId) => {
+        const renderSnsSlot = (teamName, slotId, isWL) => {
+            if (!isWL) return '';
             const inner = (window.WLeagueTeamSns && typeof window.WLeagueTeamSns.renderTeamSnsLinksHtml === 'function')
                 ? window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamName, { compact: true })
                 : '';
             return `<div id="${slotId}" class="mc-detail-team-sns">${inner}</div>`;
         };
+
+        const renderDetailTeamNameHtml = (full, nick, isWL, tDiv) => isWL
+            ? `<div class="mc-detail-team-name tp-team-trigger" data-tp-team="${esc(full)}" data-tp-div="${esc(tDiv)}" title="${esc(nick)} のチーム紹介を見る">${esc(nick)}</div>`
+            : `<div class="mc-detail-team-name is-non-wleague">${esc(nick)}</div>`;
 
         body.innerHTML = `
             <div class="mc-detail-hero">
@@ -1061,18 +1215,18 @@
                 <div class="mc-detail-scoreboard">
                     <div class="mc-detail-team">
                         ${homeLogo}
-                        <div class="mc-detail-team-name tp-team-trigger" data-tp-team="${esc(homeFull)}" data-tp-div="${esc(divKey)}" title="${esc(homeNick)} のチーム紹介を見る">${esc(homeNick)}</div>
+                        ${renderDetailTeamNameHtml(homeFull, homeNick, homeIsWL, homeDivAttr)}
                         <div class="mc-detail-team-sub">HOME${homeRank ? ` · ${homeRank}位` : ''}</div>
-                        ${renderSnsSlot(homeFull, 'mc-detail-home-sns')}
+                        ${renderSnsSlot(homeFull, 'mc-detail-home-sns', homeIsWL)}
                     </div>
                     <div class="mc-detail-center">
                         ${centerHtml}
                     </div>
                     <div class="mc-detail-team">
                         ${awayLogo}
-                        <div class="mc-detail-team-name tp-team-trigger" data-tp-team="${esc(awayFull)}" data-tp-div="${esc(divKey)}" title="${esc(awayNick)} のチーム紹介を見る">${esc(awayNick)}</div>
+                        ${renderDetailTeamNameHtml(awayFull, awayNick, awayIsWL, awayDivAttr)}
                         <div class="mc-detail-team-sub">AWAY${awayRank ? ` · ${awayRank}位` : ''}</div>
-                        ${renderSnsSlot(awayFull, 'mc-detail-away-sns')}
+                        ${renderSnsSlot(awayFull, 'mc-detail-away-sns', awayIsWL)}
                     </div>
                 </div>
                 <div class="mc-detail-actions">
@@ -1126,7 +1280,7 @@
         bindTop3Interactions(game, detail, divKey, homeFull, awayFull, homeLogo, awayLogo, homeNick, awayNick);
 
         // Boxスコア表示トグル＆チームタブ切替
-        bindBoxScoreInteractions(game, divKey, homeFull, awayFull);
+        bindBoxScoreInteractions(game, detail, divKey, homeFull, awayFull);
 
         // 今季直接対戦カードクリック → 過去試合のFINAL詳細ビューへ遷移
         if (h2hGames.length > 0) {
@@ -1414,6 +1568,29 @@
         `;
     }
 
+    function renderTeamCompareSectionHtml(detail, homeNick, awayNick) {
+        const list = Array.isArray(detail?.team_compare) ? detail.team_compare : [];
+        if (!list.length) return '';
+        const rowsHtml = list.map(row => `
+            <div class="mc-cmp-row">
+                <div class="mc-cmp-val is-left">${esc(row.home)}</div>
+                <div class="mc-cmp-label">${esc(row.label)}</div>
+                <div class="mc-cmp-val is-right">${esc(row.away)}</div>
+            </div>
+        `).join('');
+        return `
+            <section class="mc-section-block">
+                <div class="mc-block-head">
+                    <h3 class="mc-block-title">チーム比較</h3>
+                    <span class="mc-block-sub">${esc(homeNick)} vs ${esc(awayNick)}</span>
+                </div>
+                <div class="mc-preview-compare">
+                    ${rowsHtml}
+                </div>
+            </section>
+        `;
+    }
+
     function getTop3Data(game, detail, divKey, homeFull, awayFull) {
         if (detail && detail.top3 && detail.top3.home && detail.top3.away) {
             return detail.top3;
@@ -1424,26 +1601,25 @@
         };
     }
 
-    function renderTop3GridInner(top3Data, catKey, homeLogo, awayLogo, homeNick, awayNick) {
+    function renderTop3GridInner(top3Data, catKey, homeLogo, awayLogo, homeNick, awayNick, clickableSides = { home: true, away: true }) {
         const catMeta = CATEGORIES.find(c => c.key === catKey) || CATEGORIES[0];
         const buildCard = (side, teamLogo, teamNick) => {
+            const isClickable = Boolean(clickableSides[side]);
             const items = (top3Data[side] && top3Data[side][catKey]) ? top3Data[side][catKey] : [];
             const listHtml = items.length
                 ? `<ul class="mc-top3-list">${items.map((item, idx) => {
                     const valText = catMeta.isFloat ? Number(item.val).toFixed(1) : String(item.val);
-                    return `
-                        <li>
-                            <button type="button" class="mc-top3-item" data-mc-player="${esc(item.name)}"
-                                title="${esc(item.name)} の選手プロフィールを見る">
-                                <span class="mc-top3-left">
-                                    <span class="mc-rank-badge top5-rank-badge rank-${idx + 1} is-r${idx + 1}">${idx + 1}</span>
-                                    <span class="mc-player-no">#${esc(item.no || '-')}</span>
-                                    <span class="mc-player-name">${esc(item.name)}</span>
-                                </span>
-                                <span class="mc-top3-val">${esc(valText)}<span class="mc-val-unit">${esc(catMeta.unit)}</span></span>
-                            </button>
-                        </li>
+                    const inner = `
+                        <span class="mc-top3-left">
+                            <span class="mc-rank-badge top5-rank-badge rank-${idx + 1} is-r${idx + 1}">${idx + 1}</span>
+                            <span class="mc-player-no">#${esc(item.no || '-')}</span>
+                            <span class="mc-player-name">${esc(item.name)}</span>
+                        </span>
+                        <span class="mc-top3-val">${esc(valText)}<span class="mc-val-unit">${esc(catMeta.unit)}</span></span>
                     `;
+                    return isClickable
+                        ? `<li><button type="button" class="mc-top3-item" data-mc-player="${esc(item.name)}" title="${esc(item.name)} の選手プロフィールを見る">${inner}</button></li>`
+                        : `<li><div class="mc-top3-item is-static">${inner}</div></li>`;
                 }).join('')}</ul>`
                 : '<div class="mc-top3-empty">記録なし</div>';
 
@@ -1462,14 +1638,23 @@
     }
 
     function renderTop3SectionHtml(game, detail, divKey, homeFull, awayFull, homeLogo, awayLogo, homeNick, awayNick) {
+        const isEmpress = Boolean(game.is_empress_cup);
+        const cats = isEmpress ? CATEGORIES.filter(c => c.key !== 'wia') : CATEGORIES;
+        const clickableSides = isEmpress
+            ? { home: Boolean(game.home_is_w_league), away: Boolean(game.away_is_w_league) }
+            : { home: true, away: true };
         const top3Data = getTop3Data(game, detail, divKey, homeFull, awayFull);
-        const tabsHtml = CATEGORIES.map(cat => `
+        const tabsHtml = cats.map(cat => `
             <button type="button" class="mc-cat-tab${cat.key === ACTIVE_CAT ? ' is-active' : ''}"
                 role="tab" aria-selected="${cat.key === ACTIVE_CAT ? 'true' : 'false'}"
                 data-mc-cat="${cat.key}">
                 ${esc(cat.label)}
             </button>
         `).join('');
+        const wimpactBtnHtml = isEmpress ? '' : `
+                    <button type="button" class="inline-glossary-link is-wimpact-link mc-wimpact-link" data-open-wimpact="true">
+                        独自指標 WIA+ (ウィア・プラス)の詳細はこちら
+                    </button>`;
 
         return `
             <section class="mc-section-block">
@@ -1477,24 +1662,26 @@
                     <div class="mc-block-head">
                         <div class="mc-block-head-text">
                             <h3 class="mc-block-title">この試合のチーム別 TOP3</h3>
-                            <span class="mc-block-sub">出場選手のみ対象 · 選手名タップで詳細へ</span>
+                            <span class="mc-block-sub">出場選手のみ対象${(clickableSides.home || clickableSides.away) ? ' · 選手名タップで詳細へ' : ''}</span>
                         </div>
                     </div>
-                    <button type="button" class="inline-glossary-link is-wimpact-link mc-wimpact-link" data-open-wimpact="true">
-                        独自指標 WIA+ (ウィア・プラス)の詳細はこちら
-                    </button>
+                    ${wimpactBtnHtml}
                 </div>
                 <div id="mc-cat-tabs" class="mc-cat-tabs" role="tablist" aria-label="主要部門切り替え">
                     ${tabsHtml}
                 </div>
                 <div id="mc-top3-grid" class="mc-top3-grid">
-                    ${renderTop3GridInner(top3Data, ACTIVE_CAT, homeLogo, awayLogo, homeNick, awayNick)}
+                    ${renderTop3GridInner(top3Data, ACTIVE_CAT, homeLogo, awayLogo, homeNick, awayNick, clickableSides)}
                 </div>
             </section>
         `;
     }
 
     function bindTop3Interactions(game, detail, divKey, homeFull, awayFull, homeLogo, awayLogo, homeNick, awayNick) {
+        const isEmpress = Boolean(game.is_empress_cup);
+        const clickableSides = isEmpress
+            ? { home: Boolean(game.home_is_w_league), away: Boolean(game.away_is_w_league) }
+            : { home: true, away: true };
         const bindPlayerButtons = () => {
             const grid = document.getElementById('mc-top3-grid');
             if (!grid) return;
@@ -1534,7 +1721,7 @@
                         t.classList.toggle('is-active', act);
                         t.setAttribute('aria-selected', act ? 'true' : 'false');
                     });
-                    grid.innerHTML = renderTop3GridInner(top3Data, cat, homeLogo, awayLogo, homeNick, awayNick);
+                    grid.innerHTML = renderTop3GridInner(top3Data, cat, homeLogo, awayLogo, homeNick, awayNick, clickableSides);
                     bindPlayerButtons();
                 });
             });
@@ -1618,7 +1805,37 @@
         return rows;
     }
 
-    function renderBoxScoreTableHtml(rows) {
+    function collectEmpressBoxScoreRows(detail, side) {
+        const raw = (detail && detail.boxscore && Array.isArray(detail.boxscore[side]))
+            ? detail.boxscore[side]
+            : [];
+        return raw.filter(r => !r.dnp).map(r => ({
+            name: r.name || '',
+            no: String(r.no || ''),
+            starter: Boolean(r.starter),
+            min: String(r.min || '0:00'),
+            pts: Number(r.pts || 0),
+            p2m: Number(r.p2m || 0),
+            p2a: Number(r.p2a || 0),
+            p3m: Number(r.p3m || 0),
+            p3a: Number(r.p3a || 0),
+            ftm: Number(r.ftm || 0),
+            fta: Number(r.fta || 0),
+            orb: Number(r.orb || 0),
+            drb: Number(r.drb || 0),
+            reb: Number(r.reb || 0),
+            ast: Number(r.ast || 0),
+            stl: Number(r.stl || 0),
+            blk: Number(r.blk || 0),
+            to: Number(r.to || 0),
+            pf: Number(r.pf || 0),
+            wia: null
+        }));
+    }
+
+    function renderBoxScoreTableHtml(rows, options = {}) {
+        const hideWia = Boolean(options.hideWia);
+        const allowPlayerClick = options.allowPlayerClick !== false;
         if (!rows.length) {
             return '<div class="mc-loading-note">この試合のBoxスコアデータが見つかりませんでした。</div>';
         }
@@ -1640,14 +1857,17 @@
             return acc;
         }, { pts: 0, p2m: 0, p2a: 0, p3m: 0, p3a: 0, ftm: 0, fta: 0, orb: 0, drb: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, pf: 0, starterPts: 0, benchPts: 0 });
 
-        const bodyRows = rows.map(r => `
+        const bodyRows = rows.map(r => {
+            const playerInner = `
+                <span class="mc-box-no">#${esc(r.no || '-')}</span>
+                <span class="mc-box-player-name">${esc(r.name)}${r.starter ? ' <span class="mc-box-starter" title="スターター">ST</span>' : ''}</span>
+            `;
+            const playerColHtml = allowPlayerClick
+                ? `<button type="button" class="mc-box-player-btn" data-mc-box-player="${esc(r.name)}" title="${esc(r.name)} の選手プロフィールを見る">${playerInner}</button>`
+                : `<span class="mc-box-player-btn is-static">${playerInner}</span>`;
+            return `
             <tr>
-                <td class="is-player-col">
-                    <button type="button" class="mc-box-player-btn" data-mc-box-player="${esc(r.name)}" title="${esc(r.name)} の選手プロフィールを見る">
-                        <span class="mc-box-no">#${esc(r.no || '-')}</span>
-                        <span class="mc-box-player-name">${esc(r.name)}${r.starter ? ' <span class="mc-box-starter" title="スターター">ST</span>' : ''}</span>
-                    </button>
-                </td>
+                <td class="is-player-col">${playerColHtml}</td>
                 <td>${esc(r.min)}</td>
                 <td class="mc-box-pts">${r.pts}</td>
                 <td>${r.p2m}-${r.p2a}</td>
@@ -1659,9 +1879,9 @@
                 <td>${r.blk}</td>
                 <td>${r.to}</td>
                 <td>${r.pf}</td>
-                <td class="mc-box-wia">${r.wia != null ? r.wia.toFixed(1) : '-'}</td>
-            </tr>
-        `).join('');
+                ${hideWia ? '' : `<td class="mc-box-wia">${r.wia != null ? r.wia.toFixed(1) : '-'}</td>`}
+            </tr>`;
+        }).join('');
 
         const fgm = tot.p2m + tot.p3m;
         const fga = tot.p2a + tot.p3a;
@@ -1708,7 +1928,7 @@
                             <th>BLK</th>
                             <th>TO</th>
                             <th>PF</th>
-                            <th>WIA+</th>
+                            ${hideWia ? '' : '<th>WIA+</th>'}
                         </tr>
                     </thead>
                     <tbody>
@@ -1726,7 +1946,7 @@
                             <td>${tot.blk}</td>
                             <td>${tot.to}</td>
                             <td>${tot.pf}</td>
-                            <td>-</td>
+                            ${hideWia ? '' : '<td>-</td>'}
                         </tr>
                     </tbody>
                 </table>
@@ -1800,7 +2020,7 @@
         `;
     }
 
-    function bindBoxScoreInteractions(game, divKey, homeFull, awayFull) {
+    function bindBoxScoreInteractions(game, detail, divKey, homeFull, awayFull) {
         const toggleBtn = document.getElementById('mc-boxscore-toggle-btn');
         const toggleLabel = document.getElementById('mc-boxscore-toggle-label');
         const panel = document.getElementById('mc-boxscore-panel');
@@ -1808,14 +2028,20 @@
         const tableHost = document.getElementById('mc-box-table-host');
         if (!toggleBtn || !panel || !tableHost) return;
 
+        const isEmpress = Boolean(game.is_empress_cup);
         let activeSide = 'home';
         let rendered = false;
 
         const renderSide = (side) => {
             activeSide = side;
             const teamFull = side === 'away' ? awayFull : homeFull;
-            const rows = collectTeamBoxScoreRows(divKey, game['試合日'], teamFull);
-            tableHost.innerHTML = renderBoxScoreTableHtml(rows);
+            const allowPlayerClick = isEmpress
+                ? Boolean(side === 'away' ? game.away_is_w_league : game.home_is_w_league)
+                : true;
+            const rows = isEmpress
+                ? collectEmpressBoxScoreRows(detail, side)
+                : collectTeamBoxScoreRows(divKey, game['試合日'], teamFull);
+            tableHost.innerHTML = renderBoxScoreTableHtml(rows, { hideWia: isEmpress, allowPlayerClick });
             tableHost.querySelectorAll('[data-mc-box-player]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const pName = btn.dataset.mcBoxPlayer;
@@ -2056,6 +2282,234 @@
         const otherModalOpen = (detailBackdrop && !detailBackdrop.hidden) || (calBackdrop && !calBackdrop.hidden);
         if (!otherModalOpen) {
             document.body.style.overflow = '';
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // 第93回 皇后杯 ファイナルラウンド トーナメント表（隠しタブビュー）
+    // -------------------------------------------------------------------------
+    const EMPRESS_NICK_MAP = {
+        '富士通 レッドウェーブ': 'レッドウェーブ',
+        'トヨタ紡織 サンシャインラビッツ': 'サンシャインラビッツ',
+        'シャンソン化粧品 シャンソンVマジック': 'Vマジック',
+        '東京羽田ヴィッキーズ': 'ヴィッキーズ',
+        'トヨタ自動車 アンテロープス': 'アンテロープス',
+        'ENEOSサンフラワーズ': 'サンフラワーズ',
+        'デンソー アイリス': 'アイリス',
+        'アイシン ウィングス': 'ウィングス',
+        '日立ハイテク クーガーズ': 'クーガーズ',
+        '山梨クィーンビーズ': 'クィーンビーズ'
+    };
+
+    const EMPRESS_TEAM_COLOR_MAP = {
+        'ENEOSサンフラワーズ': '#C98A1A',
+        '富士通 レッドウェーブ': '#C8283B',
+        'デンソー アイリス': '#B82E58',
+        'トヨタ自動車 アンテロープス': '#2A7B50',
+        'シャンソン化粧品 シャンソンVマジック': '#C85A8A',
+        'トヨタ紡織 サンシャインラビッツ': '#C95B2B',
+        '日立ハイテク クーガーズ': '#2A4E8C',
+        'アイシン ウィングス': '#2B7499',
+        '東京羽田ヴィッキーズ': '#347A9E',
+        '山梨クィーンビーズ': '#6E4B9E'
+    };
+
+    function getEmpressTeamColor(fullName) {
+        if (window.WLeagueTeamProfile && typeof window.WLeagueTeamProfile.getTeamColor === 'function') {
+            const c = window.WLeagueTeamProfile.getTeamColor(fullName);
+            if (c) return c;
+        }
+        return EMPRESS_TEAM_COLOR_MAP[fullName] || '';
+    }
+
+    function getEmpressBracketTeamNick(fullName, fallbackShort) {
+        if (EMPRESS_NICK_MAP[fullName]) return EMPRESS_NICK_MAP[fullName];
+        return fallbackShort || fullName || 'TBD';
+    }
+
+    function ensureEmpressBracketTabEl() {
+        let sec = document.getElementById('tab-empress-bracket');
+        if (sec) return sec;
+        const mainEl = document.querySelector('main') || document.body;
+        sec = document.createElement('section');
+        sec.id = 'tab-empress-bracket';
+        sec.className = 'tab-panel';
+        sec.setAttribute('aria-label', '第93回 皇后杯 トーナメント表');
+        mainEl.appendChild(sec);
+        return sec;
+    }
+
+    function renderEmpressBracketView() {
+        const sec = ensureEmpressBracketTabEl();
+        if (!sec) return;
+
+        const headerHtml = `
+            <div class="card-section mc-eb-view">
+                <div class="mc-eb-view-head">
+                    <button type="button" id="mc-eb-back-btn" class="mc-eb-back-btn">
+                        <span aria-hidden="true">←</span>
+                        <span>スコアボードに戻る</span>
+                    </button>
+                    <div class="mc-eb-view-title-wrap">
+                        <span class="french-kicker mc-mx-kicker">93rd Empress's Cup Final Round</span>
+                        <h2 class="section-title mc-eb-view-title">第93回 皇后杯 トーナメント表（2027.1/4–1/10）</h2>
+                    </div>
+                </div>
+                <div class="mc-eb-legend">
+                    <span class="table-scroll-hint-pill">⇄ 横にスクロールできます <span class="table-scroll-hint-arrow">→</span></span>
+                    <span class="mc-eb-legend-hint">カードをタップで試合詳細</span>
+                </div>
+                <div id="mc-eb-scroll-wrap" class="mc-eb-scroll-wrap"></div>
+            </div>
+        `;
+        sec.innerHTML = headerHtml;
+
+        document.getElementById('mc-eb-back-btn')?.addEventListener('click', () => {
+            if (typeof window.switchTab === 'function') {
+                window.switchTab('tab-home');
+            }
+            const mc = document.getElementById('home-match-center');
+            if (mc) {
+                setTimeout(() => mc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+            }
+        });
+
+        const scrollWrap = document.getElementById('mc-eb-scroll-wrap');
+        if (!scrollWrap) return;
+
+        if (!EMPRESS_BRACKET.length) {
+            scrollWrap.innerHTML = '<div class="mc-loading-note">トーナメント表データを読み込んでいます...</div>';
+            return;
+        }
+
+        const { teamObjMap } = buildTeamMaps();
+        const rounds = [
+            { id: 'r1', label: '1回戦', date: '1/4(月)' },
+            { id: 'r2', label: '2回戦', date: '1/5(火)' },
+            { id: 'qf', label: '準々決勝', date: '1/7(木)' },
+            { id: 'sf', label: '準決勝', date: '1/8(金)' },
+            { id: 'f', label: '決勝', date: '1/10(日)' }
+        ];
+
+        const renderTeamRow = (fullName, shortName, tag, isWL, score, isWinner) => {
+            const hideSeedTag = isWL || /^W[PF]/.test(tag || '');
+            const tagHtml = (!hideSeedTag && tag) ? `<span class="mc-eb-tag is-other">${esc(tag)}</span>` : '';
+            const logoHtml = isWL ? `<span class="mc-eb-team-logo">${getTeamLogo(teamObjMap[fullName] || fullName)}</span>` : '';
+            const dispName = isWL ? getEmpressBracketTeamNick(fullName, shortName) : (shortName || fullName || 'TBD');
+            const scoreStr = (score !== null && score !== undefined && score !== '') ? String(score) : '-';
+            return `
+                <div class="mc-eb-team-row${isWL ? ' is-wleague' : ''}${isWinner ? ' is-winner' : ''}">
+                    <div class="mc-eb-team-left">
+                        ${tagHtml}
+                        ${logoHtml}
+                        <span class="mc-eb-team-name">${esc(dispName)}</span>
+                    </div>
+                    <span class="mc-eb-team-score">${esc(scoreStr)}</span>
+                </div>
+            `;
+        };
+
+        const colsHtml = rounds.map((r, rIdx) => {
+            const items = EMPRESS_BRACKET.filter(g => g.round_id === r.id);
+            const prevItems = rIdx > 0 ? EMPRESS_BRACKET.filter(g => g.round_id === rounds[rIdx - 1].id) : [];
+            const isWinGame = (game) => Boolean(game && game.status === 'final' && game.winner);
+
+            const slotsHtml = items.map((g, idx) => {
+                const shortDt = formatShortDate(g.date);
+                const meta = [g.match_code, `${shortDt} ${g.start_time || ''}`.trim(), g.court || g.venue || '']
+                    .filter(Boolean)
+                    .join('・');
+                const isFinal = g.status === 'final';
+                const isLive = g.status === 'live';
+                const stBadge = isFinal
+                    ? '<span class="mc-eb-status is-final">終了</span>'
+                    : (isLive ? '<span class="mc-eb-status is-live">LIVE</span>' : '');
+
+                const inCls = r.id === 'r1' ? '' : ' has-in';
+                let outCls = '';
+                if (r.id === 'r1') {
+                    outCls = ' has-out-straight';
+                } else if (r.id === 'r2' || r.id === 'qf' || r.id === 'sf') {
+                    outCls = (idx % 2 === 0) ? ' has-out-top' : ' has-out-bottom';
+                }
+
+                const outWinCls = (outCls && isWinGame(g)) ? ' is-out-win is-winner-line' : '';
+                let inWin = false;
+                if (r.id === 'r2') {
+                    inWin = isWinGame(prevItems[idx]);
+                } else if (r.id === 'qf' || r.id === 'sf' || r.id === 'f') {
+                    inWin = isWinGame(prevItems[idx * 2]) || isWinGame(prevItems[idx * 2 + 1]);
+                }
+                const inWinCls = (inCls && inWin) ? ' is-in-win is-winner-line' : '';
+
+                const hasWLeague = Boolean(g.home_is_w_league || g.away_is_w_league);
+                const hc = g.home_is_w_league ? getEmpressTeamColor(g.home_team) : '';
+                const ac = g.away_is_w_league ? getEmpressTeamColor(g.away_team) : '';
+                let topBgStyle = '';
+                if (hc && ac) {
+                    topBgStyle = ` style="--eb-top-bg:linear-gradient(90deg, ${esc(hc)} 0%, ${esc(hc)} 50%, ${esc(ac)} 50%, ${esc(ac)} 100%);"`;
+                } else if (hc || ac) {
+                    topBgStyle = ` style="--eb-top-bg:${esc(hc || ac)};"`;
+                }
+                return `
+                    <div class="mc-eb-slot${inCls}${outCls}${outWinCls}${inWinCls}">
+                        <button type="button" class="mc-eb-match-card is-${esc(r.id)}${hasWLeague ? ' is-wleague-card' : ''}" data-eb-game-id="${esc(g.game_id || '')}"${topBgStyle}
+                            aria-label="${esc(g.match_code || '')} ${esc(g.home_team || '')} 対 ${esc(g.away_team || '')} の詳細を見る">
+                            <div class="mc-eb-card-head">
+                                <span class="mc-eb-meta">${esc(meta)}</span>
+                                ${stBadge}
+                            </div>
+                            <div class="mc-eb-teams">
+                                ${renderTeamRow(g.home_team, g.home_short, g.home_tag, g.home_is_w_league, g.home_score, g.winner === 'home')}
+                                ${renderTeamRow(g.away_team, g.away_short, g.away_tag, g.away_is_w_league, g.away_score, g.winner === 'away')}
+                            </div>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="mc-eb-round-col is-${esc(r.id)}">
+                    <div class="mc-eb-round-head">
+                        <span class="mc-eb-round-title">${esc(r.label)}</span>
+                        <span class="mc-eb-round-date">${esc(r.date)}</span>
+                    </div>
+                    <div class="mc-eb-round-list">
+                        ${slotsHtml}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        scrollWrap.innerHTML = `<div class="mc-eb-bracket-grid">${colsHtml}</div>`;
+
+        scrollWrap.querySelectorAll('[data-eb-game-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const gid = btn.dataset.ebGameId;
+                if (!gid) return;
+                const existing = EMPRESS_GAMES.find(x => x.empress_game_id === gid);
+                if (existing) {
+                    openMatchDetailModal(existing);
+                    return;
+                }
+                const raw = EMPRESS_BRACKET.find(x => x.game_id === gid);
+                if (raw) {
+                    openMatchDetailModal(normalizeEmpressGame(raw));
+                }
+            });
+        });
+    }
+
+    function openEmpressBracketView() {
+        renderEmpressBracketView();
+        if (typeof window.switchTab === 'function') {
+            window.switchTab('tab-empress-bracket');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!EMPRESS_BRACKET.length) {
+            loadEmpressCupSchedule(true).then(() => {
+                renderEmpressBracketView();
+            });
         }
     }
 
@@ -2334,6 +2788,11 @@
         window.addEventListener('wleague:favoritePlayersChanged', () => {
             if (ACTIVE_DATE) renderCardsForActiveDate();
         });
+        loadEmpressCupSchedule().then(list => {
+            if (list.length > 0 && getSchedule().length > 0) {
+                renderMatchCenter();
+            }
+        });
         let tries = 0;
         const tick = () => {
             if (getSchedule().length > 0) {
@@ -2348,7 +2807,7 @@
     }
 
     function openMatchDetailByMatch(dateStr, teamA, teamB) {
-        const sched = getSchedule();
+        const sched = getMergedSchedule();
         if (!sched.length || !dateStr) return false;
         const game = sched.find(g => {
             if (!g || g['試合日'] !== dateStr) return false;
@@ -2367,6 +2826,7 @@
     window.openMatchCenterMatrix = openMatrixModal;
     window.openMatchCenterDetailByMatch = openMatchDetailByMatch;
     window.invalidateMatchCenterDetailsCache = invalidateDetailsCache;
+    window.refreshMatchCenterEmpressCup = () => loadEmpressCupSchedule(true).then(() => renderMatchCenter());
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', bootWhenReady);

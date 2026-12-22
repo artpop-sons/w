@@ -80,7 +80,7 @@
         rel="stylesheet">
     <!-- Plotly.js はグラフ表示時（折りたたみ展開・分析タブ切替時）に js/main.js からオンデマンド遅延読込 -->
     <!-- 外部CSS -->
-    <link rel="stylesheet" href="css/style.css?v=202612201236">
+    <link rel="stylesheet" href="css/style.css?v=202612211357">
     <!-- 動画シアター専用CSS -->
     <link rel="stylesheet" href="css/video-theater.css?v=202612171305">
     <!-- 今日のバスケ1分ルール専用CSS -->
@@ -92,7 +92,7 @@
     <!-- 今日のバスケ1分ルール スッキリ整理オーバーライドCSS -->
     <link rel="stylesheet" href="css/rule-quiz-clean.css?v=202612171305">
     <!-- HOME マッチセンター（横並び試合スコアボード）＆ 試合詳細モーダル専用CSS -->
-    <link rel="stylesheet" href="css/match-center.css?v=202612201810">
+    <link rel="stylesheet" href="css/match-center.css?v=202612202155">
     <!-- チーム紹介（チームDNA＆コート図）モーダル専用CSS -->
     <link rel="stylesheet" href="css/team-profile.css?v=202612201804">
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー専用CSS -->
@@ -104,6 +104,24 @@
     <!-- Google Analytics 4 (本番環境のみ自動有効化) -->
     <script src="js/analytics.js?v=202612041003"></script>
     <style>
+        /* 試合スコアボード「皇后杯トーナメント表」バナーのスマホ幅はみ出し防止 */
+        @media (max-width: 639px) {
+            #home-match-center .mc-title-row {
+                flex-wrap: wrap;
+                gap: 8px 10px;
+            }
+            #home-match-center .mc-empress-bracket-trigger {
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+                justify-content: center;
+                white-space: normal;
+                text-align: center;
+                line-height: 1.4;
+                padding: 7px 12px;
+                margin-bottom: 2px;
+            }
+        }
         /* 「今日のバスケ1分ルール」の大枠修飾を「公式動画ピックアップ (#home-video-section)」と統一 */
         body.french-casual-theme #tab-home #home-rule-teaser.card-section,
         body.french-casual-theme #tab-home #home-rule-teaser.card-section:hover,
@@ -663,6 +681,9 @@
                 <span class="home-stats-cta-action" aria-hidden="true">一覧を見る →</span>
             </button>
         </section>
+
+        <!-- 第93回 皇后杯 ファイナルラウンド トーナメント表（隠しタブコンテンツ） -->
+        <section id="tab-empress-bracket" class="tab-panel" aria-label="第93回 皇后杯 トーナメント表"></section>
 
         <!-- =========================================================
              TAB 0.5: チーム順位＆個人成績（チーム総合・個人フルスタッツ・6thマン・クラッチ・ホットライン・ポジション別・選手層）
@@ -3545,13 +3566,13 @@
     <!-- APP_PROMO_UI_END -->
 
     <!-- ローカル file:// プロトコルでも動作するデータバンドル (PBPデータはチーム選択時にオンデマンド読込) -->
-    <script src="js/data.js?v=202612220714"></script>
+    <script src="js/data.js?v=202612211357"></script>
     <!-- Google翻訳用非表示コンテナ (EN選択時のみオンデマンド初期化) -->
     <div id="google_translate_element" class="gt-hidden-host" aria-hidden="true"></div>
     <!-- チームマスタ連携（公式SNS・欠場/不帯同X検索） -->
     <script src="js/teams-sns.js?v=202612201935"></script>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=202612201520"></script>
+    <script src="js/main.js?v=202612211357"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
     <script src="js/video-theater.js?v=202612170955"></script>
     <!-- 今日のバスケ1分ルール専用JS -->
@@ -3561,7 +3582,7 @@
     <!-- モバイルUX・選手カード最上部スクロール制御 -->
     <script src="js/test-ux.js?v=202612151120"></script>
     <!-- HOME マッチセンター ＆ 試合詳細モーダル専用JS -->
-    <script src="js/match-center.js?v=202612201810"></script>
+    <script src="js/match-center.js?v=202612202159"></script>
     <!-- チーム紹介（チームDNA＆コート図）モーダル専用JS -->
     <script src="js/team-profile.js?v=202612201935"></script>
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー制御JS -->

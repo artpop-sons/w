@@ -2876,7 +2876,8 @@ function getTabDisplayLabel(tabId) {
         'tab-club': '記録達成クラブ',
         'tab-compare': '📊 分析：選手比較',
         'tab-pbp': '⚡ 分析：起用・戦術',
-        'tab-nba': '🎯 NBAルール特化分析'
+        'tab-nba': '🎯 NBAルール特化分析',
+        'tab-empress-bracket': '皇后杯トーナメント表'
     };
     return fallback[tabId] || '';
 }
