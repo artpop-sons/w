@@ -296,6 +296,43 @@
         );
     }
 
+    function calcHighlightScore(p) {
+        const pts = p.pts || 0;
+        const reb = p.reb || 0;
+        const ast = p.ast || 0;
+        const stl = p.stl || 0;
+        const blk = p.blk || 0;
+        const fgm3 = p.fgm3 || 0;
+        const fga3 = p.fga3 || 0;
+        const fgm2 = p.fgm2 || 0;
+        const fga2 = p.fga2 || 0;
+        const maxStreak = p.max_streak || 0;
+        const astPtsCreated = p.ast_pts_created || 0;
+        const qPts = Array.isArray(p.q_pts) ? p.q_pts : [0, 0, 0, 0];
+
+        const sPts = pts * 1.6 + (pts >= 20 ? 8 : (pts >= 15 ? 4 : 0));
+        const sReb = reb * 1.2 + (reb >= 10 ? 3 : 0);
+        const sAst = ast * 1.8 + (ast >= 5 ? 5 : 0) + astPtsCreated * 0.2;
+        const sDef = stl * 2.2 + blk * 2.5 + ((stl + blk) >= 4 ? 5 : 0);
+        const sExp = (fgm3 >= 3 ? fgm3 * 2.0 : fgm3 * 0.5) + (maxStreak >= 4 ? maxStreak * 1.5 : 0);
+        const ddCnt = [pts, reb, ast, stl, blk].filter(v => v >= 10).length;
+        const sDd = ddCnt >= 3 ? 20 : (ddCnt === 2 ? 10 : 0);
+        const fh = (qPts[0] || 0) + (qPts[1] || 0);
+        const sh = qPts.slice(2).reduce((a, b) => a + b, 0);
+        const sSh = (sh - fh >= 6 && sh >= 8) ? 4 : 0;
+        const fgm = fgm2 + fgm3;
+        const fga = fga2 + fga3;
+        const sEff = (fga >= 4 && (fgm / fga) >= 0.70) ? 3 : 0;
+
+        return Math.round((sPts + sReb + sAst + sDef + sExp + sDd + sSh + sEff) * 100) / 100;
+    }
+
+    function getHighlightScore(p) {
+        return (typeof p.highlight_score === 'number' && !Number.isNaN(p.highlight_score))
+            ? p.highlight_score
+            : calcHighlightScore(p);
+    }
+
     function calcTemplateScore(p, tmpl) {
         const qPts = Array.isArray(p.q_pts) ? p.q_pts : [0, 0, 0, 0];
         const fh = (qPts[0] || 0) + (qPts[1] || 0);
@@ -364,6 +401,32 @@
         for (let i = 0; i < players.length && picked.length < 3; i++) {
             if (isPrimarySpotlightEligible(players[i])) {
                 addPlayer(players[i]);
+            }
+        }
+
+        // 案B'：3番手の auto_template が1・2番手と被る場合、別テンプレ次点との差が5.0点以内（または20%以内）なら繰り上げ
+        if (picked.length === 3) {
+            const t1 = picked[0].auto_template || '';
+            const t2 = picked[1].auto_template || '';
+            const t3 = picked[2].auto_template || '';
+            if (t3 && (t3 === t1 || t3 === t2)) {
+                const s3 = getHighlightScore(picked[2]);
+                for (let i = 0; i < players.length; i++) {
+                    const cand = players[i];
+                    if (pickedNos.has(String(cand.no))) continue;
+                    if (!isPrimarySpotlightEligible(cand)) continue;
+                    const tc = cand.auto_template || '';
+                    if (tc && tc !== t1 && tc !== t2) {
+                        const sc = getHighlightScore(cand);
+                        const diff = s3 - sc;
+                        if (diff <= 5.0 || (s3 > 0 && diff <= s3 * 0.20)) {
+                            pickedNos.delete(String(picked[2].no));
+                            picked[2] = cand;
+                            pickedNos.add(String(cand.no));
+                        }
+                        break;
+                    }
+                }
             }
         }
 
