@@ -1338,16 +1338,16 @@
 
     function drawFooterBrandCanvas(c, cardX, cardY, cardW, cardH, bottomBarH, logoImg, PAL, isDark) {
         const footerMidY = cardY + cardH + bottomBarH / 2;
-        const creditText = '| ARTPOP & SONS';
-        c.font = `600 12.5px ${FONT_UI}`;
+        const labelText = 'ダブリュー・プラス';
+        c.font = `600 9px ${FONT_UI}`;
         c.fillStyle = PAL.inkMuted;
         c.textAlign = 'right';
-        c.textBaseline = 'middle';
-        const creditW = c.measureText(creditText).width;
-        const creditX = cardX + cardW - 2;
-        c.fillText(creditText, creditX, footerMidY + 1);
+        c.textBaseline = 'bottom';
+        const labelW = c.measureText(labelText).width;
+        const labelX = cardX + cardW - 2;
+        c.fillText(labelText, labelX, footerMidY + 11);
 
-        const logoAreaRight = creditX - creditW - 8;
+        const logoAreaRight = labelX - labelW - 6;
         if (logoImg && logoImg.naturalWidth && logoImg.naturalHeight) {
             const logoH = 22;
             const natW = logoImg.naturalWidth;
@@ -2503,7 +2503,7 @@
             });
         }
 
-        // 5. 下部ブランド行（右寄せ：[W+ロゴ] | ARTPOP & SONS）
+        // 5. 下部ブランド行（右寄せ：[W+ロゴ] ダブリュー・プラス）
         drawFooterBrandCanvas(c, cardX, cardY, cardW, cardH, bottomBarH, logoImg, PALETTE, isDark);
 
         return canvas;
