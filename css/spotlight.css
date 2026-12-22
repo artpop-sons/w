@@ -280,6 +280,15 @@ html[data-theme="dark"] {
     color: var(--sp-ink);
 }
 
+.sp-provisional-note {
+    margin: 2px 0 0;
+    font-family: var(--sp-font-jp);
+    font-size: calc(0.72rem * var(--sp-scale));
+    line-height: 1.4;
+    color: var(--sp-muted, #64748b);
+    flex-basis: 100%;
+}
+
 .sp-rank-tabs,
 .sp-hl-cat-tabs {
     display: inline-flex;

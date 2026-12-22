@@ -3553,12 +3553,12 @@
         if (!hero) return;
         const isScheduled = !body.querySelector('.mc-detail-score-pair');
 
-        // 対戦予習ボタンは「開催予定」または「試合中」のみ表示
+        // 対戦予習ボタンは「開催予定（scheduled）」のみ表示（live / pending は非表示）
         const statusBadge = document.querySelector('#mc-modal-topbar-badges .mc-status-badge')
             || body.querySelector('.mc-status-badge');
-        const isPreviewVisible = isScheduled || Boolean(
-            statusBadge && (statusBadge.classList.contains('is-scheduled') || statusBadge.classList.contains('is-live'))
-        );
+        const isPreviewVisible = statusBadge
+            ? statusBadge.classList.contains('is-scheduled')
+            : isScheduled;
         const previewBtn = body.querySelector('#mc-jump-preview-btn');
         if (previewBtn) {
             previewBtn.style.display = isPreviewVisible ? '' : 'none';
@@ -3612,18 +3612,8 @@
         // 0. 3ボタンステータス制御＆クォーター別Table移設
         syncHeroSnsAndQuarterTable(body);
 
-        // 1. 既存の「この試合のチーム別 TOP3」を Boxスコアタブ最上部（個人スタッツ表の直上）へ移動
-        const top3Grid = body.querySelector('#mc-top3-grid');
-        const top3Section = top3Grid ? top3Grid.closest('.mc-section-block') : null;
-        const boxPanel = body.querySelector('#mc-boxscore-panel');
+        // 1. 注目選手セクションを元の位置（Boxスコアセクション直前）へ描画
         const boxSection = body.querySelector('.mc-boxscore-section');
-
-        if (top3Section && boxPanel && !boxPanel.contains(top3Section)) {
-            top3Section.classList.add('sp-moved-top3');
-            boxPanel.insertBefore(top3Section, boxPanel.firstChild);
-        }
-
-        // 2. 注目選手セクションを元の位置（Boxスコアセクション直前）へ描画
         if (!boxSection || body.querySelector('.sp-section')) return;
         const ctx = extractGameContext(body);
         if (!ctx) return;
@@ -3641,6 +3631,15 @@
             const gameData = data && data.games ? data.games[ctx.gameKey] : null;
             if (!gameData || !gameData.home || !gameData.away) return;
 
+            // 収録試合が確認できた場合のみ「この試合のチーム別 TOP3」を Boxスコアタブ最上部へ移動
+            const top3Grid = body.querySelector('#mc-top3-grid');
+            const top3Section = top3Grid ? top3Grid.closest('.mc-section-block') : null;
+            const boxPanel = body.querySelector('#mc-boxscore-panel');
+            if (top3Section && boxPanel && !boxPanel.contains(top3Section)) {
+                top3Section.classList.add('sp-moved-top3');
+                boxPanel.insertBefore(top3Section, boxPanel.firstChild);
+            }
+
             const ov = (overrides && overrides[ctx.gameKey]) ? overrides[ctx.gameKey] : {};
             const homeRanks = assignTeamSpotlightRanks(gameData.home, ov.home);
             const awayRanks = assignTeamSpotlightRanks(gameData.away, ov.away);
@@ -3657,6 +3656,9 @@
                 return `<button type="button" class="sp-rank-btn${active}" data-sp-rank="${r}" aria-pressed="${pressed}"${disabled}>Pick ${r}</button>`;
             }).join('');
 
+            const spProvHtml = gameData.is_provisional === true
+                ? '<p class="sp-provisional-note">※暫定記録のため、確定後に内容が変わる場合があります</p>'
+                : '';
             const sectionEl = document.createElement('section');
             sectionEl.className = 'mc-section-block sp-section';
             sectionEl.setAttribute('aria-label', 'スポットライト');
@@ -3664,6 +3666,7 @@
                 <div class="sp-head-row">
                     <div class="sp-head-left">
                         <h3 class="sp-title">スポットライト</h3>
+                        ${spProvHtml}
                         <div class="sp-rank-tabs" role="group" aria-label="スポットライト選手切替">
                             ${rankButtonsHtml}
                         </div>
@@ -3694,6 +3697,9 @@
                         const pressed = c.key === ACTIVE_HL_CAT ? 'true' : 'false';
                         return `<button type="button" class="sp-hl-cat-btn${active}" data-sp-hl-cat="${c.key}" aria-pressed="${pressed}">${c.label}</button>`;
                     }).join('');
+                    const hlProvHtml = hlData.is_provisional === true
+                        ? '<p class="sp-provisional-note">※暫定記録のため、確定後に内容が変わる場合があります</p>'
+                        : '';
                     const hlSectionEl = document.createElement('section');
                     hlSectionEl.className = 'mc-section-block sp-hl-section';
                     hlSectionEl.setAttribute('aria-label', 'チームハイライト');
@@ -3701,6 +3707,7 @@
                         <div class="sp-head-row">
                             <div class="sp-head-left">
                                 <h3 class="sp-title">チームハイライト</h3>
+                                ${hlProvHtml}
                                 <div class="sp-hl-cat-tabs" role="group" aria-label="ハイライト種別切替">
                                     ${hlBtnsHtml}
                                 </div>
