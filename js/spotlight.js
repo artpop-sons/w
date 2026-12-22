@@ -300,24 +300,43 @@
         const qPts = Array.isArray(p.q_pts) ? p.q_pts : [0, 0, 0, 0];
         const fh = (qPts[0] || 0) + (qPts[1] || 0);
         const sh = qPts.slice(2).reduce((a, b) => a + b, 0);
+        const stocks = (p.stl || 0) + (p.blk || 0);
         let base = 0;
         if (tmpl === 'shot_seq') {
-            base = ((p.max_streak || 0) >= 4 ? 90 : 0) + (p.fgm3 || 0) * 15 + (p.pts || 0);
+            if ((p.pts || 0) === 0) {
+                base = -1000;
+            } else {
+                base = ((p.max_streak || 0) >= 4 ? 90 : 0) + (p.fgm3 || 0) * 15 + (p.pts || 0);
+            }
         } else if (tmpl === 'assist_hotline') {
             base = (p.ast || 0) * 14 + (Array.isArray(p.assists_to) ? p.assists_to.length * 4 : 0);
             if ((p.ast || 0) === 0) {
                 base -= 1000;
+            } else if ((p.ast || 0) <= 1) {
+                base -= 200;
             }
         } else if (tmpl === 'half_split') {
-            base = Math.abs(sh - fh) * 8 + (p.pts || 0);
+            if (sh === 0 || (p.pts || 0) === 0) {
+                base = -1000;
+            } else if (sh > fh) {
+                base = (sh - fh) * 8 + (p.pts || 0);
+            } else {
+                base = Math.abs(sh - fh) * 2 + (p.pts || 0);
+            }
         } else {
-            const stocks = (p.stl || 0) + (p.blk || 0);
             base = (p.reb || 0) * 6 + stocks * 12;
             if ((p.reb || 0) <= 3 && stocks <= 1) {
                 base -= 1000;
+            } else if (stocks === 0) {
+                base -= 40;
             }
         }
-        const skipAutoBonus = (tmpl === 'defense_hustle' && (p.reb || 0) <= 3 && ((p.stl || 0) + (p.blk || 0)) <= 1);
+        const skipAutoBonus = (
+            (tmpl === 'defense_hustle' && (p.reb || 0) <= 3 && stocks <= 1) ||
+            (tmpl === 'half_split' && sh === 0) ||
+            (tmpl === 'shot_seq' && (p.pts || 0) === 0) ||
+            (tmpl === 'assist_hotline' && (p.ast || 0) <= 1)
+        );
         return base + (!skipAutoBonus && p.auto_template === tmpl ? 20 : 0);
     }
 
@@ -423,11 +442,12 @@
         const qPts = Array.isArray(p.q_pts) ? p.q_pts : [0, 0, 0, 0];
         const fh = (qPts[0] || 0) + (qPts[1] || 0);
         const sh = qPts.slice(2).reduce((a, b) => a + b, 0);
+        const stocks = (p.stl || 0) + (p.blk || 0);
         const candidates = [
-            { tmpl: 'shot_seq', score: ((p.max_streak || 0) >= 4 ? 90 : 0) + (p.fgm3 || 0) * 15 + (p.pts || 0) },
-            { tmpl: 'assist_hotline', score: (p.ast || 0) * 14 + (Array.isArray(p.assists_to) ? p.assists_to.length * 4 : 0) },
-            { tmpl: 'half_split', score: Math.abs(sh - fh) * 8 + (p.pts || 0) },
-            { tmpl: 'defense_hustle', score: (p.reb || 0) * 6 + ((p.stl || 0) + (p.blk || 0)) * 12 }
+            { tmpl: 'shot_seq', score: (p.pts || 0) === 0 ? -1000 : ((p.max_streak || 0) >= 4 ? 90 : 0) + (p.fgm3 || 0) * 15 + (p.pts || 0) },
+            { tmpl: 'assist_hotline', score: (p.ast || 0) === 0 ? -1000 : ((p.ast || 0) === 1 ? -200 : (p.ast || 0) * 14 + (Array.isArray(p.assists_to) ? p.assists_to.length * 4 : 0)) },
+            { tmpl: 'half_split', score: (sh === 0 || (p.pts || 0) === 0) ? -1000 : (sh > fh ? (sh - fh) * 8 + (p.pts || 0) : Math.abs(sh - fh) * 2 + (p.pts || 0)) },
+            { tmpl: 'defense_hustle', score: (p.reb || 0) * 6 + stocks * 12 - (stocks === 0 ? 40 : 0) }
         ].filter(c => c.tmpl !== excludeTmpl).sort((a, b) => b.score - a.score);
         return candidates[0] ? candidates[0].tmpl : 'defense_hustle';
     }
@@ -452,6 +472,11 @@
         const bestQLabel = bestQIdx < 4 ? `${bestQIdx + 1}Q` : `OT${bestQIdx - 3}`;
 
         if (tmpl === 'shot_seq') {
+            if ((p.pts || 0) === 0) {
+                if ((p.reb || 0) > 0) return `リバウンド${p.reb}本を記録、献身的にチームに貢献`;
+                if ((p.ast || 0) > 0) return `${p.ast}アシストで味方の好機を演出`;
+                return '献身的なプレーでチームに貢献';
+            }
             if ((p.max_streak || 0) >= 4) {
                 const sPts = calcStreakPts(p);
                 return isAway
@@ -499,17 +524,21 @@
         if (tmpl === 'half_split') {
             const tot = Math.max(fhPts + shPts, p.pts || 0, 1);
             const shPct = Math.round((shPts / tot) * 100);
-            const fhPct = Math.round((fhPts / tot) * 100);
             const hasOtPts = qPts.slice(4).some(v => (v || 0) > 0);
             const shLabel = hasOtPts ? '後半・延長' : '後半';
-            if (Math.abs(fhPts - shPts) <= 2) {
+            if ((p.pts || 0) === 0 && fhPts === 0 && shPts === 0) {
+                return '献身的なプレーでチームに貢献';
+            }
+            if (Math.abs(fhPts - shPts) <= 2 && fhPts > 0 && shPts > 0) {
                 return `前後半を通してバランスよく${p.pts || (fhPts + shPts)}得点を記録`;
             }
             if (shPts > fhPts && shPts >= 6) {
-                return `${shLabel}に得点の${shPct}%（${shPts}点）が集中`;
+                return shPct >= 100
+                    ? `${shLabel}に${shPts}得点を挙げ、流れを引き寄せる`
+                    : `${shLabel}に得点の${shPct}%（${shPts}点）が集中`;
             }
             if (fhPts > shPts && fhPts >= 6) {
-                return `前半に得点の${fhPct}%（${fhPts}点）を記録`;
+                return `前半に${fhPts}得点をマーク、立ち上がりを牽引`;
             }
             return `${bestQLabel}に${qPts[bestQIdx]}得点を挙げ、流れを引き寄せる`;
         }
@@ -537,28 +566,69 @@
 
     function buildStructuredKpis(p, sideData, tmpl) {
         if (tmpl === 'shot_seq') {
+            if ((p.pts || 0) === 0) {
+                const subKpi = (p.reb || 0) >= (p.ast || 0) && (p.reb || 0) > 0
+                    ? { label: 'リバウンド', parts: [{ text: String(p.reb), role: 'hero' }, { text: ' REB', role: 'sub' }], accent: true }
+                    : ((p.ast || 0) > 0
+                        ? { label: 'アシスト', parts: [{ text: String(p.ast), role: 'hero' }, { text: ' AST', role: 'sub' }], accent: true }
+                        : { label: '守備関与', parts: [{ text: String((p.stl || 0) + (p.blk || 0)), role: 'hero' }, { text: '回', role: 'sub' }], accent: true });
+                return [
+                    { label: '出場時間', parts: [{ text: String(p.min || '-'), role: 'hero' }], accent: false },
+                    subKpi
+                ];
+            }
             const fgm = (p.fgm2 || 0) + (p.fgm3 || 0);
             const fga = (p.fga2 || 0) + (p.fga3 || 0);
+            const fgm2 = p.fgm2 || 0;
+            const fga2 = p.fga2 || 0;
+            const fgm3 = p.fgm3 || 0;
+            const fga3 = p.fga3 || 0;
+            const ftm = p.ftm || 0;
+            const fta = p.fta || 0;
             let rightLbl = 'FG内訳';
-            let rightParts = [
-                { text: '2P ', role: 'sub' },
-                { text: String(p.fgm2 || 0), role: 'hero' },
-                { text: ' / 3P ', role: 'sub' },
-                { text: String(p.fgm3 || 0), role: 'hero' }
-            ];
+            let rightParts = [];
             if ((p.max_streak || 0) >= 4) {
                 rightLbl = 'FG連続成功';
                 rightParts = [
                     { text: String(p.max_streak), role: 'hero' },
                     { text: `本連続 (${calcStreakPts(p)}点)`, role: 'sub' }
                 ];
-            } else if ((p.fgm3 || 0) >= 3 && (p.fga3 || 0) > 0) {
-                const pct3 = Math.round(((p.fgm3 || 0) / p.fga3) * 100);
+            } else if (fgm3 >= 3 && fga3 > 0) {
+                const pct3 = Math.round((fgm3 / fga3) * 100);
                 rightLbl = '3P成功 / 試投';
                 rightParts = [
-                    { text: String(p.fgm3 || 0), role: 'hero' },
-                    { text: `/${p.fga3} (${pct3}%)`, role: 'sub' }
+                    { text: String(fgm3), role: 'hero' },
+                    { text: `/${fga3} (${pct3}%)`, role: 'sub' }
                 ];
+            } else if (fgm2 > 0 && fgm3 > 0) {
+                rightLbl = 'FG内訳';
+                rightParts = [
+                    { text: '2P ', role: 'sub' },
+                    { text: String(fgm2), role: 'hero' },
+                    { text: ' / 3P ', role: 'sub' },
+                    { text: String(fgm3), role: 'hero' }
+                ];
+            } else if (fgm2 > 0) {
+                rightLbl = '2P 成功';
+                rightParts = [
+                    { text: String(fgm2), role: 'hero' },
+                    { text: fga2 > 0 ? `/${fga2} (${Math.round((fgm2 / fga2) * 100)}%)` : '本', role: 'sub' }
+                ];
+            } else if (fgm3 > 0) {
+                rightLbl = '3P 成功';
+                rightParts = [
+                    { text: String(fgm3), role: 'hero' },
+                    { text: fga3 > 0 ? `/${fga3} (${Math.round((fgm3 / fga3) * 100)}%)` : '本', role: 'sub' }
+                ];
+            } else if (ftm > 0) {
+                rightLbl = 'FT 成功';
+                rightParts = [
+                    { text: String(ftm), role: 'hero' },
+                    { text: fta > 0 ? `/${fta} (${Math.round((ftm / fta) * 100)}%)` : '本', role: 'sub' }
+                ];
+            } else {
+                rightLbl = '出場時間';
+                rightParts = [{ text: String(p.min || '-'), role: 'hero' }];
             }
             return [
                 {
@@ -570,6 +640,15 @@
             ];
         }
         if (tmpl === 'assist_hotline') {
+            if ((p.ast || 0) === 0) {
+                const leftKpi = (p.pts || 0) > 0
+                    ? { label: '得点', parts: [{ text: String(p.pts), role: 'hero' }, { text: ' PTS', role: 'sub' }], accent: false }
+                    : { label: '出場時間', parts: [{ text: String(p.min || '-'), role: 'hero' }], accent: false };
+                const rightKpi = (p.reb || 0) > 0
+                    ? { label: 'リバウンド', parts: [{ text: String(p.reb), role: 'hero' }, { text: ' REB', role: 'sub' }], accent: true }
+                    : { label: '出場時間', parts: [{ text: String(p.min || '-'), role: 'hero' }], accent: true };
+                return [leftKpi, rightKpi];
+            }
             const teamAst = Math.max((sideData && sideData.team_ast) || 0, p.ast || 0);
             const created = p.ast_pts_created || 0;
             return [
@@ -592,8 +671,23 @@
             const hasOtPts = qPts.slice(4).some(v => (v || 0) > 0);
             const shLbl = hasOtPts ? '後半・延長' : '後半';
             const tot = Math.max(fh + sh, p.pts || 0, 1);
-            const peakIsSecond = sh >= fh;
-            const peakPct = Math.round(((peakIsSecond ? sh : fh) / tot) * 100);
+            if (fh > sh) {
+                let bestQIdx = 0;
+                qPts.forEach((v, i) => { if (v > (qPts[bestQIdx] || 0)) bestQIdx = i; });
+                const bestQVal = qPts[bestQIdx] || 0;
+                const bestQLbl = bestQIdx < 4 ? `${bestQIdx + 1}Q` : `OT${bestQIdx - 3}`;
+                return [
+                    {
+                        label: '前半得点',
+                        parts: [{ text: String(fh), role: 'hero' }, { text: ' PTS', role: 'sub' }],
+                        accent: false
+                    },
+                    bestQVal > 0
+                        ? { label: `最多Q得点 (${bestQLbl})`, parts: [{ text: String(bestQVal), role: 'hero' }, { text: ' PTS', role: 'sub' }], accent: true }
+                        : { label: '出場時間', parts: [{ text: String(p.min || '-'), role: 'hero' }], accent: true }
+                ];
+            }
+            const peakPct = Math.round((sh / tot) * 100);
             return [
                 {
                     label: `前半 → ${shLbl} 得点`,
@@ -605,13 +699,20 @@
                     accent: false
                 },
                 {
-                    label: peakIsSecond ? `${shLbl}集中シェア` : '前半集中シェア',
+                    label: `${shLbl}集中シェア`,
                     parts: [{ text: String(peakPct), role: 'hero' }, { text: '%', role: 'sub' }],
                     accent: true
                 }
             ];
         }
         const stocks = (p.stl || 0) + (p.blk || 0);
+        const defRightKpi = stocks > 0
+            ? { label: 'STL + BLK 守備関与', parts: [{ text: String(stocks), role: 'hero' }, { text: '回', role: 'sub' }], accent: true }
+            : ((p.pts || 0) > 0
+                ? { label: '得点', parts: [{ text: String(p.pts), role: 'hero' }, { text: ' PTS', role: 'sub' }], accent: true }
+                : ((p.ast || 0) > 0
+                    ? { label: 'アシスト', parts: [{ text: String(p.ast), role: 'hero' }, { text: ' AST', role: 'sub' }], accent: true }
+                    : { label: '出場時間', parts: [{ text: String(p.min || '-'), role: 'hero' }], accent: true }));
         return [
             {
                 label: 'リバウンド (OR / DR)',
@@ -621,11 +722,7 @@
                 ],
                 accent: false
             },
-            {
-                label: 'STL + BLK 守備関与',
-                parts: [{ text: String(stocks), role: 'hero' }, { text: '回', role: 'sub' }],
-                accent: true
-            }
+            defRightKpi
         ];
     }
 
@@ -652,9 +749,9 @@
         const fgm3 = p.fgm3 || 0;
         const fta = p.fta || 0;
         const ftm = p.ftm || 0;
-        if (fga2 > 0) rows.push({ lbl: '2P', m: fgm2, a: fga2, pct: Math.round((fgm2 / fga2) * 100), cls: 'is-2p' });
-        if (fga3 > 0) rows.push({ lbl: '3P', m: fgm3, a: fga3, pct: Math.round((fgm3 / fga3) * 100), cls: 'is-3p' });
-        if (fta > 0) rows.push({ lbl: 'FT', m: ftm, a: fta, pct: Math.round((ftm / fta) * 100), cls: 'is-ft' });
+        if (fga2 > 0 && fgm2 > 0) rows.push({ lbl: '2P', m: fgm2, a: fga2, pct: Math.round((fgm2 / fga2) * 100), cls: 'is-2p' });
+        if (fga3 > 0 && fgm3 > 0) rows.push({ lbl: '3P', m: fgm3, a: fga3, pct: Math.round((fgm3 / fga3) * 100), cls: 'is-3p' });
+        if (fta > 0 && ftm > 0) rows.push({ lbl: 'FT', m: ftm, a: fta, pct: Math.round((ftm / fta) * 100), cls: 'is-ft' });
         return rows;
     }
 
@@ -687,7 +784,11 @@
                 const inStreak = streakRange && idx >= streakRange[0] && idx <= streakRange[1];
                 byQ.get(q).push({ ...s, inStreak });
             });
-            const qKeys = Array.from(byQ.keys()).sort((a, b) => a - b);
+            const qKeys = Array.from(byQ.keys()).sort((a, b) => a - b).filter(q => {
+                const ptsVal = qPts[q - 1] != null ? qPts[q - 1] : 0;
+                const hasMade = byQ.get(q).some(s => s.m === 1);
+                return ptsVal > 0 || hasMade;
+            });
             const timelineHtml = qKeys.length
                 ? qKeys.map(q => {
                     const lbl = q <= 4 ? `${q}Q` : `OT${q - 4}`;
@@ -707,7 +808,7 @@
                         </div>
                     `;
                 }).join('')
-                : `<span class="sp-viz-legend">FG試投データなし</span>`;
+                : `<span class="sp-viz-legend">出場時間 ${esc(p.min || '-')} でチームに貢献</span>`;
 
             const streakBracket = hasMajorStreak
                 ? `<div class="sp-streak-bracket"><span class="sp-streak-bracket-line"></span><span class="sp-streak-bracket-lbl">${p.max_streak}本連続（${calcStreakPts(p)}得点）</span></div>`
@@ -731,20 +832,21 @@
             return `
                 <div class="sp-shot-timeline">${timelineHtml}</div>
                 ${streakBracket}
-                <div class="sp-viz-legend">
+                ${qKeys.length ? `<div class="sp-viz-legend">
                     <span class="sp-leg-item"><span class="sp-shot-dot is-2p is-mini">2</span>2P</span>
                     <span class="sp-leg-item"><span class="sp-shot-dot is-3p is-mini">3</span>3P</span>
                     <span class="sp-leg-item"><span class="sp-shot-dot is-miss is-mini">×</span>失敗</span>
-                </div>
+                </div>` : ''}
                 ${splitsHtml}
             `;
         }
 
         if (tmpl === 'assist_hotline') {
             if ((p.ast || 0) === 0) {
-                return (p.pts || 0) > 0
-                    ? `${p.pts}得点を記録、オフェンスで存在感`
-                    : '献身的なプレーでチームに貢献';
+                const msg = (p.pts || 0) > 0
+                    ? `${p.pts}得点を記録、オフェンスで存在感（出場 ${esc(p.min || '-')}）`
+                    : `出場時間 ${esc(p.min || '-')}、献身的なプレーでチームに貢献`;
+                return `<div class="sp-viz-legend">${msg}</div>`;
             }
             const list = Array.isArray(p.assists_to) ? p.assists_to : [];
             const teamAst = Math.max((sideData && sideData.team_ast) || 0, p.ast || 0, 1);
@@ -822,10 +924,15 @@
             const q4 = [qPts[0] || 0, qPts[1] || 0, qPts[2] || 0, qPts[3] || 0];
             const fh = q4[0] + q4[1];
             const sh = qPts.slice(2).reduce((a, b) => a + b, 0);
+            const hasOtPts = qPts.slice(4).some(v => (v || 0) > 0);
+            const shLbl = hasOtPts ? '後半・延長' : '後半';
             const peakIsSecond = sh >= fh;
             const maxQ = Math.max(...q4, 1);
 
-            const qBarsHtml = q4.map((val, idx) => {
+            const qItems = q4
+                .map((val, idx) => ({ val, idx }))
+                .filter(item => item.val > 0 || (fh === 0 && sh === 0 && item.idx === 0));
+            const qBarsHtml = qItems.map(({ val, idx }) => {
                 const isPeak = peakIsSecond ? idx >= 2 : idx < 2;
                 const hPct = val > 0 ? Math.max(10, Math.round((val / maxQ) * 100)) : 0;
                 return `
@@ -851,28 +958,36 @@
             };
             const tot = Math.max(fh + sh, 1);
             const peakPct = Math.round(((peakIsSecond ? sh : fh) / tot) * 100);
+            const halfRowsHtml = [
+                fh > 0 ? `
+                    <div class="sp-half-row${!peakIsSecond ? ' is-peak' : ''}">
+                        <span class="sp-half-lbl">前半</span>
+                        <div class="sp-half-dots">${makeDots(fhDots)}</div>
+                        <span class="sp-half-val">${fh}点</span>
+                    </div>
+                ` : '',
+                sh > 0 ? `
+                    <div class="sp-half-row${peakIsSecond ? ' is-peak' : ''}">
+                        <span class="sp-half-lbl">${shLbl}</span>
+                        <div class="sp-half-dots">${makeDots(shDots)}</div>
+                        <span class="sp-half-val">${sh}点</span>
+                    </div>
+                ` : ''
+            ].join('');
+            const halfNoteText = peakIsSecond
+                ? (peakPct >= 100 ? `${shLbl}に全${sh}得点を記録` : `${shLbl}に個人得点の ${peakPct}% が集中`)
+                : '前半の得点内訳';
             return `
                 <div class="sp-q-bars">${qBarsHtml}</div>
                 <div class="sp-viz-subblock">
-                    <div class="sp-half-rows">
-                        <div class="sp-half-row${!peakIsSecond ? ' is-peak' : ''}">
-                            <span class="sp-half-lbl">前半</span>
-                            <div class="sp-half-dots">${makeDots(fhDots)}</div>
-                            <span class="sp-half-val">${fh}点</span>
-                        </div>
-                        <div class="sp-half-row${peakIsSecond ? ' is-peak' : ''}">
-                            <span class="sp-half-lbl">${qPts.slice(4).some(v => (v || 0) > 0) ? '後半・延長' : '後半'}</span>
-                            <div class="sp-half-dots">${makeDots(shDots)}</div>
-                            <span class="sp-half-val">${sh}点</span>
-                        </div>
-                    </div>
+                    ${halfRowsHtml ? `<div class="sp-half-rows">${halfRowsHtml}</div>` : ''}
                     <div class="sp-half-gauge-wrap">
-                        <div class="sp-half-gauge-track">
+                        ${peakIsSecond ? `<div class="sp-half-gauge-track">
                             <div class="sp-half-gauge-fill" style="width:${peakPct}%"></div>
-                        </div>
+                        </div>` : ''}
                         <div class="sp-viz-legend">
-                            <span>${peakIsSecond ? (qPts.slice(4).some(v => (v || 0) > 0) ? '後半・延長' : '後半') : '前半'}に個人得点の ${peakPct}% が集中</span>
-                            <span>（1●＝${unit}点）</span>
+                            <span>${halfNoteText}</span>
+                            <span>（1■＝${unit}点）</span>
                         </div>
                     </div>
                 </div>
@@ -885,28 +1000,33 @@
             { lbl: 'DREB', val: p.dreb || 0 },
             { lbl: 'STL', val: p.stl || 0 },
             { lbl: 'BLK', val: p.blk || 0 }
-        ];
-        const maxVal = Math.max(...metrics.map(m => m.val), 1);
+        ].filter(m => m.val > 0);
+        const maxVal = metrics.length ? Math.max(...metrics.map(m => m.val), 1) : 1;
         const scaleMax = Math.max(maxVal, 4);
-        const vbarsHtml = metrics.map(m => {
-            const pct = m.val > 0 ? Math.max(16, Math.min(100, Math.round((m.val / scaleMax) * 100))) : 0;
-            const hl = m.val === maxVal && m.val > 0 ? ' is-highlight' : '';
-            return `
-                <div class="sp-def-vcol">
-                    <span class="sp-def-vval">${m.val}</span>
-                    <div class="sp-def-vtrack"><div class="sp-def-vfill${hl}" style="height:${pct}%"></div></div>
-                    <span class="sp-def-vlbl">${m.lbl}</span>
-                </div>
-            `;
-        }).join('');
+        const vbarsHtml = metrics.length
+            ? `<div class="sp-def-vbars">${metrics.map(m => {
+                const pct = Math.max(16, Math.min(100, Math.round((m.val / scaleMax) * 100)));
+                const hl = m.val === maxVal ? ' is-highlight' : '';
+                return `
+                    <div class="sp-def-vcol">
+                        <span class="sp-def-vval">${m.val}</span>
+                        <div class="sp-def-vtrack"><div class="sp-def-vfill${hl}" style="height:${pct}%"></div></div>
+                        <span class="sp-def-vlbl">${m.lbl}</span>
+                    </div>
+                `;
+            }).join('')}</div>`
+            : `<div class="sp-viz-legend">出場時間 ${esc(p.min || '-')} で献身的な守備に貢献</div>`;
+        const tiles = [
+            { lbl: 'MIN', val: esc(p.min || '-'), show: true },
+            { lbl: 'PTS', val: p.pts || 0, show: (p.pts || 0) > 0 },
+            { lbl: 'REB', val: p.reb || 0, show: (p.reb || 0) > 0 },
+            { lbl: 'AST', val: p.ast || 0, show: (p.ast || 0) > 0 }
+        ].filter(t => t.show);
         return `
-            <div class="sp-def-vbars">${vbarsHtml}</div>
+            ${vbarsHtml}
             <div class="sp-viz-subblock">
                 <div class="sp-stat-tiles">
-                    <div class="sp-stat-tile"><span class="sp-stat-tile-lbl">MIN</span><span class="sp-stat-tile-val">${esc(p.min || '-')}</span></div>
-                    <div class="sp-stat-tile"><span class="sp-stat-tile-lbl">PTS</span><span class="sp-stat-tile-val">${p.pts || 0}</span></div>
-                    <div class="sp-stat-tile"><span class="sp-stat-tile-lbl">REB</span><span class="sp-stat-tile-val">${p.reb || 0}</span></div>
-                    <div class="sp-stat-tile"><span class="sp-stat-tile-lbl">AST</span><span class="sp-stat-tile-val">${p.ast || 0}</span></div>
+                    ${tiles.map(t => `<div class="sp-stat-tile"><span class="sp-stat-tile-lbl">${t.lbl}</span><span class="sp-stat-tile-val">${t.val}</span></div>`).join('')}
                 </div>
             </div>
         `;
@@ -1365,51 +1485,11 @@
     }
 
     function buildCanvasKpis(p, sideData, tmpl) {
-        if (tmpl === 'shot_seq') {
-            const fgm = (p.fgm2 || 0) + (p.fgm3 || 0);
-            const fga = (p.fga2 || 0) + (p.fga3 || 0);
-            let rightLbl = 'FG内訳';
-            let rightVal = `2P ${p.fgm2 || 0} / 3P ${p.fgm3 || 0}`;
-            if ((p.max_streak || 0) >= 4) {
-                rightLbl = 'FG連続成功';
-                rightVal = `${p.max_streak}本連続 (${calcStreakPts(p)}点)`;
-            } else if ((p.fgm3 || 0) >= 3 && (p.fga3 || 0) > 0) {
-                const pct3 = Math.round(((p.fgm3 || 0) / p.fga3) * 100);
-                rightLbl = '3P成功 / 試投';
-                rightVal = `${p.fgm3}/${p.fga3} (${pct3}%)`;
-            }
-            return [
-                { label: `得点 (FG ${fgm}/${fga})`, val: `${p.pts} PTS`, accent: false },
-                { label: rightLbl, val: rightVal, accent: true }
-            ];
-        }
-        if (tmpl === 'assist_hotline') {
-            const teamAst = Math.max(sideData.team_ast || 0, p.ast || 0);
-            const created = p.ast_pts_created || 0;
-            return [
-                { label: 'アシスト / チーム計', val: `${p.ast} / ${teamAst}`, accent: false },
-                { label: 'パスから生まれた得点', val: `+${created} PTS`, accent: true }
-            ];
-        }
-        if (tmpl === 'half_split') {
-            const qPts = Array.isArray(p.q_pts) ? p.q_pts : [0, 0, 0, 0];
-            const fh = (qPts[0] || 0) + (qPts[1] || 0);
-            const sh = qPts.slice(2).reduce((a, b) => a + b, 0);
-            const hasOtPts = qPts.slice(4).some(v => (v || 0) > 0);
-            const shLbl = hasOtPts ? '後半・延長' : '後半';
-            const tot = Math.max(fh + sh, p.pts || 0, 1);
-            const peakIsSecond = sh >= fh;
-            const peakPct = Math.round(((peakIsSecond ? sh : fh) / tot) * 100);
-            return [
-                { label: `前半 → ${shLbl} 得点`, val: `${fh} → ${sh}`, accent: false },
-                { label: peakIsSecond ? `${shLbl}集中シェア` : '前半集中シェア', val: `${peakPct}%`, accent: true }
-            ];
-        }
-        const stocks = (p.stl || 0) + (p.blk || 0);
-        return [
-            { label: 'リバウンド (OR / DR)', val: `${p.reb} (${p.oreb}/${p.dreb})`, accent: false },
-            { label: 'STL + BLK 守備関与', val: `${stocks}回`, accent: true }
-        ];
+        return buildStructuredKpis(p, sideData, tmpl).map(item => ({
+            label: item.label,
+            val: item.parts.map(pt => pt.text).join(''),
+            accent: item.accent
+        }));
     }
 
     function drawTankUniformCanvas(c, x, y, w, h, teamFull, no, isDark) {
@@ -1662,11 +1742,15 @@
                 const splitH = splits.length ? (Math.round(18 * gScale) + splits.length * Math.round(24 * fScale)) : 0;
                 vizH = qBlockH + splitH;
             } else if (tmpl === 'assist_hotline') {
-                const list = Array.isArray(p.assists_to) ? p.assists_to : [];
-                const rowCnt = Math.min(list.length, 4);
-                const listH = rowCnt > 0 ? (rowCnt * Math.round(33 * fScale) + Math.round(28 * gScale)) : 36;
-                const donutH = Math.round(6 * gScale) + Math.round(68 * fScale);
-                vizH = listH + donutH;
+                if ((p.ast || 0) === 0) {
+                    vizH = 44;
+                } else {
+                    const list = Array.isArray(p.assists_to) ? p.assists_to : [];
+                    const rowCnt = Math.min(list.length, 4);
+                    const listH = rowCnt > 0 ? (rowCnt * Math.round(33 * fScale) + Math.round(28 * gScale)) : 36;
+                    const donutH = Math.round(6 * gScale) + Math.round(68 * fScale);
+                    vizH = listH + donutH;
+                }
             } else if (tmpl === 'half_split') {
                 vizH = Math.round(126 * fScale) + Math.round(16 * gScale) + Math.round(68 * fScale) + Math.round(22 * gScale);
             } else {
@@ -1956,12 +2040,18 @@
                 const inStreak = streakRange && idx >= streakRange[0] && idx <= streakRange[1];
                 byQ.get(q).push({ ...s, inStreak });
             });
-            const qKeys = Array.from(byQ.keys()).sort((a, b) => a - b);
+            const qKeys = Array.from(byQ.keys()).sort((a, b) => a - b).filter(q => {
+                const ptsVal = qPts[q - 1] != null ? qPts[q - 1] : 0;
+                const hasMade = byQ.get(q).some(s => s.m === 1);
+                return ptsVal > 0 || hasMade;
+            });
 
             if (!qKeys.length) {
                 c.font = `500 13px ${FONT_JP}`;
                 c.fillStyle = PALETTE.inkMuted;
-                c.fillText('FG試投データなし', innerX, curY + 20);
+                c.textAlign = 'left';
+                c.textBaseline = 'alphabetic';
+                c.fillText(`出場時間 ${p.min || '-'} でチームに貢献`, innerX, curY + 20);
                 curY += 32;
             } else {
                 const dotSize = 20;
@@ -2101,6 +2191,16 @@
                 });
             }
         } else if (tmpl === 'assist_hotline') {
+            if ((p.ast || 0) === 0) {
+                const msg = (p.pts || 0) > 0
+                    ? `${p.pts}得点を記録、オフェンスで存在感（出場 ${p.min || '-'}）`
+                    : `出場時間 ${p.min || '-'}、献身的なプレーでチームに貢献`;
+                c.font = `500 13px ${FONT_JP}`;
+                c.fillStyle = PALETTE.inkMuted;
+                c.textAlign = 'left';
+                c.textBaseline = 'alphabetic';
+                c.fillText(truncateText(c, msg, innerW), innerX, curY + 22);
+            } else {
             const list = Array.isArray(p.assists_to) ? p.assists_to : [];
             if (!list.length) {
                 c.font = `500 13px ${FONT_JP}`;
@@ -2212,21 +2312,27 @@
                 c.fillStyle = PALETTE.inkMuted;
                 c.fillText(d.lbl, bx + 62, curY + 48);
             });
+            }
         } else if (tmpl === 'half_split') {
             const qPts = Array.isArray(p.q_pts) ? p.q_pts : [0, 0, 0, 0];
             const q4 = [qPts[0] || 0, qPts[1] || 0, qPts[2] || 0, qPts[3] || 0];
             const fh = q4[0] + q4[1];
             const sh = qPts.slice(2).reduce((a, b) => a + b, 0);
+            const hasOtPts = qPts.slice(4).some(v => (v || 0) > 0);
+            const shLbl = hasOtPts ? '後半・延長' : '後半';
             const peakIsSecond = sh >= fh;
             const maxQ = Math.max(...q4, 1);
 
-            // 上段：1Q〜4Q 縦棒グラフ
+            // 上段：得点のあるQのみ縦棒グラフ
+            const qItems = q4
+                .map((val, idx) => ({ val, idx }))
+                .filter(item => item.val > 0 || (fh === 0 && sh === 0 && item.idx === 0));
             const halfAdd = Math.min(34, Math.round((addViz || 0) * 0.7));
-            const colSpace = innerW / 4;
-            const barW = 38;
+            const colSpace = innerW / Math.max(qItems.length, 1);
+            const barW = Math.min(48, Math.max(34, Math.round(colSpace * 0.42)));
             const barAreaH = 78 + Math.round(halfAdd * 0.45);
-            q4.forEach((val, idx) => {
-                const cx = innerX + idx * colSpace + colSpace / 2;
+            qItems.forEach(({ val, idx }, posIdx) => {
+                const cx = innerX + posIdx * colSpace + colSpace / 2;
                 const isPeak = peakIsSecond ? idx >= 2 : idx < 2;
                 c.font = `800 12.5px ${FONT_NUM}`;
                 c.fillStyle = PALETTE.ink;
@@ -2267,12 +2373,9 @@
             const tot = Math.max(fh + sh, 1);
             const peakPct = Math.round(((peakIsSecond ? sh : fh) / tot) * 100);
 
-            const hasOtPts = qPts.slice(4).some(v => (v || 0) > 0);
-            const shLbl = hasOtPts ? '後半・延長' : '後半';
-            const rows = [
-                { lbl: '前半', dots: fhDots, val: `${fh}点`, isPeak: !peakIsSecond },
-                { lbl: shLbl, dots: shDots, val: `${sh}点`, isPeak: peakIsSecond }
-            ];
+            const rows = [];
+            if (fh > 0) rows.push({ lbl: '前半', dots: fhDots, val: `${fh}点`, isPeak: !peakIsSecond });
+            if (sh > 0) rows.push({ lbl: shLbl, dots: shDots, val: `${sh}点`, isPeak: peakIsSecond });
             const dotSize = 12;
             const dotGap = 4;
             const dotsStartX = innerX + 48;
@@ -2297,65 +2400,77 @@
                 c.textAlign = 'right';
                 c.fillText(r.val, innerX + innerW, ry + 10);
             });
-            curY += 68;
+            curY += rows.length * 30 + 8;
 
-            fillRoundRect(c, innerX, curY, innerW, 8, 4, PALETTE.barTrack);
-            const fillW = Math.max(8, Math.round((peakPct / 100) * innerW));
-            fillRoundRect(c, innerX, curY, fillW, 8, 4, PALETTE.kpiAccent);
-            curY += 20;
+            if (peakIsSecond) {
+                fillRoundRect(c, innerX, curY, innerW, 8, 4, PALETTE.barTrack);
+                const fillW = Math.max(8, Math.round((peakPct / 100) * innerW));
+                fillRoundRect(c, innerX, curY, fillW, 8, 4, PALETTE.kpiAccent);
+                curY += 20;
+            }
 
+            const halfNoteCanvas = peakIsSecond
+                ? (peakPct >= 100 ? `${shLbl}に全${sh}得点を記録（1■＝${unit}点）` : `${shLbl}に個人得点の ${peakPct}% が集中（1■＝${unit}点）`)
+                : `前半の得点内訳（1■＝${unit}点）`;
             c.font = `600 12px ${FONT_JP}`;
             c.fillStyle = PALETTE.inkMuted;
             c.textAlign = 'left';
             c.textBaseline = 'middle';
-            c.fillText(`${peakIsSecond ? shLbl : '前半'}に個人得点の ${peakPct}% が集中（1●＝${unit}点）`, innerX, curY + 2);
+            c.fillText(halfNoteCanvas, innerX, curY + 2);
         } else {
-            // defense_hustle：上段 縦4本ミニバー + 下段 4列スタッツタイル
+            // defense_hustle：上段 正の値の縦ミニバー + 下段 正の値のスタッツタイル
             const metrics = [
                 { lbl: 'OREB', val: p.oreb || 0 },
                 { lbl: 'DREB', val: p.dreb || 0 },
                 { lbl: 'STL', val: p.stl || 0 },
                 { lbl: 'BLK', val: p.blk || 0 }
-            ];
-            const maxVal = Math.max(...metrics.map(m => m.val), 1);
+            ].filter(m => m.val > 0);
+            const maxVal = metrics.length ? Math.max(...metrics.map(m => m.val), 1) : 1;
             const scaleMax = Math.max(maxVal, 4);
             const defAdd = Math.min(28, addViz || 0);
-            const colSpace = innerW / 4;
-            const barW = 44;
             const barAreaH = 92 + Math.round(defAdd * 0.45);
 
-            metrics.forEach((m, idx) => {
-                const cx = innerX + idx * colSpace + colSpace / 2;
-                c.font = `800 16px ${FONT_NUM}`;
-                c.fillStyle = PALETTE.ink;
-                c.textAlign = 'center';
-                c.textBaseline = 'alphabetic';
-                c.fillText(String(m.val), cx, curY + 14);
+            if (metrics.length) {
+                const colSpace = innerW / metrics.length;
+                const barW = Math.min(54, Math.max(38, Math.round(colSpace * 0.42)));
+                metrics.forEach((m, idx) => {
+                    const cx = innerX + idx * colSpace + colSpace / 2;
+                    c.font = `800 16px ${FONT_NUM}`;
+                    c.fillStyle = PALETTE.ink;
+                    c.textAlign = 'center';
+                    c.textBaseline = 'alphabetic';
+                    c.fillText(String(m.val), cx, curY + 14);
 
-                const trackY = curY + 22;
-                fillRoundRect(c, cx - barW / 2, trackY, barW, barAreaH, 8, PALETTE.barTrack);
-                if (m.val > 0) {
+                    const trackY = curY + 22;
+                    fillRoundRect(c, cx - barW / 2, trackY, barW, barAreaH, 8, PALETTE.barTrack);
                     const pct = Math.max(0.16, Math.min(1, m.val / scaleMax));
                     const fh2 = Math.round(barAreaH * pct);
                     const hl = m.val === maxVal;
                     fillRoundRect(c, cx - barW / 2, trackY + barAreaH - fh2, barW, fh2, 8, hl ? PALETTE.kpiAccent : PALETTE.slate);
-                }
 
-                c.font = `700 12px ${FONT_UI}`;
+                    c.font = `700 12px ${FONT_UI}`;
+                    c.fillStyle = PALETTE.inkMuted;
+                    c.fillText(m.lbl, cx, trackY + barAreaH + 20);
+                });
+                curY += barAreaH + 58 + Math.round(defAdd * 0.25);
+            } else {
+                c.font = `500 13px ${FONT_JP}`;
                 c.fillStyle = PALETTE.inkMuted;
-                c.fillText(m.lbl, cx, trackY + barAreaH + 20);
-            });
-            curY += barAreaH + 58 + Math.round(defAdd * 0.25);
+                c.textAlign = 'left';
+                c.textBaseline = 'alphabetic';
+                c.fillText(`出場時間 ${p.min || '-'} で献身的な守備に貢献`, innerX, curY + 24);
+                curY += 48;
+            }
 
-            // 下段：4列スタッツタイル
+            // 下段：正の値のスタッツタイル
             const tiles = [
-                { lbl: 'MIN', val: String(p.min || '-') },
-                { lbl: 'PTS', val: String(p.pts || 0) },
-                { lbl: 'REB', val: String(p.reb || 0) },
-                { lbl: 'AST', val: String(p.ast || 0) }
-            ];
+                { lbl: 'MIN', val: String(p.min || '-'), show: true },
+                { lbl: 'PTS', val: String(p.pts || 0), show: (p.pts || 0) > 0 },
+                { lbl: 'REB', val: String(p.reb || 0), show: (p.reb || 0) > 0 },
+                { lbl: 'AST', val: String(p.ast || 0), show: (p.ast || 0) > 0 }
+            ].filter(t => t.show);
             const tileGap = 10;
-            const tileW = (innerW - tileGap * 3) / 4;
+            const tileW = (innerW - tileGap * (tiles.length - 1)) / tiles.length;
             const tileH = 56 + Math.min(6, Math.round(defAdd * 0.15));
             tiles.forEach((t, idx) => {
                 const tx = innerX + idx * (tileW + tileGap);
