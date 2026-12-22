@@ -512,9 +512,9 @@ html[data-theme="dark"] .sp-card-postmark {
     max-width: 100%;
     color: var(--sp-ink);
     font-family: var(--sp-font-jp);
-    font-size: calc(0.95rem * var(--sp-scale));
+    font-size: calc(1.18rem * var(--sp-scale));
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.28;
 }
 
 .sp-uniform-wrap {
@@ -1777,9 +1777,9 @@ html[data-theme="dark"] .sp-card .sp-card-footer {
 
 .sp-hl-team-title {
     font-family: var(--sp-font-jp);
-    font-size: calc(0.95rem * var(--sp-scale));
+    font-size: calc(1.18rem * var(--sp-scale));
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.26;
     color: var(--sp-ink);
     white-space: nowrap;
     overflow: hidden;
@@ -1961,3 +1961,45 @@ html[data-theme="dark"] .sp-hl-pill.is-ft {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
 }
+
+/* Step 1: タイトル2段組・アシスト区切り線・注記 */
+.sp-headline-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sp-headline-fact {
+    margin: 0;
+}
+
+.sp-sub-hook {
+    margin: 0;
+    font-family: var(--sp-font-jp);
+    font-size: calc(0.84rem * var(--sp-scale));
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--sp-terra);
+}
+
+.sp-kpi-item.is-positive .sp-kpi-val {
+    color: var(--sp-kpi-primary);
+}
+
+.sp-ast-divider {
+    height: 1.5px;
+    margin: 3px 0;
+    background: var(--sp-terra);
+    opacity: 0.72;
+    border-radius: 999px;
+}
+
+.sp-context-note,
+.sp-footnote {
+    margin: 4px 0 0;
+    font-family: var(--sp-font-jp);
+    font-size: calc(0.72rem * var(--sp-scale));
+    line-height: 1.4;
+    color: var(--sp-ink-muted);
+}
+
