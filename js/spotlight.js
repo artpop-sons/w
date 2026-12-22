@@ -4014,6 +4014,13 @@
         enhanceMatchDetailBody(body);
     }
 
+    window.resetSpotlightCache = function () {
+        DATA_CACHE = null;
+        HIGHLIGHTS_CACHE = null;
+        OVERRIDES_CACHE = null;
+        LOAD_PROMISE = null;
+    };
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', boot);
     } else {
