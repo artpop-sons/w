@@ -790,17 +790,6 @@
     }
 
     function renderKpisHtml(p, sideData, tmpl) {
-        if (Array.isArray(p.kpi_pair) && p.kpi_pair.length >= 2 && (!p.auto_template || p.auto_template === tmpl)) {
-            return p.kpi_pair.slice(0, 2).map(item => {
-                const toneCls = item.tone === 'accent' ? ' is-accent' : (item.tone === 'positive' ? ' is-positive' : '');
-                return `
-                    <div class="sp-kpi-item${toneCls}">
-                        <span class="sp-kpi-label">${esc(item.label || '')}</span>
-                        <span class="sp-kpi-val"><span class="sp-kpi-hero">${esc(item.value || '')}</span></span>
-                    </div>
-                `;
-            }).join('');
-        }
         const items = buildStructuredKpis(p, sideData, tmpl);
         return items.map(item => {
             const valHtml = item.parts.map(pt =>
@@ -849,8 +838,7 @@
         if (tmpl === 'shot_seq') {
             const shots = Array.isArray(p.shots) ? p.shots : [];
             const qPts = Array.isArray(p.q_pts) ? p.q_pts : [0, 0, 0, 0];
-            const visStreakLen = (p.visual && p.visual.kind === 'shot_dots' && p.visual.streak_len) ? p.visual.streak_len : (p.max_streak || 0);
-            const hasMajorStreak = Array.isArray(p.streak_range) && visStreakLen >= 3;
+            const hasMajorStreak = Array.isArray(p.streak_range) && (p.max_streak || 0) >= 4;
             const streakRange = hasMajorStreak ? p.streak_range : null;
             const byQ = new Map();
             shots.forEach((s, idx) => {
@@ -885,9 +873,8 @@
                 }).join('')
                 : `<span class="sp-viz-legend">出場時間 ${esc(p.min || '-')} でチームに貢献</span>`;
 
-            const streakPtsVal = (p.visual && p.visual.streak_pts != null) ? p.visual.streak_pts : calcStreakPts(p);
             const streakBracket = hasMajorStreak
-                ? `<div class="sp-streak-bracket"><span class="sp-streak-bracket-line"></span><span class="sp-streak-bracket-lbl">${visStreakLen}本連続成功で${streakPtsVal}得点</span></div>`
+                ? `<div class="sp-streak-bracket"><span class="sp-streak-bracket-line"></span><span class="sp-streak-bracket-lbl">${p.max_streak}本連続（${calcStreakPts(p)}得点）</span></div>`
                 : '';
 
             const splits = buildShootingSplits(p);
@@ -954,11 +941,9 @@
             if (!list.length) {
                 return `<div class="sp-viz-legend">アシスト先明細なし（公式合計 ${p.ast}本）</div>${donutBlock}`;
             }
-            const dividerAfter = (p.visual && p.visual.kind === 'assist_table' && p.visual.divider_after) ? Number(p.visual.divider_after) : 0;
-            const rowLimit = dividerAfter > 4 ? Math.min(list.length, dividerAfter + 2) : 4;
-            const topRows = list.slice(0, rowLimit);
+            const topRows = list.slice(0, 4);
             const maxCnt = Math.max(...topRows.map(r => r.count), 1);
-            const rowsHtml = topRows.map((r, rIdx) => {
+            const rowsHtml = topRows.map(r => {
                 const w = Math.max(14, Math.round((r.count / maxCnt) * 100));
                 const tot = Math.max((r.p3 || 0) + (r.p2 || 0) + (r.ft || 0), r.count || 1);
                 const w3 = Math.round(((r.p3 || 0) / tot) * 100);
@@ -969,9 +954,6 @@
                     w2 > 0 ? `<span class="sp-ast-seg is-2p" style="width:${w2}%" title="2P ${r.p2}本"></span>` : '',
                     wf > 0 ? `<span class="sp-ast-seg is-ft" style="width:${wf}%" title="FT ${r.ft}本"></span>` : ''
                 ].join('');
-                const dividerHtml = (dividerAfter > 0 && rIdx + 1 === dividerAfter)
-                    ? `<div class="sp-ast-divider" aria-hidden="true"></div>`
-                    : '';
                 return `
                     <div class="sp-ast-row">
                         <span class="sp-ast-targetWrap sp-ast-target-wrap">
@@ -981,7 +963,6 @@
                         <div class="sp-ast-bar-track"><div class="sp-ast-bar-fill" style="width:${w}%">${segs}</div></div>
                         <span class="sp-ast-num">${r.count}本 (+${r.pts})</span>
                     </div>
-                    ${dividerHtml}
                 `;
             }).join('');
             const moreCount = list.length - topRows.length;
@@ -1310,20 +1291,13 @@
                         <span class="sp-wia-lbl">WIA+</span>
                     </div>
                 </div>
-                ${p.headline && p.sub_hook && (!p.auto_template || p.auto_template === tmpl)
-                    ? `<div class="sp-headline-group">
-                        <p class="sp-headline sp-headline-fact">${esc(p.headline)}</p>
-                        <p class="sp-sub-hook">${esc(p.sub_hook)}</p>
-                       </div>`
-                    : `<p class="sp-headline">${esc(headline)}</p>`}
+                <p class="sp-headline">${esc(headline)}</p>
                 <div class="sp-kpi-row">
                     ${renderKpisHtml(p, sideData, tmpl)}
                 </div>
                 <div class="sp-viz">
                     ${renderVizHtml(p, tmpl, sideData)}
                 </div>
-                ${p.context_note ? `<p class="sp-context-note">${esc(p.context_note)}</p>` : ''}
-                ${p.footnote ? `<p class="sp-footnote">${esc(p.footnote)}</p>` : ''}
                 ${note ? `<p class="sp-override-note">${esc(note)}</p>` : ''}
                 <footer class="sp-card-footer">
                     <button type="button" class="sp-save-img-btn" data-sp-save-id="${cardId}" aria-label="${esc(p.name)} の注目選手カードを画像として保存">
@@ -2120,8 +2094,7 @@
         if (tmpl === 'shot_seq') {
             const shots = Array.isArray(p.shots) ? p.shots : [];
             const qPts = Array.isArray(p.q_pts) ? p.q_pts : [0, 0, 0, 0];
-            const visStreakLen = (p.visual && p.visual.kind === 'shot_dots' && p.visual.streak_len) ? p.visual.streak_len : (p.max_streak || 0);
-            const hasMajorStreak = Array.isArray(p.streak_range) && visStreakLen >= 3;
+            const hasMajorStreak = Array.isArray(p.streak_range) && (p.max_streak || 0) >= 4;
             const streakRange = hasMajorStreak ? p.streak_range : null;
             const byQ = new Map();
             shots.forEach((s, idx) => {
