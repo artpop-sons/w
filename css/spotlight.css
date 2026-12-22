@@ -1003,6 +1003,13 @@ html[data-theme="dark"] .sp-card-postmark {
     font-size: calc(0.68rem * var(--sp-scale));
     line-height: 1.25;
     color: var(--sp-ink-muted);
+    background: transparent;
+}
+
+html[data-theme="dark"] .sp-card .sp-card-footer {
+    background: transparent;
+    border-top: 1px dashed var(--sp-border);
+    color: var(--sp-ink-muted);
 }
 
 .sp-card .sp-card-footer .sp-save-img-btn {
