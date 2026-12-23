@@ -435,7 +435,7 @@
 
     function splitRowValParts(val) {
         const s = String(val ?? '');
-        const m = s.match(/^([^\d+-]*?(?:3P\s*)?)([+-]?\d+(?:\.\d+)?)(.*)$/);
+        const m = s.match(/^([^\d+-]*?(?:3P[^\d+-]*)?)([+-]?\d+(?:\.\d+)?)(.*)$/);
         if (!m) return { matched: false, raw: s, pre: '', num: '', suf: '' };
         return { matched: true, raw: s, pre: m[1] || '', num: m[2] || '', suf: m[3] || '' };
     }
