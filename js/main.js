@@ -238,20 +238,20 @@ const PALETTE = [
 ];
 
 const TEAM_COLORS = {
-    'ENEOSサンフラワーズ': '#C98A1A',
+    'ENEOSサンフラワーズ': '#D1D13E',
     '富士通 レッドウェーブ': '#C8283B',
     'デンソー アイリス': '#B82E58',
     'トヨタ自動車 アンテロープス': '#2A7B50',
     'シャンソン化粧品 シャンソンVマジック': '#C85A8A',
-    'トヨタ紡織 サンシャインラビッツ': '#C95B2B',
-    '日立ハイテク クーガーズ': '#2A4E8C',
+    'トヨタ紡織 サンシャインラビッツ': '#FCE068',
+    '日立ハイテク クーガーズ': '#3A8972',
     'アイシン ウィングス': '#2B7499',
     '三菱電機 コアラーズ': '#B93138',
     '東京羽田ヴィッキーズ': '#347A9E',
-    '山梨クィーンビーズ': '#6E4B9E',
+    '山梨クィーンビーズ': '#D7CE42',
     'プレステージインターナショナル アランマーレ': '#D06332',
     '新潟アルビレックスBBラビッツ': '#B87824',
-    '広島イーグレッツ': '#C93B5B',
+    '広島イーグレッツ': '#FA7058',
     'SMBC TOKYO SOLUA': '#247A61'
 };
 
@@ -558,7 +558,7 @@ function updateSeoMetadata() {
         canonical = `${SEO_SITE_ORIGIN}?tab=fanzone`;
     } else if (tab === 'tab-highlights') {
         title = `Wリーグ ${divJp} チーム順位・個人成績｜${SEO_BASE_TITLE}`;
-        desc = `Wリーグ ${divJp} のチーム順位表、6thマン・クラッチ・ホットライン・ポジション別TOPランキング、チーム攻守マトリクス＆特性ヒートマップを掲載。`;
+        desc = `Wリーグ ${divJp} のチーム順位表、6thプレイヤー・クラッチ・ホットライン・ポジション別TOPランキング、チーム攻守マトリクス＆特性ヒートマップを掲載。`;
         canonical = `${SEO_SITE_ORIGIN}?tab=highlights${APP_STATE.league === 'future' ? '&div=future' : ''}`;
     } else if (tab === 'tab-compare') {
         title = `Wリーグ ${divJp} 選手比較・6軸レーダー＆散布図分析｜${SEO_BASE_TITLE}`;
@@ -928,10 +928,12 @@ function updateHeaderLastUpdatedBadge() {
     if (!latestDate) return;
 
     // 最新試合日の予定試合数と完了済み試合数を集計
+    let isProvisionalDay = false;
     if (allSchedule.length > 0) {
         const dayGames = allSchedule.filter(s => s && s['試合日'] === latestDate);
         totalGames = dayGames.length;
         finishedGames = dayGames.filter(s => Boolean(s['実施済'])).length;
+        isProvisionalDay = dayGames.some(s => Boolean(s && s['is_provisional']));
         if (!latestDow && dayGames.length > 0 && dayGames[0]['曜日']) {
             latestDow = dayGames[0]['曜日'];
         }
@@ -956,8 +958,11 @@ function updateHeaderLastUpdatedBadge() {
     const suffixHtml = isInProgress
         ? `<span class="last-updated-progress">(${finishedGames}/${totalGames}試合)</span>`
         : '迄';
+    const provisionalHtml = isProvisionalDay
+        ? '<span class="wplus-provisional" tabindex="0" role="note" aria-label="暫定データ（公式確定後に更新されます）" data-tooltip="公式確定後に更新されます">(暫定)</span>'
+        : '';
 
-    const gameDataHtml = `<span class="last-updated-label">試合データ：</span><span class="last-updated-val">${mmdd}${dowPart}${suffixHtml}</span>`;
+    const gameDataHtml = `<span class="last-updated-label">試合データ：</span><span class="last-updated-val">${mmdd}${dowPart}${suffixHtml}${provisionalHtml}</span>`;
 
     if (el && !isHistoryHeader) {
         el.classList.toggle('is-in-progress', isInProgress);
@@ -965,6 +970,7 @@ function updateHeaderLastUpdatedBadge() {
     }
     if (latestGameDateEls.length > 0) {
         latestGameDateEls.forEach(node => {
+            if (node.dataset && node.dataset.provisionalPreview === 'true') return;
             node.classList.toggle('is-in-progress', isInProgress);
             node.innerHTML = gameDataHtml;
         });
@@ -3863,7 +3869,7 @@ function renderKpiSummaryBar() {
 
     const standardCategories = [
         {
-            title: '⚡ 6thマン ランキング TOP5',
+            title: '⚡ 6thプレイヤー ランキング TOP5',
             sub: `ベンチWIA+（ベンチ率50%超・チーム試合数50%以上/${sixthManMinGames}試合〜）`,
             accent: '#9E7E45',
             isOriginal: true,
@@ -9033,7 +9039,7 @@ function renderSixthManSection() {
     if (homeSixthBox) {
         const top5 = benchList.slice(0, 5);
         if (top5.length === 0) {
-            homeSixthBox.innerHTML = `<div class="home-top5-empty">6thマン記録がありません</div>`;
+            homeSixthBox.innerHTML = `<div class="home-top5-empty">6thプレイヤー記録がありません</div>`;
         } else {
             homeSixthBox.innerHTML = top5.map((item, idx) => {
                 const p = item.player;
