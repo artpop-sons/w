@@ -1,0 +1,989 @@
+/* =========================================================================
+   W+ MATCHDAY AWARDS テスト試作スタイル (css/test_awards.css)
+   ========================================================================= */
+
+body.french-casual-theme #tab-home #home-awards-section.card-section {
+    background: var(--fc-bg-card, #FDFAF6);
+    border: 1px solid var(--fc-border, #E5DED6);
+    border-top: 3px solid var(--fc-primary, #1B2742);
+    border-radius: 12px;
+    padding: 20px 20px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--fc-shadow-card, 0 2px 10px rgba(27, 39, 66, 0.048));
+    position: relative;
+    --ma-bar-track: #EDE6DD;
+}
+
+body.french-casual-theme #tab-home #home-awards-section.card-section::before,
+body.french-casual-theme #tab-home #home-match-center::before {
+    display: none;
+}
+
+body.french-casual-theme #tab-home #home-match-center {
+    border-top: 3px solid var(--fc-primary, #1B2742);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-awards-section.card-section {
+    --ma-bar-track: #262C36;
+}
+
+/* スマホ用セグメントタブ（900px以上で非表示） */
+.ma-mobile-tabs {
+    display: none;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 4px;
+    background: var(--fc-bg-subtle, #F7F2EC);
+    border: 1px solid var(--fc-border, #E5DED6);
+    border-radius: 10px;
+}
+
+.ma-mobile-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--fc-ink-muted, #56637A);
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 7px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.ma-mobile-tab.is-active[data-div="premier"] {
+    background: var(--fc-accent, #D63649);
+    color: #FFFFFF;
+}
+
+.ma-mobile-tab.is-active[data-div="future"] {
+    background: var(--fc-sage, #2E5E4E);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .ma-mobile-tab.is-active[data-div="future"] {
+    background: #10B981;
+    color: #0D1117;
+}
+
+/* PC 1行2列グリッド（左右高さ揃え） */
+.ma-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.ma-card-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* キャプチャ対象エリア */
+.ma-capture-area {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    background: var(--fc-bg-card, #FDFAF6);
+    border: 1px solid var(--fc-border, #E5DED6);
+    border-radius: 12px;
+    padding: 16px 18px 12px;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.is-premier .ma-capture-area {
+    border-top: 4px solid var(--fc-accent, #D63649);
+}
+
+.is-future .ma-capture-area {
+    border-top: 4px solid var(--fc-sage, #2E5E4E);
+}
+
+html[data-theme="dark"] .is-future .ma-capture-area {
+    border-top-color: #4ADEAA;
+}
+
+.ma-card-head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.ma-card-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--fc-ink-muted, #56637A);
+}
+
+.ma-card-eyebrow-bar {
+    display: inline-block;
+    width: 4px;
+    height: 13px;
+    border-radius: 2px;
+    background: var(--fc-accent, #D63649);
+}
+
+.is-future .ma-card-eyebrow-bar {
+    background: var(--fc-sage, #2E5E4E);
+}
+
+html[data-theme="dark"] .is-future .ma-card-eyebrow-bar {
+    background: #4ADEAA;
+}
+
+.ma-card-date {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.77rem;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--fc-ink-sub, #404D64);
+}
+
+.ma-card-head-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ma-card-headline {
+    margin: 0;
+    font-family: 'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif;
+    font-size: clamp(1.18rem, 1.8vw, 1.54rem);
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    color: #1B2742;
+    line-height: 1.05;
+}
+
+.ma-card-headline .ma-hl-accent {
+    color: var(--fc-accent, #D63649);
+}
+
+.is-future .ma-card-headline .ma-hl-accent {
+    color: var(--fc-sage, #2E5E4E);
+}
+
+html[data-theme="dark"] .is-future .ma-card-headline .ma-hl-accent {
+    color: #4ADEAA;
+}
+
+.ma-card-games-cnt {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--fc-ink-sub, #404D64);
+    white-space: nowrap;
+}
+
+/* ヒーロー MVP ボックス */
+.ma-mvp-box {
+    background: var(--fc-bg-subtle, #F7F2EC);
+    border: 1px solid var(--fc-border, #E5DED6);
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 9px;
+}
+
+.ma-mvp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ma-mvp-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.ma-mvp-identity svg {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+}
+
+.ma-uniform-wrap {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ma-mvp-left {
+    min-width: 0;
+    flex: 1;
+}
+
+.ma-mvp-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 3px;
+    flex-wrap: nowrap;
+}
+
+.ma-mvp-tag {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #9E7E45;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ma-mvp-wia {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.69rem;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--fc-bg-card, #FDFAF6);
+    border: 1px solid var(--fc-border, #E5DED6);
+    color: #9E7E45;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ma-mvp-name {
+    font-size: clamp(1.16rem, 1.6vw, 1.48rem);
+    font-weight: 900;
+    color: #1B2742;
+    line-height: 1.18;
+    margin-bottom: 2px;
+    overflow-wrap: anywhere;
+}
+
+.ma-mvp-name.is-long-name {
+    font-size: clamp(0.96rem, 1.2vw, 1.16rem);
+    line-height: 1.22;
+}
+
+.ma-mvp-team {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--fc-ink-sub, #404D64);
+}
+
+.ma-mvp-metrics {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.ma-metric-col {
+    text-align: center;
+    min-width: 42px;
+}
+
+.ma-metric-num {
+    display: block;
+    font-family: 'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif;
+    font-size: clamp(1.65rem, 2.35vw, 2.15rem);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ma-metric-num.is-m1 {
+    color: var(--fc-accent, #D63649);
+}
+
+.is-future .ma-metric-num.is-m1 {
+    color: var(--fc-sage, #2E5E4E);
+}
+
+html[data-theme="dark"] .is-future .ma-metric-num.is-m1 {
+    color: #4ADEAA;
+}
+
+.ma-metric-num.is-m2 {
+    color: #1B2742;
+}
+
+.ma-metric-num.is-m3 {
+    color: #0E7490;
+}
+
+.ma-metric-col.is-wia-mobile {
+    display: none;
+}
+
+.ma-metric-num.is-wia {
+    color: #9E7E45;
+    font-size: 1.16rem;
+}
+
+.ma-metric-col.is-wia-mobile .ma-metric-lbl {
+    font-size: 0.64rem;
+}
+
+.ma-metric-lbl {
+    display: block;
+    font-size: 0.69rem;
+    font-weight: 700;
+    color: var(--fc-ink-muted, #56637A);
+    margin-top: 4px;
+}
+
+.ma-mvp-fact {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--fc-border, #E5DED6);
+    font-size: 0.79rem;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: #1B2742;
+    line-height: 1.4;
+}
+
+/* MVP 下段 2列ドーナツゲージ（スポットライト準拠） */
+.ma-donut-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 9px;
+}
+
+.ma-donut-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--fc-bg-card, #FDFAF6);
+    border: 1px solid var(--fc-border, #E5DED6);
+    border-radius: 8px;
+    padding: 6px 8px;
+    min-width: 0;
+}
+
+.ma-donut-svg {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+.ma-donut-pct-txt {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    fill: #1B2742;
+}
+
+.ma-donut-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.ma-donut-val {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.77rem;
+    font-weight: 800;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1.15;
+    color: #1B2742;
+}
+
+.ma-donut-lbl {
+    font-size: 0.64rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--fc-ink-muted, #56637A);
+}
+
+/* BEST SCORER / BEST SHOOTER 1行2列グリッド */
+.ma-duo-top-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 1px solid var(--fc-border, #E5DED6);
+}
+
+.ma-duo-top-grid.is-bottom-row {
+    border-bottom: none;
+    margin-bottom: 6px;
+}
+
+.ma-duo-top-grid.is-third-row {
+    border-top: 1px solid var(--fc-border, #E5DED6);
+    border-bottom: none;
+    margin-bottom: 4px;
+}
+
+.ma-duo-top-grid.is-stacked {
+    grid-template-columns: 1fr;
+}
+
+.ma-duo-top-grid.is-stacked .ma-duo-top-cell {
+    padding: 9px 2px 10px;
+}
+
+.ma-duo-top-grid.is-stacked .ma-duo-top-cell + .ma-duo-top-cell {
+    padding: 9px 2px 10px;
+    border-left: none;
+    border-top: 1px solid var(--fc-border, #E5DED6);
+}
+
+.ma-duo-top-grid.is-stacked .ma-row-bottom,
+.ma-duo-top-grid.is-stacked .ma-bar-meta {
+    min-width: 0;
+}
+
+.ma-duo-top-grid.is-stacked .ma-row-val {
+    white-space: nowrap;
+}
+
+.ma-duo-top-cell {
+    padding: 7px 9px 8px 2px;
+    min-width: 0;
+}
+
+.ma-duo-top-cell + .ma-duo-top-cell {
+    padding: 7px 2px 8px 10px;
+    border-left: 1px solid var(--fc-border, #E5DED6);
+}
+
+.ma-duo-top-cell .ma-winner-name {
+    font-size: clamp(1.04rem, 1.42vw, 1.26rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.ma-duo-top-cell .ma-row-winners.is-compact-list .ma-winner-name {
+    font-size: 0.98rem;
+    line-height: 1.28;
+}
+
+.ma-duo-top-cell .ma-row-val {
+    font-size: clamp(1.06rem, 1.48vw, 1.34rem);
+}
+
+/* 下段部門リスト */
+.ma-list {
+    list-style: none;
+    margin: 0 0 10px;
+    padding: 0;
+}
+
+.ma-row {
+    padding: 8px 2px 9px;
+    border-bottom: 1px solid var(--fc-border, #E5DED6);
+}
+
+.ma-row:last-child {
+    border-bottom: none;
+}
+
+.ma-row-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 3px;
+}
+
+.ma-row-cat {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #0E7490;
+    white-space: nowrap;
+}
+
+.ma-row-team-float {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--fc-ink-muted, #56637A);
+    white-space: nowrap;
+}
+
+.ma-row-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ma-row-winners {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ma-winner-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+}
+
+.ma-circle-uniform-wrap {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ma-circle-uniform-wrap svg {
+    width: 20px;
+    height: 20px;
+}
+
+.ma-winner-name {
+    font-size: clamp(0.92rem, 1.18vw, 1.08rem);
+    font-weight: 800;
+    color: #1B2742;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+}
+
+.ma-row-winners.is-compact-list .ma-winner-name {
+    font-size: 0.86rem;
+    line-height: 1.3;
+}
+
+.ma-winner-sub {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.70rem;
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+    color: var(--fc-ink-muted, #56637A);
+}
+
+.ma-row-empty {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--fc-ink-muted, #56637A);
+}
+
+.ma-row-val {
+    flex-shrink: 0;
+    font-family: 'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif;
+    font-size: clamp(1.04rem, 1.45vw, 1.32rem);
+    font-weight: 900;
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+    color: var(--fc-accent, #D63649);
+    line-height: 1.1;
+}
+
+.is-future .ma-row-val {
+    color: var(--fc-sage, #2E5E4E);
+}
+
+html[data-theme="dark"] .is-future .ma-row-val {
+    color: #4ADEAA;
+}
+
+.ma-row-val.is-empty {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--fc-ink-muted, #56637A);
+}
+
+/* スリム横バー（スポットライト準拠） */
+.ma-bars-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+.ma-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ma-bar-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--fc-ink-sub, #404D64);
+}
+
+.ma-bar-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ma-bar-track);
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+}
+
+.ma-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--fc-accent, #D63649);
+}
+
+.is-future .ma-bar-fill {
+    background: var(--fc-sage, #2E5E4E);
+}
+
+html[data-theme="dark"] .is-future .ma-bar-fill {
+    background: #4ADEAA;
+}
+
+.ma-bar-seg {
+    height: 100%;
+    min-width: 2px;
+}
+
+.ma-bar-seg.is-primary {
+    background: var(--fc-accent, #D63649);
+}
+
+.is-future .ma-bar-seg.is-primary {
+    background: var(--fc-sage, #2E5E4E);
+}
+
+html[data-theme="dark"] .is-future .ma-bar-seg.is-primary {
+    background: #4ADEAA;
+}
+
+.ma-bar-seg.is-teal {
+    background: #0E7490;
+}
+
+html[data-theme="dark"] .ma-bar-seg.is-teal {
+    background: #38BDF8;
+}
+
+.ma-bar-seg.is-amber {
+    background: #9E7E45;
+}
+
+.ma-name-tok {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.ma-winner-name.is-long-name {
+    font-size: 0.94rem !important;
+    line-height: 1.25;
+}
+
+.ma-playmaker-row {
+    padding: 9px 2px 10px;
+    border-top: 1px solid var(--fc-border, #E5DED6);
+    margin-bottom: 4px;
+}
+
+.ma-no-to-pill {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1.45;
+    vertical-align: 0.5px;
+    background: rgba(14, 116, 144, 0.12);
+    color: #0E7490;
+}
+
+html[data-theme="dark"] .ma-no-to-pill {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38BDF8;
+}
+
+.ma-bar-seg.is-slate {
+    background: #94A3B8;
+}
+
+html[data-theme="dark"] .ma-bar-seg.is-slate {
+    background: #64748B;
+}
+
+html[data-theme="dark"] .ma-bar-seg.is-amber {
+    background: #FBBF24;
+}
+
+/* カード下部固定ブロック（左右高さ揃え用） */
+.ma-card-bottom {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--fc-border, #E5DED6);
+}
+
+.ma-card-footer {
+    font-size: 0.71rem;
+    line-height: 1.45;
+    color: var(--fc-ink-muted, #56637A);
+}
+
+.ma-card-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+/* W+ ロゴ＋ダブリュー・プラス（右下クレジット） */
+.ma-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.ma-brand-logo-img {
+    height: 16px;
+    width: auto;
+    display: block;
+}
+
+.ma-brand-logo-img.is-dark {
+    display: none;
+}
+
+html[data-theme="dark"] .ma-brand-logo-img.is-light {
+    display: none;
+}
+
+html[data-theme="dark"] .ma-brand-logo-img.is-dark {
+    display: block;
+}
+
+.ma-brand-label {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--fc-ink-muted, #56637A);
+    white-space: nowrap;
+}
+
+/* スポットライト準拠の画像保存ボタン行 */
+.ma-save-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--fc-border, #E5DED6);
+}
+
+.ma-save-img-btn {
+    appearance: none;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: max-content !important;
+    margin-left: auto;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    border-radius: 999px;
+    padding: 4px 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--fc-ink-sub, #404D64);
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ma-save-img-btn:hover:not(:disabled) {
+    color: var(--fc-accent, #D63649);
+    background: var(--fc-bg-subtle, #F7F2EC) !important;
+    border-color: var(--fc-border, #E5DED6) !important;
+}
+
+.is-future .ma-save-img-btn:hover:not(:disabled) {
+    color: var(--fc-sage, #2E5E4E);
+}
+
+html[data-theme="dark"] .is-future .ma-save-img-btn:hover:not(:disabled) {
+    color: #4ADEAA;
+}
+
+.ma-save-img-btn:focus-visible {
+    outline: 2px solid var(--fc-accent, #D63649);
+    outline-offset: 2px;
+}
+
+.ma-save-img-btn:disabled,
+.ma-save-img-btn.is-busy {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.ma-save-img-btn.is-done {
+    color: var(--fc-accent, #D63649);
+}
+
+.is-future .ma-save-img-btn.is-done {
+    color: var(--fc-sage, #2E5E4E);
+}
+
+.ma-save-icon {
+    flex-shrink: 0;
+    display: block;
+}
+
+/* 空状態カード */
+.ma-empty-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fc-bg-subtle, #F7F2EC);
+    border: 1px dashed var(--fc-border, #E5DED6);
+    border-radius: 12px;
+    padding: 48px 20px;
+    text-align: center;
+    color: var(--fc-ink-muted, #56637A);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+/* ダークモード高コントラスト調整 */
+html[data-theme="dark"] .ma-card-headline,
+html[data-theme="dark"] .ma-mvp-name,
+html[data-theme="dark"] .ma-metric-num.is-m2,
+html[data-theme="dark"] .ma-mvp-fact,
+html[data-theme="dark"] .ma-donut-val,
+html[data-theme="dark"] .ma-winner-name {
+    color: var(--dm-active-text, #F0F6FC);
+}
+
+html[data-theme="dark"] .ma-donut-pct-txt {
+    fill: var(--dm-active-text, #F0F6FC);
+}
+
+html[data-theme="dark"] .ma-card-date,
+html[data-theme="dark"] .ma-card-games-cnt,
+html[data-theme="dark"] .ma-mvp-team,
+html[data-theme="dark"] .ma-row-team-float,
+html[data-theme="dark"] .ma-bar-meta,
+html[data-theme="dark"] .ma-save-img-btn {
+    color: #C9D1D9;
+}
+
+html[data-theme="dark"] .ma-mvp-tag,
+html[data-theme="dark"] .ma-mvp-wia,
+html[data-theme="dark"] .ma-metric-num.is-wia {
+    color: #FBBF24;
+}
+
+html[data-theme="dark"] .ma-metric-num.is-m3,
+html[data-theme="dark"] .ma-row-cat {
+    color: #38BDF8;
+}
+
+/* 900px未満：スマホタブ切替＆1枚表示 */
+@media (max-width: 899.98px) {
+    body.french-casual-theme #tab-home #home-awards-section.card-section {
+        padding: 20px 12px 16px;
+    }
+
+    .ma-mobile-tabs {
+        display: flex;
+    }
+
+    .ma-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ma-card-shell {
+        display: none;
+    }
+
+    .ma-card-shell.is-mobile-active {
+        display: flex;
+    }
+
+    .ma-capture-area {
+        padding: 14px 13px 12px;
+    }
+
+    .ma-mvp-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ma-mvp-metrics {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 16px;
+        margin-top: 6px;
+    }
+
+    .ma-mvp-badge-row .ma-mvp-wia {
+        display: none;
+    }
+
+    .ma-mvp-name-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 2px 8px;
+    }
+
+    .ma-mvp-name {
+        margin-bottom: 0;
+    }
+
+    .ma-metric-col.is-wia-mobile {
+        display: block;
+    }
+
+    .ma-donut-row {
+        gap: 8px;
+    }
+
+    .ma-donut-item {
+        padding: 6px 7px;
+        gap: 6px;
+    }
+
+    .ma-duo-top-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ma-duo-top-cell {
+        padding: 8px 2px 9px;
+    }
+
+    .ma-duo-top-cell + .ma-duo-top-cell {
+        padding: 8px 2px 9px;
+        border-left: none;
+        border-top: 1px solid var(--fc-border, #E5DED6);
+    }
+}

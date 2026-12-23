@@ -1,0 +1,2115 @@
+/**
+ * W+ MATCHDAY AWARDS（日別アワード＆PNG画像保存）テスト試作 JS (js/test_awards.js)
+ */
+(function () {
+    'use strict';
+
+    const DATA_URL = 'data/matchday_awards.json';
+    const WPLUS_LOGO_LIGHT_SRC = 'img/brand-logo-wplus-light.png';
+    const WPLUS_LOGO_DARK_SRC = 'img/brand-logo-wplus-256.png';
+    const FONT_JP = "'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif";
+    const FONT_UI = "'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif";
+    const FONT_NUM = "'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif";
+    const POSTMARK_CACHE = new Map();
+
+    // MATCHDAY LEADERS 限定：外国籍／長名選手短縮辞書（元JSON非変更）
+    const MATCHDAY_NAME_OVERRIDES = {
+        'エミリー マデリーン カタリナ ポッター': 'エミリー・ポッター',
+        'オモカロ マリアン アブドゥルカリーム': 'オモカロ・マリアン',
+        'ンウォコ マーベラス アダク ビクター': 'ンウォコ マーベラス',
+        'ジョシュア ンフォンノボン テミトペ': 'ジョシュア テミトペ',
+        'シャノン・ティアラ・フルーカー': 'シャノン・フルーカー',
+        'カースティ・マレー・ブラウン': 'カースティ・ブラウン',
+        'ニコル マーガレット フランソン': 'ニコル・フランソン',
+        'プレッチェル レイン アシュテン': 'プレッチェル レイン',
+        'モハメド ファティマトゥ早野夏': 'モハメド 早野夏',
+        'イシボ オサエルメ ディバイン': 'イシボ ディバイン',
+        'オコンクウォ スーザン アマカ': 'オコンクウォ アマカ',
+        'オシュリン シャリー ブラウン': 'オシュリン・ブラウン',
+        'フーリング サマンサ ジェーン': 'フーリング サマンサ',
+        'シラ ソハナ ファトー ジャ': 'シラ ソハナ',
+        'ダラーメ マレム ドイ': 'ダラーメ ドイ'
+    };
+
+    function normalizeNameKey(rawName) {
+        return String(rawName ?? '')
+            .replace(/\u3000/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function getLeaderDisplayName(rawName) {
+        const norm = normalizeNameKey(rawName);
+        if (!norm) return '';
+        return MATCHDAY_NAME_OVERRIDES[norm] || norm;
+    }
+
+    function splitLeaderNameTokens(displayName) {
+        const str = String(displayName ?? '').trim();
+        if (!str) return [];
+        const spaceParts = str.split(/[\s\u3000]+/).filter(Boolean);
+        const tokens = [];
+        spaceParts.forEach((part) => {
+            if (part.includes('・')) {
+                const sub = part.split('・').filter(Boolean);
+                sub.forEach((s, i) => {
+                    tokens.push(i < sub.length - 1 ? `${s}・` : s);
+                });
+            } else {
+                tokens.push(part);
+            }
+        });
+        return tokens;
+    }
+
+    function renderTokenizedNameHtml(rawName) {
+        const disp = getLeaderDisplayName(rawName);
+        const tokens = splitLeaderNameTokens(disp);
+        if (!tokens.length) return '';
+        return tokens.map(t => `<span class="ma-name-tok">${esc(t)}</span>`).join(' ');
+    }
+
+    let awardsData = null;
+    let activeMobileDiv = 'premier';
+    let exportInFlight = false;
+
+    // チーム一覧 (TEAM_COLORS / FALLBACK_TEAM_COLORS) 準拠のチーム代表カラー
+    const LEADER_TEAM_COLORS = {
+        'サンフラワーズ': '#D1D13E',
+        'レッドウェーブ': '#C8283B',
+        'アイリス': '#B82E58',
+        'アンテロープス': '#2A7B50',
+        'Vマジック': '#C85A8A',
+        'サンシャインラビッツ': '#FCE068',
+        'クーガーズ': '#3A8972',
+        'ウィングス': '#2B7499',
+        'コアラーズ': '#B93138',
+        'ヴィッキーズ': '#347A9E',
+        'クィーンビーズ': '#D7CE42',
+        'アランマーレ': '#D06332',
+        'BBラビッツ': '#B87824',
+        'イーグレッツ': '#FA7058',
+        'TOKYO SOLUA': '#247A61'
+    };
+
+    const TEAM_BAR_COLOR_CACHE = new Map();
+
+    function resolveRawTeamColor(teamKey, fallbackHex) {
+        const t = String(teamKey || '');
+        if (!t) return fallbackHex;
+        if (typeof window !== 'undefined' && window.TEAM_COLORS && window.TEAM_COLORS[t]) {
+            return window.TEAM_COLORS[t];
+        }
+        if (t.includes('トヨタ自動車') || t.includes('アンテロープス')) return LEADER_TEAM_COLORS['アンテロープス'];
+        if (t.includes('富士通') || t.includes('レッドウェーブ')) return LEADER_TEAM_COLORS['レッドウェーブ'];
+        if (t.includes('ENEOS') || t.includes('ＥＮＥＯＳ') || t.includes('サンフラワーズ')) return LEADER_TEAM_COLORS['サンフラワーズ'];
+        if (t.includes('デンソー') || t.includes('アイリス')) return LEADER_TEAM_COLORS['アイリス'];
+        if (t.includes('シャンソン') || t.includes('Vマジック') || t.includes('Ｖマジック')) return LEADER_TEAM_COLORS['Vマジック'];
+        if (t.includes('トヨタ紡織') || t.includes('サンシャインラビッツ')) return LEADER_TEAM_COLORS['サンシャインラビッツ'];
+        if (t.includes('日立ハイテク') || t.includes('クーガーズ')) return LEADER_TEAM_COLORS['クーガーズ'];
+        if (t.includes('アイシン') || t.includes('ウィングス')) return LEADER_TEAM_COLORS['ウィングス'];
+        if (t.includes('三菱電機') || t.includes('コアラーズ') || t.includes('コアラ－ズ')) return LEADER_TEAM_COLORS['コアラーズ'];
+        if (t.includes('東京羽田') || t.includes('ヴィッキーズ')) return LEADER_TEAM_COLORS['ヴィッキーズ'];
+        if (t.includes('山梨') || t.includes('クィーンビーズ')) return LEADER_TEAM_COLORS['クィーンビーズ'];
+        if (t.includes('アランマーレ')) return LEADER_TEAM_COLORS['アランマーレ'];
+        if (t.includes('新潟') || t.includes('BBラビッツ') || t.includes('ＢＢラビッツ')) return LEADER_TEAM_COLORS['BBラビッツ'];
+        if (t.includes('広島') || t.includes('イーグレッツ')) return LEADER_TEAM_COLORS['イーグレッツ'];
+        if (t.includes('SMBC') || t.includes('SOLUA')) return LEADER_TEAM_COLORS['TOKYO SOLUA'];
+        return fallbackHex;
+    }
+
+    function hexToRgb(hex) {
+        const m = String(hex || '').replace('#', '').trim();
+        const full = m.length === 3 ? m.split('').map(ch => ch + ch).join('') : m;
+        const num = parseInt(full, 16);
+        if (isNaN(num)) return { r: 100, g: 116, b: 139 };
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function rgbToHex(r, g, b) {
+        const to2 = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0').toUpperCase();
+        return `#${to2(r)}${to2(g)}${to2(b)}`;
+    }
+
+    function rgbToHsl(r, g, b) {
+        const rn = r / 255, gn = g / 255, bn = b / 255;
+        const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+        let h = 0, s = 0;
+        const l = (max + min) / 2;
+        if (max !== min) {
+            const d = max - min;
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            switch (max) {
+                case rn: h = (gn - bn) / d + (gn < bn ? 6 : 0); break;
+                case gn: h = (bn - rn) / d + 2; break;
+                case bn: h = (rn - gn) / d + 4; break;
+            }
+            h /= 6;
+        }
+        return { h, s, l };
+    }
+
+    function hslToRgb(h, s, l) {
+        if (s === 0) {
+            const v = Math.round(l * 255);
+            return { r: v, g: v, b: v };
+        }
+        const hue2rgb = (p, q, t) => {
+            let tt = t;
+            if (tt < 0) tt += 1;
+            if (tt > 1) tt -= 1;
+            if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+            if (tt < 1 / 2) return q;
+            if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+            return p;
+        };
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        return {
+            r: Math.round(hue2rgb(p, q, h + 1 / 3) * 255),
+            g: Math.round(hue2rgb(p, q, h) * 255),
+            b: Math.round(hue2rgb(p, q, h - 1 / 3) * 255)
+        };
+    }
+
+    function relLuminance(rgb) {
+        const lin = c => {
+            const v = c / 255;
+            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * lin(rgb.r) + 0.7152 * lin(rgb.g) + 0.0722 * lin(rgb.b);
+    }
+
+    function contrastRatio(rgb1, rgb2) {
+        const l1 = relLuminance(rgb1);
+        const l2 = relLuminance(rgb2);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    function resolveLeaderTeamBarColors(teamKey, isDark, fallbackHex = '#D63649') {
+        const rawHex = resolveRawTeamColor(teamKey, fallbackHex);
+        const cacheKey = `${rawHex}|${isDark ? 'D' : 'L'}`;
+        if (TEAM_BAR_COLOR_CACHE.has(cacheKey)) {
+            return TEAM_BAR_COLOR_CACHE.get(cacheKey);
+        }
+
+        const trackRgb = hexToRgb(isDark ? '#262C36' : '#EDE6DD');
+        const baseRgb = hexToRgb(rawHex);
+        const hsl = rgbToHsl(baseRgb.r, baseRgb.g, baseRgb.b);
+        let l1 = hsl.l;
+        let s1 = hsl.s;
+
+        if (isDark) {
+            // ダークモード: トラック(#262C36)に対してコントラスト比 >= 3.4 を確保
+            if (s1 > 0.05) s1 = Math.max(s1, 0.56);
+            while (contrastRatio(hslToRgb(hsl.h, s1, l1), trackRgb) < 3.4 && l1 < 0.72) {
+                l1 = Math.min(0.72, l1 + 0.02);
+            }
+            if (l1 > 0.62) l1 = 0.60; // 3段階の明度ステップ余地を確保
+            const c1 = hslToRgb(hsl.h, s1, l1);
+            const c2 = hslToRgb(hsl.h, Math.max(0.45, s1 * 0.96), Math.min(0.78, l1 + 0.14));
+            const c3 = hslToRgb(hsl.h, Math.max(0.38, s1 * 0.92), Math.min(0.89, l1 + 0.26));
+            const res = {
+                raw: rawHex,
+                seg1: rgbToHex(c1.r, c1.g, c1.b),
+                seg2: rgbToHex(c2.r, c2.g, c2.b),
+                seg3: rgbToHex(c3.r, c3.g, c3.b)
+            };
+            TEAM_BAR_COLOR_CACHE.set(cacheKey, res);
+            return res;
+        }
+
+        // ライトモード: トラック(#EDE6DD)に対して薄すぎる色は濃く補正（コントラスト比 >= 2.4、l1 <= 0.48）
+        if (s1 > 0.05) s1 = Math.max(s1, 0.50);
+        while ((contrastRatio(hslToRgb(hsl.h, s1, l1), trackRgb) < 2.4 || l1 > 0.48) && l1 > 0.26) {
+            l1 = Math.max(0.26, l1 - 0.02);
+        }
+        const c1 = hslToRgb(hsl.h, s1, l1);
+        const l2 = Math.min(0.62, l1 + 0.14);
+        const l3 = Math.min(0.73, l1 + 0.26);
+        const c2 = hslToRgb(hsl.h, Math.max(0.45, s1 * 0.94), l2);
+        const c3 = hslToRgb(hsl.h, Math.max(0.40, s1 * 0.88), l3);
+        const res = {
+            raw: rawHex,
+            seg1: rgbToHex(c1.r, c1.g, c1.b),
+            seg2: rgbToHex(c2.r, c2.g, c2.b),
+            seg3: rgbToHex(c3.r, c3.g, c3.b)
+        };
+        TEAM_BAR_COLOR_CACHE.set(cacheKey, res);
+        return res;
+    }
+
+    function esc(s) {
+        return String(s ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function getUniformColors(teamName) {
+        if (typeof window.getTeamUniformColors === 'function') {
+            return window.getTeamUniformColors(teamName);
+        }
+        const t = String(teamName || '');
+        if (t.includes('トヨタ自動車') || t.includes('アンテロープス')) return { main: '#171A1C', sub: '#E34648', text: '#E34648' };
+        if (t.includes('富士通') || t.includes('レッドウェーブ')) return { main: '#F93832', sub: '#F93832', text: '#FFFFFF' };
+        if (t.includes('ENEOS') || t.includes('ＥＮＥＯＳ') || t.includes('サンフラワーズ')) return { main: '#D1D13E', sub: '#326C58', text: '#326C58' };
+        if (t.includes('デンソー') || t.includes('アイリス')) return { main: '#DE172C', sub: '#FFFFFF', text: '#FFFFFF' };
+        if (t.includes('シャンソン') || t.includes('Vマジック')) return { main: '#FA6ABE', sub: '#FFFFFF', text: '#494CB4' };
+        if (t.includes('トヨタ紡織') || t.includes('サンシャインラビッツ')) return { main: '#952A3C', sub: '#FCE068', text: '#FCE068', pipe: 'none' };
+        if (t.includes('日立ハイテク') || t.includes('クーガーズ')) return { main: '#3A8972', sub: '#5A70C5', text: '#FFFFFF' };
+        if (t.includes('アイシン') || t.includes('ウィングス')) return { main: '#25328F', sub: '#595F83', text: '#FFFFFF' };
+        if (t.includes('新潟') || t.includes('BBラビッツ')) return { main: '#FC8866', sub: '#3363D1', text: '#3363D1' };
+        if (t.includes('東京羽田') || t.includes('ヴィッキーズ')) return { main: '#2C58C1', sub: '#252527', text: '#FFFFFF' };
+        if (t.includes('山梨') || t.includes('クィーンビーズ')) return { main: '#D7CE42', sub: '#212123', text: '#212123' };
+        if (t.includes('アランマーレ')) return { main: '#FB6359', sub: '#3C4989', text: '#FFFFFF' };
+        if (t.includes('三菱電機') || t.includes('コアラーズ')) return { main: '#A01D14', sub: '#2E2A2B', text: '#B4935B' };
+        if (t.includes('広島') || t.includes('イーグレッツ')) return { main: '#FA7058', sub: '#6DCCEE', text: '#FFFFFF' };
+        if (t.includes('SMBC') || t.includes('SOLUA')) return { main: '#2E5543', sub: '#F5E5B7', text: '#FFFFFF' };
+        return { main: '#1E3A8A', sub: '#93C5FD', text: '#FFFFFF' };
+    }
+
+    function renderTankUniformSvgHtml(teamName, jerseyNo, size = 54) {
+        const c = getUniformColors(teamName);
+        const num = String(jerseyNo ?? '').trim();
+        const isWhiteText = c.text.toUpperCase() === '#FFFFFF';
+        const pipeColor = c.pipe || (isWhiteText ? '#000000' : '#FFFFFF');
+        const fs = num.length >= 2 ? 24 : 28;
+        const outerRing = (c.sub.toUpperCase() === '#FFFFFF' || c.sub.toUpperCase() === c.main.toUpperCase())
+            ? `<path d="M18 8 L24 8 C25 14 39 14 40 8 L46 8 L50 22 C44 24 44 30 50 32 L50 55 C50 57 48 58 46 58 L18 58 C16 58 14 57 14 55 L14 32 C20 30 20 24 14 22 Z" fill="none" stroke="rgba(15,23,42,0.22)" stroke-width="4.2" stroke-linejoin="round"/>`
+            : '';
+        const strokeAttr = pipeColor === 'none'
+            ? ''
+            : `stroke="${pipeColor}" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill"`;
+        const numSvg = num
+            ? `<text x="32" y="44" text-anchor="middle" fill="${c.text}" ${strokeAttr} font-family="${FONT_NUM}" font-weight="800" font-size="${fs}">${esc(num)}</text>`
+            : '';
+        return `<span class="ma-uniform-wrap" style="width:${size}px;height:${size}px;" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg">
+                ${outerRing}
+                <path d="M18 8 L24 8 C25 14 39 14 40 8 L46 8 L50 22 C44 24 44 30 50 32 L50 55 C50 57 48 58 46 58 L18 58 C16 58 14 57 14 55 L14 32 C20 30 20 24 14 22 Z"
+                      fill="${c.main}" stroke="${c.sub}" stroke-width="3" stroke-linejoin="round"/>
+                <line x1="17" y1="31" x2="17" y2="57" stroke="${c.sub}" stroke-width="2.2"/>
+                <line x1="47" y1="31" x2="47" y2="57" stroke="${c.sub}" stroke-width="2.2"/>
+                <path d="M23.5 8.5 C25 15 39 15 40.5 8.5" stroke="${c.sub}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                ${numSvg}
+            </svg>
+        </span>`;
+    }
+
+    function renderCircleUniformSvgHtml(teamName, jerseyNo, size = 22) {
+        const c = getUniformColors(teamName);
+        const num = String(jerseyNo ?? '').trim();
+        const isWhiteText = c.text.toUpperCase() === '#FFFFFF';
+        const pipeColor = c.pipe || (isWhiteText ? '#000000' : '#FFFFFF');
+        const fs = num.length >= 2 ? 27 : 31;
+        const outerCircle = (c.sub.toUpperCase() === '#FFFFFF' || c.sub.toUpperCase() === c.main.toUpperCase())
+            ? `<circle cx="32" cy="32" r="31" fill="none" stroke="rgba(15,23,42,0.25)" stroke-width="1.5"/>`
+            : '';
+        const strokeAttr = pipeColor === 'none'
+            ? ''
+            : `stroke="${pipeColor}" stroke-width="3.0" stroke-linejoin="round" paint-order="stroke fill"`;
+        const numSvg = num
+            ? `<text x="32" y="44" text-anchor="middle" fill="${c.text}" ${strokeAttr} font-family="${FONT_NUM}" font-weight="800" font-size="${fs}">${esc(num)}</text>`
+            : '';
+        return `<span class="ma-circle-uniform-wrap" style="width:${size}px;height:${size}px;" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="${size}" height="${size}" fill="none" xmlns="http://www.w3.org/2000/svg">
+                ${outerCircle}
+                <circle cx="32" cy="32" r="29.5" fill="${c.main}" stroke="${c.sub}" stroke-width="4"/>
+                <path d="M20 6.5 L32 17 L44 6.5" stroke="${c.sub}" stroke-width="4" fill="none" stroke-linejoin="round"/>
+                ${numSvg}
+            </svg>
+        </span>`;
+    }
+
+    function renderDonutSvgHtml(pct, colorCss) {
+        const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+        const r = 17;
+        const circ = 2 * Math.PI * r;
+        const dash = (clamped / 100) * circ;
+        return `
+            <svg class="ma-donut-svg" viewBox="0 0 44 44" aria-hidden="true">
+                <circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--ma-bar-track)" stroke-width="5.5"/>
+                <circle cx="22" cy="22" r="${r}" fill="none" stroke="${colorCss}" stroke-width="5.5"
+                    stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}"
+                    stroke-linecap="round" transform="rotate(-90 22 22)"/>
+                <text x="22" y="25.5" text-anchor="middle" class="ma-donut-pct-txt">${clamped}%</text>
+            </svg>
+        `;
+    }
+
+    function formatDotDate(dateSlash, dow) {
+        const dot = String(dateSlash || '').replace(/\//g, '.');
+        return dow ? `${dot}(${dow})` : dot;
+    }
+
+    function formatDotDateOnly(dateSlash) {
+        return String(dateSlash || '').replace(/\//g, '.');
+    }
+
+    function formatDowSpan(dow) {
+        if (!dow) return '';
+        if (dow === '日') return '<span class="dow-sun">(日)</span>';
+        if (dow === '土') return '<span class="dow-sat">(土)</span>';
+        return `(${esc(dow)})`;
+    }
+
+    function renderLatestGameDateBadge(data) {
+        const el = document.getElementById('ma-latest-game-date');
+        if (!el || !data || !data.latest_date) return;
+        const latestObj = data.days && data.days[data.latest_date];
+        const parts = String(data.latest_date).split('/');
+        const mmdd = parts.length === 3 ? `${parseInt(parts[1], 10)}/${parseInt(parts[2], 10)}` : data.latest_date;
+        const dow = latestObj ? latestObj.dow : '';
+        const isProvisional = Boolean(data.is_provisional || (latestObj && latestObj.is_provisional));
+        const provisionalHtml = isProvisional
+            ? '<span class="wplus-provisional" tabindex="0" role="note" aria-label="暫定データ（公式確定後に更新されます）" data-tooltip="公式確定後に更新されます">(暫定)</span>'
+            : '';
+        el.dataset.provisionalPreview = isProvisional ? 'true' : 'false';
+        el.innerHTML = `<span class="last-updated-label">試合データ：</span><span class="last-updated-val">${esc(mmdd)}${formatDowSpan(dow)}迄${provisionalHtml}</span>`;
+    }
+
+    function getSingleTeam(winners) {
+        if (!winners || !winners.length) return '';
+        const teams = Array.from(new Set(winners.map(w => w.team_short).filter(Boolean)));
+        return teams.length === 1 ? teams[0] : '';
+    }
+
+    function formatNonZeroBreakdown(items, prefix = '') {
+        const parts = (Array.isArray(items) ? items : [])
+            .filter(it => Number(it && it.value) > 0)
+            .map(it => `${it.label} ${Number(it.value)}`);
+        if (!parts.length) return '';
+        return `${prefix || ''}${parts.join('・')}`;
+    }
+
+    function resolveMvpHeroStats(mvp) {
+        if (!mvp) return [];
+        const res = [];
+        const toPosInt = (v) => {
+            const n = Number(v);
+            return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+        };
+
+        const pts = toPosInt(mvp.pts);
+        const reb = toPosInt(mvp.reb);
+        if (pts > 0) res.push({ key: 'pts', label: '得点', value: pts });
+        if (reb > 0) res.push({ key: 'reb', label: 'リバウンド', value: reb });
+
+        const cands = [
+            { key: 'ast', label: 'アシスト', value: toPosInt(mvp.ast), order: 0 },
+            { key: 'stl', label: 'スティール', value: toPosInt(mvp.stl), order: 1 },
+            { key: 'blk', label: 'ブロック', value: toPosInt(mvp.blk), order: 2 }
+        ];
+
+        const h3 = mvp.hero_stat_3;
+        if (h3 && h3.label && toPosInt(h3.value) > 0 && res.length < 3) {
+            const exists = res.some(x => x.label === h3.label);
+            if (!exists) {
+                res.push({ key: 'hero3', label: String(h3.label), value: toPosInt(h3.value) });
+            }
+        }
+
+        const usedLabels = new Set(res.map(x => x.label));
+        const rem = cands
+            .filter(c => c.value > 0 && !usedLabels.has(c.label))
+            .sort((a, b) => (b.value - a.value) || (a.order - b.order));
+
+        for (const c of rem) {
+            if (res.length >= 3) break;
+            res.push({ key: c.key, label: c.label, value: c.value });
+        }
+
+        return res.slice(0, 3);
+    }
+
+    function shouldStackPair(leftItems, rightItems) {
+        const l = Array.isArray(leftItems) ? leftItems : [];
+        const r = Array.isArray(rightItems) ? rightItems : [];
+        return l.length >= 3 || r.length >= 3 || Math.abs(l.length - r.length) >= 2;
+    }
+
+    function buildRowInnerHtml({ cat, bodyHtml, val, isEmpty, isCompact, barsHtml }) {
+        const compactCls = isCompact ? ' is-compact-list' : '';
+        return `
+            <div class="ma-row-top">
+                <span class="ma-row-cat">${esc(cat)}</span>
+            </div>
+            <div class="ma-row-bottom">
+                <div class="ma-row-winners${compactCls}">${bodyHtml}</div>
+                <div class="ma-row-val${isEmpty ? ' is-empty' : ''}">${esc(val)}</div>
+            </div>
+            ${barsHtml ? `<div class="ma-bars-wrap">${barsHtml}</div>` : ''}
+        `;
+    }
+
+    function buildDivisionCardHtml(divKey, dayObj) {
+        const divData = dayObj[divKey];
+        const isPremier = divKey === 'premier';
+        const divLabel = isPremier ? 'PREMIER' : 'FUTURE';
+        const activeCls = divKey === activeMobileDiv ? ' is-mobile-active' : '';
+        const dateDot = formatDotDate(dayObj.date, dayObj.dow);
+
+        if (!divData || !divData.games_count) {
+            return `
+                <div class="ma-card-shell is-${divKey}${activeCls}" data-div="${divKey}">
+                    <div class="ma-empty-card">${divLabel}：この日の試合はありません</div>
+                </div>
+            `;
+        }
+
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const fallbackAccent = isPremier ? (isDark ? '#FB7185' : '#D63649') : (isDark ? '#4ADEAA' : '#2E5E4E');
+        const buildBarSegsHtml = (segs, barCols) => {
+            const cols = [barCols.seg1, barCols.seg2, barCols.seg3];
+            return segs.map((s, idx) =>
+                `<div class="ma-bar-seg" style="flex:${s.pct} 1 0%;background:${cols[idx % cols.length]}"></div>`
+            ).join('');
+        };
+
+        const aw = divData.awards || {};
+        const mvp = aw.mvp;
+        const mvpDispName = mvp ? getLeaderDisplayName(mvp.player) : '';
+        const mvpLongCls = mvpDispName.length >= 11 ? ' is-long-name' : '';
+        const accentCss = isPremier ? 'var(--fc-accent, #D63649)' : 'var(--fc-sage, #2E5E4E)';
+        const tealCss = 'var(--ma-teal-accent, #0E7490)';
+
+        const heroStats = mvp ? resolveMvpHeroStats(mvp) : [];
+        const heroMetricsHtml = heroStats.map((st, idx) => `
+                        <div class="ma-metric-col">
+                            <span class="ma-metric-num is-m${idx + 1}">${st.value}</span>
+                            <span class="ma-metric-lbl">${esc(st.label)}</span>
+                        </div>`).join('');
+
+        const heroHtml = mvp ? `
+            <div class="ma-mvp-box">
+                <div class="ma-mvp-top">
+                    <div class="ma-mvp-identity">
+                        ${renderTankUniformSvgHtml(mvp.team || mvp.team_short, mvp.jersey, 66)}
+                        <div class="ma-mvp-left">
+                            <div class="ma-mvp-badge-row">
+                                <span class="ma-mvp-tag">★ MATCHDAY MVP</span>
+                                <span class="ma-mvp-wia">WIA+ ${Number(mvp.wia_plus).toFixed(1)}</span>
+                            </div>
+                            <div class="ma-mvp-name-row">
+                                <div class="ma-mvp-name${mvpLongCls}">${renderTokenizedNameHtml(mvp.player)}</div>
+                                <div class="ma-mvp-team">${esc(mvp.team_short)}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ma-mvp-metrics">
+                        ${heroMetricsHtml}
+                        <div class="ma-metric-col is-wia-mobile">
+                            <span class="ma-metric-num is-wia">${Number(mvp.wia_plus).toFixed(1)}</span>
+                            <span class="ma-metric-lbl">WIA+</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ma-mvp-fact">${esc(mvp.fact_line)}</div>
+                <div class="ma-donut-row">
+                    <div class="ma-donut-item">
+                        ${renderDonutSvgHtml(mvp.fg_pct ?? 0, accentCss)}
+                        <div class="ma-donut-meta">
+                            <span class="ma-donut-val">${mvp.fgm ?? 0} / ${mvp.fga ?? 0}本</span>
+                            <span class="ma-donut-lbl">FG成功率</span>
+                        </div>
+                    </div>
+                    <div class="ma-donut-item">
+                        ${renderDonutSvgHtml(mvp.pts_share ?? 0, tealCss)}
+                        <div class="ma-donut-meta">
+                            <span class="ma-donut-val">${mvp.pts} / ${mvp.team_pts ?? mvp.pts}点</span>
+                            <span class="ma-donut-lbl">チーム得点シェア</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ` : '';
+
+        const renderWinnerNameHtml = (rawName) => {
+            const disp = getLeaderDisplayName(rawName);
+            const longCls = disp.length >= 10 ? ' is-long-name' : '';
+            return `<span class="ma-winner-name${longCls}">${renderTokenizedNameHtml(rawName)}</span>`;
+        };
+
+        // 1. TOP SCORER
+        const scorer = aw.scorer;
+        const scorerWinners = scorer && Array.isArray(scorer.winners) ? scorer.winners.slice(0, 3) : [];
+        const scorerBody = scorerWinners.length ? scorerWinners.map(w =>
+            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
+        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const scorerBars = scorerWinners.length ? scorerWinners.map(w => {
+            const pct = Math.max(0, Math.min(100, Number(w.pts_share) || 0));
+            const prefix = scorerWinners.length > 1 ? `${esc(getLeaderDisplayName(w.player).split(/[\s・]/)[0])} ` : '';
+            const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, fallbackAccent);
+            return `
+                <div class="ma-bar-item">
+                    <div class="ma-bar-meta">
+                        <span>${prefix}チーム得点の ${pct}%</span>
+                        <span>${w.pts}/${w.team_pts || w.pts}点</span>
+                    </div>
+                    <div class="ma-bar-track"><div class="ma-bar-fill" style="width:${pct}%;background:${barCols.seg1}"></div></div>
+                </div>
+            `;
+        }).join('') : '';
+
+        // 2. 3PT LEADER
+        const shooter = aw.shooter;
+        const shooterWinners = shooter && Array.isArray(shooter.winners) ? shooter.winners.slice(0, 3) : [];
+        const shooterBody = shooterWinners.length ? shooterWinners.map(w =>
+            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
+        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const shooterBars = shooterWinners.length ? shooterWinners.map(w => {
+            const pct = Math.max(0, Math.min(100, Number(w.tp_pct) || 0));
+            const prefix = shooterWinners.length > 1 ? `${esc(getLeaderDisplayName(w.player).split(/[\s・]/)[0])} ` : '';
+            const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, fallbackAccent);
+            return `
+                <div class="ma-bar-item">
+                    <div class="ma-bar-meta">
+                        <span>${prefix}3P成功率</span>
+                        <span>${w.tpm}/${w.tpa} (${pct}%)</span>
+                    </div>
+                    <div class="ma-bar-track"><div class="ma-bar-fill" style="width:${pct}%;background:${barCols.seg1}"></div></div>
+                </div>
+            `;
+        }).join('') : '';
+
+        const topStacked = shouldStackPair(scorerWinners, shooterWinners);
+        const duoTopHtml = `
+            <div class="ma-duo-top-grid${topStacked ? ' is-stacked' : ''}">
+                <div class="ma-duo-top-cell">
+                    ${buildRowInnerHtml({
+                        cat: 'TOP SCORER',
+                        bodyHtml: scorerBody,
+                        val: scorer ? scorer.value_label : '該当なし',
+                        isEmpty: !scorer,
+                        barsHtml: scorerBars
+                    })}
+                </div>
+                <div class="ma-duo-top-cell">
+                    ${buildRowInnerHtml({
+                        cat: '3PT LEADER',
+                        bodyHtml: shooterBody,
+                        val: shooter ? shooter.value_label : '該当なし',
+                        isEmpty: !shooter,
+                        barsHtml: shooterBars
+                    })}
+                </div>
+            </div>
+        `;
+
+        // 3. BEST DEFENDER (STL + BLK 2色スタック横バー)
+        const defender = aw.defender;
+        const defenderWinners = defender && Array.isArray(defender.winners) ? defender.winners.slice(0, 3) : [];
+        const defenderCompact = Boolean(defenderWinners.length >= 3);
+        const defenderBody = defenderWinners.length ? defenderWinners.map(w =>
+            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
+        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const defenderBars = defenderWinners.length ? defenderWinners.map(w => {
+            const tot = Math.max(1, Number(w.stocks) || (w.stl + w.blk) || 1);
+            const stlPct = Math.round((w.stl / tot) * 100);
+            const blkPct = 100 - stlPct;
+            const prefix = defenderWinners.length > 1 ? `${esc(getLeaderDisplayName(w.player).split(/[\s・]/)[0])} ` : '';
+            const bdText = formatNonZeroBreakdown([
+                { label: 'STL', value: w.stl },
+                { label: 'BLK', value: w.blk }
+            ], prefix);
+            const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, fallbackAccent);
+            const segs = [
+                w.stl > 0 ? { pct: stlPct } : null,
+                w.blk > 0 ? { pct: blkPct } : null
+            ].filter(Boolean);
+            return `
+                <div class="ma-bar-item">
+                    <div class="ma-bar-meta">
+                        <span>${bdText}</span>
+                        <span>計${w.stocks}本</span>
+                    </div>
+                    <div class="ma-bar-track">${buildBarSegsHtml(segs, barCols)}</div>
+                </div>
+            `;
+        }).join('') : '';
+
+        // 4. BEST SIXTH PLAYER (2P/3P/FT 3色スタック横バー)
+        const sixth = aw.sixth;
+        const sixthWinners = sixth && Array.isArray(sixth.winners) ? sixth.winners.slice(0, 3) : [];
+        const sixthBody = sixthWinners.length ? sixthWinners.map(w =>
+            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
+        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const sixthBars = sixthWinners.length ? sixthWinners.map(w => {
+            const tot = Math.max(1, Number(w.pts) || 1);
+            const p2 = Number(w.pts_2p) || 0;
+            const p3 = Number(w.pts_3p) || 0;
+            const pft = Number(w.pts_ft) || 0;
+            const w2 = Math.round((p2 / tot) * 100);
+            const w3 = Math.round((p3 / tot) * 100);
+            const wft = Math.max(0, 100 - w2 - w3);
+            const prefix = sixthWinners.length > 1 ? `${esc(getLeaderDisplayName(w.player).split(/[\s・]/)[0])} ` : '';
+            const bdText = formatNonZeroBreakdown([
+                { label: '2P', value: p2 },
+                { label: '3P', value: p3 },
+                { label: 'FT', value: pft }
+            ], prefix);
+            const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, fallbackAccent);
+            const segs = [
+                p2 > 0 ? { pct: w2 } : null,
+                p3 > 0 ? { pct: w3 } : null,
+                pft > 0 ? { pct: wft } : null
+            ].filter(Boolean);
+            return `
+                <div class="ma-bar-item">
+                    <div class="ma-bar-meta">
+                        <span>${bdText}</span>
+                        <span>シェア ${w.pts_share ?? 0}%</span>
+                    </div>
+                    <div class="ma-bar-track">${buildBarSegsHtml(segs, barCols)}</div>
+                </div>
+            `;
+        }).join('') : '';
+
+        const bottomStacked = shouldStackPair(defenderWinners, sixthWinners);
+        const duoBottomHtml = `
+            <div class="ma-duo-top-grid is-bottom-row${bottomStacked ? ' is-stacked' : ''}">
+                <div class="ma-duo-top-cell">
+                    ${buildRowInnerHtml({
+                        cat: 'BEST DEFENDER',
+                        bodyHtml: defenderBody,
+                        val: defender ? defender.value_label : '該当なし',
+                        isEmpty: !defender,
+                        isCompact: defenderCompact,
+                        barsHtml: defenderBars
+                    })}
+                </div>
+                <div class="ma-duo-top-cell">
+                    ${buildRowInnerHtml({
+                        cat: 'BEST SIXTH PLAYER',
+                        bodyHtml: sixthBody,
+                        val: sixth ? sixth.value_label : '該当なし',
+                        isEmpty: !sixth,
+                        barsHtml: sixthBars
+                    })}
+                </div>
+            </div>
+        `;
+
+        // 5. PLAYMAKER & 6. SECOND CHANCE (3行目: 1行2列 / shouldStackPair で 1行1列切替)
+        const pm = aw.playmaker;
+        const pmItems = pm && Array.isArray(pm.items) ? pm.items.slice(0, 3) : [];
+        const pmBody = pmItems.length ? pmItems.map(w =>
+            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
+        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const pmBars = pmItems.length ? pmItems.map(w => {
+            const ast = Number(w.ast) || 0;
+            const teamAst = Number(w.team_ast) || ast || 1;
+            const astPct = Math.max(0, Math.min(100, Math.round((Number(w.ast_share) || 0) * 100)));
+            const prefix = pmItems.length > 1 ? `${esc(getLeaderDisplayName(w.player).split(/[\s・]/)[0])} ` : '';
+            const noToPill = Number(w.to) === 0 ? '<span class="ma-no-to-pill">ターンオーバーなし</span>' : '';
+            const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, fallbackAccent);
+            return `
+                <div class="ma-bar-item">
+                    <div class="ma-bar-meta">
+                        <span>${prefix}チームASTの ${astPct}%${noToPill}</span>
+                        <span>${ast}/${teamAst}本</span>
+                    </div>
+                    <div class="ma-bar-track"><div class="ma-bar-fill" style="width:${astPct}%;background:${barCols.seg1}"></div></div>
+                </div>
+            `;
+        }).join('') : '';
+
+        const sc = aw.second_chance;
+        const scWinners = sc && Array.isArray(sc.winners) ? sc.winners.slice(0, 3) : [];
+        const scBody = scWinners.length ? scWinners.map(w =>
+            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
+        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const scBars = scWinners.length ? scWinners.map(w => {
+            const orb = Number(w.orb) || 0;
+            const drb = Number(w.drb) || 0;
+            const reb = Number(w.reb) || (orb + drb);
+            const tot = Math.max(1, reb);
+            const orbPct = Math.round((orb / tot) * 100);
+            const drbPct = 100 - orbPct;
+            const prefix = scWinners.length > 1 ? `${esc(getLeaderDisplayName(w.player).split(/[\s・]/)[0])} ` : '';
+            const bdText = formatNonZeroBreakdown([
+                { label: 'ORB', value: orb },
+                { label: 'DRB', value: drb }
+            ], prefix);
+            const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, fallbackAccent);
+            const segs = [
+                orb > 0 ? { pct: orbPct } : null,
+                drb > 0 ? { pct: drbPct } : null
+            ].filter(Boolean);
+            return `
+                <div class="ma-bar-item">
+                    <div class="ma-bar-meta">
+                        <span>${bdText}</span>
+                        <span>計${reb}本</span>
+                    </div>
+                    <div class="ma-bar-track">${buildBarSegsHtml(segs, barCols)}</div>
+                </div>
+            `;
+        }).join('') : '';
+
+        const thirdStacked = shouldStackPair(pmItems, scWinners);
+        const duoMiddleHtml = `
+            <div class="ma-duo-top-grid${thirdStacked ? ' is-stacked' : ''}">
+                <div class="ma-duo-top-cell">
+                    ${buildRowInnerHtml({
+                        cat: 'PLAYMAKER',
+                        bodyHtml: pmBody,
+                        val: pm ? pm.value_label : '該当なし',
+                        isEmpty: !pm,
+                        isCompact: pmItems.length >= 3,
+                        barsHtml: pmBars
+                    })}
+                </div>
+                <div class="ma-duo-top-cell">
+                    ${buildRowInnerHtml({
+                        cat: 'SECOND CHANCE',
+                        bodyHtml: scBody,
+                        val: sc ? sc.value_label : '該当なし',
+                        isEmpty: !sc,
+                        isCompact: scWinners.length >= 3,
+                        barsHtml: scBars
+                    })}
+                </div>
+            </div>
+        `;
+
+        return `
+            <div class="ma-card-shell is-${divKey}${activeCls}" data-div="${divKey}">
+                <div class="ma-capture-area" data-ma-capture="${divKey}">
+                    <div class="ma-card-head-top">
+                        <span class="ma-card-eyebrow"><span class="ma-card-eyebrow-bar"></span>MATCHDAY LEADERS / W ${divLabel}</span>
+                        <span class="ma-card-date">${esc(dateDot)}</span>
+                    </div>
+                    <div class="ma-card-head-main">
+                        <h3 class="ma-card-headline">MATCHDAY <span class="ma-hl-accent">LEADERS</span></h3>
+                        <span class="ma-card-games-cnt">全${divData.games_count}試合</span>
+                    </div>
+                    ${heroHtml}
+                    ${duoTopHtml}
+                    ${duoMiddleHtml}
+                    ${duoBottomHtml}
+                    <div class="ma-card-bottom">
+                        <div class="ma-card-footer">
+                            <div>守備はスティール+ブロック、シックスはベンチスタートの選手の得点、SECOND CHANCEはオフェンスリバウンド。</div>
+                            <div>掲載は各部門最大3名。超過時は成功率・出場時間等の効率指標（最終判定はWIA+）で選出。</div>
+                        </div>
+                        <div class="ma-save-footer" data-html2canvas-ignore="true">
+                            <button type="button" class="ma-save-img-btn" data-ma-save-div="${divKey}" data-ma-save-date="${esc(dayObj.date)}" aria-label="${divLabel} マッチデーリーダーズを画像として保存">
+                                <svg class="ma-save-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                <span class="ma-save-label">画像として保存</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function syncHeroBoxHeights() {
+        const boxes = Array.from(document.querySelectorAll('#ma-grid .ma-mvp-box'));
+        if (!boxes.length) return;
+        boxes.forEach(b => { b.style.minHeight = ''; });
+        if (window.matchMedia && window.matchMedia('(min-width: 900px)').matches && boxes.length >= 2) {
+            const maxH = Math.max(...boxes.map(b => b.getBoundingClientRect().height));
+            if (maxH > 0) {
+                boxes.forEach(b => { b.style.minHeight = `${Math.ceil(maxH)}px`; });
+            }
+        }
+    }
+
+    function renderDay(dateStr) {
+        if (!awardsData || !awardsData.days || !awardsData.days[dateStr]) return;
+        const dayObj = awardsData.days[dateStr];
+        const gridEl = document.getElementById('ma-grid');
+        if (!gridEl) return;
+
+        gridEl.innerHTML = buildDivisionCardHtml('premier', dayObj) + buildDivisionCardHtml('future', dayObj);
+        requestAnimationFrame(syncHeroBoxHeights);
+    }
+
+    function syncMobileTabs() {
+        document.querySelectorAll('.ma-mobile-tab').forEach(btn => {
+            btn.classList.toggle('is-active', btn.dataset.div === activeMobileDiv);
+        });
+        document.querySelectorAll('.ma-card-shell').forEach(card => {
+            card.classList.toggle('is-mobile-active', card.dataset.div === activeMobileDiv);
+        });
+    }
+
+    // -------------------------------------------------------------------------
+    // 消印スタンプ生成（spotlight.js 準拠・PNG保存時のみ描画）
+    // -------------------------------------------------------------------------
+    function drawArcText(ctx, text, cx, cy, r, isBottom) {
+        const chars = String(text || '').split('');
+        if (!chars.length) return;
+        const stepAngle = isBottom ? -0.155 : 0.165;
+        const centerAngle = isBottom ? Math.PI / 2 : -Math.PI / 2;
+        const totalAngle = stepAngle * (chars.length - 1);
+        let angle = centerAngle - totalAngle / 2;
+
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        chars.forEach(ch => {
+            ctx.save();
+            const x = cx + Math.cos(angle) * r;
+            const y = cy + Math.sin(angle) * r;
+            ctx.translate(x, y);
+            ctx.rotate(angle + (isBottom ? -Math.PI / 2 : Math.PI / 2));
+            ctx.fillText(ch, 0, 0);
+            ctx.restore();
+            angle += stepAngle;
+        });
+        ctx.restore();
+    }
+
+    function getPostmarkAsset(divLabel, dateDotOnly, isDark) {
+        const key = `${divLabel}__${dateDotOnly}__${isDark ? 'D' : 'L'}`;
+        if (POSTMARK_CACHE.has(key)) return POSTMARK_CACHE.get(key);
+
+        const w = 310;
+        const h = 230;
+        const cx = 115;
+        const cy = 115;
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const octx = off.getContext('2d');
+        const inkColor = isDark ? '#94A3B8' : '#475569';
+
+        octx.strokeStyle = inkColor;
+        octx.fillStyle = inkColor;
+
+        octx.lineWidth = 3.2;
+        octx.beginPath();
+        octx.arc(cx, cy, 94, 0, Math.PI * 2);
+        octx.stroke();
+
+        octx.lineWidth = 1.6;
+        octx.beginPath();
+        octx.arc(cx, cy, 85, 0, Math.PI * 2);
+        octx.stroke();
+
+        octx.lineWidth = 1.5;
+        octx.beginPath();
+        octx.arc(cx, cy, 56, 0, Math.PI * 2);
+        octx.stroke();
+
+        octx.lineWidth = 1.3;
+        octx.beginPath();
+        octx.moveTo(cx - 52, cy - 16);
+        octx.lineTo(cx + 52, cy - 16);
+        octx.moveTo(cx - 52, cy + 16);
+        octx.lineTo(cx + 52, cy + 16);
+        octx.stroke();
+
+        octx.font = `700 16px ${FONT_UI}`;
+        drawArcText(octx, 'W League', cx, cy, 70, false);
+        octx.font = `700 14.5px ${FONT_UI}`;
+        drawArcText(octx, divLabel, cx, cy, 71, true);
+
+        octx.font = `700 18px ${FONT_UI}`;
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillText(dateDotOnly, cx, cy + 1);
+
+        octx.save();
+        octx.globalAlpha = 0.72;
+        octx.lineWidth = 2.0;
+        octx.lineCap = 'round';
+        [-16, 0, 16].forEach(dy => {
+            octx.beginPath();
+            const sx = cx + 98;
+            const sy = cy + dy;
+            octx.moveTo(sx, sy);
+            octx.bezierCurveTo(sx + 18, sy - 6, sx + 34, sy + 6, sx + 52, sy);
+            octx.bezierCurveTo(sx + 68, sy - 5, sx + 82, sy + 5, sx + 96, sy);
+            octx.stroke();
+        });
+        octx.restore();
+
+        let seed = 0;
+        for (let i = 0; i < key.length; i++) {
+            seed = (seed * 31 + key.charCodeAt(i)) >>> 0;
+        }
+        const rand = () => {
+            seed = (seed * 1664525 + 1013904223) >>> 0;
+            return seed / 4294967296;
+        };
+
+        octx.save();
+        octx.globalCompositeOperation = 'destination-out';
+        octx.fillStyle = '#000000';
+        for (let i = 0; i < 620; i++) {
+            const rx = rand() * w;
+            const ry = rand() * h;
+            const rr = 0.7 + rand() * 2.1;
+            octx.beginPath();
+            octx.arc(rx, ry, rr, 0, Math.PI * 2);
+            octx.fill();
+        }
+        octx.lineWidth = 1.1;
+        octx.strokeStyle = '#000000';
+        for (let i = 0; i < 28; i++) {
+            const sx = rand() * w;
+            const sy = rand() * h;
+            const len = 8 + rand() * 24;
+            const ang = (rand() - 0.5) * 0.6;
+            octx.beginPath();
+            octx.moveTo(sx, sy);
+            octx.lineTo(sx + Math.cos(ang) * len, sy + Math.sin(ang) * len);
+            octx.stroke();
+        }
+        octx.restore();
+
+        const asset = { canvas: off };
+        POSTMARK_CACHE.set(key, asset);
+        return asset;
+    }
+
+    function loadBrandLogoImage(isDark) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            let settled = false;
+            const timer = setTimeout(() => {
+                if (!settled) { settled = true; resolve(null); }
+            }, 2000);
+            img.onload = () => {
+                if (!settled) { settled = true; clearTimeout(timer); resolve(img); }
+            };
+            img.onerror = () => {
+                if (!settled) { settled = true; clearTimeout(timer); resolve(null); }
+            };
+            img.src = isDark ? WPLUS_LOGO_DARK_SRC : WPLUS_LOGO_LIGHT_SRC;
+        });
+    }
+
+    function drawJerseyCanvas(c, x, y, w, h, teamFull, no, isDark) {
+        const col = getUniformColors(teamFull);
+        const num = String(no == null ? '' : no).trim();
+        const isWhiteText = col.text.toUpperCase() === '#FFFFFF';
+        const pipeColor = col.pipe || (isWhiteText ? '#000000' : '#FFFFFF');
+        const needsOuterRing = isDark || (col.sub.toUpperCase() === '#FFFFFF' || col.sub.toUpperCase() === col.main.toUpperCase());
+
+        const sx = w / 40;
+        const sy = h / 54;
+        const sAvg = (sx + sy) / 2;
+
+        c.save();
+        c.translate(x - 12 * sx, y - 6 * sy);
+        c.scale(sx, sy);
+
+        const traceTankPath = () => {
+            c.beginPath();
+            c.moveTo(18, 8);
+            c.lineTo(24, 8);
+            c.bezierCurveTo(25, 14, 39, 14, 40, 8);
+            c.lineTo(46, 8);
+            c.lineTo(50, 22);
+            c.bezierCurveTo(44, 24, 44, 30, 50, 32);
+            c.lineTo(50, 55);
+            c.quadraticCurveTo(50, 58, 46, 58);
+            c.lineTo(18, 58);
+            c.quadraticCurveTo(14, 58, 14, 55);
+            c.lineTo(14, 32);
+            c.bezierCurveTo(20, 30, 20, 24, 14, 22);
+            c.closePath();
+        };
+
+        if (needsOuterRing) {
+            traceTankPath();
+            c.strokeStyle = isDark ? 'rgba(230, 237, 243, 0.45)' : 'rgba(15, 23, 42, 0.24)';
+            c.lineWidth = isDark ? 3.2 : 4.2;
+            c.lineJoin = 'round';
+            c.stroke();
+        }
+
+        traceTankPath();
+        c.fillStyle = col.main;
+        c.fill();
+        c.strokeStyle = col.sub;
+        c.lineWidth = 2.8;
+        c.lineJoin = 'round';
+        c.stroke();
+
+        c.beginPath();
+        c.moveTo(17, 31);
+        c.lineTo(17, 56.5);
+        c.moveTo(47, 31);
+        c.lineTo(47, 56.5);
+        c.strokeStyle = col.sub;
+        c.lineWidth = 2.0;
+        c.stroke();
+
+        c.beginPath();
+        c.moveTo(23.5, 8.5);
+        c.bezierCurveTo(25, 15, 39, 15, 40.5, 8.5);
+        c.strokeStyle = col.sub;
+        c.lineWidth = 3.0;
+        c.lineCap = 'round';
+        c.stroke();
+
+        if (num) {
+            const fs = num.length >= 2 ? 19.5 : 22.5;
+            c.font = `700 ${fs}px ${FONT_NUM}`;
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.lineJoin = 'round';
+            if (pipeColor !== 'none') {
+                c.strokeStyle = pipeColor;
+                c.lineWidth = 2.4 / Math.max(0.5, sAvg * 0.6);
+                c.strokeText(num, 32, 36.5);
+            }
+            c.fillStyle = col.text;
+            c.fillText(num, 32, 36.5);
+        }
+
+        c.restore();
+    }
+
+    function drawCircularUniformCanvas(c, cx, cy, r, teamFull, no, isDark) {
+        const col = getUniformColors(teamFull);
+        const s = r / 32;
+        const num = String(no == null ? '' : no).trim();
+        const isWhiteText = col.text.toUpperCase() === '#FFFFFF';
+        const pipeColor = col.pipe || (isWhiteText ? '#000000' : '#FFFFFF');
+
+        c.save();
+        c.translate(cx - 32 * s, cy - 32 * s);
+        c.scale(s, s);
+
+        if (isDark || col.sub.toUpperCase() === '#FFFFFF' || col.sub.toUpperCase() === col.main.toUpperCase()) {
+            c.beginPath();
+            c.arc(32, 32, 31, 0, Math.PI * 2);
+            c.strokeStyle = isDark ? 'rgba(230, 237, 243, 0.4)' : 'rgba(15, 23, 42, 0.25)';
+            c.lineWidth = 1.8;
+            c.stroke();
+        }
+
+        c.beginPath();
+        c.arc(32, 32, 29.5, 0, Math.PI * 2);
+        c.fillStyle = col.main;
+        c.fill();
+        c.strokeStyle = col.sub;
+        c.lineWidth = 4;
+        c.stroke();
+
+        c.beginPath();
+        c.moveTo(20, 6.5);
+        c.lineTo(32, 17);
+        c.lineTo(44, 6.5);
+        c.strokeStyle = col.sub;
+        c.lineWidth = 4;
+        c.lineJoin = 'round';
+        c.stroke();
+
+        if (num) {
+            const fs = num.length >= 2 ? 24 : 28;
+            c.font = `800 ${fs}px ${FONT_NUM}`;
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.lineJoin = 'round';
+            if (pipeColor !== 'none') {
+                c.strokeStyle = pipeColor;
+                c.lineWidth = 2.8;
+                c.strokeText(num, 32, 36);
+            }
+            c.fillStyle = col.text;
+            c.fillText(num, 32, 36);
+        }
+
+        c.restore();
+    }
+
+    // -------------------------------------------------------------------------
+    // PNG 画像生成（ネイティブ Canvas 描画 + 共有/保存）
+    // -------------------------------------------------------------------------
+    function canvasToPngBlob(canvas) {
+        return new Promise((resolve, reject) => {
+            if (canvas.toBlob) {
+                canvas.toBlob((blob) => {
+                    if (blob) resolve(blob);
+                    else reject(new Error('PNG生成に失敗しました'));
+                }, 'image/png');
+            } else {
+                try {
+                    const dataUrl = canvas.toDataURL('image/png');
+                    const bin = atob(dataUrl.split(',')[1]);
+                    const arr = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+                    resolve(new Blob([arr], { type: 'image/png' }));
+                } catch (e) {
+                    reject(e);
+                }
+            }
+        });
+    }
+
+    function isMobileEnvironment() {
+        return Boolean(
+            (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+            /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+            window.Capacitor
+        );
+    }
+
+    function showExportFallbackModal(dataUrl, filename) {
+        let backdrop = document.getElementById('ma-export-modal-backdrop');
+        if (!backdrop) {
+            backdrop = document.createElement('div');
+            backdrop.id = 'ma-export-modal-backdrop';
+            backdrop.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(1,4,9,0.78);display:flex;align-items:center;justify-content:center;padding:16px;';
+            backdrop.innerHTML = `
+                <div style="background:var(--fc-bg-card,#FDFAF6);color:var(--fc-ink,#151F33);border-radius:12px;max-width:460px;width:100%;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,0.35);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                        <strong style="font-size:15px;">MATCHDAY LEADERS 画像</strong>
+                        <button type="button" id="ma-export-close" style="border:1px solid var(--fc-border,#E5DED6);background:transparent;color:inherit;border-radius:6px;padding:4px 10px;cursor:pointer;">閉じる</button>
+                    </div>
+                    <p style="font-size:12px;margin:0 0 10px;color:var(--fc-ink-muted,#56637A);">画像を長押し（PCは右クリック）して保存してください。</p>
+                    <img id="ma-export-modal-img" alt="W+ Matchday Leaders" style="width:100%;height:auto;border-radius:8px;display:block;" />
+                </div>
+            `;
+            document.body.appendChild(backdrop);
+            const close = () => { backdrop.style.display = 'none'; };
+            backdrop.querySelector('#ma-export-close').addEventListener('click', close);
+            backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+        }
+        const img = backdrop.querySelector('#ma-export-modal-img');
+        img.src = dataUrl;
+        img.setAttribute('data-filename', filename);
+        backdrop.style.display = 'flex';
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+        const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+        const chars = Array.from(String(text || ''));
+        const lines = [];
+        let cur = '';
+        for (const ch of chars) {
+            if (ctx.measureText(cur + ch).width > maxWidth && cur) {
+                lines.push(cur);
+                cur = ch;
+            } else {
+                cur += ch;
+            }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+    }
+
+    function wrapCanvasTokens(ctx, rawName, maxWidth) {
+        const disp = getLeaderDisplayName(rawName);
+        const tokens = splitLeaderNameTokens(disp);
+        if (!tokens.length) return [];
+        const lines = [];
+        let cur = '';
+        for (const tok of tokens) {
+            const sep = cur && !cur.endsWith('・') ? ' ' : '';
+            const candidate = cur ? `${cur}${sep}${tok}` : tok;
+            if (ctx.measureText(candidate).width <= maxWidth) {
+                cur = candidate;
+            } else if (!cur) {
+                // 単一トークン自体が maxWidth を超える場合のみ文字単位フォールバック
+                const broken = wrapCanvasText(ctx, tok, maxWidth);
+                lines.push(...broken.slice(0, -1));
+                cur = broken[broken.length - 1] || '';
+            } else {
+                lines.push(cur);
+                if (ctx.measureText(tok).width <= maxWidth) {
+                    cur = tok;
+                } else {
+                    const broken = wrapCanvasText(ctx, tok, maxWidth);
+                    lines.push(...broken.slice(0, -1));
+                    cur = broken[broken.length - 1] || '';
+                }
+            }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+    }
+
+    async function renderAwardsCanvas(divKey, dayObj) {
+        const divData = dayObj[divKey];
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const isPremier = divKey === 'premier';
+        const divLabel = isPremier ? 'PREMIER' : 'FUTURE';
+        const logoImg = await loadBrandLogoImage(isDark);
+
+        const pal = isDark ? {
+            bg: '#161B22',
+            subtle: '#1E242C',
+            card: '#161B22',
+            border: '#30363D',
+            barTrack: '#262C36',
+            ink: '#F0F6FC',
+            sub: '#C9D1D9',
+            muted: '#8F9AA8',
+            accent: isPremier ? '#FB7185' : '#4ADEAA',
+            gold: '#FBBF24',
+            teal: '#38BDF8',
+            amber: '#FBBF24',
+            slate: '#64748B'
+        } : {
+            bg: '#FDFAF6',
+            subtle: '#F7F2EC',
+            card: '#FDFAF6',
+            border: '#E5DED6',
+            barTrack: '#EDE6DD',
+            ink: '#1B2742',
+            sub: '#404D64',
+            muted: '#56637A',
+            accent: isPremier ? '#D63649' : '#2E5E4E',
+            gold: '#9E7E45',
+            teal: '#0E7490',
+            amber: '#9E7E45',
+            slate: '#94A3B8'
+        };
+
+        const aw = divData.awards || {};
+        const scorerWinners = aw.scorer && Array.isArray(aw.scorer.winners) ? aw.scorer.winners.slice(0, 3) : [];
+        const shooterWinners = aw.shooter && Array.isArray(aw.shooter.winners) ? aw.shooter.winners.slice(0, 3) : [];
+        const defenderWinners = aw.defender && Array.isArray(aw.defender.winners) ? aw.defender.winners.slice(0, 3) : [];
+        const sixthWinners = aw.sixth && Array.isArray(aw.sixth.winners) ? aw.sixth.winners.slice(0, 3) : [];
+
+        const duoTopLeft = {
+            cat: 'TOP SCORER',
+            lines: scorerWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+            bars: scorerWinners.map(w => {
+                const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
+                return {
+                    left: (scorerWinners.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '') + `チーム得点の ${w.pts_share ?? 0}%`,
+                    right: `${w.pts}/${w.team_pts || w.pts}点`,
+                    segs: [{ pct: w.pts_share ?? 0, col: barCols.seg1 }]
+                };
+            }),
+            val: aw.scorer ? aw.scorer.value_label : '該当なし'
+        };
+        const duoTopRight = {
+            cat: '3PT LEADER',
+            lines: shooterWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+            bars: shooterWinners.map(w => {
+                const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
+                return {
+                    left: (shooterWinners.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '') + '3P成功率',
+                    right: `${w.tpm}/${w.tpa} (${w.tp_pct ?? 0}%)`,
+                    segs: [{ pct: w.tp_pct ?? 0, col: barCols.seg1 }]
+                };
+            }),
+            val: aw.shooter ? aw.shooter.value_label : '該当なし'
+        };
+
+        const assignStackPalette = (rawSegs, barCols) => {
+            const cols = [barCols.seg1, barCols.seg2, barCols.seg3];
+            return rawSegs.filter(s => s.pct > 0).map((s, idx) => ({
+                pct: s.pct,
+                col: cols[idx % cols.length]
+            }));
+        };
+
+        const rowDefs = [
+            {
+                cat: 'BEST DEFENDER',
+                compact: Boolean(defenderWinners.length >= 3),
+                lines: defenderWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                bars: defenderWinners.map(w => {
+                    const tot = Math.max(1, Number(w.stocks) || (w.stl + w.blk) || 1);
+                    const stlPct = Math.round((w.stl / tot) * 100);
+                    const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
+                    return {
+                        left: formatNonZeroBreakdown([
+                            { label: 'STL', value: w.stl },
+                            { label: 'BLK', value: w.blk }
+                        ], defenderWinners.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : ''),
+                        right: `計${w.stocks}本`,
+                        isStacked: true,
+                        segs: assignStackPalette([
+                            { pct: w.stl > 0 ? stlPct : 0 },
+                            { pct: w.blk > 0 ? (100 - stlPct) : 0 }
+                        ], barCols)
+                    };
+                }),
+                val: aw.defender ? aw.defender.value_label : '該当なし'
+            },
+            {
+                cat: 'BEST SIXTH PLAYER',
+                lines: sixthWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                bars: sixthWinners.map(w => {
+                    const tot = Math.max(1, Number(w.pts) || 1);
+                    const p2 = Number(w.pts_2p) || 0;
+                    const p3 = Number(w.pts_3p) || 0;
+                    const pft = Number(w.pts_ft) || 0;
+                    const w2 = Math.round((p2 / tot) * 100);
+                    const w3 = Math.round((p3 / tot) * 100);
+                    const wft = Math.max(0, 100 - w2 - w3);
+                    const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
+                    return {
+                        left: formatNonZeroBreakdown([
+                            { label: '2P', value: p2 },
+                            { label: '3P', value: p3 },
+                            { label: 'FT', value: pft }
+                        ], sixthWinners.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : ''),
+                        right: `シェア ${w.pts_share ?? 0}%`,
+                        isStacked: true,
+                        segs: assignStackPalette([
+                            { pct: p2 > 0 ? w2 : 0 },
+                            { pct: p3 > 0 ? w3 : 0 },
+                            { pct: pft > 0 ? wft : 0 }
+                        ], barCols)
+                    };
+                }),
+                val: aw.sixth ? aw.sixth.value_label : '該当なし'
+            }
+        ];
+
+        const pm = aw.playmaker;
+        const pmItems = pm && Array.isArray(pm.items) ? pm.items.slice(0, 3) : [];
+        const pmRow = {
+            cat: 'PLAYMAKER',
+            compact: pmItems.length >= 3,
+            lines: pmItems.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+            bars: pmItems.map(w => {
+                const ast = Number(w.ast) || 0;
+                const teamAst = Number(w.team_ast) || ast || 1;
+                const astPct = Math.max(0, Math.min(100, Math.round((Number(w.ast_share) || 0) * 100)));
+                const pref = pmItems.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '';
+                const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
+                return {
+                    left: `${pref}チームASTの ${astPct}%`,
+                    badge: Number(w.to) === 0 ? 'ターンオーバーなし' : '',
+                    right: `${ast}/${teamAst}本`,
+                    segs: [{ pct: astPct, col: barCols.seg1 }]
+                };
+            }),
+            val: pm ? pm.value_label : '該当なし'
+        };
+
+        const sc = aw.second_chance;
+        const scWinners = sc && Array.isArray(sc.winners) ? sc.winners.slice(0, 3) : [];
+        const scRow = {
+            cat: 'SECOND CHANCE',
+            compact: scWinners.length >= 3,
+            lines: scWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+            bars: scWinners.map(w => {
+                const orb = Number(w.orb) || 0;
+                const drb = Number(w.drb) || 0;
+                const reb = Number(w.reb) || (orb + drb);
+                const tot = Math.max(1, reb);
+                const orbPct = Math.round((orb / tot) * 100);
+                const pref = scWinners.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '';
+                const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
+                return {
+                    left: formatNonZeroBreakdown([
+                        { label: 'ORB', value: orb },
+                        { label: 'DRB', value: drb }
+                    ], pref),
+                    right: `計${reb}本`,
+                    isStacked: true,
+                    segs: assignStackPalette([
+                        { pct: orb > 0 ? orbPct : 0 },
+                        { pct: drb > 0 ? (100 - orbPct) : 0 }
+                    ], barCols)
+                };
+            }),
+            val: sc ? sc.value_label : '該当なし'
+        };
+
+        const logicalW = 680;
+        const padX = 32;
+
+        const mvp = aw.mvp;
+        const tmpCanvas = document.createElement('canvas');
+        const tc = tmpCanvas.getContext('2d');
+        const mvpDispName = mvp ? getLeaderDisplayName(mvp.player) : '';
+        const mvpIsLong = Boolean(mvpDispName.length >= 11);
+        const mvpNameSize = mvpIsLong ? 21 : 26;
+        tc.font = `900 ${mvpNameSize}px ${FONT_JP}`;
+        const mvpNameLines = mvp ? wrapCanvasTokens(tc, mvp.player, 250) : [];
+        const extraMvpH = Math.max(0, mvpNameLines.length - 1) * 26;
+        const mvpTopH = 134 + extraMvpH;
+        const donutH = 66;
+        const mvpH = mvpTopH + donutH + 12;
+
+        const layoutWinnerItems = (items, baseFs, subFs, zoneWidth, valStr, valFs, lineStep) => {
+            if (!items.length) return { drawn: [], totalH: lineStep };
+            tc.font = `800 ${valFs}px ${FONT_NUM}`;
+            const valW = tc.measureText(valStr).width;
+            const iconOffset = 25;
+            const maxTextW = Math.max(70, zoneWidth - valW - 10 - iconOffset);
+            const drawn = [];
+            let curYOffset = 0;
+            items.forEach((ln) => {
+                const nfs = ln.name.length >= 10 ? Math.min(baseFs, 15.5) : baseFs;
+                tc.font = `800 ${nfs}px ${FONT_JP}`;
+                const nw = tc.measureText(ln.name).width;
+                tc.font = `600 ${subFs}px ${FONT_JP}`;
+                const sw = ln.sub ? tc.measureText(ln.sub).width : 0;
+
+                if (nw <= maxTextW) {
+                    if (ln.sub && nw + 6 + sw <= maxTextW) {
+                        drawn.push({ name: ln.name, nfs, subInline: ln.sub, team: ln.sub, jersey: ln.jersey, showIcon: true, yOff: curYOffset, subNextLine: false });
+                        curYOffset += lineStep;
+                    } else if (ln.sub) {
+                        drawn.push({ name: ln.name, nfs, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: true, yOff: curYOffset, subNextLine: true, subText: ln.sub });
+                        curYOffset += lineStep + 16;
+                    } else {
+                        drawn.push({ name: ln.name, nfs, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: true, yOff: curYOffset, subNextLine: false });
+                        curYOffset += lineStep;
+                    }
+                } else {
+                    tc.font = `800 ${nfs}px ${FONT_JP}`;
+                    const wrapped = wrapCanvasTokens(tc, ln.name, maxTextW);
+                    wrapped.forEach((wLine, wIdx) => {
+                        const isLast = wIdx === wrapped.length - 1;
+                        if (isLast && ln.sub) {
+                            const lw = tc.measureText(wLine).width;
+                            if (lw + 6 + sw <= maxTextW) {
+                                drawn.push({ name: wLine, nfs, subInline: ln.sub, team: ln.sub, jersey: ln.jersey, showIcon: wIdx === 0, yOff: curYOffset, subNextLine: false });
+                                curYOffset += lineStep;
+                            } else {
+                                drawn.push({ name: wLine, nfs, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: wIdx === 0, yOff: curYOffset, subNextLine: true, subText: ln.sub });
+                                curYOffset += lineStep + 16;
+                            }
+                        } else {
+                            drawn.push({ name: wLine, nfs, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: wIdx === 0, yOff: curYOffset, subNextLine: false });
+                            curYOffset += lineStep;
+                        }
+                    });
+                }
+            });
+            return { drawn, totalH: Math.max(lineStep, curYOffset) };
+        };
+
+        const topStacked = shouldStackPair(scorerWinners, shooterWinners);
+        const bottomStacked = shouldStackPair(defenderWinners, sixthWinners);
+        const thirdStacked = shouldStackPair(pmItems, scWinners);
+
+        const duoZoneW = logicalW / 2 - padX - 16;
+        const fullZoneW = logicalW - padX * 2 - 4;
+        const topZoneW = topStacked ? fullZoneW : duoZoneW;
+        const botZoneW = bottomStacked ? fullZoneW : duoZoneW;
+        const thirdZoneW = thirdStacked ? fullZoneW : duoZoneW;
+
+        duoTopLeft.nameFs = 17.5;
+        duoTopRight.nameFs = 17.5;
+        duoTopLeft.layout = layoutWinnerItems(duoTopLeft.lines, 17.5, 11.5, topZoneW, duoTopLeft.val, 19, 23);
+        duoTopRight.layout = layoutWinnerItems(duoTopRight.lines, 17.5, 11.5, topZoneW, duoTopRight.val, 19, 23);
+        const duoTopLCellH = 26 + duoTopLeft.layout.totalH + 8 + Math.max(1, duoTopLeft.bars.length) * 24 + 8;
+        const duoTopRCellH = 26 + duoTopRight.layout.totalH + 8 + Math.max(1, duoTopRight.bars.length) * 24 + 8;
+        const duoNamesH = Math.max(duoTopLeft.layout.totalH, duoTopRight.layout.totalH);
+        const duoMaxBars = Math.max(1, duoTopLeft.bars.length, duoTopRight.bars.length);
+        const duoTopH = topStacked
+            ? duoTopLCellH + 8 + duoTopRCellH + 4
+            : 26 + duoNamesH + 8 + duoMaxBars * 24 + 10;
+
+        const duoBottomLeft = rowDefs[0];
+        const duoBottomRight = rowDefs[1];
+        duoBottomLeft.nameFs = (!bottomStacked && duoBottomLeft.compact) ? 15.5 : 17.5;
+        duoBottomRight.nameFs = 17.5;
+        duoBottomLeft.layout = layoutWinnerItems(duoBottomLeft.lines, duoBottomLeft.nameFs, 11.5, botZoneW, duoBottomLeft.val, 19, (!bottomStacked && duoBottomLeft.compact) ? 21 : 23);
+        duoBottomRight.layout = layoutWinnerItems(duoBottomRight.lines, 17.5, 11.5, botZoneW, duoBottomRight.val, 19, 23);
+        const duoBotLCellH = 26 + duoBottomLeft.layout.totalH + 8 + Math.max(1, duoBottomLeft.bars.length) * 24 + 8;
+        const duoBotRCellH = 26 + duoBottomRight.layout.totalH + 8 + Math.max(1, duoBottomRight.bars.length) * 24 + 8;
+        const duoBotNamesH = Math.max(duoBottomLeft.layout.totalH, duoBottomRight.layout.totalH);
+        const duoBotMaxBars = Math.max(1, duoBottomLeft.bars.length, duoBottomRight.bars.length);
+        const duoBottomH = bottomStacked
+            ? duoBotLCellH + 8 + duoBotRCellH + 4
+            : 26 + duoBotNamesH + 8 + duoBotMaxBars * 24 + 10;
+
+        pmRow.nameFs = (!thirdStacked && pmRow.compact) ? 15.5 : 17.5;
+        scRow.nameFs = (!thirdStacked && scRow.compact) ? 15.5 : 17.5;
+        pmRow.layout = layoutWinnerItems(pmRow.lines, pmRow.nameFs, 11.5, thirdZoneW, pmRow.val, 19, (!thirdStacked && pmRow.compact) ? 21 : 23);
+        scRow.layout = layoutWinnerItems(scRow.lines, scRow.nameFs, 11.5, thirdZoneW, scRow.val, 19, (!thirdStacked && scRow.compact) ? 21 : 23);
+        const pmCellH = 26 + pmRow.layout.totalH + 8 + Math.max(1, pmRow.bars.length) * 24 + 8;
+        const scCellH = 26 + scRow.layout.totalH + 8 + Math.max(1, scRow.bars.length) * 24 + 8;
+        const thirdNamesH = Math.max(pmRow.layout.totalH, scRow.layout.totalH);
+        const thirdMaxBars = Math.max(1, pmRow.bars.length, scRow.bars.length);
+        const duoThirdH = thirdStacked
+            ? pmCellH + 8 + scCellH + 4
+            : 26 + thirdNamesH + 8 + thirdMaxBars * 24 + 10;
+
+        const listH = duoBottomH + duoThirdH;
+        const headerH = 82;
+        const footerH = 74;
+        const logicalH = 22 + headerH + mvpH + 8 + duoTopH + listH + 12 + footerH + 18;
+        const scale = 2;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = logicalW * scale;
+        canvas.height = logicalH * scale;
+        const c = canvas.getContext('2d');
+        c.scale(scale, scale);
+
+        c.fillStyle = pal.bg;
+        c.fillRect(0, 0, logicalW, logicalH);
+
+        c.fillStyle = pal.accent;
+        c.fillRect(0, 0, logicalW, 7);
+
+        // テキストより背面（下層）に消印スタンプを描画
+        const postmark = getPostmarkAsset(divLabel, formatDotDateOnly(dayObj.date), isDark);
+        if (postmark && postmark.canvas) {
+            c.save();
+            const pmW = 144;
+            const pmH = 108;
+            c.translate(38, logicalH - 18);
+            c.rotate((-12 * Math.PI) / 180);
+            c.globalAlpha = isDark ? 0.34 : 0.21;
+            c.drawImage(postmark.canvas, -pmW * 0.37, -pmH / 2, pmW, pmH);
+            c.restore();
+        }
+
+        const drawDonutCanvas = (cx, cy, r, pct, strokeCol) => {
+            const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+            c.beginPath();
+            c.arc(cx, cy, r, 0, Math.PI * 2);
+            c.strokeStyle = pal.barTrack;
+            c.lineWidth = 6;
+            c.stroke();
+            if (clamped > 0) {
+                c.beginPath();
+                c.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * clamped) / 100);
+                c.strokeStyle = strokeCol;
+                c.lineWidth = 6;
+                c.lineCap = 'round';
+                c.stroke();
+            }
+            c.font = `800 12px ${FONT_NUM}`;
+            c.fillStyle = pal.ink;
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText(`${clamped}%`, cx, cy + 0.5);
+        };
+
+        const drawSlimBar = (bx, by, bw, barItem) => {
+            c.textBaseline = 'alphabetic';
+            c.font = `700 11px ${FONT_NUM}`;
+            c.fillStyle = pal.sub;
+            c.textAlign = 'left';
+            c.fillText(barItem.left, bx, by + 10);
+            if (barItem.badge) {
+                const lw = c.measureText(barItem.left).width;
+                c.font = `700 9.5px ${FONT_JP}`;
+                const bdgW = c.measureText(barItem.badge).width + 10;
+                const bdgX = bx + lw + 5;
+                const bdgY = by - 0.5;
+                drawRoundRect(c, bdgX, bdgY, bdgW, 13, 6.5);
+                c.fillStyle = isDark ? 'rgba(56, 189, 248, 0.16)' : 'rgba(14, 116, 144, 0.12)';
+                c.fill();
+                c.fillStyle = pal.teal;
+                c.fillText(barItem.badge, bdgX + 5, by + 9.5);
+                c.font = `700 11px ${FONT_NUM}`;
+                c.fillStyle = pal.sub;
+            }
+            c.textAlign = 'right';
+            c.fillText(barItem.right, bx + bw, by + 10);
+
+            const ty = by + 14;
+            const th = 6;
+            drawRoundRect(c, bx, ty, bw, th, 3);
+            c.fillStyle = pal.barTrack;
+            c.fill();
+
+            const segs = barItem.segs || [];
+            if (!segs.length) return;
+
+            if (barItem.isStacked) {
+                const gap = segs.length > 1 ? 2 : 0;
+                const availW = Math.max(1, bw - gap * (segs.length - 1));
+                const totalPct = segs.reduce((acc, s) => acc + Math.max(0, Number(s.pct) || 0), 0) || 100;
+                c.save();
+                drawRoundRect(c, bx, ty, bw, th, 3);
+                c.clip();
+                let curX = bx;
+                segs.forEach((seg, idx) => {
+                    const isLast = idx === segs.length - 1;
+                    const sw = isLast
+                        ? Math.max(0, (bx + bw) - curX)
+                        : Math.max(2, Math.round((availW * (Number(seg.pct) || 0)) / totalPct));
+                    if (sw > 0) {
+                        c.fillStyle = seg.col;
+                        c.fillRect(curX, ty, sw, th);
+                        curX += sw + gap;
+                    }
+                });
+                c.restore();
+            } else {
+                const seg = segs[0];
+                const sw = Math.max(0, Math.min(bw, Math.round((bw * (Number(seg.pct) || 0)) / 100)));
+                if (sw > 0) {
+                    drawRoundRect(c, bx, ty, sw, th, 3);
+                    c.fillStyle = seg.col;
+                    c.fill();
+                }
+            }
+        };
+
+        let y = 28;
+        c.textBaseline = 'alphabetic';
+
+        // Eyebrow & Date
+        c.fillStyle = pal.accent;
+        c.fillRect(padX, y, 4, 15);
+        c.fillStyle = pal.muted;
+        c.font = `800 13px ${FONT_UI}`;
+        c.textAlign = 'left';
+        c.fillText(`MATCHDAY LEADERS / W ${divLabel}`, padX + 11, y + 12);
+
+        c.textAlign = 'right';
+        c.fillStyle = pal.sub;
+        c.font = `700 13.5px ${FONT_NUM}`;
+        c.fillText(formatDotDate(dayObj.date, dayObj.dow), logicalW - padX, y + 12);
+        y += 34;
+
+        // Headline
+        c.textAlign = 'left';
+        c.fillStyle = pal.ink;
+        c.font = `800 30px ${FONT_NUM}`;
+        const prefix = 'MATCHDAY ';
+        c.fillText(prefix, padX, y + 18);
+        const pw = c.measureText(prefix).width;
+        c.fillStyle = pal.accent;
+        c.fillText('LEADERS', padX + pw, y + 18);
+
+        c.textAlign = 'right';
+        c.fillStyle = pal.sub;
+        c.font = `700 14.5px ${FONT_NUM}`;
+        c.fillText(`全${divData.games_count}試合`, logicalW - padX, y + 17);
+        y += 38;
+
+        // MVP Box
+        drawRoundRect(c, padX, y, logicalW - padX * 2, mvpH, 11);
+        c.fillStyle = pal.subtle;
+        c.fill();
+        c.strokeStyle = pal.border;
+        c.lineWidth = 1;
+        c.stroke();
+
+        if (mvp) {
+            // タンクトップユニフォーム（約1.28倍へ拡大: 62x82）
+            drawJerseyCanvas(c, padX + 16, y + 14, 62, 82, mvp.team || mvp.team_short, mvp.jersey, isDark);
+
+            const idX = padX + 90;
+            c.textAlign = 'left';
+            c.textBaseline = 'alphabetic';
+            c.fillStyle = pal.gold;
+            c.font = `800 12.5px ${FONT_NUM}`;
+            c.fillText(`★ MATCHDAY MVP   WIA+ ${Number(mvp.wia_plus).toFixed(1)}`, idX, y + 26);
+
+            c.fillStyle = pal.ink;
+            c.font = `900 ${mvpNameSize}px ${FONT_JP}`;
+            mvpNameLines.forEach((ln, idx) => {
+                c.fillText(ln, idX, y + 56 + idx * 26);
+            });
+
+            c.fillStyle = pal.sub;
+            c.font = `700 14px ${FONT_NUM}`;
+            c.fillText(mvp.team_short, idX, y + 82 + extraMvpH);
+
+            // 3大指標（サンセリフ + alphabetic 統一、0非表示）
+            const mRight = logicalW - padX - 18;
+            const statColors = [pal.accent, pal.ink, pal.teal];
+            const heroStats = resolveMvpHeroStats(mvp);
+            const metrics = heroStats.map((st, idx) => ({
+                val: st.value,
+                lbl: st.label,
+                color: statColors[idx] || pal.teal
+            }));
+            metrics.slice().reverse().forEach((m, revIdx) => {
+                const cx = mRight - revIdx * 78 - 22;
+                c.textAlign = 'center';
+                c.textBaseline = 'alphabetic';
+                c.fillStyle = m.color;
+                c.font = `800 36px ${FONT_NUM}`;
+                c.fillText(String(m.val), cx, y + 58 + Math.floor(extraMvpH / 2));
+                c.fillStyle = pal.muted;
+                c.font = `700 12px ${FONT_JP}`;
+                c.fillText(m.lbl, cx, y + 79 + Math.floor(extraMvpH / 2));
+            });
+
+            c.strokeStyle = pal.border;
+            c.beginPath();
+            c.moveTo(padX + 16, y + 104 + extraMvpH);
+            c.lineTo(logicalW - padX - 16, y + 104 + extraMvpH);
+            c.stroke();
+
+            c.textAlign = 'left';
+            c.textBaseline = 'alphabetic';
+            c.fillStyle = pal.ink;
+            c.font = `700 13.5px ${FONT_NUM}`;
+            c.fillText(mvp.fact_line, padX + 16, y + 126 + extraMvpH);
+
+            // 2列ドーナツピル
+            const donutY = y + mvpTopH + 2;
+            const innerW = logicalW - padX * 2 - 32;
+            const boxW = (innerW - 12) / 2;
+            const donuts = [
+                { pct: mvp.fg_pct ?? 0, val: `${mvp.fgm ?? 0} / ${mvp.fga ?? 0}本`, lbl: 'FG成功率', col: pal.accent },
+                { pct: mvp.pts_share ?? 0, val: `${mvp.pts} / ${mvp.team_pts ?? mvp.pts}点`, lbl: 'チーム得点シェア', col: pal.teal }
+            ];
+            donuts.forEach((d, idx) => {
+                const bx = padX + 16 + idx * (boxW + 12);
+                drawRoundRect(c, bx, donutY, boxW, donutH, 9);
+                c.fillStyle = pal.card;
+                c.fill();
+                c.strokeStyle = pal.border;
+                c.stroke();
+
+                drawDonutCanvas(bx + 32, donutY + donutH / 2, 19, d.pct, d.col);
+                c.textBaseline = 'alphabetic';
+                c.textAlign = 'left';
+                c.font = `800 14px ${FONT_NUM}`;
+                c.fillStyle = pal.ink;
+                c.fillText(d.val, bx + 60, donutY + 30);
+                c.font = `700 11px ${FONT_JP}`;
+                c.fillStyle = pal.muted;
+                c.fillText(d.lbl, bx + 60, donutY + 48);
+            });
+        }
+        y += mvpH + 8;
+
+        // TOP SCORER / 3PT LEADER & BEST DEFENDER / BEST SIXTH PLAYER (動的 1行2列 / 1行1列切替)
+        const midX = logicalW / 2;
+        const drawDuoCellAt = (cell, startY, leftX, rightX, namesH) => {
+            c.textBaseline = 'alphabetic';
+            c.textAlign = 'left';
+            c.fillStyle = pal.teal;
+            c.font = `800 11.5px ${FONT_UI}`;
+            c.fillText(cell.cat, leftX, startY + 16);
+
+            const nfs = cell.nameFs || 17.5;
+            if (!cell.layout.drawn.length) {
+                c.textAlign = 'left';
+                c.fillStyle = pal.muted;
+                c.font = `600 13.5px ${FONT_JP}`;
+                c.fillText('該当なし', leftX, startY + 39);
+            } else {
+                cell.layout.drawn.forEach((d) => {
+                    const ly = startY + 39 + d.yOff;
+                    const itemFs = d.nfs || nfs;
+                    if (d.showIcon) {
+                        drawCircularUniformCanvas(c, leftX + 10, ly - 5, 10, d.team, d.jersey, isDark);
+                    }
+                    const tx = leftX + 25;
+                    c.textAlign = 'left';
+                    c.fillStyle = pal.ink;
+                    c.font = `800 ${itemFs}px ${FONT_JP}`;
+                    c.fillText(d.name, tx, ly);
+                    if (d.subInline) {
+                        const nw = c.measureText(d.name).width;
+                        c.fillStyle = pal.muted;
+                        c.font = `600 11.5px ${FONT_JP}`;
+                        c.fillText(` ${d.subInline}`, tx + 4 + nw, ly);
+                    } else if (d.subNextLine && d.subText) {
+                        c.fillStyle = pal.muted;
+                        c.font = `600 11.5px ${FONT_JP}`;
+                        c.fillText(d.subText, tx, ly + 15);
+                    }
+                });
+            }
+
+            c.textAlign = 'right';
+            c.fillStyle = cell.layout.drawn.length ? pal.accent : pal.muted;
+            c.font = cell.layout.drawn.length ? `800 19px ${FONT_NUM}` : `600 13px ${FONT_JP}`;
+            c.fillText(cell.val, rightX, startY + 39);
+
+            const barStartY = startY + 26 + namesH + 4;
+            cell.bars.forEach((b, bIdx) => {
+                drawSlimBar(leftX, barStartY + bIdx * 24, rightX - leftX, b);
+            });
+        };
+
+        if (topStacked) {
+            drawDuoCellAt(duoTopLeft, y, padX + 2, logicalW - padX - 2, duoTopLeft.layout.totalH);
+            const sepY = y + duoTopLCellH + 2;
+            c.strokeStyle = pal.border;
+            c.beginPath();
+            c.moveTo(padX, sepY);
+            c.lineTo(logicalW - padX, sepY);
+            c.stroke();
+            drawDuoCellAt(duoTopRight, sepY + 4, padX + 2, logicalW - padX - 2, duoTopRight.layout.totalH);
+            c.beginPath();
+            c.moveTo(padX, y + duoTopH);
+            c.lineTo(logicalW - padX, y + duoTopH);
+            c.stroke();
+        } else {
+            drawDuoCellAt(duoTopLeft, y, padX + 2, midX - 14, duoNamesH);
+            drawDuoCellAt(duoTopRight, y, midX + 14, logicalW - padX - 2, duoNamesH);
+            c.strokeStyle = pal.border;
+            c.beginPath();
+            c.moveTo(midX, y + 4);
+            c.lineTo(midX, y + duoTopH - 4);
+            c.moveTo(padX, y + duoTopH);
+            c.lineTo(logicalW - padX, y + duoTopH);
+            c.stroke();
+        }
+
+        y += duoTopH;
+
+        if (thirdStacked) {
+            drawDuoCellAt(pmRow, y, padX + 2, logicalW - padX - 2, pmRow.layout.totalH);
+            const sepY = y + pmCellH + 2;
+            c.strokeStyle = pal.border;
+            c.beginPath();
+            c.moveTo(padX, sepY);
+            c.lineTo(logicalW - padX, sepY);
+            c.stroke();
+            drawDuoCellAt(scRow, sepY + 4, padX + 2, logicalW - padX - 2, scRow.layout.totalH);
+        } else {
+            drawDuoCellAt(pmRow, y, padX + 2, midX - 14, thirdNamesH);
+            drawDuoCellAt(scRow, y, midX + 14, logicalW - padX - 2, thirdNamesH);
+            c.strokeStyle = pal.border;
+            c.beginPath();
+            c.moveTo(midX, y + 4);
+            c.lineTo(midX, y + duoThirdH - 4);
+            c.stroke();
+        }
+        y += duoThirdH;
+
+        c.strokeStyle = pal.border;
+        c.beginPath();
+        c.moveTo(padX, y);
+        c.lineTo(logicalW - padX, y);
+        c.stroke();
+
+        if (bottomStacked) {
+            drawDuoCellAt(duoBottomLeft, y, padX + 2, logicalW - padX - 2, duoBottomLeft.layout.totalH);
+            const sepY = y + duoBotLCellH + 2;
+            c.strokeStyle = pal.border;
+            c.beginPath();
+            c.moveTo(padX, sepY);
+            c.lineTo(logicalW - padX, sepY);
+            c.stroke();
+            drawDuoCellAt(duoBottomRight, sepY + 4, padX + 2, logicalW - padX - 2, duoBottomRight.layout.totalH);
+        } else {
+            drawDuoCellAt(duoBottomLeft, y, padX + 2, midX - 14, duoBotNamesH);
+            drawDuoCellAt(duoBottomRight, y, midX + 14, logicalW - padX - 2, duoBotNamesH);
+            c.strokeStyle = pal.border;
+            c.beginPath();
+            c.moveTo(midX, y + 4);
+            c.lineTo(midX, y + duoBottomH - 4);
+            c.stroke();
+        }
+
+        y += duoBottomH;
+
+        y += 8;
+        c.strokeStyle = pal.border;
+        c.setLineDash([4, 4]);
+        c.beginPath();
+        c.moveTo(padX, y);
+        c.lineTo(logicalW - padX, y);
+        c.stroke();
+        c.setLineDash([]);
+
+        y += 16;
+        c.textBaseline = 'alphabetic';
+        c.fillStyle = pal.muted;
+        c.font = `600 11px ${FONT_JP}`;
+        c.textAlign = 'left';
+        c.fillText('守備はスティール+ブロック、シックスはベンチスタートの選手の得点、SECOND CHANCEはオフェンスリバウンド。', padX, y + 6);
+        c.fillText('掲載は各部門最大3名。超過時は成功率・出場時間等の効率指標（最終判定はWIA+）で選出。', padX, y + 22);
+
+        // 右下ブランド行（spotlight.js 準拠：[W+ロゴ] ダブリュー・プラス）
+        const brandMidY = y + 40;
+        const labelText = 'ダブリュー・プラス';
+        c.font = `700 9.5px ${FONT_UI}`;
+        c.fillStyle = pal.muted;
+        c.textAlign = 'right';
+        c.textBaseline = 'bottom';
+        const labelW = c.measureText(labelText).width;
+        const labelX = logicalW - padX;
+        c.fillText(labelText, labelX, brandMidY + 8);
+
+        const logoAreaRight = labelX - labelW - 6;
+        if (logoImg && logoImg.naturalWidth && logoImg.naturalHeight) {
+            const logoH = 21;
+            const natW = logoImg.naturalWidth;
+            const natH = logoImg.naturalHeight;
+            if (isDark && natW >= 225 && natH >= 197) {
+                const sx = 39, sy = 55, sw = 186, sh = 142;
+                const logoW = Math.round(logoH * (sw / sh));
+                c.drawImage(logoImg, sx, sy, sw, sh, logoAreaRight - logoW, brandMidY - logoH / 2, logoW, logoH);
+            } else {
+                const logoW = Math.round(logoH * (natW / natH));
+                c.drawImage(logoImg, logoAreaRight - logoW, brandMidY - logoH / 2, logoW, logoH);
+            }
+        } else {
+            const bw = 28, bh = 18;
+            const bx = logoAreaRight - bw;
+            const by = brandMidY - bh / 2;
+            drawRoundRect(c, bx, by, bw, bh, 4);
+            c.fillStyle = pal.accent;
+            c.fill();
+            c.font = `700 10.5px ${FONT_UI}`;
+            c.fillStyle = '#FFFFFF';
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText('W+', bx + bw / 2, brandMidY + 0.5);
+        }
+
+        return canvas;
+    }
+
+    async function exportAwardCard(divKey, dateStr, btnEl) {
+        if (exportInFlight || !awardsData || !awardsData.days[dateStr]) return;
+        const dayObj = awardsData.days[dateStr];
+        if (!dayObj[divKey]) return;
+
+        exportInFlight = true;
+        const labelEl = btnEl.querySelector('.ma-save-label');
+        const setBtnState = (text, cls) => {
+            btnEl.classList.remove('is-busy', 'is-done');
+            if (cls) btnEl.classList.add(cls);
+            if (labelEl) labelEl.textContent = text;
+        };
+
+        btnEl.disabled = true;
+        setBtnState('保存中…', 'is-busy');
+
+        let resetDelay = 2000;
+        try {
+            const canvas = await renderAwardsCanvas(divKey, dayObj);
+            const blob = await canvasToPngBlob(canvas);
+            const dateCompact = String(dateStr).replace(/\//g, '');
+            const filename = `wplus_leaders_${divKey}_${dateCompact}.png`;
+            const file = typeof File === 'function'
+                ? new File([blob], filename, { type: 'image/png' })
+                : null;
+
+            const canShare = Boolean(
+                file &&
+                typeof navigator.canShare === 'function' &&
+                typeof navigator.share === 'function' &&
+                navigator.canShare({ files: [file] })
+            );
+
+            if (canShare) {
+                try {
+                    await navigator.share({ files: [file] });
+                    setBtnState('共有しました', 'is-done');
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') {
+                        resetDelay = 0;
+                        return;
+                    }
+                    showExportFallbackModal(canvas.toDataURL('image/png'), filename);
+                    setBtnState('画像を表示しました', 'is-done');
+                    return;
+                }
+            }
+
+            if (isMobileEnvironment()) {
+                showExportFallbackModal(canvas.toDataURL('image/png'), filename);
+                setBtnState('画像を表示しました', 'is-done');
+                return;
+            }
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            setBtnState('保存しました', 'is-done');
+        } catch (err) {
+            console.error('[Matchday Awards Export]', err);
+            setBtnState('保存できませんでした', null);
+        } finally {
+            setTimeout(() => {
+                exportInFlight = false;
+                btnEl.disabled = false;
+                setBtnState('画像として保存', null);
+            }, resetDelay);
+        }
+    }
+
+    async function init() {
+        const host = document.getElementById('home-awards-section');
+        if (!host) return;
+
+        const dateSel = document.getElementById('ma-date-select');
+        const gridEl = document.getElementById('ma-grid');
+
+        document.querySelectorAll('.ma-mobile-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeMobileDiv = btn.dataset.div || 'premier';
+                syncMobileTabs();
+            });
+        });
+
+        host.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-ma-save-div]');
+            if (!btn) return;
+            exportAwardCard(btn.dataset.maSaveDiv, btn.dataset.maSaveDate, btn);
+        });
+
+        try {
+            const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            awardsData = await res.json();
+        } catch (err) {
+            if (gridEl) {
+                gridEl.innerHTML = `<div class="ma-empty-card">アワードデータの読み込みに失敗しました: ${esc(err.message)}</div>`;
+            }
+            return;
+        }
+
+        renderLatestGameDateBadge(awardsData);
+
+        const dates = awardsData.dates_order || [];
+        if (dateSel) {
+            dateSel.innerHTML = dates.map(d => {
+                const obj = awardsData.days[d];
+                const label = `${formatDotDate(d, obj.dow)}${obj.week ? ' ' + obj.week : ''}`;
+                return `<option value="${esc(d)}">${esc(label)}</option>`;
+            }).join('');
+
+            const latest = awardsData.latest_date || dates[0];
+            if (latest) dateSel.value = latest;
+            dateSel.addEventListener('change', () => renderDay(dateSel.value));
+            renderDay(dateSel.value);
+        }
+
+        window.addEventListener('resize', () => {
+            requestAnimationFrame(syncHeroBoxHeights);
+        });
+
+        if (typeof MutationObserver === 'function') {
+            const themeObs = new MutationObserver((mutations) => {
+                for (const m of mutations) {
+                    if (m.attributeName === 'data-theme' && dateSel && dateSel.value) {
+                        renderDay(dateSel.value);
+                        break;
+                    }
+                }
+            });
+            themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+})();

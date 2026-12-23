@@ -95,6 +95,8 @@
     <link rel="stylesheet" href="css/match-center.css?v=202612202155">
     <!-- 試合詳細モーダル 注目選手(Player Spotlight)＆チームハイライトCSS -->
     <link rel="stylesheet" href="css/spotlight.css?v=202612222249">
+    <!-- MATCHDAY LEADERS CSS -->
+    <link rel="stylesheet" href="css/matchday_leaders.css?v=202612231105">
     <!-- チーム紹介（チームDNA＆コート図）モーダル専用CSS -->
     <link rel="stylesheet" href="css/team-profile.css?v=202612201804">
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー専用CSS -->
@@ -433,6 +435,37 @@
 
             <!-- HOME最上部：横並び試合スコアボード（マッチセンター） -->
             <section id="home-match-center" class="card-section home-match-center" aria-label="試合スコアボード" data-show-latest-game-date="true" hidden></section>
+
+            <!-- HOME マッチデーリーダーズ（PREMIER / FUTURE） -->
+            <section id="home-awards-section" class="card-section home-original-section home-awards-section" aria-label="マッチデーリーダーズ">
+                <span class="leader-original-wrap" aria-label="ここだけのオリジナルLeaders"><span
+                        class="leader-original-badge"><span class="orig-sub">ここだけの</span><span
+                            class="orig-main">オリジナル</span><span class="orig-main">Leaders</span></span></span>
+                <div class="section-header">
+                    <div class="french-best5-head">
+                        <span class="french-kicker">Matchday Leaders</span>
+                        <div class="home-section-title-row">
+                            <h2 id="ma-awards-title" class="section-title best5-title-bar">
+                                <span class="best5-title-lead">
+                                    <label class="best5-date-picker" for="ma-date-select">
+                                        <span class="best5-date-picker-label">対象Game</span>
+                                        <span class="best5-date-select-wrap">
+                                            <select id="ma-date-select" class="best5-date-select" aria-label="対象Game"></select>
+                                        </span>
+                                    </label>
+                                </span>
+                                <span class="best5-title-suffix">の主要部門 <span class="french-en-num">LEADERS</span></span>
+                            </h2>
+                            <span id="ma-latest-game-date" class="leaders-latest-game-text js-latest-game-date"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ma-mobile-tabs" role="tablist" aria-label="ディビジョン切替">
+                    <button type="button" class="ma-mobile-tab is-active" data-div="premier">PREMIER</button>
+                    <button type="button" class="ma-mobile-tab" data-div="future">FUTURE</button>
+                </div>
+                <div id="ma-grid" class="ma-grid"></div>
+            </section>
 
             <!-- HOME ミニ動画シアター (全幅) -->
             <section id="home-video-section" class="card-section home-video-section" aria-label="Wリーグ 公式動画ピックアップ">
@@ -3587,6 +3620,8 @@
     <script src="js/match-center.js?v=202612202159"></script>
     <!-- 試合詳細モーダル 注目選手(Player Spotlight)＆チームハイライトJS -->
     <script src="js/spotlight.js?v=202612222314"></script>
+    <!-- MATCHDAY LEADERS JS -->
+    <script src="js/matchday_leaders.js?v=202612231105"></script>
     <!-- チーム紹介（チームDNA＆コート図）モーダル専用JS -->
     <script src="js/team-profile.js?v=202612201935"></script>
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー制御JS -->
