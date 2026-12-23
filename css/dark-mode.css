@@ -1449,10 +1449,44 @@ html[data-theme="dark"] body.french-casual-theme #tab-home .home-top5-more-btn:h
 html[data-theme="dark"] body.french-casual-theme .best5-date-picker {
     background: var(--dm-bg-card);
 }
+html[data-theme="dark"] body.french-casual-theme .best5-date-picker:hover {
+    border-color: rgba(251, 191, 36, 0.58);
+}
+html[data-theme="dark"] body.french-casual-theme .best5-date-picker:focus-within {
+    border-color: #FBBF24;
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.24);
+}
 html[data-theme="dark"] body.french-casual-theme .best5-date-picker-label {
     background: linear-gradient(135deg, var(--dm-bg-tint) 0%, var(--dm-amber-soft) 100%);
     border-right: 1px solid var(--dm-amber-border);
     color: white;
+}
+html[data-theme="dark"] body.french-casual-theme .best5-date-select {
+    color: var(--text-primary);
+    border: none;
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px 14px;
+    cursor: pointer;
+}
+html[data-theme="dark"] body.french-casual-theme .is-future .best5-date-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235fa68e' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] body.french-casual-theme .best5-date-select:hover {
+    background-color: var(--dm-bg-subtle);
+}
+html[data-theme="dark"] body.french-casual-theme .best5-date-select:focus {
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+@media (max-width: 520px) {
+    html[data-theme="dark"] body.french-casual-theme .best5-date-select {
+        background-position: right 6px center;
+        background-size: 12px 12px;
+    }
 }
 html[data-theme="dark"] body.french-casual-theme #fanzone-best5-grid .best5-card {
     background: var(--dm-bg-card);
