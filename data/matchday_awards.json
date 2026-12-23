@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 11:12:01",
+  "updated_at": "2026-12-24 07:14:53",
   "latest_date": "2026/12/20",
   "dates_order": [
     "2026/12/20",
@@ -181,7 +181,7 @@
             "team": "東京羽田ヴィッキーズ",
             "team_short": "ヴィッキーズ",
             "jersey": "33",
-            "wia_plus": 183.9,
+            "wia_plus": 183.5,
             "pts": 20,
             "reb": 9,
             "ast": 4,
@@ -196,7 +196,7 @@
               "label": "アシスト",
               "value": 4
             },
-            "fact_line": "FG 9/11で20得点・9REB・4AST（WIA+ 183.9）。"
+            "fact_line": "FG 9/11で20得点・9REB・4AST（WIA+ 183.5）。"
           },
           "scorer": {
             "value": 20,
@@ -312,7 +312,7 @@
                 "drb": 9,
                 "reb": 14,
                 "min_sec": 1201,
-                "wia_plus": 93.9
+                "wia_plus": 93.8
               }
             ]
           }
@@ -468,7 +468,7 @@
             "team": "東京羽田ヴィッキーズ",
             "team_short": "ヴィッキーズ",
             "jersey": "72",
-            "wia_plus": 162.7,
+            "wia_plus": 162.3,
             "pts": 19,
             "reb": 3,
             "ast": 5,
@@ -483,7 +483,7 @@
               "label": "アシスト",
               "value": 5
             },
-            "fact_line": "FG 7/11で19得点・3REB・5AST（WIA+ 162.7）。"
+            "fact_line": "FG 7/11で19得点・3REB・5AST（WIA+ 162.3）。"
           },
           "scorer": {
             "value": 25,
@@ -591,7 +591,7 @@
                 "drb": 4,
                 "reb": 10,
                 "min_sec": 1467,
-                "wia_plus": 92.6
+                "wia_plus": 92.5
               }
             ]
           }
@@ -751,7 +751,7 @@
             "team": "三菱電機 コアラーズ",
             "team_short": "コアラーズ",
             "jersey": "27",
-            "wia_plus": 165.0,
+            "wia_plus": 164.6,
             "pts": 45,
             "reb": 15,
             "ast": 0,
@@ -882,7 +882,7 @@
                 "drb": 7,
                 "reb": 15,
                 "min_sec": 1949,
-                "wia_plus": 165.0
+                "wia_plus": 164.6
               }
             ]
           }
@@ -1040,7 +1040,7 @@
             "team": "東京羽田ヴィッキーズ",
             "team_short": "ヴィッキーズ",
             "jersey": "33",
-            "wia_plus": 155.1,
+            "wia_plus": 154.7,
             "pts": 25,
             "reb": 20,
             "ast": 3,
@@ -1163,7 +1163,7 @@
                 "drb": 2,
                 "reb": 9,
                 "min_sec": 1323,
-                "wia_plus": 142.9
+                "wia_plus": 142.6
               }
             ]
           }
@@ -1183,7 +1183,7 @@
             "team": "広島イーグレッツ",
             "team_short": "イーグレッツ",
             "jersey": "1",
-            "wia_plus": 131.0,
+            "wia_plus": 130.7,
             "pts": 3,
             "reb": 2,
             "ast": 4,
@@ -1198,7 +1198,7 @@
               "label": "アシスト",
               "value": 4
             },
-            "fact_line": "FG 1/4で3得点・2REB・4AST（WIA+ 131.0）。"
+            "fact_line": "FG 1/4で3得点・2REB・4AST（WIA+ 130.7）。"
           },
           "scorer": {
             "value": 14,
@@ -1317,7 +1317,7 @@
                 "drb": 3,
                 "reb": 7,
                 "min_sec": 1845,
-                "wia_plus": 109.6
+                "wia_plus": 109.3
               }
             ]
           }
@@ -1476,7 +1476,7 @@
             "team": "東京羽田ヴィッキーズ",
             "team_short": "ヴィッキーズ",
             "jersey": "33",
-            "wia_plus": 182.4,
+            "wia_plus": 181.9,
             "pts": 29,
             "reb": 21,
             "ast": 3,
@@ -1599,7 +1599,7 @@
                 "drb": 2,
                 "reb": 9,
                 "min_sec": 1189,
-                "wia_plus": 67.8
+                "wia_plus": 67.7
               }
             ]
           }
@@ -1775,7 +1775,7 @@
             "team": "新潟アルビレックスBBラビッツ",
             "team_short": "BBラビッツ",
             "jersey": "12",
-            "wia_plus": 169.2,
+            "wia_plus": 168.8,
             "pts": 17,
             "reb": 13,
             "ast": 6,
@@ -1790,7 +1790,7 @@
               "label": "アシスト",
               "value": 6
             },
-            "fact_line": "FG 5/10で17得点・13REB・6AST（WIA+ 169.2）。"
+            "fact_line": "FG 5/10で17得点・13REB・6AST（WIA+ 168.8）。"
           },
           "scorer": {
             "value": 28,
@@ -1890,7 +1890,7 @@
                 "drb": 6,
                 "reb": 11,
                 "min_sec": 2051,
-                "wia_plus": 140.4
+                "wia_plus": 140.1
               }
             ]
           }
@@ -2040,7 +2040,7 @@
             "team": "三菱電機 コアラーズ",
             "team_short": "コアラーズ",
             "jersey": "27",
-            "wia_plus": 205.6,
+            "wia_plus": 205.1,
             "pts": 37,
             "reb": 15,
             "ast": 1,
@@ -2163,7 +2163,7 @@
                 "drb": 8,
                 "reb": 15,
                 "min_sec": 1286,
-                "wia_plus": 205.6
+                "wia_plus": 205.1
               }
             ]
           }
@@ -2313,7 +2313,7 @@
             "team": "三菱電機 コアラーズ",
             "team_short": "コアラーズ",
             "jersey": "27",
-            "wia_plus": 163.4,
+            "wia_plus": 163.0,
             "pts": 31,
             "reb": 11,
             "ast": 0,
@@ -2328,7 +2328,7 @@
               "label": "スティール",
               "value": 3
             },
-            "fact_line": "FG 13/18で31得点・11REB・0AST（WIA+ 163.4）。"
+            "fact_line": "FG 13/18で31得点・11REB・0AST（WIA+ 163.0）。"
           },
           "scorer": {
             "value": 34,
@@ -2420,7 +2420,7 @@
                 "drb": 4,
                 "reb": 11,
                 "min_sec": 1182,
-                "wia_plus": 163.4
+                "wia_plus": 163.0
               }
             ]
           }
@@ -2570,7 +2570,7 @@
             "team": "山梨クィーンビーズ",
             "team_short": "クィーンビーズ",
             "jersey": "17",
-            "wia_plus": 166.3,
+            "wia_plus": 166.1,
             "pts": 18,
             "reb": 9,
             "ast": 8,
@@ -2677,7 +2677,7 @@
                 "drb": 7,
                 "reb": 14,
                 "min_sec": 1773,
-                "wia_plus": 138.8
+                "wia_plus": 138.5
               }
             ]
           }
@@ -2845,7 +2845,7 @@
             "team": "東京羽田ヴィッキーズ",
             "team_short": "ヴィッキーズ",
             "jersey": "33",
-            "wia_plus": 181.3,
+            "wia_plus": 180.9,
             "pts": 32,
             "reb": 15,
             "ast": 3,
@@ -2976,7 +2976,7 @@
                 "drb": 9,
                 "reb": 16,
                 "min_sec": 1315,
-                "wia_plus": 119.6
+                "wia_plus": 119.4
               }
             ]
           }
@@ -3116,7 +3116,7 @@
             "team": "プレステージインターナショナル アランマーレ",
             "team_short": "アランマーレ",
             "jersey": "8",
-            "wia_plus": 160.7,
+            "wia_plus": 160.3,
             "pts": 28,
             "reb": 15,
             "ast": 0,
@@ -3223,7 +3223,7 @@
                 "drb": 11,
                 "reb": 19,
                 "min_sec": 1754,
-                "wia_plus": 152.4
+                "wia_plus": 152.1
               }
             ]
           }
@@ -3419,7 +3419,7 @@
             "team": "三菱電機 コアラーズ",
             "team_short": "コアラーズ",
             "jersey": "27",
-            "wia_plus": 187.2,
+            "wia_plus": 186.7,
             "pts": 24,
             "reb": 10,
             "ast": 4,
@@ -3526,7 +3526,7 @@
                 "drb": 7,
                 "reb": 12,
                 "min_sec": 1171,
-                "wia_plus": 139.1
+                "wia_plus": 138.8
               }
             ]
           }
@@ -3801,7 +3801,7 @@
             "team": "山梨クィーンビーズ",
             "team_short": "クィーンビーズ",
             "jersey": "24",
-            "wia_plus": 176.8,
+            "wia_plus": 176.7,
             "pts": 26,
             "reb": 9,
             "ast": 6,
@@ -3934,7 +3934,7 @@
                 "drb": 8,
                 "reb": 15,
                 "min_sec": 1596,
-                "wia_plus": 115.9
+                "wia_plus": 115.7
               }
             ]
           }
@@ -4100,7 +4100,7 @@
             "team": "広島イーグレッツ",
             "team_short": "イーグレッツ",
             "jersey": "11",
-            "wia_plus": 164.1,
+            "wia_plus": 163.8,
             "pts": 10,
             "reb": 4,
             "ast": 12,
@@ -4215,7 +4215,7 @@
                 "drb": 2,
                 "reb": 7,
                 "min_sec": 1191,
-                "wia_plus": 140.6
+                "wia_plus": 140.5
               }
             ]
           }
@@ -4412,7 +4412,7 @@
             "team": "東京羽田ヴィッキーズ",
             "team_short": "ヴィッキーズ",
             "jersey": "33",
-            "wia_plus": 206.1,
+            "wia_plus": 205.6,
             "pts": 34,
             "reb": 24,
             "ast": 4,
@@ -4535,7 +4535,7 @@
                 "drb": 13,
                 "reb": 24,
                 "min_sec": 1524,
-                "wia_plus": 206.1
+                "wia_plus": 205.6
               }
             ]
           }
@@ -4686,7 +4686,7 @@
             "team": "東京羽田ヴィッキーズ",
             "team_short": "ヴィッキーズ",
             "jersey": "33",
-            "wia_plus": 187.6,
+            "wia_plus": 187.1,
             "pts": 30,
             "reb": 18,
             "ast": 4,
@@ -4742,32 +4742,16 @@
             ]
           },
           "defender": {
-            "value": 5,
-            "value_label": "各5本",
+            "value": 7,
+            "value_label": "7本",
             "winners": [
-              {
-                "player": "シャノン・ティアラ・フルーカー",
-                "team_short": "ヴィッキーズ",
-                "jersey": "33",
-                "stocks": 5,
-                "stl": 1,
-                "blk": 4
-              },
-              {
-                "player": "御子柴 百香",
-                "team_short": "イーグレッツ",
-                "jersey": "21",
-                "stocks": 5,
-                "stl": 3,
-                "blk": 2
-              },
               {
                 "player": "平岡 奈織",
                 "team_short": "アランマーレ",
                 "jersey": "11",
-                "stocks": 5,
-                "stl": 4,
-                "blk": 1
+                "stocks": 7,
+                "stl": 5,
+                "blk": 2
               }
             ]
           },
@@ -4817,7 +4801,7 @@
                 "drb": 11,
                 "reb": 18,
                 "min_sec": 1478,
-                "wia_plus": 187.6
+                "wia_plus": 187.1
               }
             ]
           }
