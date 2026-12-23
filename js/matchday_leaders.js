@@ -1,5 +1,5 @@
 /**
- * W+ MATCHDAY AWARDS（日別アワード＆PNG画像保存）テスト試作 JS (js/test_awards.js)
+ * W+ MATCHDAY LEADERS（日別アワード＆PNG画像保存） (js/matchday_leaders.js)
  */
 (function () {
     'use strict';
