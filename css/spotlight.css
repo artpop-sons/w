@@ -434,6 +434,7 @@ html[data-theme="dark"] .sp-card {
 }
 
 .sp-card-postmark {
+    display: none;
     position: absolute;
     left: -14px;
     bottom: -22px;
