@@ -780,11 +780,10 @@
             <div class="ma-card-shell is-${divKey}${activeCls}" data-div="${divKey}">
                 <div class="ma-capture-area" data-ma-capture="${divKey}">
                     <div class="ma-card-head-top">
-                        <span class="ma-card-eyebrow"><span class="ma-card-eyebrow-bar"></span>MATCHDAY LEADERS / W ${divLabel}</span>
+                        <span class="ma-card-eyebrow"><span class="ma-card-eyebrow-bar"></span><span class="ma-card-eyebrow-title">MATCHDAY LEADERS</span> / W ${divLabel}</span>
                         <span class="ma-card-date">${esc(dateDot)}</span>
                     </div>
                     <div class="ma-card-head-main">
-                        <h3 class="ma-card-headline">MATCHDAY <span class="ma-hl-accent">LEADERS</span></h3>
                         <span class="ma-card-games-cnt">全${divData.games_count}試合</span>
                     </div>
                     ${heroHtml}
@@ -1169,10 +1168,10 @@
             backdrop.innerHTML = `
                 <div style="background:var(--fc-bg-card,#FDFAF6);color:var(--fc-ink,#151F33);border-radius:12px;max-width:460px;width:100%;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,0.35);">
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                        <strong style="font-size:15px;">MATCHDAY LEADERS 画像</strong>
-                        <button type="button" id="ma-export-close" style="border:1px solid var(--fc-border,#E5DED6);background:transparent;color:inherit;border-radius:6px;padding:4px 10px;cursor:pointer;">閉じる</button>
+                        <strong style="font-size:calc(15px * var(--w-font-scale, 1));">MATCHDAY LEADERS 画像</strong>
+                        <button type="button" id="ma-export-close" style="border:1px solid var(--fc-border,#E5DED6);background:transparent;color:inherit;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:calc(13px * var(--w-font-scale, 1));">閉じる</button>
                     </div>
-                    <p style="font-size:12px;margin:0 0 10px;color:var(--fc-ink-muted,#56637A);">画像を長押し（PCは右クリック）して保存してください。</p>
+                    <p style="font-size:calc(12px * var(--w-font-scale, 1));margin:0 0 10px;color:var(--fc-ink-muted,#56637A);">画像を長押し（PCは右クリック）して保存してください。</p>
                     <img id="ma-export-modal-img" alt="W+ Matchday Leaders" style="width:100%;height:auto;border-radius:8px;display:block;" />
                 </div>
             `;

@@ -24,6 +24,8 @@ html,
 body {
     max-width: 100%;
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -10826,6 +10828,17 @@ body.french-casual-theme .notice-form-status.is-error {
    - M（デフォルト＝:not(.font-size-small)）: 読みやすい標準サイズ＋崩れ防止レイアウト調整
    - L（font-size-large）: 大きめサイズ
    ========================================================================= */
+body.french-casual-theme {
+    --w-font-scale: 1;
+}
+
+body.french-casual-theme.font-size-small {
+    --w-font-scale: 0.92;
+}
+
+body.french-casual-theme.font-size-large {
+    --w-font-scale: 1.14;
+}
 body.french-casual-theme .font-size-toggle .pill-font-size span {
     font-family: var(--fc-font-en-ui);
     letter-spacing: 0.04em;
