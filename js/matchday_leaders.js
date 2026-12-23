@@ -10,6 +10,8 @@
     const FONT_JP = "'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif";
     const FONT_UI = "'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif";
     const FONT_NUM = "'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif";
+    const FONT_SERIF = "'Fraunces', Georgia, serif";
+    const FONT_CORMORANT = "'Cormorant Garamond', Georgia, serif";
     const POSTMARK_CACHE = new Map();
 
     // MATCHDAY LEADERS 限定：外国籍／長名選手短縮辞書（元JSON非変更）
@@ -431,15 +433,48 @@
         return l.length >= 3 || r.length >= 3 || Math.abs(l.length - r.length) >= 2;
     }
 
+    function splitRowValParts(val) {
+        const s = String(val ?? '');
+        const m = s.match(/^([^\d+-]*?(?:3P\s*)?)([+-]?\d+(?:\.\d+)?)(.*)$/);
+        if (!m) return { matched: false, raw: s, pre: '', num: '', suf: '' };
+        return { matched: true, raw: s, pre: m[1] || '', num: m[2] || '', suf: m[3] || '' };
+    }
+
+    function formatRowValHtml(val, isEmpty) {
+        if (isEmpty) return esc(val);
+        const p = splitRowValParts(val);
+        if (!p.matched) return esc(p.raw);
+        const pre = p.pre ? `<span class="ma-val-unit">${esc(p.pre)}</span>` : '';
+        const num = `<span class="ma-val-num">${esc(p.num)}</span>`;
+        const suf = p.suf ? `<span class="ma-val-unit">${esc(p.suf)}</span>` : '';
+        return `${pre}${num}${suf}`;
+    }
+
+    const CAT_TWO_TONE_MAP = {
+        'TOP SCORER': [{ text: 'TOP ', accent: false }, { text: 'SCORER', accent: true }],
+        '3PT LEADER': [{ text: '3PT', accent: true }, { text: ' LEADER', accent: false }],
+        'PLAYMAKER': [{ text: 'PLAY', accent: true }, { text: 'MAKER', accent: false }],
+        'SECOND CHANCE': [{ text: 'SECOND', accent: true }, { text: ' CHANCE', accent: false }],
+        'BEST DEFENDER': [{ text: 'BEST ', accent: false }, { text: 'DEFENDER', accent: true }],
+        'BEST SIXTH PLAYER': [{ text: 'BEST ', accent: false }, { text: 'SIXTH PLAYER', accent: true }]
+    };
+
+    function splitCatTwoTone(cat) {
+        return CAT_TWO_TONE_MAP[cat] || [{ text: String(cat || ''), accent: true }];
+    }
+
     function buildRowInnerHtml({ cat, bodyHtml, val, isEmpty, isCompact, barsHtml }) {
         const compactCls = isCompact ? ' is-compact-list' : '';
+        const catHtml = splitCatTwoTone(cat)
+            .map(seg => `<span class="${seg.accent ? 'ma-row-cat-accent' : 'ma-row-cat-base'}">${esc(seg.text)}</span>`)
+            .join('');
         return `
             <div class="ma-row-top">
-                <span class="ma-row-cat">${esc(cat)}</span>
+                <span class="ma-row-cat">${catHtml}</span>
             </div>
             <div class="ma-row-bottom">
                 <div class="ma-row-winners${compactCls}">${bodyHtml}</div>
-                <div class="ma-row-val${isEmpty ? ' is-empty' : ''}">${esc(val)}</div>
+                <div class="ma-row-val${isEmpty ? ' is-empty' : ''}">${formatRowValHtml(val, isEmpty)}</div>
             </div>
             ${barsHtml ? `<div class="ma-bars-wrap">${barsHtml}</div>` : ''}
         `;
@@ -485,14 +520,14 @@
 
         const heroHtml = mvp ? `
             <div class="ma-mvp-box">
+                <div class="ma-mvp-head">
+                    <span class="ma-mvp-tag">★ MATCHDAY MVP</span>
+                    <span class="ma-mvp-wia">WIA+ ${Number(mvp.wia_plus).toFixed(1)}</span>
+                </div>
                 <div class="ma-mvp-top">
                     <div class="ma-mvp-identity">
                         ${renderTankUniformSvgHtml(mvp.team || mvp.team_short, mvp.jersey, 66)}
                         <div class="ma-mvp-left">
-                            <div class="ma-mvp-badge-row">
-                                <span class="ma-mvp-tag">★ MATCHDAY MVP</span>
-                                <span class="ma-mvp-wia">WIA+ ${Number(mvp.wia_plus).toFixed(1)}</span>
-                            </div>
                             <div class="ma-mvp-name-row">
                                 <div class="ma-mvp-name${mvpLongCls}">${renderTokenizedNameHtml(mvp.player)}</div>
                                 <div class="ma-mvp-team">${esc(mvp.team_short)}</div>
@@ -533,12 +568,13 @@
             return `<span class="ma-winner-name${longCls}">${renderTokenizedNameHtml(rawName)}</span>`;
         };
 
+        const renderWinnerItemHtml = (w) =>
+            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}<span class="ma-winner-text">${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></span></div>`;
+
         // 1. TOP SCORER
         const scorer = aw.scorer;
         const scorerWinners = scorer && Array.isArray(scorer.winners) ? scorer.winners.slice(0, 3) : [];
-        const scorerBody = scorerWinners.length ? scorerWinners.map(w =>
-            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
-        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const scorerBody = scorerWinners.length ? scorerWinners.map(renderWinnerItemHtml).join('') : '<div class="ma-row-empty">該当なし</div>';
         const scorerBars = scorerWinners.length ? scorerWinners.map(w => {
             const pct = Math.max(0, Math.min(100, Number(w.pts_share) || 0));
             const prefix = scorerWinners.length > 1 ? `${esc(getLeaderDisplayName(w.player).split(/[\s・]/)[0])} ` : '';
@@ -557,9 +593,7 @@
         // 2. 3PT LEADER
         const shooter = aw.shooter;
         const shooterWinners = shooter && Array.isArray(shooter.winners) ? shooter.winners.slice(0, 3) : [];
-        const shooterBody = shooterWinners.length ? shooterWinners.map(w =>
-            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
-        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const shooterBody = shooterWinners.length ? shooterWinners.map(renderWinnerItemHtml).join('') : '<div class="ma-row-empty">該当なし</div>';
         const shooterBars = shooterWinners.length ? shooterWinners.map(w => {
             const pct = Math.max(0, Math.min(100, Number(w.tp_pct) || 0));
             const prefix = shooterWinners.length > 1 ? `${esc(getLeaderDisplayName(w.player).split(/[\s・]/)[0])} ` : '';
@@ -603,9 +637,7 @@
         const defender = aw.defender;
         const defenderWinners = defender && Array.isArray(defender.winners) ? defender.winners.slice(0, 3) : [];
         const defenderCompact = Boolean(defenderWinners.length >= 3);
-        const defenderBody = defenderWinners.length ? defenderWinners.map(w =>
-            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
-        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const defenderBody = defenderWinners.length ? defenderWinners.map(renderWinnerItemHtml).join('') : '<div class="ma-row-empty">該当なし</div>';
         const defenderBars = defenderWinners.length ? defenderWinners.map(w => {
             const tot = Math.max(1, Number(w.stocks) || (w.stl + w.blk) || 1);
             const stlPct = Math.round((w.stl / tot) * 100);
@@ -634,9 +666,7 @@
         // 4. BEST SIXTH PLAYER (2P/3P/FT 3色スタック横バー)
         const sixth = aw.sixth;
         const sixthWinners = sixth && Array.isArray(sixth.winners) ? sixth.winners.slice(0, 3) : [];
-        const sixthBody = sixthWinners.length ? sixthWinners.map(w =>
-            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
-        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const sixthBody = sixthWinners.length ? sixthWinners.map(renderWinnerItemHtml).join('') : '<div class="ma-row-empty">該当なし</div>';
         const sixthBars = sixthWinners.length ? sixthWinners.map(w => {
             const tot = Math.max(1, Number(w.pts) || 1);
             const p2 = Number(w.pts_2p) || 0;
@@ -696,9 +726,7 @@
         // 5. PLAYMAKER & 6. SECOND CHANCE (3行目: 1行2列 / shouldStackPair で 1行1列切替)
         const pm = aw.playmaker;
         const pmItems = pm && Array.isArray(pm.items) ? pm.items.slice(0, 3) : [];
-        const pmBody = pmItems.length ? pmItems.map(w =>
-            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
-        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const pmBody = pmItems.length ? pmItems.map(renderWinnerItemHtml).join('') : '<div class="ma-row-empty">該当なし</div>';
         const pmBars = pmItems.length ? pmItems.map(w => {
             const ast = Number(w.ast) || 0;
             const teamAst = Number(w.team_ast) || ast || 1;
@@ -719,9 +747,7 @@
 
         const sc = aw.second_chance;
         const scWinners = sc && Array.isArray(sc.winners) ? sc.winners.slice(0, 3) : [];
-        const scBody = scWinners.length ? scWinners.map(w =>
-            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></div>`
-        ).join('') : '<div class="ma-row-empty">該当なし</div>';
+        const scBody = scWinners.length ? scWinners.map(renderWinnerItemHtml).join('') : '<div class="ma-row-empty">該当なし</div>';
         const scBars = scWinners.length ? scWinners.map(w => {
             const orb = Number(w.orb) || 0;
             const drb = Number(w.drb) || 0;
@@ -780,11 +806,11 @@
             <div class="ma-card-shell is-${divKey}${activeCls}" data-div="${divKey}">
                 <div class="ma-capture-area" data-ma-capture="${divKey}">
                     <div class="ma-card-head-top">
-                        <span class="ma-card-eyebrow"><span class="ma-card-eyebrow-bar"></span><span class="ma-card-eyebrow-title">MATCHDAY LEADERS</span> / W ${divLabel}</span>
-                        <span class="ma-card-date">${esc(dateDot)}</span>
-                    </div>
-                    <div class="ma-card-head-main">
-                        <span class="ma-card-games-cnt">全${divData.games_count}試合</span>
+                        <div class="ma-card-eyebrow">
+                            <span class="ma-card-eyebrow-div">W ${divLabel}</span>
+                            <span class="ma-card-eyebrow-title"><span class="ma-card-eyebrow-bar"></span>MATCHDAY LEADERS</span>
+                        </div>
+                        <span class="ma-card-date">${esc(dateDot)} <span class="ma-card-date-games">全${divData.games_count}試合</span></span>
                     </div>
                     ${heroHtml}
                     ${duoTopHtml}
@@ -793,7 +819,7 @@
                     <div class="ma-card-bottom">
                         <div class="ma-card-footer">
                             <div>守備はスティール+ブロック、シックスはベンチスタートの選手の得点、SECOND CHANCEはオフェンスリバウンド。</div>
-                            <div>掲載は各部門最大3名。超過時は成功率・出場時間等の効率指標（最終判定はWIA+）で選出。</div>
+                            <div>掲載は各部門最大3名。超過時は効率指標（最終判定はWIA+）で選出。</div>
                         </div>
                         <div class="ma-save-footer" data-html2canvas-ignore="true">
                             <button type="button" class="ma-save-img-btn" data-ma-save-div="${divKey}" data-ma-save-date="${esc(dayObj.date)}" aria-label="${divLabel} マッチデーリーダーズを画像として保存">
@@ -1249,6 +1275,9 @@
     }
 
     async function renderAwardsCanvas(divKey, dayObj) {
+        if (document.fonts && document.fonts.ready) {
+            try { await document.fonts.ready; } catch (_) { /* ignore */ }
+        }
         const divData = dayObj[divKey];
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         const isPremier = divKey === 'premier';
@@ -1443,16 +1472,39 @@
         const mvpIsLong = Boolean(mvpDispName.length >= 11);
         const mvpNameSize = mvpIsLong ? 21 : 26;
         tc.font = `900 ${mvpNameSize}px ${FONT_JP}`;
-        const mvpNameLines = mvp ? wrapCanvasTokens(tc, mvp.player, 250) : [];
+        const mvpNameLines = mvp ? wrapCanvasTokens(tc, mvp.player, 230) : [];
         const extraMvpH = Math.max(0, mvpNameLines.length - 1) * 26;
-        const mvpTopH = 134 + extraMvpH;
+        const mvpTopH = 136 + extraMvpH;
         const donutH = 66;
         const mvpH = mvpTopH + donutH + 12;
 
+        const getRowValPartsWidth = (ctx, valStr, isEmpty) => {
+            if (isEmpty) {
+                ctx.font = `600 13px ${FONT_JP}`;
+                return ctx.measureText(String(valStr ?? '')).width;
+            }
+            const p = splitRowValParts(valStr);
+            if (!p.matched) {
+                ctx.font = `800 19px ${FONT_NUM}`;
+                return ctx.measureText(p.raw).width;
+            }
+            let w = 0;
+            if (p.pre) {
+                ctx.font = `700 14px ${FONT_NUM}`;
+                w += ctx.measureText(p.pre).width;
+            }
+            ctx.font = `900 22px ${FONT_NUM}`;
+            w += ctx.measureText(p.num).width;
+            if (p.suf) {
+                ctx.font = `700 14px ${FONT_NUM}`;
+                w += ctx.measureText(p.suf).width;
+            }
+            return w;
+        };
+
         const layoutWinnerItems = (items, baseFs, subFs, zoneWidth, valStr, valFs, lineStep) => {
             if (!items.length) return { drawn: [], totalH: lineStep };
-            tc.font = `800 ${valFs}px ${FONT_NUM}`;
-            const valW = tc.measureText(valStr).width;
+            const valW = getRowValPartsWidth(tc, valStr, !items.length);
             const iconOffset = 25;
             const maxTextW = Math.max(70, zoneWidth - valW - 10 - iconOffset);
             const drawn = [];
@@ -1548,7 +1600,7 @@
             : 26 + thirdNamesH + 8 + thirdMaxBars * 24 + 10;
 
         const listH = duoBottomH + duoThirdH;
-        const headerH = 82;
+        const headerH = 78;
         const footerH = 74;
         const logicalH = 22 + headerH + mvpH + 8 + duoTopH + listH + 12 + footerH + 18;
         const scale = 2;
@@ -1666,67 +1718,122 @@
         let y = 28;
         c.textBaseline = 'alphabetic';
 
-        // Eyebrow & Date
-        c.fillStyle = pal.accent;
-        c.fillRect(padX, y, 4, 15);
-        c.fillStyle = pal.muted;
-        c.font = `800 13px ${FONT_UI}`;
+        // Eyebrow & Title & Date（PC閲覧 .ma-card-head-top と同一構成）
         c.textAlign = 'left';
-        c.fillText(`MATCHDAY LEADERS / W ${divLabel}`, padX + 11, y + 12);
+        c.textBaseline = 'alphabetic';
+        c.fillStyle = pal.muted;
+        c.font = `700 15px ${FONT_CORMORANT}`;
+        c.fillText(`W ${divLabel}`, padX, y + 12);
+
+        c.fillStyle = pal.accent;
+        c.fillRect(padX, y + 24, 4.5, 19);
+        c.fillStyle = pal.ink;
+        c.font = `900 25px ${FONT_SERIF}`;
+        c.fillText('MATCHDAY LEADERS', padX + 12, y + 42);
 
         c.textAlign = 'right';
         c.fillStyle = pal.sub;
         c.font = `700 13.5px ${FONT_NUM}`;
-        c.fillText(formatDotDate(dayObj.date, dayObj.dow), logicalW - padX, y + 12);
-        y += 34;
+        c.fillText(`${formatDotDate(dayObj.date, dayObj.dow)} 全${divData.games_count}試合`, logicalW - padX, y + 42);
+        y += 68;
 
-        // Headline
-        c.textAlign = 'left';
-        c.fillStyle = pal.ink;
-        c.font = `800 30px ${FONT_NUM}`;
-        const prefix = 'MATCHDAY ';
-        c.fillText(prefix, padX, y + 18);
-        const pw = c.measureText(prefix).width;
-        c.fillStyle = pal.accent;
-        c.fillText('LEADERS', padX + pw, y + 18);
+        // MVP Box（案C：背面台紙＋角丸実線＋内側ステッチ＋マステ風ラベル）
+        const mvpBoxW = logicalW - padX * 2;
+        const backBg = isDark
+            ? (isPremier ? 'rgba(184, 148, 72, 0.07)' : '#12261F')
+            : (isPremier ? '#F4EFE8' : '#ECF3F0');
+        const backBorder = isDark
+            ? (isPremier ? 'rgba(212, 175, 95, 0.22)' : 'rgba(74, 222, 170, 0.16)')
+            : (isPremier ? 'rgba(158, 126, 69, 0.22)' : 'rgba(46, 94, 78, 0.18)');
+        const boxBorder = isDark
+            ? (isPremier ? 'rgba(212, 175, 95, 0.34)' : '#244D3F')
+            : (isPremier ? '#DBD3C9' : '#C3D8CE');
+        const stitchBorder = isDark
+            ? (isPremier ? 'rgba(212, 175, 95, 0.28)' : 'rgba(74, 222, 170, 0.20)')
+            : (isPremier ? 'rgba(158, 126, 69, 0.34)' : 'rgba(46, 94, 78, 0.28)');
 
-        c.textAlign = 'right';
-        c.fillStyle = pal.sub;
-        c.font = `700 14.5px ${FONT_NUM}`;
-        c.fillText(`全${divData.games_count}試合`, logicalW - padX, y + 17);
-        y += 38;
-
-        // MVP Box
-        drawRoundRect(c, padX, y, logicalW - padX * 2, mvpH, 11);
-        c.fillStyle = pal.subtle;
+        // 背面台紙レイヤー
+        c.save();
+        c.translate(padX + mvpBoxW / 2 + 2, y + mvpH / 2 + 2);
+        c.rotate(-0.9 * Math.PI / 180);
+        drawRoundRect(c, -mvpBoxW / 2, -mvpH / 2, mvpBoxW, mvpH, 12);
+        c.fillStyle = backBg;
         c.fill();
-        c.strokeStyle = pal.border;
+        c.strokeStyle = backBorder;
         c.lineWidth = 1;
         c.stroke();
+        c.restore();
+
+        // 本体枠
+        drawRoundRect(c, padX, y, mvpBoxW, mvpH, 12);
+        if (isDark && isPremier) {
+            c.fillStyle = '#181611';
+            c.fill();
+            const mvpGrad = c.createLinearGradient(padX, y, padX + mvpBoxW, y + mvpH);
+            mvpGrad.addColorStop(0, 'rgba(202, 165, 86, 0.14)');
+            mvpGrad.addColorStop(1, 'rgba(158, 126, 69, 0.06)');
+            c.fillStyle = mvpGrad;
+            c.fill();
+        } else {
+            c.fillStyle = pal.subtle;
+            c.fill();
+        }
+        c.strokeStyle = boxBorder;
+        c.lineWidth = 1.5;
+        c.stroke();
+
+        // 内側ステッチ枠
+        c.save();
+        c.setLineDash([4, 3]);
+        drawRoundRect(c, padX + 5, y + 5, mvpBoxW - 10, mvpH - 10, 8);
+        c.strokeStyle = stitchBorder;
+        c.lineWidth = 1;
+        c.stroke();
+        c.restore();
 
         if (mvp) {
-            // タンクトップユニフォーム（約1.28倍へ拡大: 62x82）
-            drawJerseyCanvas(c, padX + 16, y + 14, 62, 82, mvp.team || mvp.team_short, mvp.jersey, isDark);
+            // タンクトップユニフォーム
+            drawJerseyCanvas(c, padX + 16, y + 18, 62, 82, mvp.team || mvp.team_short, mvp.jersey, isDark);
 
             const idX = padX + 90;
             c.textAlign = 'left';
             c.textBaseline = 'alphabetic';
-            c.fillStyle = pal.gold;
-            c.font = `800 12.5px ${FONT_NUM}`;
-            c.fillText(`★ MATCHDAY MVP   WIA+ ${Number(mvp.wia_plus).toFixed(1)}`, idX, y + 26);
 
             c.fillStyle = pal.ink;
             c.font = `900 ${mvpNameSize}px ${FONT_JP}`;
             mvpNameLines.forEach((ln, idx) => {
-                c.fillText(ln, idX, y + 56 + idx * 26);
+                c.fillText(ln, idX, y + 48 + idx * 26);
             });
 
             c.fillStyle = pal.sub;
             c.font = `700 14px ${FONT_NUM}`;
-            c.fillText(mvp.team_short, idX, y + 82 + extraMvpH);
+            c.fillText(mvp.team_short, idX, y + 74 + extraMvpH);
 
-            // 3大指標（サンセリフ + alphabetic 統一、0非表示）
-            const mRight = logicalW - padX - 18;
+            // 右端 WIA+ 角丸正方形枠 + 3大指標
+            const wiaSize = 68;
+            const wiaX = logicalW - padX - 16 - wiaSize;
+            const wiaY = y + 20 + Math.floor(extraMvpH / 2);
+            drawRoundRect(c, wiaX, wiaY, wiaSize, wiaSize, 11);
+            c.fillStyle = isDark
+                ? (isPremier ? 'rgba(212, 175, 95, 0.12)' : 'rgba(251, 191, 36, 0.10)')
+                : 'rgba(158, 126, 69, 0.11)';
+            c.fill();
+            c.strokeStyle = isDark
+                ? (isPremier ? 'rgba(212, 175, 95, 0.56)' : 'rgba(251, 191, 36, 0.48)')
+                : 'rgba(158, 126, 69, 0.58)';
+            c.lineWidth = 1.5;
+            c.stroke();
+
+            c.textAlign = 'center';
+            c.textBaseline = 'alphabetic';
+            c.fillStyle = isDark ? '#FBBF24' : '#8C6D35';
+            c.font = `800 17px ${FONT_NUM}`;
+            c.fillText(Number(mvp.wia_plus).toFixed(1), wiaX + wiaSize / 2, wiaY + 34);
+            c.fillStyle = pal.muted;
+            c.font = `700 10.5px ${FONT_UI}`;
+            c.fillText('WIA+', wiaX + wiaSize / 2, wiaY + 52);
+
+            const mRight = wiaX - 14;
             const statColors = [pal.accent, pal.ink, pal.teal];
             const heroStats = resolveMvpHeroStats(mvp);
             const metrics = heroStats.map((st, idx) => ({
@@ -1735,28 +1842,76 @@
                 color: statColors[idx] || pal.teal
             }));
             metrics.slice().reverse().forEach((m, revIdx) => {
-                const cx = mRight - revIdx * 78 - 22;
+                const cx = mRight - revIdx * 70 - 20;
                 c.textAlign = 'center';
                 c.textBaseline = 'alphabetic';
                 c.fillStyle = m.color;
-                c.font = `800 36px ${FONT_NUM}`;
+                c.font = `800 34px ${FONT_NUM}`;
                 c.fillText(String(m.val), cx, y + 58 + Math.floor(extraMvpH / 2));
                 c.fillStyle = pal.muted;
-                c.font = `700 12px ${FONT_JP}`;
-                c.fillText(m.lbl, cx, y + 79 + Math.floor(extraMvpH / 2));
+                c.font = `700 11.5px ${FONT_JP}`;
+                c.fillText(m.lbl, cx, y + 78 + Math.floor(extraMvpH / 2));
             });
 
-            c.strokeStyle = pal.border;
+            // 上辺またぎ マステ風 ★ MATCHDAY MVP ラベル
+            c.save();
+            const tagText = '★ MATCHDAY MVP';
+            c.font = `800 13px ${FONT_SERIF}`;
+            const tagW = c.measureText(tagText).width + 24;
+            const tagH = 22;
+            const tagX = padX + 14;
+            const tagY = y - 11;
+            const tagBg = isDark
+                ? (isPremier ? 'rgba(180, 142, 72, 0.44)' : 'rgba(46, 94, 78, 0.60)')
+                : (isPremier ? 'rgba(245, 229, 183, 0.95)' : 'rgba(218, 238, 228, 0.96)');
+            const tagEdge = isDark
+                ? (isPremier ? 'rgba(251, 191, 36, 0.58)' : 'rgba(74, 222, 170, 0.50)')
+                : (isPremier ? 'rgba(158, 126, 69, 0.55)' : 'rgba(46, 94, 78, 0.50)');
+            const tagColor = isDark
+                ? (isPremier ? '#FEF08A' : '#D1FAE5')
+                : (isPremier ? '#1B2742' : '#1B3D32');
+
+            c.translate(tagX, tagY + tagH / 2);
+            c.rotate(-1.5 * Math.PI / 180);
+            c.shadowColor = isDark ? 'rgba(0, 0, 0, 0.45)' : 'rgba(27, 39, 66, 0.14)';
+            c.shadowBlur = 5;
+            c.shadowOffsetY = 2;
+            drawRoundRect(c, 0, -tagH / 2, tagW, tagH, 2);
+            c.fillStyle = tagBg;
+            c.fill();
+            c.shadowColor = 'transparent';
+            c.shadowBlur = 0;
+            c.shadowOffsetY = 0;
+
+            c.setLineDash([3, 2]);
+            c.strokeStyle = tagEdge;
+            c.lineWidth = 2;
             c.beginPath();
-            c.moveTo(padX + 16, y + 104 + extraMvpH);
-            c.lineTo(logicalW - padX - 16, y + 104 + extraMvpH);
+            c.moveTo(1, -tagH / 2);
+            c.lineTo(1, tagH / 2);
+            c.moveTo(tagW - 1, -tagH / 2);
+            c.lineTo(tagW - 1, tagH / 2);
+            c.stroke();
+            c.setLineDash([]);
+
+            c.textAlign = 'left';
+            c.textBaseline = 'middle';
+            c.fillStyle = tagColor;
+            c.fillText(tagText, 12, 0.5);
+            c.restore();
+
+            c.strokeStyle = (isDark && isPremier) ? 'rgba(212, 175, 95, 0.20)' : pal.border;
+            c.lineWidth = 1;
+            c.beginPath();
+            c.moveTo(padX + 16, y + 106 + extraMvpH);
+            c.lineTo(logicalW - padX - 16, y + 106 + extraMvpH);
             c.stroke();
 
             c.textAlign = 'left';
             c.textBaseline = 'alphabetic';
             c.fillStyle = pal.ink;
             c.font = `700 13.5px ${FONT_NUM}`;
-            c.fillText(mvp.fact_line, padX + 16, y + 126 + extraMvpH);
+            c.fillText(mvp.fact_line, padX + 16, y + 128 + extraMvpH);
 
             // 2列ドーナツピル
             const donutY = y + mvpTopH + 2;
@@ -1769,9 +1924,10 @@
             donuts.forEach((d, idx) => {
                 const bx = padX + 16 + idx * (boxW + 12);
                 drawRoundRect(c, bx, donutY, boxW, donutH, 9);
-                c.fillStyle = pal.card;
+                c.fillStyle = (isDark && isPremier) ? 'rgba(255, 244, 214, 0.03)' : pal.card;
                 c.fill();
-                c.strokeStyle = pal.border;
+                c.strokeStyle = (isDark && isPremier) ? 'rgba(212, 175, 95, 0.18)' : pal.border;
+                c.lineWidth = 1;
                 c.stroke();
 
                 drawDonutCanvas(bx + 32, donutY + donutH / 2, 19, d.pct, d.col);
@@ -1792,9 +1948,13 @@
         const drawDuoCellAt = (cell, startY, leftX, rightX, namesH) => {
             c.textBaseline = 'alphabetic';
             c.textAlign = 'left';
-            c.fillStyle = pal.teal;
-            c.font = `800 11.5px ${FONT_UI}`;
-            c.fillText(cell.cat, leftX, startY + 16);
+            let catX = leftX;
+            splitCatTwoTone(cell.cat).forEach((seg) => {
+                c.fillStyle = seg.accent ? pal.teal : pal.ink;
+                c.font = `${seg.accent ? 800 : 600} 12px ${FONT_SERIF}`;
+                c.fillText(seg.text, catX, startY + 16);
+                catX += c.measureText(seg.text).width;
+            });
 
             const nfs = cell.nameFs || 17.5;
             if (!cell.layout.drawn.length) {
@@ -1827,10 +1987,39 @@
                 });
             }
 
-            c.textAlign = 'right';
-            c.fillStyle = cell.layout.drawn.length ? pal.accent : pal.muted;
-            c.font = cell.layout.drawn.length ? `800 19px ${FONT_NUM}` : `600 13px ${FONT_JP}`;
-            c.fillText(cell.val, rightX, startY + 39);
+            const isEmpty = !cell.layout.drawn.length;
+            const valColor = isEmpty ? pal.muted : pal.accent;
+            if (isEmpty) {
+                c.textAlign = 'right';
+                c.fillStyle = valColor;
+                c.font = `600 13px ${FONT_JP}`;
+                c.fillText(cell.val, rightX, startY + 39);
+            } else {
+                const p = splitRowValParts(cell.val);
+                if (!p.matched) {
+                    c.textAlign = 'right';
+                    c.fillStyle = valColor;
+                    c.font = `800 19px ${FONT_NUM}`;
+                    c.fillText(p.raw, rightX, startY + 39);
+                } else {
+                    const totalW = getRowValPartsWidth(c, cell.val, false);
+                    let curX = rightX - totalW;
+                    c.textAlign = 'left';
+                    c.fillStyle = valColor;
+                    if (p.pre) {
+                        c.font = `700 14px ${FONT_NUM}`;
+                        c.fillText(p.pre, curX, startY + 39);
+                        curX += c.measureText(p.pre).width;
+                    }
+                    c.font = `900 22px ${FONT_NUM}`;
+                    c.fillText(p.num, curX, startY + 39);
+                    curX += c.measureText(p.num).width;
+                    if (p.suf) {
+                        c.font = `700 14px ${FONT_NUM}`;
+                        c.fillText(p.suf, curX, startY + 39);
+                    }
+                }
+            }
 
             const barStartY = startY + 26 + namesH + 4;
             cell.bars.forEach((b, bIdx) => {
