@@ -5,20 +5,20 @@
     'use strict';
 
     const FALLBACK_TEAM_COLORS = {
-        'ENEOSサンフラワーズ': '#C98A1A',
+        'ENEOSサンフラワーズ': '#D1D13E',
         '富士通 レッドウェーブ': '#C8283B',
         'デンソー アイリス': '#B82E58',
         'トヨタ自動車 アンテロープス': '#2A7B50',
         'シャンソン化粧品 シャンソンVマジック': '#C85A8A',
-        'トヨタ紡織 サンシャインラビッツ': '#C95B2B',
-        '日立ハイテク クーガーズ': '#2A4E8C',
+        'トヨタ紡織 サンシャインラビッツ': '#FCE068',
+        '日立ハイテク クーガーズ': '#3A8972',
         'アイシン ウィングス': '#2B7499',
         '三菱電機 コアラーズ': '#B93138',
         '東京羽田ヴィッキーズ': '#347A9E',
-        '山梨クィーンビーズ': '#6E4B9E',
+        '山梨クィーンビーズ': '#D7CE42',
         'プレステージ・インターナショナル アランマーレ': '#D06332',
         '新潟アルビレックスBBラビッツ': '#B87824',
-        '広島イーグレッツ': '#C93B5B',
+        '広島イーグレッツ': '#FA7058',
         'SMBC TOKYO SOLUA': '#247A61'
     };
 
@@ -94,7 +94,14 @@
     }
 
     function getTeamColor(teamName) {
-        // ユニフォーム配色（main.js getTeamUniformColors）を優先。メインが極端に暗い場合はサブ色で補う
+        const map = (typeof global.TEAM_COLORS === 'object' && global.TEAM_COLORS)
+            ? global.TEAM_COLORS
+            : FALLBACK_TEAM_COLORS;
+        if (map[teamName]) return map[teamName];
+        const target = normalizeKey(teamName);
+        for (const [k, v] of Object.entries(map)) {
+            if (normalizeKey(k) === target) return v;
+        }
         if (typeof global.getTeamUniformColors === 'function') {
             const u = global.getTeamUniformColors(teamName);
             if (u && u.main) {
@@ -107,14 +114,6 @@
         if (global.WLeagueTeamSns && typeof global.WLeagueTeamSns.getTeamMaster === 'function') {
             const master = global.WLeagueTeamSns.getTeamMaster(teamName);
             if (master && master.color) return master.color;
-        }
-        const map = (typeof global.TEAM_COLORS === 'object' && global.TEAM_COLORS)
-            ? global.TEAM_COLORS
-            : FALLBACK_TEAM_COLORS;
-        if (map[teamName]) return map[teamName];
-        const target = normalizeKey(teamName);
-        for (const [k, v] of Object.entries(map)) {
-            if (normalizeKey(k) === target) return v;
         }
         return '#1B2742';
     }

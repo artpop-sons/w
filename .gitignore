@@ -44,6 +44,7 @@ org_data/player_images_illust_backup/
 org_data/team_logos/
 
 # 新デザイン検証用テストファイル（本番公開不要）
+pre-index.html
 index-test.html
 notice-test.html
 css/style-test.css
@@ -57,3 +58,25 @@ js/pbp/
 data/w_premire_player_data.json
 private_updater/
 rule-ex-preview.html
+
+# 開発・検証中のコラム／プロフィール／スポットライト関連ファイル（本番公開不要）
+column_guideline.md
+columns-test.html
+columns/
+css/columns.css
+css/team_profiles.css
+css/temp_columns.css
+css/test_spotlight.css
+data/columns.json
+data/columns_index.json
+data/match_highlights_test.json
+data/match_spotlight_test.json
+data/team_profiles.json
+index-test-columns.html
+index-test-profiles.html
+index-test_temp.html
+js/columns.js
+js/team_profiles.js
+js/temp_columns.js
+js/test_spotlight.js
+note.html
