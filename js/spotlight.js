@@ -840,8 +840,8 @@
                 if (reb > 0) {
                     candidates = [
                         { text: `[[REB${reb}本]]を奪いチームに繋いだ献身的なプレー`, ending: 'プレー' },
-                        { text: `[[${reb}本のREB]]で支えた堅実なゴール下の守り`, ending: '守り' },
-                        { text: `無得点ながら[[${reb}REB]]を奪ったゴール下の奮闘`, ending: '奮闘' }
+                        { text: `無得点ながら[[${reb}本のREB]]でチームに貢献`, ending: '貢献' },
+                        { text: `献身的な[[${reb}REB]]で攻撃に繋げた働き`, ending: '働き' }
                     ];
                 } else if (ast > 0) {
                     candidates = [
@@ -865,7 +865,7 @@
                         { text: `[[${maxStreak}本連続FG成功]]で挙げた${streakPts}点のオフェンス`, ending: 'オフェンス' }
                     ];
                 } else if (isWinCloseOrOt) {
-                    if (isLateStreak || mc.isOT) {
+                    if (isLateStreak) {
                         candidates = [
                             { text: `終盤の接戦を動かした[[${maxStreak}本連続成功]]の${streakPts}得点`, ending: '得点' },
                             { text: `[[${maxStreak}本連続成功]]で${streakPts}点、勝負どころの連打`, ending: '連打' },
@@ -913,19 +913,21 @@
                     ];
                 }
             } else if (all4QScored && pts >= 12) {
+                const allQWithOt = !mc.isOT || qPts.every(v => (v || 0) > 0);
+                const qSpanLabel = allQWithOt ? '全クォーター' : '1〜4Qすべて';
+                const qShortLabel = allQWithOt ? '全Q' : '1〜4Q';
                 if (isLoss) {
                     candidates = [
-                        { text: `[[全4Qで得点]]し続けた${pts}得点の粘り`, ending: '粘り' },
-                        { text: `試合を通して得点を重ねた[[計${pts}得点]]`, ending: '得点' },
-                        { text: `[[全クォーター得点]]で計${pts}点、途切れない姿勢`, ending: '姿勢' },
-                        { text: `40分間リングを狙い続けた[[${pts}点のスコア]]`, ending: 'スコア' }
+                        { text: `[[${qSpanLabel}でスコア]]を重ねた計${pts}得点`, ending: '得点' },
+                        { text: `[[${qSpanLabel}で得点]]し計${pts}点、途切れない姿勢`, ending: '姿勢' },
+                        { text: `各クォーターで得点を重ねた[[${pts}点のスコア]]`, ending: 'スコア' }
                     ];
                 } else {
                     candidates = [
                         { text: `[[全4Qで得点]]を重ねた${pts}得点の安定感`, ending: '安定感' },
-                        { text: `前後半途切れずスコアした[[計${pts}得点]]`, ending: '得点' },
-                        { text: `[[全クォーター得点]]でネットを揺らした${pts}点の働き`, ending: '働き' },
-                        { text: `全Qでスコアを重ねた[[安定した${pts}得点]]`, ending: '点' }
+                        { text: `${qSpanLabel}で得点を重ねた[[計${pts}得点]]`, ending: '得点' },
+                        { text: `${qSpanLabel}でネットを揺らした[[${pts}点の働き]]`, ending: '働き' },
+                        { text: `${qShortLabel}でスコアを重ねた[[安定した${pts}得点]]`, ending: '点' }
                     ];
                 }
             } else if (fga >= 5 && fgPct >= 55 && pts >= 10) {
@@ -941,13 +943,13 @@
                         { text: `接戦を支えた[[FG${fgPct}%]]・${pts}得点の決定力`, ending: '決定力' },
                         { text: `[[FG${fgm}/${fga}（${fgPct}%）]]で奪った${pts}得点`, ending: '得点' },
                         { text: `高効率の[[FG${fgPct}%]]で${pts}点、接戦での精度`, ending: '精度' },
-                        { text: `確実な[[FG${fgPct}%]]で競り合いに応えた${pts}点`, ending: '点' }
+                        { text: `高い精度の[[FG${fgPct}%]]で競り合いに応えた${pts}点`, ending: '点' }
                     ];
                 } else {
                     candidates = [
                         { text: `[[FG${fgm}/${fga}（${fgPct}%）]]の精度で${pts}得点`, ending: '得点' },
                         { text: `[[確率${fgPct}%]]のシュートタッチで奪った${pts}点の攻撃`, ending: '攻撃' },
-                        { text: `無駄のない[[FG${fgPct}%]]で示した${pts}得点の決定力`, ending: '決定力' },
+                        { text: `高確率の[[FG${fgPct}%]]で示した${pts}得点の決定力`, ending: '決定力' },
                         { text: `高い決定力（[[FG${fgPct}%]]）で重ねた計${pts}点`, ending: '点' }
                     ];
                 }
@@ -957,18 +959,18 @@
                         { text: `ファウルを誘うアタックで[[FT${ftm}本]]含む${pts}得点`, ending: '得点' },
                         { text: `[[フリースロー${ftm}本]]を沈めて積み上げた${pts}点`, ending: '点' },
                         { text: `積極的な仕掛けで[[FT${ftm}本]]を奪った攻勢`, ending: '攻勢' },
-                        { text: `[[FT${ftm}/${fta}]]の確実性で加えた${pts}点のスコア`, ending: 'スコア' }
+                        { text: `[[FT${ftm}/${fta}]]で加えた${pts}点のスコア`, ending: 'スコア' }
                     ];
                 } else if (fgm > 0) {
                     candidates = [
                         { text: `積極的な試投から奪った[[計${pts}得点]]`, ending: '得点' },
                         { text: `[[FG${fgm}本]]を沈めてチームに加えた${pts}点のスコア`, ending: 'スコア' },
-                        { text: `ゴールへ向かい続けた[[${pts}得点のオフェンス]]`, ending: 'オフェンス' },
+                        { text: `ゴールへ積極的に向かった[[${pts}得点のオフェンス]]`, ending: 'オフェンス' },
                         { text: `果敢なアタックで挙げた[[FG${fgm}本・${pts}点]]`, ending: '点' }
                     ];
                 } else {
                     candidates = [
-                        { text: `[[フリースロー${ftm}本]]を確実に沈めた${pts}得点`, ending: '得点' },
+                        { text: `[[フリースロー${ftm}本]]を決めて挙げた${pts}得点`, ending: '得点' },
                         { text: `[[FT${ftm}/${fta}]]で積み上げた${pts}点のスコア`, ending: 'スコア' },
                         { text: `ファウルを誘発し[[FTで挙げた${pts}点]]の働き`, ending: '働き' }
                     ];
@@ -976,7 +978,7 @@
             } else {
                 if (isLoss) {
                     candidates = [
-                        { text: `チームを鼓舞し続けた[[計${pts}得点]]のオフェンス`, ending: 'オフェンス' },
+                        { text: `チームを鼓舞した[[計${pts}得点]]のオフェンス`, ending: 'オフェンス' },
                         { text: `[[FG${fgm}本成功]]を含む${pts}得点の粘り強い攻撃`, ending: '攻撃' },
                         { text: `苦しい展開でも重ねた[[計${pts}得点]]のスコア`, ending: 'スコア' },
                         { text: `[[FG${fgm}本]]を決めて意地を見せた${pts}点の奮闘`, ending: '奮闘' }
@@ -1044,16 +1046,16 @@
             } else if (ast >= 6) {
                 if (isLoss) {
                     candidates = [
-                        { text: `[[${ast}アシスト]]で${created}得点を生み出した司令塔の粘り`, ending: '粘り' },
+                        { text: `[[${ast}アシスト]]で${created}得点を生み出した粘り`, ending: '粘り' },
                         { text: `苦しい展開でも[[${ast}アシスト・${created}点創出]]の配球`, ending: '配球' },
-                        { text: `[[${ast}本のアシスト]]で攻撃を繋ぎ続けたパスワーク`, ending: 'パスワーク' },
-                        { text: `味方の得点を引き出し続けた[[${ast}アシスト]]の奮闘`, ending: '奮闘' }
+                        { text: `[[${ast}本のアシスト]]で攻撃を繋いだパスワーク`, ending: 'パスワーク' },
+                        { text: `味方の得点を引き出した[[${ast}アシスト]]の奮闘`, ending: '奮闘' }
                     ];
                 } else if (isWinCloseOrOt) {
                     candidates = [
                         { text: `接戦を動かした[[${ast}アシスト・${created}得点]]の演出`, ending: '演出' },
                         { text: `好機を次々と創出した[[${ast}アシスト]]のゲームメイク`, ending: 'ゲームメイク' },
-                        { text: `[[${ast}本のパス]]で${created}得点を生んだ司令塔の働き`, ending: '働き' },
+                        { text: `[[${ast}本のパス]]で${created}得点を生んだ連携の働き`, ending: '働き' },
                         { text: `競り合いで味方を活かした[[${ast}本の好配球]]`, ending: '配球' }
                     ];
                 } else {
@@ -1061,7 +1063,7 @@
                         { text: `[[${ast}アシスト]]で${created}得点を生んだ多彩なパスワーク`, ending: 'パスワーク' },
                         { text: `[[計${created}得点に直結]]した${ast}本のゲームメイク`, ending: 'ゲームメイク' },
                         { text: `味方の決定力を引き出した[[${ast}アシスト]]の演出`, ending: '演出' },
-                        { text: `攻撃を自在に操った[[${ast}アシスト・${created}点創出]]`, ending: '創出' }
+                        { text: `攻撃を牽引した[[${ast}アシスト・${created}点創出]]`, ending: '創出' }
                     ];
                 }
             } else {
@@ -1086,17 +1088,17 @@
 
             if (pts === 0 && fhPts === 0 && shPts === 0) {
                 candidates = [
-                    { text: '前後半を通じてコートを支えた[[地道な動き]]', ending: '動き' },
+                    { text: 'コート上でチームを支えた[[地道な動き]]', ending: '動き' },
                     { text: '数字に表れない場面を補った[[堅実なプレー]]', ending: 'プレー' },
-                    { text: '攻守のバランスを保ち続けた[[ハードワーク]]', ending: 'ハードワーク' }
+                    { text: '攻守のバランスを保った[[ハードワーク]]', ending: 'ハードワーク' }
                 ];
             } else if (otPts > 0) {
                 if (isLoss) {
                     candidates = [
                         { text: `延長戦でも[[${otPts}点]]を奪うなど計${tot}得点の奮闘`, ending: '奮闘' },
-                        { text: `OTの[[${otPts}点]]を含め最後まで戦った計${tot}得点`, ending: '得点' },
+                        { text: `OTの[[${otPts}点]]を含め粘り強く奪った計${tot}得点`, ending: '得点' },
                         { text: `総力戦の延長で[[${otPts}点]]を重ねた不屈の攻勢`, ending: '攻勢' },
-                        { text: `延長戦まで走り抜いた[[計${tot}点（OT${otPts}点）]]の粘り`, ending: '粘り' }
+                        { text: `延長戦でも力を発揮した[[計${tot}点（OT${otPts}点）]]の粘り`, ending: '粘り' }
                     ];
                 } else {
                     candidates = [
@@ -1110,8 +1112,8 @@
                 candidates = [
                     { text: `[[前半${fhPts}点・後半${shPts}点]]と波のない安定スコア`, ending: 'スコア' },
                     { text: `前後半で偏りなく重ねた[[計${tot}得点]]の安定感`, ending: '安定感' },
-                    { text: `40分間ペースを落とさず奪った[[計${tot}得点]]`, ending: '得点' },
-                    { text: `[[前半${fhPts}・後半${shPts}]]、終始変わらぬ得点ペース`, ending: 'ペース' }
+                    { text: `前後半でペースを保ち奪った[[計${tot}得点]]`, ending: '得点' },
+                    { text: `[[前半${fhPts}点・後半${shPts}点]]と安定した得点配分`, ending: '配分' }
                 ];
             } else if (shPts > fhPts && shPts >= 6) {
                 if (shPct >= 100) {
@@ -1127,7 +1129,9 @@
                             isWinCloseOrOt
                                 ? { text: `勝負どころの[[${shLabel}で${shPts}得点]]の爆発`, ending: '爆発' }
                                 : { text: `${shLabel}に流れを作った[[${shPts}得点]]の攻撃`, ending: '攻撃' },
-                            { text: `[[${shLabel}だけで${shPts}点]]を奪った怒涛の爆発力`, ending: '爆発力' }
+                            shPts >= 12
+                                ? { text: `[[${shLabel}だけで${shPts}点]]を奪った怒涛の爆発力`, ending: '爆発力' }
+                                : { text: `[[${shLabel}だけで${shPts}点]]を奪った終盤の攻勢`, ending: '攻勢' }
                         ];
                     }
                 } else {
@@ -1167,8 +1171,8 @@
                 ];
             } else {
                 candidates = [
-                    { text: '攻守のバランスを保ち続けた[[堅実なプレー]]', ending: 'プレー' },
-                    { text: '前後半を通じてチームを支えた[[献身的な動き]]', ending: '動き' },
+                    { text: '攻守のバランスを保った[[堅実なプレー]]', ending: 'プレー' },
+                    { text: 'コート上でチームを支えた[[献身的な動き]]', ending: '動き' },
                     { text: '要所で役割を果たした[[地道なハードワーク]]', ending: 'ハードワーク' }
                 ];
             }
@@ -1189,7 +1193,9 @@
                     { text: `[[${ddText}]]で記した攻守のダブルダブル`, ending: 'ダブルダブル' },
                     ast >= 4
                         ? { text: `数字を揃えた[[${ddText}]]・オールラウンドな働き`, ending: '働き' }
-                        : { text: `[[${ddText}]]でゴール下を支えた大黒柱`, ending: '大黒柱' }
+                        : (reb >= 10
+                            ? { text: `[[${ddText}]]でゴール下を支えた大黒柱`, ending: '大黒柱' }
+                            : { text: `[[${ddText}]]で攻守を牽引した大黒柱`, ending: '大黒柱' })
                 ];
             } else if (reb >= 8) {
                 if (oreb >= 3) {
@@ -1202,7 +1208,7 @@
                     candidates = [
                         { text: `[[計${reb}REB]]で支えたゴール下の攻防`, ending: '攻防' },
                         { text: `[[${reb}本のREB]]を奪取したペイント内の強さ`, ending: '強さ' },
-                        { text: `リング下を堅守し続けた[[${reb}REB]]の働き`, ending: '働き' }
+                        { text: `リング下で存在感を示した[[${reb}REB]]の働き`, ending: '働き' }
                     ];
                 }
             } else if (stocks >= 3) {
@@ -1215,12 +1221,12 @@
                 } else if (stl > 0) {
                     candidates = [
                         { text: `[[${stl}スティール]]で相手の攻撃を断つ守備力`, ending: '守備力' },
-                        { text: `パスコースを読み切った[[${stl}スティール]]の守備`, ending: '守備' },
+                        { text: `好判断の[[${stl}スティール]]で奪った攻撃機会`, ending: '機会' },
                         { text: `[[${stl}度のボール奪取]]で流れを切った守備の要`, ending: '要' }
                     ];
                 } else {
                     candidates = [
-                        { text: `[[${blk}ブロック]]でゴール前を閉ざしたリムプロテクト`, ending: 'プロテクト' },
+                        { text: `[[${blk}ブロック]]で相手の得点を阻んだ守備`, ending: '守備' },
                         { text: `シュートを弾き返した[[${blk}ブロック]]の守備壁`, ending: '守備壁' },
                         { text: `[[${blk}本のブロック]]で示したペイントの守り`, ending: '守り' }
                     ];
@@ -1231,18 +1237,18 @@
                     candidates = [
                         { text: `[[計${reb}REB]]${rebDetail}の堅実な働き`, ending: '働き' },
                         { text: `[[${reb}本のREB]]で支えたゴール下の攻防`, ending: '攻防' },
-                        { text: `リング下で体を張り続けた[[${reb}REB]]の守り`, ending: '守り' }
+                        { text: `リング下で体を張った[[${reb}REB]]の守り`, ending: '守り' }
                     ];
                 } else if (pts > 0) {
                     candidates = [
                         { text: `[[${pts}得点]]と献身的な動きで支えたチームプレー`, ending: 'チームプレー' },
-                        { text: `攻守に走り抜いた[[${pts}得点]]・献身のプレー`, ending: 'プレー' },
+                        { text: `攻守に奔走した[[${pts}得点]]・献身のプレー`, ending: 'プレー' },
                         { text: `数字以上の粘りで加えた[[${pts}得点]]の働き`, ending: '働き' }
                     ];
                 } else {
                     candidates = [
                         { text: '体を張った守備でチームを支えた[[献身の動き]]', ending: '動き' },
-                        { text: '堅い守りを保ち続けた[[ハードワーク]]', ending: 'ハードワーク' },
+                        { text: '守備で粘りを見せた[[ハードワーク]]', ending: 'ハードワーク' },
                         { text: '見えない献身で穴を埋めた[[堅実なプレー]]', ending: 'プレー' }
                     ];
                 }
@@ -1262,8 +1268,8 @@
                 } else {
                     candidates = [
                         { text: `[[${blk}ブロック]]で相手の得点を阻んだリム守備`, ending: '守備' },
-                        { text: `ペイント内を死守した[[${blk}ブロック]]の守り`, ending: '守り' },
-                        { text: `[[${blk}本のブロック]]でゴールを守り抜いた跳躍力`, ending: '跳躍力' }
+                        { text: `ペイント内で存在感を示した[[${blk}ブロック]]の守り`, ending: '守り' },
+                        { text: `[[${blk}本のブロック]]でゴールを守った跳躍力`, ending: '跳躍力' }
                     ];
                 }
             } else {
@@ -3784,7 +3790,7 @@
                 } else {
                     candidates = [
                         { text: `${qTop}、[[守備からリズム]]を作った連続得点`, ending: '連続得点' },
-                        { text: `[[堅い守り]]から生まれた${qTop}のラン`, ending: 'ラン' },
+                        { text: `${qTop}の[[連続得点ラン]]を生んだチームの守り`, ending: '守り' },
                         { text: `${qTop}、守備から攻撃へ転じた[[連続スコア]]`, ending: '連続スコア' }
                     ];
                 }
@@ -3829,11 +3835,11 @@
                     candidates = [
                         { text: `${qp}[[3Pシュート${item.main_num}本]]が集中した時間帯`, ending: '時間帯' },
                         { text: `${qp}[[3Pシュート${item.main_num}本]]を沈めて流れを作った攻勢`, ending: '攻勢' },
-                        { text: `${qp}長距離からの[[3P${item.main_num}本連発]]`, ending: '連発' }
+                        { text: `${qp}好調な外角からの[[3P${item.main_num}本成功]]`, ending: '成功' }
                     ];
                 } else {
                     candidates = [
-                        { text: `${qp}[[3Pシュート]]が立て続けに決まった時間帯`, ending: '時間帯' },
+                        { text: `${qp}[[3Pシュート]]が集中して決まった時間帯`, ending: '時間帯' },
                         { text: `${qp}[[アーク外からのショット]]が光った攻撃`, ending: '攻撃' },
                         { text: `${qp}アウトサイドからリズムを作った[[長距離攻勢]]`, ending: '攻勢' }
                     ];
