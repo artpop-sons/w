@@ -199,10 +199,12 @@
         '総アシスト': 'Total AST'
     };
 
-    // 英語名欠損選手（1名）の補完
+    // 英語名欠損・表記補正選手の補完
     const EXTRA_PLAYER_EN = {
         '吉田 眞子': 'Mako Yoshida',
-        '吉田眞子': 'Mako Yoshida'
+        '吉田眞子': 'Mako Yoshida',
+        'ブライディー・ケネディー ハポアーティ': 'Bride Kennedy-Hopoate',
+        'ブライディー・ケネディーハポアーティ': 'Bride Kennedy-Hopoate'
     };
 
     // 3. 選手英語名フォーマッタ ('ONODERA YUUNA' -> 'Yuuna Onodera')
@@ -227,7 +229,7 @@
     let PLAYER_MAP = null;
     function getPlayerEnMap() {
         if (PLAYER_MAP) return PLAYER_MAP;
-        const map = { ...EXTRA_PLAYER_EN };
+        const map = {};
         const bundle = (window.APP_STATE && window.APP_STATE.bundle) || window.W_LEAGUE_BUNDLE;
         if (bundle) {
             ['premier', 'future'].forEach(div => {
@@ -243,6 +245,7 @@
                 });
             });
         }
+        Object.assign(map, EXTRA_PLAYER_EN);
         PLAYER_MAP = map;
         return map;
     }
