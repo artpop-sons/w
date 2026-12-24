@@ -105,6 +105,8 @@
     <link rel="stylesheet" href="css/update-history.css?v=33f56689">
     <!-- サイト全体 非リンク長丸枠フラット化オーバーライドCSS -->
     <link rel="stylesheet" href="css/home-flat-clean.css?v=34cf0c5d">
+    <!-- HOME 日替わり3列ウィジェット「TODAY'S W+」専用CSS -->
+    <link rel="stylesheet" href="css/todays-wplus.css?v=de3e85c0">
     <!-- Google Analytics 4 (本番環境のみ自動有効化) -->
     <script src="js/analytics.js?v=d1cd10bc"></script>
     <style>
@@ -341,8 +343,6 @@
 
         <!-- ナビゲーションタブ (タブレット・スマホではアコーディオン展開) -->
         <div id="mobile-nav-accordion" class="nav-accordion">
-            <!-- スマホ表示時（640px以下）のメニュー展開時にメニューの上へ選手検索を配置するスロット -->
-            <div id="mobile-nav-search-slot" class="nav-accordion-search-slot"></div>
             <nav id="main-tab-nav" class="tab-nav">
                 <button class="tab-btn active" data-tab="tab-home">
                     🏠 HOME
@@ -407,34 +407,17 @@
              TAB 0: HOME ダッシュボード
              ========================================================= -->
         <section id="tab-home" class="tab-panel active">
-            <!-- 今週のバースデー ＆ HOME クイック選手検索バー (スマホ以外: 3:2 横並び / スマホ: 縦並び) -->
-            <div id="home-top-utility-row" class="home-top-utility-row">
-                <!-- 今週のバースデー (1行アニメーションティッカー) -->
-                <section id="home-birthday-banner" class="home-birthday-banner bday-ticker-bar" aria-label="今週のバースデー" hidden></section>
+            <!-- HOME 当日誕生日の選手バナー（JST 当日のみ表示） -->
+            <section id="home-today-birthday-banner" class="home-today-birthday-banner" data-birthday-mode="today-only" aria-label="本日のお誕生日選手" hidden></section>
 
-                <form id="home-quick-search" class="home-quick-search" role="search" autocomplete="off">
-                    <div class="hqs-box">
-                        <span class="hqs-kicker">Quick Search</span>
-                        <div class="hqs-input-wrap">
-                            <svg class="hqs-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
-                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                                aria-hidden="true">
-                                <circle cx="11" cy="11" r="7"></circle>
-                                <path d="m20 20-3.5-3.5"></path>
-                            </svg>
-                            <input type="text" id="home-quick-search-input" class="hqs-input"
-                                placeholder="気になる選手をすぐ検索" aria-label="選手をクイック検索"
-                                aria-autocomplete="list" aria-controls="home-quick-search-results">
-                            <button type="button" id="home-quick-search-clear" class="hqs-clear" aria-label="検索語をクリア"
-                                hidden>&times;</button>
-                        </div>
-                    </div>
-                    <div id="home-quick-search-results" class="hqs-dropdown" role="listbox" hidden></div>
-                </form>
+            <!-- HOME最上部：表示順自動切替ラッパー（試合日: スコアボード上 / 非試合日: TODAY'S W+上） -->
+            <div id="home-lead-stack" class="home-lead-stack">
+                <!-- HOME最上部：横並び試合スコアボード（マッチセンター） -->
+                <section id="home-match-center" class="card-section home-match-center" aria-label="試合スコアボード" data-show-latest-game-date="true" hidden></section>
+
+                <!-- HOME 日替わり3列ウィジェット：TODAY'S W+ -->
+                <section id="home-todays-wplus" class="card-section home-original-section home-todays-wplus" aria-label="TODAY'S W+" hidden></section>
             </div>
-
-            <!-- HOME最上部：横並び試合スコアボード（マッチセンター） -->
-            <section id="home-match-center" class="card-section home-match-center" aria-label="試合スコアボード" data-show-latest-game-date="true" hidden></section>
 
             <!-- HOME マッチデーリーダーズ（PREMIER / FUTURE） -->
             <section id="home-awards-section" class="card-section home-original-section home-awards-section" aria-label="マッチデーリーダーズ">
@@ -3607,9 +3590,9 @@
     <!-- チームマスタ連携（公式SNS・欠場/不帯同X検索） -->
     <script src="js/teams-sns.js?v=370f165a"></script>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=1bcbe915"></script>
+    <script src="js/main.js?v=fa137f73"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
-    <script src="js/video-theater.js?v=2e7176b2"></script>
+    <script src="js/video-theater.js?v=345dd033"></script>
     <!-- 今日のバスケ1分ルール専用JS -->
     <script src="js/rule-quiz.js?v=59f85288"></script>
     <!-- ライト / ダーク テーマ切替コントローラ -->
@@ -3619,7 +3602,9 @@
     <!-- HOME マッチセンター ＆ 試合詳細モーダル専用JS -->
     <script src="js/match-center.js?v=491983fe"></script>
     <!-- 試合詳細モーダル 注目選手(Player Spotlight)＆チームハイライトJS -->
-    <script src="js/spotlight.js?v=d1f65086"></script>
+    <script src="js/spotlight.js?v=05df0816"></script>
+    <!-- HOME 日替わり3列ウィジェット「TODAY'S W+」JS -->
+    <script src="js/todays-wplus.js?v=cfdb9150"></script>
     <!-- MATCHDAY LEADERS JS -->
     <script src="js/matchday_leaders.js?v=4200292a"></script>
     <!-- チーム紹介（チームDNA＆コート図）モーダル専用JS -->

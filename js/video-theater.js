@@ -1327,6 +1327,13 @@
             const isFull = Boolean(options && options.isFull);
             return isFull ? applyFullVideosData(data) : applyHomeVideosData(data);
         },
+        openVideo: (videoId, fallbackVideo) => {
+            if (!videoId) return;
+            if (fallbackVideo && !STATE.allVideos.some(item => item.video_id === videoId) && !STATE.homeVideos.some(item => item.video_id === videoId)) {
+                STATE.homeVideos = STATE.homeVideos.concat([enrichVideo(fallbackVideo)]);
+            }
+            openVideoModal(videoId);
+        },
         reloadAll,
         renderHome: renderHomeFromState,
         stopPlayback: stopActiveVideoPlayback,

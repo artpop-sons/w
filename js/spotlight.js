@@ -1816,8 +1816,8 @@
         ctx.restore();
     }
 
-    function getPostmarkAsset(divLabel, dateDot, isAway, isDark) {
-        const key = `${divLabel}__${dateDot}__${isAway ? 'A' : 'H'}__${isDark ? 'D' : 'L'}`;
+    function buildPostmarkAsset(topText, bottomText, centerText, cacheKey, isDark) {
+        const key = `${cacheKey}__${isDark ? 'D' : 'L'}`;
         if (POSTMARK_CACHE.has(key)) return POSTMARK_CACHE.get(key);
 
         const w = 310;
@@ -1858,17 +1858,17 @@
         octx.lineTo(cx + 52, cy + 16);
         octx.stroke();
 
-        // 上部アーチ: W League / 下部アーチ: PREMIER / FUTURE / EMPRESS CUP
+        // 上部アーチ / 下部アーチ
         octx.font = `700 16px 'Jost', 'Zen Kaku Gothic New', sans-serif`;
-        drawArcText(octx, 'W League', cx, cy, 70, false);
+        drawArcText(octx, topText || 'W League', cx, cy, 70, false);
         octx.font = `700 14.5px 'Jost', 'Zen Kaku Gothic New', sans-serif`;
-        drawArcText(octx, divLabel, cx, cy, 71, true);
+        drawArcText(octx, bottomText || '', cx, cy, 71, true);
 
         // 中央: 日付
         octx.font = `700 18px 'Jost', 'Zen Kaku Gothic New', sans-serif`;
         octx.textAlign = 'center';
         octx.textBaseline = 'middle';
-        octx.fillText(dateDot, cx, cy + 1);
+        octx.fillText(centerText || '', cx, cy + 1);
 
         // 右側へ控えめに伸びる3本の波線（キャンセルマーク）
         octx.save();
@@ -1929,6 +1929,11 @@
         const asset = { canvas: off, dataUrl };
         POSTMARK_CACHE.set(key, asset);
         return asset;
+    }
+
+    function getPostmarkAsset(divLabel, dateDot, isAway, isDark) {
+        const cacheKey = `${divLabel}__${dateDot}__${isAway ? 'A' : 'H'}`;
+        return buildPostmarkAsset('W League', divLabel, dateDot, cacheKey, isDark);
     }
 
     function renderSpotlightCardHtml(side, teamFull, sideData, overrideSide, tmpl, ctx, forcedPlayer, usedEndings) {
@@ -4997,6 +5002,34 @@
         HIGHLIGHTS_CACHE = null;
         OVERRIDES_CACHE = null;
         LOAD_PROMISE = null;
+    };
+
+    window.WLeagueSpotlight = {
+        loadAssets: loadSpotlightAssets,
+        assignRanks: assignTeamSpotlightRanks,
+        getTeamNick: getTeamNick,
+        getPostmarkDataUrl: function (topText, bottomText, centerText, isDark) {
+            const cacheKey = `twp__${topText || ''}__${bottomText || ''}__${centerText || ''}`;
+            const asset = buildPostmarkAsset(topText, bottomText, centerText, cacheKey, Boolean(isDark));
+            return (asset && asset.dataUrl) ? asset.dataUrl : '';
+        },
+        buildMiniSpotlight: function (side, teamFull, sideData, overrideSide, tmpl, ctx, forcedPlayer, usedEndings) {
+            const p = forcedPlayer || (Array.isArray(sideData && sideData.players) ? sideData.players[0] : null);
+            if (!p) return null;
+            const isRank1 = !forcedPlayer || (sideData && Array.isArray(sideData.players) && sideData.players[0] === p) || Boolean(overrideSide && overrideSide.player_id);
+            const headline = resolveSpotlightComment(p, tmpl, ctx, usedEndings, overrideSide, isRank1, side);
+            const rawTeamHex = resolveRawTeamColor(teamFull).main;
+            const emColorLight = resolveAccessibleAccentColor(rawTeamHex, '#FDFAF6', 4.5);
+            const emColorDark = resolveAccessibleAccentColor(rawTeamHex, '#161B22', 4.5);
+            return {
+                player: p,
+                uniformSvg: renderCircularUniformSvg(teamFull, p.no, 24),
+                headlineRaw: headline,
+                headlineHtml: renderHeadlineHtml(headline, ''),
+                emColorLight,
+                emColorDark
+            };
+        }
     };
 
     if (document.readyState === 'loading') {

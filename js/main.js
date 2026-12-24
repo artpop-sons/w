@@ -1185,7 +1185,12 @@ function openBirthdayListModal(items) {
 
 function renderHomeBirthdayBanner() {
     const banner = document.getElementById('home-birthday-banner');
-    if (!banner) return;
+    if (!banner) {
+        if (window.WLeagueTodaysWPlus && typeof window.WLeagueTodaysWPlus.refreshBirthdays === 'function') {
+            window.WLeagueTodaysWPlus.refreshBirthdays();
+        }
+        return;
+    }
 
     if (BIRTHDAY_TICKER_TIMER) {
         clearInterval(BIRTHDAY_TICKER_TIMER);
