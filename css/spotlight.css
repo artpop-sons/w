@@ -602,9 +602,16 @@ html[data-theme="dark"] .sp-card-postmark {
     margin: 0;
     font-family: var(--sp-font-jp);
     font-size: calc(0.83rem * var(--sp-scale));
-    font-weight: 700;
-    line-height: 1.38;
+    font-weight: 500;
+    line-height: 1.42;
     color: var(--sp-ink);
+}
+
+.sp-hl-em {
+    display: inline;
+    font-weight: 700;
+    font-size: calc(1em + 1px);
+    line-height: 1;
 }
 
 /* 3段目：強調KPI 2つ */
@@ -1357,7 +1364,13 @@ html[data-theme="dark"] .sp-card .sp-card-footer {
     gap: 3px;
     padding: 8px 4px;
     background: var(--sp-card-subtle);
+    border: 1px solid transparent;
     border-radius: 7px;
+}
+
+.sp-stat-tile.is-accent {
+    background: var(--sp-tile-accent-bg, var(--sp-card-subtle));
+    border-color: var(--sp-tile-accent-border, transparent);
 }
 
 .sp-stat-tile-lbl {
@@ -1375,6 +1388,10 @@ html[data-theme="dark"] .sp-card .sp-card-footer {
     font-variant-numeric: tabular-nums lining-nums;
     line-height: 1.15;
     color: var(--sp-ink);
+}
+
+.sp-stat-tile.is-accent .sp-stat-tile-val {
+    color: var(--sp-tile-accent, var(--sp-ink));
 }
 
 /* 画像保存フォールバックモーダル */

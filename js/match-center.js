@@ -187,7 +187,7 @@
 
     function loadEmpressCupSchedule(forceReload = false) {
         if (!forceReload && EMPRESS_PROMISE) return EMPRESS_PROMISE;
-        EMPRESS_PROMISE = fetch('data/empress_cup_93.json', { cache: 'no-store' })
+        EMPRESS_PROMISE = fetch(`data/empress_cup_93.json?t=${Date.now()}`, { cache: 'no-store' })
             .then(res => {
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 return res.json();
@@ -917,7 +917,7 @@
         if (EMPRESS_DETAILS_CACHE) return Promise.resolve(EMPRESS_DETAILS_CACHE);
         if (EMPRESS_DETAILS_PROMISE) return EMPRESS_DETAILS_PROMISE;
 
-        EMPRESS_DETAILS_PROMISE = fetch('data/empress_cup_93_details.json', { cache: 'no-store' })
+        EMPRESS_DETAILS_PROMISE = fetch(`data/empress_cup_93_details.json?t=${Date.now()}`, { cache: 'no-store' })
             .then(res => {
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 return res.json();

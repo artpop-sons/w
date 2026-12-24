@@ -76,9 +76,9 @@
 
         const ts = Date.now();
         LOAD_PROMISE = Promise.all([
-            fetch(`${SPOTLIGHT_JSON_URL}?t=${ts}`).then(r => r.ok ? r.json() : null).catch(() => null),
-            fetch(`${OVERRIDES_JSON_URL}?t=${ts}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-            fetch(`${HIGHLIGHTS_JSON_URL}?t=${ts}`).then(r => r.ok ? r.json() : null).catch(() => null)
+            fetch(`${SPOTLIGHT_JSON_URL}?t=${ts}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+            fetch(`${OVERRIDES_JSON_URL}?t=${ts}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+            fetch(`${HIGHLIGHTS_JSON_URL}?t=${ts}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
         ]).then(([data, overrides, highlights]) => {
             DATA_CACHE = data;
             OVERRIDES_CACHE = (overrides && typeof overrides === 'object') ? overrides : {};
@@ -197,6 +197,133 @@
         const lighter = Math.max(l1, l2);
         const darker = Math.min(l1, l2);
         return (lighter + 0.05) / (darker + 0.05);
+    }
+
+    function parseColorToRgb(color) {
+        const hexRgb = parseHexRgb(color);
+        if (hexRgb) return hexRgb;
+        const m = String(color || '').trim().match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*[\d.]+)?\s*\)$/i);
+        if (!m) return null;
+        return [
+            Math.max(0, Math.min(255, parseInt(m[1], 10))),
+            Math.max(0, Math.min(255, parseInt(m[2], 10))),
+            Math.max(0, Math.min(255, parseInt(m[3], 10)))
+        ];
+    }
+
+    function rgbToHsl(r, g, b) {
+        const rn = r / 255;
+        const gn = g / 255;
+        const bn = b / 255;
+        const max = Math.max(rn, gn, bn);
+        const min = Math.min(rn, gn, bn);
+        const l = (max + min) / 2;
+        if (max === min) return [0, 0, l];
+        const d = max - min;
+        const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        let h = 0;
+        if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+        else if (max === gn) h = (bn - rn) / d + 2;
+        else h = (rn - gn) / d + 4;
+        return [h * 60, s, l];
+    }
+
+    function hslToRgb(h, s, l) {
+        const hn = (((h % 360) + 360) % 360) / 360;
+        if (s === 0) {
+            const v = Math.round(l * 255);
+            return [v, v, v];
+        }
+        const hue2rgb = (p, q, t) => {
+            let tt = t;
+            if (tt < 0) tt += 1;
+            if (tt > 1) tt -= 1;
+            if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+            if (tt < 1 / 2) return q;
+            if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+            return p;
+        };
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        return [
+            Math.round(hue2rgb(p, q, hn + 1 / 3) * 255),
+            Math.round(hue2rgb(p, q, hn) * 255),
+            Math.round(hue2rgb(p, q, hn - 1 / 3) * 255)
+        ];
+    }
+
+    function resolveAccessibleAccentColor(teamHex, bgHex, minRatio = 4.5) {
+        const bgRgb = parseColorToRgb(bgHex) || [255, 255, 255];
+        const bgNorm = rgbToHex(bgRgb[0], bgRgb[1], bgRgb[2]);
+        const bgLum = getRelativeLuminance(bgNorm);
+        const isDarkBg = bgLum < 0.25;
+        const fallbackHex = isDarkBg ? '#93C5FD' : '#1B2742';
+
+        const teamRgb = parseColorToRgb(teamHex);
+        if (!teamRgb) return fallbackHex;
+        const teamNorm = rgbToHex(teamRgb[0], teamRgb[1], teamRgb[2]);
+        if (getContrastRatio(teamNorm, bgNorm) >= minRatio) {
+            return teamNorm;
+        }
+
+        const [h, s, curL] = rgbToHsl(teamRgb[0], teamRgb[1], teamRgb[2]);
+        let bestHex = null;
+        if (isDarkBg) {
+            let lo = curL;
+            let hi = 0.96;
+            for (let step = 0; step < 18; step++) {
+                const mid = (lo + hi) / 2;
+                const [r, g, b] = hslToRgb(h, s, mid);
+                const cand = rgbToHex(r, g, b);
+                if (getContrastRatio(cand, bgNorm) >= minRatio) {
+                    bestHex = cand;
+                    hi = mid;
+                } else {
+                    lo = mid;
+                }
+            }
+        } else {
+            let lo = 0.04;
+            let hi = curL;
+            for (let step = 0; step < 18; step++) {
+                const mid = (lo + hi) / 2;
+                const [r, g, b] = hslToRgb(h, s, mid);
+                const cand = rgbToHex(r, g, b);
+                if (getContrastRatio(cand, bgNorm) >= minRatio) {
+                    bestHex = cand;
+                    lo = mid;
+                } else {
+                    hi = mid;
+                }
+            }
+        }
+
+        if (bestHex && getContrastRatio(bestHex, bgNorm) >= minRatio) {
+            return bestHex;
+        }
+        const extremeHex = isDarkBg ? '#FFFFFF' : '#0B1120';
+        return getContrastRatio(extremeHex, bgNorm) >= minRatio ? extremeHex : fallbackHex;
+    }
+
+    const SPOTLIGHT_TILE_THRESHOLDS = { pts: 15, reb: 8, ast: 5 };
+
+    function isSpotlightStatHighlighted(statKey, rawValue) {
+        const key = String(statKey || '').trim().toLowerCase();
+        if (!Object.prototype.hasOwnProperty.call(SPOTLIGHT_TILE_THRESHOLDS, key)) return false;
+        const num = Number(rawValue);
+        if (!Number.isFinite(num)) return false;
+        return num >= SPOTLIGHT_TILE_THRESHOLDS[key];
+    }
+
+    function buildAccentTintStyle(accentHex, isDark) {
+        const rgb = parseColorToRgb(accentHex);
+        const [r, g, b] = rgb || (isDark ? [147, 197, 253] : [27, 39, 66]);
+        const bgAlpha = isDark ? 0.11 : 0.07;
+        const borderAlpha = isDark ? 0.42 : 0.38;
+        return {
+            bg: `rgba(${r}, ${g}, ${b}, ${bgAlpha})`,
+            border: `rgba(${r}, ${g}, ${b}, ${borderAlpha})`
+        };
     }
 
     function adjustForContrast(hex, bgHex, minRatio, isDark, subHex) {
@@ -534,105 +661,631 @@
         return auto;
     }
 
-    function buildPositiveHeadline(p, tmpl, isAway) {
+    function hashCommentSeed(str) {
+        const s = String(str || '');
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+    }
+
+    function stripEmphasisMarkers(str) {
+        return String(str || '').replace(/\[\[|\]\]/g, '');
+    }
+
+    function tokenizeEmphasis(str) {
+        const s = String(str || '');
+        if (!s) return [];
+        const tokens = [];
+        let idx = 0;
+        while (idx < s.length) {
+            const openIdx = s.indexOf('[[', idx);
+            if (openIdx === -1) {
+                const tail = s.slice(idx);
+                if (tail.indexOf(']]') !== -1) {
+                    return [{ text: stripEmphasisMarkers(s), em: false }];
+                }
+                if (tail) tokens.push({ text: tail, em: false });
+                break;
+            }
+            const before = s.slice(idx, openIdx);
+            if (before.indexOf(']]') !== -1) {
+                return [{ text: stripEmphasisMarkers(s), em: false }];
+            }
+            if (before) tokens.push({ text: before, em: false });
+
+            const closeIdx = s.indexOf(']]', openIdx + 2);
+            if (closeIdx === -1) {
+                return [{ text: stripEmphasisMarkers(s), em: false }];
+            }
+            const inner = s.slice(openIdx + 2, closeIdx);
+            if (inner.indexOf('[[') !== -1) {
+                return [{ text: stripEmphasisMarkers(s), em: false }];
+            }
+            if (inner) tokens.push({ text: inner, em: true });
+            idx = closeIdx + 2;
+        }
+        return tokens;
+    }
+
+    function renderHeadlineHtml(rawText, accentColor) {
+        const tokens = tokenizeEmphasis(rawText);
+        const safeCol = esc(accentColor || '');
+        return tokens.map(tk => {
+            const txt = esc(tk.text);
+            if (!tk.em) return txt;
+            const styleAttr = safeCol ? ` style="color:${safeCol}"` : '';
+            return `<span class="sp-hl-em"${styleAttr}>${txt}</span>`;
+        }).join('');
+    }
+
+    const LOSS_NG_COMMENT_RE = /勝利|快勝|大勝|白星|連勝|牽引|主導権を握|流れを引き寄|押し切|突き放|ダメ押し|完勝|逃げ切/;
+    const DUP_KEYWORD_RE = /(後半|前半|延長|外角|3P|得点|リバウンド|REB|アシスト|守備|連続).*\1/;
+
+    function fitCommentLength(candidates, maxLen, usedEndings, seed, isLoss) {
+        const limit = maxLen || 45;
+        const rawList = Array.isArray(candidates) ? candidates : [];
+        const filterList = (allowDup) => rawList.filter(item => {
+            if (!item || typeof item.text !== 'string') return false;
+            const plainTxt = stripEmphasisMarkers(item.text).trim();
+            if (!plainTxt || plainTxt.length > limit) return false;
+            if (isLoss && LOSS_NG_COMMENT_RE.test(plainTxt)) return false;
+            if (!allowDup && DUP_KEYWORD_RE.test(plainTxt)) return false;
+            return true;
+        });
+        let pool = filterList(false);
+        if (!pool.length) pool = filterList(true);
+        if (!pool.length) {
+            const fallback = isLoss
+                ? { text: '数字以上の粘りで支えた[[献身のプレー]]', ending: 'プレー' }
+                : { text: '攻守のバランスを保った[[堅実なプレー]]', ending: 'プレー' };
+            if (usedEndings && typeof usedEndings.add === 'function') {
+                usedEndings.add(fallback.ending);
+            }
+            return fallback.text;
+        }
+        if (usedEndings && typeof usedEndings.has === 'function') {
+            const unused = pool.filter(item => !usedEndings.has(item.ending));
+            if (unused.length > 0) {
+                pool = unused;
+            }
+        }
+        const idx = (Number(seed) || 0) % pool.length;
+        const chosen = pool[idx];
+        if (usedEndings && typeof usedEndings.add === 'function' && chosen.ending) {
+            usedEndings.add(chosen.ending);
+        }
+        return chosen.text.trim();
+    }
+
+    function resolveMatchContextTag(p, isAway, gameCtx) {
+        const hs = Number(gameCtx && gameCtx.homeScore);
+        const as = Number(gameCtx && gameCtx.awayScore);
+        const isOT = Array.isArray(p && p.q_pts) && p.q_pts.length > 4;
+        if (!Number.isFinite(hs) || !Number.isFinite(as) || hs < 0 || as < 0) {
+            return { tag: 'neutral', isWin: false, isLoss: false, isClose: false, isBlowout: false, isOT };
+        }
+        const my = isAway ? as : hs;
+        const opp = isAway ? hs : as;
+        const diff = my - opp;
+        const absDiff = Math.abs(diff);
+        let tag = 'neutral';
+        if (diff > 0) {
+            tag = absDiff <= 7 ? 'win_close' : (absDiff >= 18 ? 'win_blowout' : 'win_normal');
+        } else if (diff < 0) {
+            tag = absDiff <= 7 ? 'loss_close' : 'loss_normal';
+        }
+        return {
+            tag,
+            isWin: tag.startsWith('win_'),
+            isLoss: tag.startsWith('loss_'),
+            isClose: tag.endsWith('_close'),
+            isBlowout: tag === 'win_blowout',
+            isOT
+        };
+    }
+
+    function buildPositiveHeadline(p, tmpl, isAway, gameCtx, usedEndings) {
         const qPts = Array.isArray(p.q_pts) ? p.q_pts : [0, 0, 0, 0];
         const fhPts = (qPts[0] || 0) + (qPts[1] || 0);
-        const shPts = qPts.slice(2).reduce((a, b) => a + b, 0);
+        const shPts = qPts.slice(2).reduce((a, b) => a + (b || 0), 0);
+        const otPts = qPts.slice(4).reduce((a, b) => a + (b || 0), 0);
         let bestQIdx = 0;
-        qPts.forEach((v, i) => { if (v > qPts[bestQIdx]) bestQIdx = i; });
+        qPts.forEach((v, i) => { if ((v || 0) > (qPts[bestQIdx] || 0)) bestQIdx = i; });
+        const bestQPts = qPts[bestQIdx] || 0;
         const bestQLabel = bestQIdx < 4 ? `${bestQIdx + 1}Q` : `OT${bestQIdx - 3}`;
 
+        const mc = resolveMatchContextTag(p, isAway, gameCtx);
+        const isLoss = mc.isLoss;
+        const isWin = mc.isWin;
+        const isWinCloseOrOt = (mc.tag === 'win_close') || (isWin && mc.isOT);
+        const seedStr = `${(gameCtx && gameCtx.gameKey) || ''}|${isAway ? 'away' : 'home'}|${p.no || ''}|${p.name || ''}|${tmpl || ''}`;
+        const seed = hashCommentSeed(seedStr);
+
+        const pts = p.pts || 0;
+        const reb = p.reb || 0;
+        const oreb = p.oreb || 0;
+        const dreb = p.dreb || 0;
+        const ast = p.ast || 0;
+        const stl = p.stl || 0;
+        const blk = p.blk || 0;
+        const fgm2 = p.fgm2 || 0;
+        const fga2 = p.fga2 || 0;
+        const fgm3 = p.fgm3 || 0;
+        const fga3 = p.fga3 || 0;
+        const ftm = p.ftm || 0;
+        const fta = p.fta || 0;
+        const fgm = fgm2 + fgm3;
+        const fga = fga2 + fga3;
+        const fgPct = fga > 0 ? Math.round((fgm / fga) * 100) : 0;
+        const p3Pct = fga3 > 0 ? Math.round((fgm3 / fga3) * 100) : 0;
+        const maxStreak = p.max_streak || 0;
+        const streakPts = calcStreakPts(p);
+        const shotsArr = Array.isArray(p.shots) ? p.shots : [];
+        const streakRange = Array.isArray(p.streak_range) ? p.streak_range : null;
+        const isLateStreak = Boolean(
+            streakRange && shotsArr.length > 0 &&
+            streakRange[1] < shotsArr.length &&
+            ((shotsArr[streakRange[1]] && shotsArr[streakRange[1]].q) || 0) >= 4
+        );
+        const all4QScored = qPts.length >= 4 && qPts.slice(0, 4).every(v => (v || 0) > 0);
+        const stocks = stl + blk;
+
+        let candidates = [];
+
         if (tmpl === 'shot_seq') {
-            if ((p.pts || 0) === 0) {
-                if ((p.reb || 0) > 0) return `リバウンド${p.reb}本を記録、献身的にチームに貢献`;
-                if ((p.ast || 0) > 0) return `${p.ast}アシストで味方の好機を演出`;
-                return '献身的なプレーでチームに貢献';
-            }
-            if ((p.max_streak || 0) >= 4) {
-                const sPts = calcStreakPts(p);
-                return isAway
-                    ? `${p.max_streak}本連続成功（${sPts}得点）でリズムを掴む`
-                    : `FG${p.max_streak}本連続成功で${sPts}得点をマーク`;
-            }
-            if ((p.fgm3 || 0) >= 3) {
-                return isAway
-                    ? `3Pシュート${p.fgm3}本成功、外角から得点を重ねる`
-                    : `3P${p.fgm3}本成功で外角からチームを牽引`;
-            }
-            const fgm = (p.fgm2 || 0) + (p.fgm3 || 0);
-            const fga = (p.fga2 || 0) + (p.fga3 || 0);
-            const fgPct = fga > 0 ? (fgm / fga) * 100 : 0;
-            if ((fga >= 6 && fgPct < 35) || (p.pts || 0) < 10) {
-                if ((p.ftm || 0) >= 4 || (p.ftm || 0) >= fgm) {
-                    return `フリースローを含め${p.pts}得点を記録`;
+            if (pts === 0) {
+                if (reb > 0) {
+                    candidates = [
+                        { text: `[[REB${reb}本]]を奪いチームに繋いだ献身的なプレー`, ending: 'プレー' },
+                        { text: `[[${reb}本のREB]]で支えた堅実なゴール下の守り`, ending: '守り' },
+                        { text: `無得点ながら[[${reb}REB]]を奪ったゴール下の奮闘`, ending: '奮闘' }
+                    ];
+                } else if (ast > 0) {
+                    candidates = [
+                        { text: `[[${ast}アシスト]]で味方を活かしたゲームメイク`, ending: 'ゲームメイク' },
+                        { text: `シュートを託す[[${ast}本のパスワーク]]`, ending: 'パスワーク' },
+                        { text: `[[${ast}アシスト]]で攻撃を支えた柔軟な配球`, ending: '配球' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: '数字以上の役割を果たした[[ハードワーク]]', ending: 'ハードワーク' },
+                        { text: '攻守のつなぎ役に徹した[[献身的な動き]]', ending: '動き' },
+                        { text: 'コート上でチームを支えた[[堅実なプレー]]', ending: 'プレー' }
+                    ];
                 }
-                if (fga >= 6 && fgPct < 35) {
-                    return `${p.pts}得点を記録、積極的な試投で攻撃に絡む`;
+            } else if (maxStreak >= 4 && streakPts > 0) {
+                if (isLoss) {
+                    candidates = [
+                        { text: `苦しい時間帯を支えた[[${maxStreak}本連続成功]]・${streakPts}得点`, ending: '得点' },
+                        { text: `[[${maxStreak}本連続成功]]で${streakPts}得点、粘り強い反撃`, ending: '反撃' },
+                        { text: `[[FG${maxStreak}本連続成功]]で${streakPts}点、食い下がった攻撃`, ending: '攻撃' },
+                        { text: `[[${maxStreak}本連続FG成功]]で挙げた${streakPts}点のオフェンス`, ending: 'オフェンス' }
+                    ];
+                } else if (isWinCloseOrOt) {
+                    if (isLateStreak || mc.isOT) {
+                        candidates = [
+                            { text: `終盤の接戦を動かした[[${maxStreak}本連続成功]]の${streakPts}得点`, ending: '得点' },
+                            { text: `[[${maxStreak}本連続成功]]で${streakPts}点、勝負どころの連打`, ending: '連打' },
+                            { text: `勝負所を射抜いた[[FG${maxStreak}本連続成功]]の${streakPts}点`, ending: '点' },
+                            { text: `競り合いで光った[[${maxStreak}連続成功]]・${streakPts}点攻勢`, ending: '攻勢' }
+                        ];
+                    } else {
+                        candidates = [
+                            { text: `接戦の中で決めた[[${maxStreak}本連続成功]]の${streakPts}得点`, ending: '得点' },
+                            { text: `[[${maxStreak}本連続成功]]で${streakPts}点、流れを呼んだ連打`, ending: '連打' },
+                            { text: `接戦を引き締めた[[FG${maxStreak}本連続成功]]の${streakPts}点`, ending: '点' },
+                            { text: `競り合いで光った[[${maxStreak}連続成功]]・${streakPts}点攻勢`, ending: '攻勢' }
+                        ];
+                    }
+                } else {
+                    candidates = [
+                        { text: `リズムを掴んだ[[${maxStreak}本連続成功]]・${streakPts}得点`, ending: '得点' },
+                        { text: `[[FG${maxStreak}本連続成功]]で一気に${streakPts}点の爆発力`, ending: '爆発力' },
+                        { text: `止まらない[[${maxStreak}本連続成功]]、${streakPts}点の固め打ち`, ending: '固め打ち' },
+                        { text: `[[${maxStreak}本連続成功]]でシュートを沈めた${streakPts}点の攻撃力`, ending: '攻撃力' }
+                    ];
                 }
-                return `FG${fgm}本成功で${p.pts}得点を記録`;
+            } else if (fgm3 >= 3) {
+                const p3Tag = (fga3 >= 4 && p3Pct >= 45) ? `（成功率${p3Pct}%）` : '';
+                if (isLoss) {
+                    candidates = [
+                        { text: `追撃の狼煙となった[[3Pシュート${fgm3}本]]${p3Tag}`, ending: 'シュート' },
+                        { text: `[[3P${fgm3}本成功]]${p3Tag}で計${pts}点を奪った反撃`, ending: '反撃' },
+                        { text: `苦境で沈めた[[3P${fgm3}本]]${p3Tag}・計${pts}得点の意地`, ending: '意地' },
+                        { text: `[[3P${fgm3}本]]を沈めて計${pts}点、粘りのロングレンジ`, ending: 'レンジ' }
+                    ];
+                } else if (isWinCloseOrOt) {
+                    candidates = [
+                        { text: `接戦で光った[[3P${fgm3}本成功]]${p3Tag}の計${pts}得点`, ending: '得点' },
+                        { text: `競り合いで決めた[[3P${fgm3}本成功]]の大きな一撃`, ending: '一撃' },
+                        { text: `[[3P${fgm3}本]]を沈め計${pts}点、研ぎ澄まされた決定力`, ending: '決定力' },
+                        { text: `接戦を動かした[[3P${fgm3}本]]${p3Tag}のロングシュート`, ending: 'シュート' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `[[3P${fgm3}本成功]]${p3Tag}・計${pts}得点のロングレンジ`, ending: 'レンジ' },
+                        { text: `[[3P${fgm3}本]]を沈めて${pts}得点、鋭い長距離シュート`, ending: 'シュート' },
+                        { text: `[[3P${fgm3}本成功]]でリズムに乗った計${pts}点の攻勢`, ending: '攻勢' },
+                        { text: `長距離砲[[3P${fgm3}本]]で積み上げた${pts}点の攻撃力`, ending: '攻撃力' }
+                    ];
+                }
+            } else if (all4QScored && pts >= 12) {
+                if (isLoss) {
+                    candidates = [
+                        { text: `[[全4Qで得点]]し続けた${pts}得点の粘り`, ending: '粘り' },
+                        { text: `試合を通して得点を重ねた[[計${pts}得点]]`, ending: '得点' },
+                        { text: `[[全クォーター得点]]で計${pts}点、途切れない姿勢`, ending: '姿勢' },
+                        { text: `40分間リングを狙い続けた[[${pts}点のスコア]]`, ending: 'スコア' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `[[全4Qで得点]]を重ねた${pts}得点の安定感`, ending: '安定感' },
+                        { text: `前後半途切れずスコアした[[計${pts}得点]]`, ending: '得点' },
+                        { text: `[[全クォーター得点]]でネットを揺らした${pts}点の働き`, ending: '働き' },
+                        { text: `全Qでスコアを重ねた[[安定した${pts}得点]]`, ending: '点' }
+                    ];
+                }
+            } else if (fga >= 5 && fgPct >= 55 && pts >= 10) {
+                if (isLoss) {
+                    candidates = [
+                        { text: `[[FG${fgm}/${fga}（${fgPct}%）]]の高効率で${pts}得点`, ending: '得点' },
+                        { text: `[[確率${fgPct}%]]のシュート精度で重ねた${pts}点の粘り`, ending: '粘り' },
+                        { text: `[[FG成功率${fgPct}%]]・${pts}得点の確かな決定力`, ending: '決定力' },
+                        { text: `[[高確率${fgPct}%]]のタッチで奪った計${pts}点のスコア`, ending: 'スコア' }
+                    ];
+                } else if (isWinCloseOrOt) {
+                    candidates = [
+                        { text: `接戦を支えた[[FG${fgPct}%]]・${pts}得点の決定力`, ending: '決定力' },
+                        { text: `[[FG${fgm}/${fga}（${fgPct}%）]]で奪った${pts}得点`, ending: '得点' },
+                        { text: `高効率の[[FG${fgPct}%]]で${pts}点、接戦での精度`, ending: '精度' },
+                        { text: `確実な[[FG${fgPct}%]]で競り合いに応えた${pts}点`, ending: '点' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `[[FG${fgm}/${fga}（${fgPct}%）]]の精度で${pts}得点`, ending: '得点' },
+                        { text: `[[確率${fgPct}%]]のシュートタッチで奪った${pts}点の攻撃`, ending: '攻撃' },
+                        { text: `無駄のない[[FG${fgPct}%]]で示した${pts}得点の決定力`, ending: '決定力' },
+                        { text: `高い決定力（[[FG${fgPct}%]]）で重ねた計${pts}点`, ending: '点' }
+                    ];
+                }
+            } else if ((fga >= 6 && fgPct < 35) || pts < 10) {
+                if (ftm >= 4 || (ftm > 0 && ftm >= fgm)) {
+                    candidates = [
+                        { text: `ファウルを誘うアタックで[[FT${ftm}本]]含む${pts}得点`, ending: '得点' },
+                        { text: `[[フリースロー${ftm}本]]を沈めて積み上げた${pts}点`, ending: '点' },
+                        { text: `積極的な仕掛けで[[FT${ftm}本]]を奪った攻勢`, ending: '攻勢' },
+                        { text: `[[FT${ftm}/${fta}]]の確実性で加えた${pts}点のスコア`, ending: 'スコア' }
+                    ];
+                } else if (fgm > 0) {
+                    candidates = [
+                        { text: `積極的な試投から奪った[[計${pts}得点]]`, ending: '得点' },
+                        { text: `[[FG${fgm}本]]を沈めてチームに加えた${pts}点のスコア`, ending: 'スコア' },
+                        { text: `ゴールへ向かい続けた[[${pts}得点のオフェンス]]`, ending: 'オフェンス' },
+                        { text: `果敢なアタックで挙げた[[FG${fgm}本・${pts}点]]`, ending: '点' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `[[フリースロー${ftm}本]]を確実に沈めた${pts}得点`, ending: '得点' },
+                        { text: `[[FT${ftm}/${fta}]]で積み上げた${pts}点のスコア`, ending: 'スコア' },
+                        { text: `ファウルを誘発し[[FTで挙げた${pts}点]]の働き`, ending: '働き' }
+                    ];
+                }
+            } else {
+                if (isLoss) {
+                    candidates = [
+                        { text: `チームを鼓舞し続けた[[計${pts}得点]]のオフェンス`, ending: 'オフェンス' },
+                        { text: `[[FG${fgm}本成功]]を含む${pts}得点の粘り強い攻撃`, ending: '攻撃' },
+                        { text: `苦しい展開でも重ねた[[計${pts}得点]]のスコア`, ending: 'スコア' },
+                        { text: `[[FG${fgm}本]]を決めて意地を見せた${pts}点の奮闘`, ending: '奮闘' }
+                    ];
+                } else if (isWinCloseOrOt) {
+                    candidates = [
+                        { text: `接戦の中で価値ある[[FG${fgm}本・計${pts}得点]]`, ending: '得点' },
+                        { text: `競り合いの中で重ねた[[FG${fgm}本成功]]の${pts}点攻勢`, ending: '攻勢' },
+                        { text: `接戦を支える原動力となった[[${pts}点のスコア]]`, ending: 'スコア' },
+                        { text: `緊迫した展開で決めた[[FG${fgm}本]]の決定力`, ending: '決定力' }
+                    ];
+                } else if (mc.isBlowout) {
+                    candidates = [
+                        { text: `大差のゲームを彩った[[FG${fgm}本・計${pts}得点]]`, ending: '得点' },
+                        { text: `攻撃陣の軸として積み上げた[[${pts}点のスコア]]`, ending: 'スコア' },
+                        { text: `[[FG${fgm}本成功]]で得点源の役割を果たした${pts}点`, ending: '点' },
+                        { text: `点差を広げる原動力となった[[${pts}点の攻勢]]`, ending: '攻勢' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `[[FG${fgm}本成功]]で積み上げた計${pts}得点`, ending: '得点' },
+                        { text: `オフェンスの軸を担った[[${pts}点のスコア]]`, ending: 'スコア' },
+                        { text: `安定したショットで奪った[[${pts}点のオフェンス]]`, ending: 'オフェンス' },
+                        { text: `[[FG${fgm}本]]を沈めて機能した${pts}点の決定力`, ending: '決定力' }
+                    ];
+                }
             }
-            return isAway
-                ? `FG${fgm}本成功で${p.pts}得点、攻撃の軸として機能`
-                : `チームを牽引する${p.pts}得点、安定した決定力`;
-        }
-        if (tmpl === 'assist_hotline') {
-            if ((p.ast || 0) === 0) {
-                return (p.pts || 0) > 0
-                    ? `${p.pts}得点を記録、オフェンスで存在感`
-                    : '献身的なプレーでチームに貢献';
-            }
+        } else if (tmpl === 'assist_hotline') {
             const list = Array.isArray(p.assists_to) ? p.assists_to : [];
-            const allDiff = list.length > 0 && list.length === p.ast && p.ast >= 3;
-            if (allDiff) {
-                return `${p.ast}本すべて別選手へアシスト、攻撃を広く展開`;
+            const created = p.ast_pts_created || (ast * 2);
+            const allDiff = list.length > 0 && list.length === ast && ast >= 3;
+            const sortedTargets = list.slice().sort((a, b) => (b.count || 0) - (a.count || 0));
+            const topTarget = sortedTargets[0] || null;
+            const hasTopFocus = topTarget && (topTarget.count || 0) >= 3 && ast >= 4;
+
+            if (ast === 0) {
+                if (pts > 0) {
+                    candidates = [
+                        { text: `自らフィニッシュに徹した[[計${pts}得点]]`, ending: '得点' },
+                        { text: `得点面で役割を果たした[[${pts}点のオフェンス]]`, ending: 'オフェンス' },
+                        { text: `積極的な仕掛けから挙げた[[${pts}点のスコア]]`, ending: 'スコア' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: 'パス回しとオフボールで支えた[[チームプレー]]', ending: 'チームプレー' },
+                        { text: 'ボールムーブを止めない[[献身的な繋ぎ役]]', ending: '繋ぎ役' },
+                        { text: '攻撃のリズムを整えた[[フロア上の働き]]', ending: '働き' }
+                    ];
+                }
+            } else if (allDiff) {
+                candidates = [
+                    { text: `[[全${ast}本を異なる味方]]へ繋いだワイドな配球`, ending: '配球' },
+                    { text: `[[${ast}人へアシスト]]を散らした視野の広いパスワーク`, ending: 'パスワーク' },
+                    { text: `[[味方${ast}人の得点]]を演出した多彩なボール供給`, ending: '供給' },
+                    { text: `${ast}人へ繋いで[[${created}得点を演出]]したパス`, ending: 'パス' }
+                ];
+            } else if (hasTopFocus) {
+                const tNo = topTarget.no != null && topTarget.no !== '' ? `#${topTarget.no}` : '味方';
+                candidates = [
+                    { text: `[[${tNo}への${topTarget.count}本]]を軸に${ast}アシスト・${created}点演出`, ending: '演出' },
+                    { text: `ホットライン開通、[[${ast}アシスト]]で${created}得点を創出`, ending: '創出' },
+                    { text: `[[${ast}アシスト（${created}点関与）]]で活かした連携プレー`, ending: '連携プレー' },
+                    { text: `[[${tNo}との${topTarget.count}本]]を含む計${ast}アシスト`, ending: 'アシスト' }
+                ];
+            } else if (ast >= 6) {
+                if (isLoss) {
+                    candidates = [
+                        { text: `[[${ast}アシスト]]で${created}得点を生み出した司令塔の粘り`, ending: '粘り' },
+                        { text: `苦しい展開でも[[${ast}アシスト・${created}点創出]]の配球`, ending: '配球' },
+                        { text: `[[${ast}本のアシスト]]で攻撃を繋ぎ続けたパスワーク`, ending: 'パスワーク' },
+                        { text: `味方の得点を引き出し続けた[[${ast}アシスト]]の奮闘`, ending: '奮闘' }
+                    ];
+                } else if (isWinCloseOrOt) {
+                    candidates = [
+                        { text: `接戦を動かした[[${ast}アシスト・${created}得点]]の演出`, ending: '演出' },
+                        { text: `好機を次々と創出した[[${ast}アシスト]]のゲームメイク`, ending: 'ゲームメイク' },
+                        { text: `[[${ast}本のパス]]で${created}得点を生んだ司令塔の働き`, ending: '働き' },
+                        { text: `競り合いで味方を活かした[[${ast}本の好配球]]`, ending: '配球' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `[[${ast}アシスト]]で${created}得点を生んだ多彩なパスワーク`, ending: 'パスワーク' },
+                        { text: `[[計${created}得点に直結]]した${ast}本のゲームメイク`, ending: 'ゲームメイク' },
+                        { text: `味方の決定力を引き出した[[${ast}アシスト]]の演出`, ending: '演出' },
+                        { text: `攻撃を自在に操った[[${ast}アシスト・${created}点創出]]`, ending: '創出' }
+                    ];
+                }
+            } else {
+                if (isLoss) {
+                    candidates = [
+                        { text: `[[${ast}アシスト]]で${created}得点に絡む粘り強い配球`, ending: '配球' },
+                        { text: `反撃の糸口を探った[[${ast}アシスト・${created}点演出]]`, ending: '演出' },
+                        { text: `味方の得点機会を整えた[[${ast}本のパスワーク]]`, ending: 'パスワーク' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `[[${ast}アシスト]]で${created}得点に関与した好配球`, ending: '配球' },
+                        { text: `攻撃の流れを円滑にした[[${ast}アシスト]]の演出`, ending: '演出' },
+                        { text: `味方の得点を引き出した[[${ast}本のパスワーク]]`, ending: 'パスワーク' }
+                    ];
+                }
             }
-            const created = p.ast_pts_created || (p.ast * 2);
-            if ((p.ast || 0) >= 6) {
-                return `${p.ast}アシストで${created}得点を演出、多彩なパスワーク`;
-            }
-            return `${p.ast}アシストで${created}得点に関与、好機を創出`;
-        }
-        if (tmpl === 'half_split') {
-            const tot = Math.max(fhPts + shPts, p.pts || 0, 1);
+        } else if (tmpl === 'half_split') {
+            const tot = Math.max(fhPts + shPts, pts, 1);
             const shPct = Math.round((shPts / tot) * 100);
-            const hasOtPts = qPts.slice(4).some(v => (v || 0) > 0);
-            const shLabel = hasOtPts ? '後半・延長' : '後半';
-            if ((p.pts || 0) === 0 && fhPts === 0 && shPts === 0) {
-                return '献身的なプレーでチームに貢献';
+            const shLabel = otPts > 0 ? '後半・延長' : '後半';
+
+            if (pts === 0 && fhPts === 0 && shPts === 0) {
+                candidates = [
+                    { text: '前後半を通じてコートを支えた[[地道な動き]]', ending: '動き' },
+                    { text: '数字に表れない場面を補った[[堅実なプレー]]', ending: 'プレー' },
+                    { text: '攻守のバランスを保ち続けた[[ハードワーク]]', ending: 'ハードワーク' }
+                ];
+            } else if (otPts > 0) {
+                if (isLoss) {
+                    candidates = [
+                        { text: `延長戦でも[[${otPts}点]]を奪うなど計${tot}得点の奮闘`, ending: '奮闘' },
+                        { text: `OTの[[${otPts}点]]を含め最後まで戦った計${tot}得点`, ending: '得点' },
+                        { text: `総力戦の延長で[[${otPts}点]]を重ねた不屈の攻勢`, ending: '攻勢' },
+                        { text: `延長戦まで走り抜いた[[計${tot}点（OT${otPts}点）]]の粘り`, ending: '粘り' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `延長${otPts}点を含め勝負を動かした[[計${tot}得点]]`, ending: '得点' },
+                        { text: `OTでの[[${otPts}点]]が際立った総力戦の${tot}点スコア`, ending: 'スコア' },
+                        { text: `最終盤の延長で[[${otPts}得点]]を奪った勝負強さ`, ending: '勝負強さ' },
+                        { text: `延長戦の[[${otPts}点]]で決着に迫った計${tot}点の攻勢`, ending: '攻勢' }
+                    ];
+                }
+            } else if (Math.abs(fhPts - shPts) <= 2 && fhPts > 0 && shPts > 0) {
+                candidates = [
+                    { text: `[[前半${fhPts}点・後半${shPts}点]]と波のない安定スコア`, ending: 'スコア' },
+                    { text: `前後半で偏りなく重ねた[[計${tot}得点]]の安定感`, ending: '安定感' },
+                    { text: `40分間ペースを落とさず奪った[[計${tot}得点]]`, ending: '得点' },
+                    { text: `[[前半${fhPts}・後半${shPts}]]、終始変わらぬ得点ペース`, ending: 'ペース' }
+                ];
+            } else if (shPts > fhPts && shPts >= 6) {
+                if (shPct >= 100) {
+                    if (isLoss) {
+                        candidates = [
+                            { text: `[[${shLabel}に${shPts}得点]]を集めた粘りの追い上げ`, ending: '追い上げ' },
+                            { text: `[[${shLabel}だけで${shPts}点]]を挙げた粘りの反撃`, ending: '反撃' },
+                            { text: `[[${shLabel}に集中した${shPts}得点]]の反撃ペース`, ending: 'ペース' }
+                        ];
+                    } else {
+                        candidates = [
+                            { text: `[[${shLabel}に${shPts}得点]]を集中させた攻撃のギア`, ending: 'ギア' },
+                            isWinCloseOrOt
+                                ? { text: `勝負どころの[[${shLabel}で${shPts}得点]]の爆発`, ending: '爆発' }
+                                : { text: `${shLabel}に流れを作った[[${shPts}得点]]の攻撃`, ending: '攻撃' },
+                            { text: `[[${shLabel}だけで${shPts}点]]を奪った怒涛の爆発力`, ending: '爆発力' }
+                        ];
+                    }
+                } else {
+                    if (isLoss) {
+                        candidates = [
+                            { text: `得点の[[${shPct}%（${shPts}点）]]を${shLabel}に集めた反撃`, ending: '反撃' },
+                            { text: `[[${shLabel}だけで${shPts}点]]を挙げた粘り強い追い上げ`, ending: '追い上げ' },
+                            { text: `[[${shLabel}${shPts}得点]]（全体の${shPct}%）の粘り強い攻勢`, ending: '攻勢' }
+                        ];
+                    } else {
+                        candidates = [
+                            { text: `${shLabel}に得点の[[${shPct}%（${shPts}点）]]が集中した攻撃力`, ending: '攻撃力' },
+                            { text: `[[${shLabel}だけで${shPts}点]]を重ねた攻撃の加速`, ending: '加速' },
+                            { text: `${shLabel}に[[${shPts}点（全体の${shPct}%）]]を奪った決定力`, ending: '決定力' }
+                        ];
+                    }
+                }
+            } else if (fhPts > shPts && fhPts >= 6) {
+                if (isLoss) {
+                    candidates = [
+                        { text: `前半に[[${fhPts}得点]]を挙げて食らいついた序盤の攻勢`, ending: '攻勢' },
+                        { text: `立ち上がりから[[${fhPts}点]]をマークした序盤の勢い`, ending: '勢い' },
+                        { text: `[[前半${fhPts}得点]]を奪い試合を作った序盤のスコア`, ending: 'スコア' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `前半に[[${fhPts}得点]]を重ねた立ち上がりの勢い`, ending: '勢い' },
+                        { text: `序盤からゲームを作った[[前半${fhPts}得点]]`, ending: '得点' },
+                        { text: `前半だけで[[${fhPts}点]]をマークした先制の攻勢`, ending: '攻勢' }
+                    ];
+                }
+            } else if (bestQPts > 0) {
+                candidates = [
+                    { text: `[[${bestQLabel}に${bestQPts}得点]]を固めた局面の集中力`, ending: '集中力' },
+                    { text: `[[${bestQLabel}の${bestQPts}得点]]が光ったタイムリーな攻勢`, ending: '攻勢' },
+                    { text: `[[${bestQLabel}に${bestQPts}点]]のビッグクォーター`, ending: 'クォーター' }
+                ];
+            } else {
+                candidates = [
+                    { text: '攻守のバランスを保ち続けた[[堅実なプレー]]', ending: 'プレー' },
+                    { text: '前後半を通じてチームを支えた[[献身的な動き]]', ending: '動き' },
+                    { text: '要所で役割を果たした[[地道なハードワーク]]', ending: 'ハードワーク' }
+                ];
             }
-            if (Math.abs(fhPts - shPts) <= 2 && fhPts > 0 && shPts > 0) {
-                return `前後半を通してバランスよく${p.pts || (fhPts + shPts)}得点を記録`;
+        } else {
+            // defense_hustle
+            const ddMetrics = [
+                pts >= 10 ? `${pts}得点` : null,
+                reb >= 10 ? `${reb}REB` : null,
+                ast >= 10 ? `${ast}AST` : null,
+                stl >= 10 ? `${stl}STL` : null,
+                blk >= 10 ? `${blk}BLK` : null
+            ].filter(Boolean);
+
+            if (ddMetrics.length >= 2) {
+                const ddText = ddMetrics.slice(0, 2).join('・');
+                candidates = [
+                    { text: `[[${ddText}]]のダブルダブル達成`, ending: '達成' },
+                    { text: `[[${ddText}]]で記した攻守のダブルダブル`, ending: 'ダブルダブル' },
+                    ast >= 4
+                        ? { text: `数字を揃えた[[${ddText}]]・オールラウンドな働き`, ending: '働き' }
+                        : { text: `[[${ddText}]]でゴール下を支えた大黒柱`, ending: '大黒柱' }
+                ];
+            } else if (reb >= 8) {
+                if (oreb >= 3) {
+                    candidates = [
+                        { text: `OR${oreb}本を含む[[計${reb}REB]]の制空権`, ending: '制空権' },
+                        { text: `OR${oreb}本・[[計${reb}REB]]の粘り強いゴール下`, ending: 'ゴール下' },
+                        { text: `[[計${reb}REB]]（うちOR${oreb}本）の執念の回収`, ending: '回収' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `[[計${reb}REB]]で支えたゴール下の攻防`, ending: '攻防' },
+                        { text: `[[${reb}本のREB]]を奪取したペイント内の強さ`, ending: '強さ' },
+                        { text: `リング下を堅守し続けた[[${reb}REB]]の働き`, ending: '働き' }
+                    ];
+                }
+            } else if (stocks >= 3) {
+                if (stl > 0 && blk > 0) {
+                    candidates = [
+                        { text: `[[STL${stl}・BLK${blk}]]の守備関与で崩した相手攻撃`, ending: '攻撃' },
+                        { text: `[[計${stocks}回の奪取・阻止]]（STL${stl}/BLK${blk}）`, ending: '阻止' },
+                        { text: `[[STL${stl}・BLK${blk}]]が示す対人守備の鋭さ`, ending: '鋭さ' }
+                    ];
+                } else if (stl > 0) {
+                    candidates = [
+                        { text: `[[${stl}スティール]]で相手の攻撃を断つ守備力`, ending: '守備力' },
+                        { text: `パスコースを読み切った[[${stl}スティール]]の守備`, ending: '守備' },
+                        { text: `[[${stl}度のボール奪取]]で流れを切った守備の要`, ending: '要' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `[[${blk}ブロック]]でゴール前を閉ざしたリムプロテクト`, ending: 'プロテクト' },
+                        { text: `シュートを弾き返した[[${blk}ブロック]]の守備壁`, ending: '守備壁' },
+                        { text: `[[${blk}本のブロック]]で示したペイントの守り`, ending: '守り' }
+                    ];
+                }
+            } else if (stocks === 0) {
+                if (reb > 0) {
+                    const rebDetail = (oreb > 0 && dreb > 0) ? `（OR${oreb}・DR${dreb}）` : '';
+                    candidates = [
+                        { text: `[[計${reb}REB]]${rebDetail}の堅実な働き`, ending: '働き' },
+                        { text: `[[${reb}本のREB]]で支えたゴール下の攻防`, ending: '攻防' },
+                        { text: `リング下で体を張り続けた[[${reb}REB]]の守り`, ending: '守り' }
+                    ];
+                } else if (pts > 0) {
+                    candidates = [
+                        { text: `[[${pts}得点]]と献身的な動きで支えたチームプレー`, ending: 'チームプレー' },
+                        { text: `攻守に走り抜いた[[${pts}得点]]・献身のプレー`, ending: 'プレー' },
+                        { text: `数字以上の粘りで加えた[[${pts}得点]]の働き`, ending: '働き' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: '体を張った守備でチームを支えた[[献身の動き]]', ending: '動き' },
+                        { text: '堅い守りを保ち続けた[[ハードワーク]]', ending: 'ハードワーク' },
+                        { text: '見えない献身で穴を埋めた[[堅実なプレー]]', ending: 'プレー' }
+                    ];
+                }
+            } else if (reb === 0) {
+                if (stl > 0 && blk > 0) {
+                    candidates = [
+                        { text: `[[STL${stl}・BLK${blk}]]の守備網で示した対人能力`, ending: '能力' },
+                        { text: `[[計${stocks}回の奪取・阻止]]で示した守備の鋭さ`, ending: '鋭さ' },
+                        { text: `[[STL${stl}・BLK${blk}]]で相手を苦しめたハードワーク`, ending: 'ハードワーク' }
+                    ];
+                } else if (stl > 0) {
+                    candidates = [
+                        { text: `[[${stl}スティール]]で攻撃の芽を摘んだ守備の勘`, ending: '勘' },
+                        { text: `ボールに食らいついた[[${stl}スティール]]のハッスル`, ending: 'ハッスル' },
+                        { text: `[[${stl}回のスティール]]で示した粘り強いプレッシャー`, ending: 'プレッシャー' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `[[${blk}ブロック]]で相手の得点を阻んだリム守備`, ending: '守備' },
+                        { text: `ペイント内を死守した[[${blk}ブロック]]の守り`, ending: '守り' },
+                        { text: `[[${blk}本のブロック]]でゴールを守り抜いた跳躍力`, ending: '跳躍力' }
+                    ];
+                }
+            } else {
+                const stockText = (stl > 0 && blk > 0)
+                    ? `STL${stl}・BLK${blk}`
+                    : (stl > 0 ? `STL${stl}回` : `BLK${blk}回`);
+                candidates = [
+                    { text: `[[${reb}REB]]と${stockText}の堅実な攻守`, ending: '攻守' },
+                    { text: `[[${reb}REB・${stockText}]]、泥臭いハッスル`, ending: 'ハッスル' },
+                    { text: `[[${stockText}と${reb}REB]]で支えたチームの土台`, ending: '土台' }
+                ];
             }
-            if (shPts > fhPts && shPts >= 6) {
-                return shPct >= 100
-                    ? `${shLabel}に${shPts}得点を挙げ、流れを引き寄せる`
-                    : `${shLabel}に得点の${shPct}%（${shPts}点）が集中`;
-            }
-            if (fhPts > shPts && fhPts >= 6) {
-                return `前半に${fhPts}得点をマーク、立ち上がりを牽引`;
-            }
-            return `${bestQLabel}に${qPts[bestQIdx]}得点を挙げ、流れを引き寄せる`;
         }
-        // defense_hustle
-        const stocks = (p.stl || 0) + (p.blk || 0);
-        if ((p.reb || 0) >= 8) {
-            return `${p.reb}リバウンドを記録、ゴール下でチームを支える`;
+
+        return fitCommentLength(candidates, 45, usedEndings, seed, isLoss);
+    }
+
+    function resolveSpotlightComment(p, tmpl, gameCtx, usedEndings, overrideSide, isRank1, side) {
+        if (isRank1 && overrideSide && typeof overrideSide.headline === 'string' && overrideSide.headline.trim()) {
+            return overrideSide.headline.trim();
         }
-        if (stocks >= 3) {
-            return `STL・BLK計${stocks}回の守備関与で相手攻撃を阻止`;
-        }
-        if (stocks === 0) {
-            if ((p.reb || 0) > 0) {
-                return `リバウンド${p.reb}本（OR${p.oreb || 0}・DR${p.dreb || 0}）で貢献`;
-            }
-            return (p.pts || 0) > 0
-                ? `${p.pts}得点・献身的なプレーでチームに貢献`
-                : '献身的なプレーでチームに貢献';
-        }
-        if ((p.reb || 0) === 0) {
-            return `STL・BLK計${stocks}回の守備関与で貢献`;
-        }
-        return `リバウンド${p.reb}本・守備${stocks}回、攻守で堅実な貢献`;
+        return buildPositiveHeadline(p, tmpl, side === 'away', gameCtx, usedEndings);
     }
 
     function buildStructuredKpis(p, sideData, tmpl) {
@@ -853,7 +1506,7 @@
         `;
     }
 
-    function renderVizHtml(p, tmpl, sideData) {
+    function renderVizHtml(p, tmpl, sideData, accentCtx) {
         if (tmpl === 'shot_seq') {
             const shots = Array.isArray(p.shots) ? p.shots : [];
             const qPts = Array.isArray(p.q_pts) ? p.q_pts : [0, 0, 0, 0];
@@ -1106,17 +1759,26 @@
                 `;
             }).join('')}</div>`
             : `<div class="sp-viz-legend">出場時間 ${esc(p.min || '-')} で献身的な守備に貢献</div>`;
+        const safeAccentColor = (accentCtx && accentCtx.accentColor) ? accentCtx.accentColor : '#1B2742';
+        const tint = buildAccentTintStyle(safeAccentColor, Boolean(accentCtx && accentCtx.isDark));
         const tiles = [
-            { lbl: 'MIN', val: esc(p.min || '-'), show: true },
-            { lbl: 'PTS', val: p.pts || 0, show: (p.pts || 0) > 0 },
-            { lbl: 'REB', val: p.reb || 0, show: (p.reb || 0) > 0 },
-            { lbl: 'AST', val: p.ast || 0, show: (p.ast || 0) > 0 }
+            { key: 'min', lbl: 'MIN', val: esc(p.min || '-'), rawVal: p.min, show: true },
+            { key: 'pts', lbl: 'PTS', val: p.pts || 0, rawVal: p.pts || 0, show: (p.pts || 0) > 0 },
+            { key: 'reb', lbl: 'REB', val: p.reb || 0, rawVal: p.reb || 0, show: (p.reb || 0) > 0 },
+            { key: 'ast', lbl: 'AST', val: p.ast || 0, rawVal: p.ast || 0, show: (p.ast || 0) > 0 }
         ].filter(t => t.show);
         return `
             ${vbarsHtml}
             <div class="sp-viz-subblock">
                 <div class="sp-stat-tiles">
-                    ${tiles.map(t => `<div class="sp-stat-tile"><span class="sp-stat-tile-lbl">${t.lbl}</span><span class="sp-stat-tile-val">${t.val}</span></div>`).join('')}
+                    ${tiles.map(t => {
+                        const isHl = isSpotlightStatHighlighted(t.key, t.rawVal);
+                        const cls = isHl ? 'sp-stat-tile is-accent' : 'sp-stat-tile';
+                        const styleAttr = isHl
+                            ? ` style="--sp-tile-accent:${esc(safeAccentColor)};--sp-tile-accent-bg:${esc(tint.bg)};--sp-tile-accent-border:${esc(tint.border)};"`
+                            : '';
+                        return `<div class="${cls}"${styleAttr}><span class="sp-stat-tile-lbl">${t.lbl}</span><span class="sp-stat-tile-val">${t.val}</span></div>`;
+                    }).join('')}
                 </div>
             </div>
         `;
@@ -1263,16 +1925,15 @@
         return asset;
     }
 
-    function renderSpotlightCardHtml(side, teamFull, sideData, overrideSide, tmpl, ctx, forcedPlayer) {
+    function renderSpotlightCardHtml(side, teamFull, sideData, overrideSide, tmpl, ctx, forcedPlayer, usedEndings) {
         const p = forcedPlayer || (Array.isArray(sideData?.players) ? sideData.players[0] : null);
         if (!p) return '';
 
         const teamNick = getTeamNick(teamFull);
         const isAway = side === 'away';
         const isRank1 = !forcedPlayer || (sideData.players && sideData.players[0] === p) || Boolean(overrideSide && overrideSide.player_id);
-        const headline = (isRank1 && overrideSide && typeof overrideSide.headline === 'string' && overrideSide.headline.trim())
-            ? overrideSide.headline.trim()
-            : buildPositiveHeadline(p, tmpl, isAway);
+        const usedEndingsSnapshot = usedEndings ? new Set(usedEndings) : new Set();
+        const headline = resolveSpotlightComment(p, tmpl, ctx, usedEndings, overrideSide, isRank1, side);
         const note = (isRank1 && overrideSide && typeof overrideSide.note === 'string' && overrideSide.note.trim())
             ? overrideSide.note.trim()
             : '';
@@ -1290,11 +1951,17 @@
             tmpl,
             headline,
             note,
+            overrideSide,
+            isRank1,
+            usedEndingsSnapshot,
             ctx
         });
 
         const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-mode');
         const tc = resolveTeamThemeColors(teamFull, isDarkTheme);
+        const cardBgHex = isDarkTheme ? '#161B22' : '#FFFFFF';
+        const rawTeamHex = resolveRawTeamColor(teamFull).main;
+        const emColor = resolveAccessibleAccentColor(rawTeamHex, cardBgHex, 4.5);
 
         return `
             <article class="sp-card${isAway ? ' is-away' : ''}" data-sp-card-id="${cardId}" style="${buildTeamColorStyleAttr(tc)}">
@@ -1318,17 +1985,12 @@
                         <span class="sp-wia-lbl">WIA+</span>
                     </div>
                 </div>
-                ${p.headline && p.sub_hook && (!p.auto_template || p.auto_template === tmpl)
-                    ? `<div class="sp-headline-group">
-                        <p class="sp-headline sp-headline-fact">${esc(p.headline)}</p>
-                        <p class="sp-sub-hook">${esc(p.sub_hook)}</p>
-                       </div>`
-                    : `<p class="sp-headline">${esc(headline)}</p>`}
+                <p class="sp-headline">${renderHeadlineHtml(headline, emColor)}</p>
                 <div class="sp-kpi-row">
                     ${renderKpisHtml(p, sideData, tmpl)}
                 </div>
                 <div class="sp-viz">
-                    ${renderVizHtml(p, tmpl, sideData)}
+                    ${renderVizHtml(p, tmpl, sideData, { accentColor: emColor, isDark: isDarkTheme })}
                 </div>
                 ${p.context_note ? `<p class="sp-context-note">${esc(p.context_note)}</p>` : ''}
                 ${p.footnote ? `<p class="sp-footnote">${esc(p.footnote)}</p>` : ''}
@@ -1581,6 +2243,105 @@
         return lines;
     }
 
+    function charsToRichSegments(chars) {
+        const segs = [];
+        for (let i = 0; i < chars.length; i++) {
+            const item = chars[i];
+            if (segs.length && segs[segs.length - 1].em === item.em) {
+                segs[segs.length - 1].text += item.ch;
+            } else {
+                segs.push({ text: item.ch, em: item.em });
+            }
+        }
+        return segs;
+    }
+
+    function measureRichCharsWidth(ctx, chars, baseFont, emFont) {
+        const segs = charsToRichSegments(chars);
+        let w = 0;
+        for (let i = 0; i < segs.length; i++) {
+            ctx.font = segs[i].em ? emFont : baseFont;
+            w += ctx.measureText(segs[i].text).width;
+        }
+        return w;
+    }
+
+    function wrapRichTextLines(ctx, tokens, maxWidth, maxLines, baseFont, emFont) {
+        const charItems = [];
+        (Array.isArray(tokens) ? tokens : []).forEach(tk => {
+            if (!tk || !tk.text) return;
+            const arr = Array.from(String(tk.text));
+            for (let i = 0; i < arr.length; i++) {
+                charItems.push({ ch: arr[i], em: Boolean(tk.em) });
+            }
+        });
+        if (!charItems.length) return { lines: [], hasOverflow: false };
+
+        const kinsokuHead = /^[、。，．・：；？！）」』】〉》〕］｝%％]/;
+        const lines = [];
+        let cur = [];
+
+        for (let i = 0; i < charItems.length; i++) {
+            const item = charItems[i];
+            const testChars = cur.concat([item]);
+            if (measureRichCharsWidth(ctx, testChars, baseFont, emFont) > maxWidth && cur.length > 0) {
+                if (kinsokuHead.test(item.ch) && cur.length > 1) {
+                    const moved = cur.pop();
+                    lines.push(cur);
+                    cur = [moved, item];
+                } else {
+                    lines.push(cur);
+                    cur = [item];
+                }
+                if (maxLines && lines.length >= maxLines) {
+                    const rest = cur.concat(charItems.slice(i + 1));
+                    let lastLine = lines[maxLines - 1].concat(rest);
+                    const ellipsis = { ch: '…', em: false };
+                    while (lastLine.length > 0 && measureRichCharsWidth(ctx, lastLine.concat([ellipsis]), baseFont, emFont) > maxWidth) {
+                        lastLine.pop();
+                    }
+                    lastLine.push(ellipsis);
+                    lines[maxLines - 1] = lastLine;
+                    return {
+                        lines: lines.map(charsToRichSegments),
+                        hasOverflow: true
+                    };
+                }
+            } else {
+                cur = testChars;
+            }
+        }
+        if (cur.length) lines.push(cur);
+        return {
+            lines: lines.map(charsToRichSegments),
+            hasOverflow: false
+        };
+    }
+
+    function drawRichTextLines(ctx, lines, startX, firstBaselineY, lineHeight, baseFont, emFont, baseColor, emColor, align, maxWidth) {
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        (lines || []).forEach((segs, idx) => {
+            let totalW = 0;
+            for (let s = 0; s < segs.length; s++) {
+                ctx.font = segs[s].em ? emFont : baseFont;
+                totalW += ctx.measureText(segs[s].text).width;
+            }
+            let x = startX;
+            if (align === 'center' && maxWidth) {
+                x = startX + Math.max(0, (maxWidth - totalW) / 2);
+            }
+            const y = firstBaselineY + idx * lineHeight;
+            for (let s = 0; s < segs.length; s++) {
+                const seg = segs[s];
+                ctx.font = seg.em ? emFont : baseFont;
+                ctx.fillStyle = seg.em ? emColor : baseColor;
+                ctx.fillText(seg.text, x, y);
+                x += ctx.measureText(seg.text).width;
+            }
+        });
+    }
+
     function buildCanvasKpis(p, sideData, tmpl) {
         return buildStructuredKpis(p, sideData, tmpl).map(item => ({
             label: item.label,
@@ -1797,10 +2558,27 @@
             const heroH = Math.round(92 * (0.94 + (fScale - 1) * 0.4));
             const gapHero = Math.round(14 * gScale);
 
-            const hlFs = +(17 * fScale).toFixed(1);
-            const hlLh = Math.round(24 * fScale);
-            c.font = `700 ${hlFs}px ${FONT_JP}`;
-            const hlLines = wrapTextLines(c, headline, innerW, 2);
+            let hlFs = +(17 * fScale).toFixed(1);
+            const hlTokens = tokenizeEmphasis(headline);
+            let hlBaseFont = `500 ${hlFs}px ${FONT_JP}`;
+            let hlEmFont = `700 ${+(hlFs + 1).toFixed(1)}px ${FONT_JP}`;
+            let richWrap = wrapRichTextLines(c, hlTokens, innerW, 2, hlBaseFont, hlEmFont);
+            if (richWrap.hasOverflow) {
+                let shrunkFs = hlFs;
+                while (richWrap.hasOverflow && shrunkFs > 14.5) {
+                    shrunkFs = +(Math.max(14.5, shrunkFs - 0.5)).toFixed(1);
+                    const bFont = `500 ${shrunkFs}px ${FONT_JP}`;
+                    const eFont = `700 ${+(shrunkFs + 1).toFixed(1)}px ${FONT_JP}`;
+                    const candWrap = wrapRichTextLines(c, hlTokens, innerW, 2, bFont, eFont);
+                    richWrap = candWrap;
+                    hlFs = shrunkFs;
+                    hlBaseFont = bFont;
+                    hlEmFont = eFont;
+                    if (!candWrap.hasOverflow) break;
+                }
+            }
+            const hlLh = Math.round(24 * (hlFs / 17));
+            const hlLines = richWrap.lines;
             const hlH = hlLines.length * hlLh;
             const gapHl = Math.round(16 * gScale);
 
@@ -1867,6 +2645,8 @@
                     heroH,
                     gapHero: gapHero + addHero,
                     hlFs,
+                    hlBaseFont,
+                    hlEmFont,
                     hlLh,
                     hlLines,
                     gapHl: gapHl + addHl,
@@ -1909,7 +2689,16 @@
         const c = canvas.getContext('2d');
         c.scale(scale, scale);
 
-        const { p, sideData, tmpl, headline, note, isAway, teamFull, teamNick, ctx: gameCtx } = state;
+        const { p, sideData, tmpl, note, isAway, side, teamFull, teamNick, overrideSide, isRank1, usedEndingsSnapshot, ctx: gameCtx } = state;
+        const headline = resolveSpotlightComment(
+            p,
+            tmpl,
+            gameCtx,
+            usedEndingsSnapshot ? new Set(usedEndingsSnapshot) : new Set(),
+            overrideSide,
+            isRank1 !== undefined ? isRank1 : true,
+            side || (isAway ? 'away' : 'home')
+        );
         const tc = resolveTeamThemeColors(teamFull, isDark);
         const topAccent = tc.topLine;
 
@@ -1922,8 +2711,8 @@
             noteBoxH = 12 + noteLines.length * 16;
         }
 
-        const lay = estimateSpotlightLayout(c, state, innerW, availH, noteBoxH);
-        const { fScale, gScale, heroH, gapHero, hlFs, hlLh, hlLines, gapHl, kpiH, gapKpi, addViz } = lay;
+        const lay = estimateSpotlightLayout(c, { ...state, headline }, innerW, availH, noteBoxH);
+        const { fScale, gScale, heroH, gapHero, hlFs, hlBaseFont, hlEmFont, hlLh, hlLines, gapHl, kpiH, gapKpi, addViz } = lay;
 
         // 1. 額縁背景（クリーム）
         c.fillStyle = PALETTE.frameBg;
@@ -2049,13 +2838,20 @@
         curY += heroH + gapHero;
 
         // 4-2. キャッチコピー
-        c.font = `700 ${hlFs}px ${FONT_JP}`;
-        c.fillStyle = PALETTE.ink;
-        c.textAlign = 'left';
-        c.textBaseline = 'alphabetic';
-        hlLines.forEach((line, idx) => {
-            c.fillText(line, innerX, curY + Math.round(hlFs * 1.05) + idx * hlLh);
-        });
+        const hlEmColor = resolveAccessibleAccentColor(resolveRawTeamColor(teamFull).main, PALETTE.cardBg, 4.5);
+        drawRichTextLines(
+            c,
+            hlLines,
+            innerX,
+            curY + Math.round(hlFs * 1.05),
+            hlLh,
+            hlBaseFont || `500 ${hlFs}px ${FONT_JP}`,
+            hlEmFont || `700 ${+(hlFs + 1).toFixed(1)}px ${FONT_JP}`,
+            PALETTE.ink,
+            hlEmColor,
+            'left',
+            innerW
+        );
         curY += hlLines.length * hlLh + gapHl;
 
         // 4-3. KPI 2点（主役数値：Barlow Semi Condensed で大きく強調）
@@ -2561,25 +3357,33 @@
             }
 
             // 下段：正の値のスタッツタイル
+            const tileAccentColor = resolveAccessibleAccentColor(resolveRawTeamColor(teamFull).main, PALETTE.cardBg, 4.5);
+            const tileTint = buildAccentTintStyle(tileAccentColor, isDark);
             const tiles = [
-                { lbl: 'MIN', val: String(p.min || '-'), show: true },
-                { lbl: 'PTS', val: String(p.pts || 0), show: (p.pts || 0) > 0 },
-                { lbl: 'REB', val: String(p.reb || 0), show: (p.reb || 0) > 0 },
-                { lbl: 'AST', val: String(p.ast || 0), show: (p.ast || 0) > 0 }
+                { key: 'min', lbl: 'MIN', val: String(p.min || '-'), rawVal: p.min, show: true },
+                { key: 'pts', lbl: 'PTS', val: String(p.pts || 0), rawVal: p.pts || 0, show: (p.pts || 0) > 0 },
+                { key: 'reb', lbl: 'REB', val: String(p.reb || 0), rawVal: p.reb || 0, show: (p.reb || 0) > 0 },
+                { key: 'ast', lbl: 'AST', val: String(p.ast || 0), rawVal: p.ast || 0, show: (p.ast || 0) > 0 }
             ].filter(t => t.show);
             const tileGap = 10;
             const tileW = (innerW - tileGap * (tiles.length - 1)) / tiles.length;
             const tileH = 56 + Math.min(6, Math.round(defAdd * 0.15));
             tiles.forEach((t, idx) => {
                 const tx = innerX + idx * (tileW + tileGap);
-                fillRoundRect(c, tx, curY, tileW, tileH, 9, PALETTE.cardSubtle);
+                const isHl = isSpotlightStatHighlighted(t.key, t.rawVal);
+                if (isHl) {
+                    fillRoundRect(c, tx, curY, tileW, tileH, 9, tileTint.bg);
+                    strokeRoundRect(c, tx + 0.5, curY + 0.5, tileW - 1, tileH - 1, 9, tileTint.border, 1);
+                } else {
+                    fillRoundRect(c, tx, curY, tileW, tileH, 9, PALETTE.cardSubtle);
+                }
                 c.font = `700 10.5px ${FONT_UI}`;
                 c.fillStyle = PALETTE.inkMuted;
                 c.textAlign = 'center';
                 c.textBaseline = 'alphabetic';
                 c.fillText(t.lbl, tx + tileW / 2, curY + Math.round(tileH * 0.36));
                 c.font = `800 16px ${FONT_NUM}`;
-                c.fillStyle = PALETTE.ink;
+                c.fillStyle = isHl ? tileAccentColor : PALETTE.ink;
                 c.fillText(t.val, tx + tileW / 2, curY + Math.round(tileH * 0.78));
             });
         }
@@ -2766,6 +3570,17 @@
         }
     }
 
+    function collectPriorUsedEndings(ranks, targetIdx, side, overrideSide, ctx) {
+        const used = new Set();
+        for (let i = 0; i < targetIdx && i < ranks.length; i++) {
+            const entry = ranks[i];
+            if (!entry || !entry.player) continue;
+            const isR1 = (i === 0) || Boolean(overrideSide && overrideSide.player_id && String(entry.player.no) === String(overrideSide.player_id).replace(/^#/, '').trim());
+            resolveSpotlightComment(entry.player, entry.tmpl, ctx, used, overrideSide, isR1, side);
+        }
+        return used;
+    }
+
     function renderSpotlightGridForRank(sectionEl, rank) {
         if (!sectionEl || !CURRENT_RENDER_CTX) return;
         const { ctx, gameData, ov, homeRanks, awayRanks } = CURRENT_RENDER_CTX;
@@ -2774,11 +3589,14 @@
         const homeEntry = homeRanks[idx] || null;
         const awayEntry = awayRanks[idx] || null;
 
+        const homeUsed = homeEntry ? collectPriorUsedEndings(homeRanks, idx, 'home', ov.home, ctx) : null;
+        const awayUsed = awayEntry ? collectPriorUsedEndings(awayRanks, idx, 'away', ov.away, ctx) : null;
+
         const homeCard = homeEntry
-            ? renderSpotlightCardHtml('home', ctx.homeFull, gameData.home, ov.home, homeEntry.tmpl, ctx, homeEntry.player)
+            ? renderSpotlightCardHtml('home', ctx.homeFull, gameData.home, ov.home, homeEntry.tmpl, ctx, homeEntry.player, homeUsed)
             : '';
         const awayCard = awayEntry
-            ? renderSpotlightCardHtml('away', ctx.awayFull, gameData.away, ov.away, awayEntry.tmpl, ctx, awayEntry.player)
+            ? renderSpotlightCardHtml('away', ctx.awayFull, gameData.away, ov.away, awayEntry.tmpl, ctx, awayEntry.player, awayUsed)
             : '';
 
         const gridEl = sectionEl.querySelector('.sp-grid');
@@ -2866,58 +3684,181 @@
         return n > 0 ? `+${n}` : String(n);
     }
 
-    function buildNeutralHighlightHeadline(cat, item) {
+    function buildNeutralHighlightHeadline(cat, item, ctx, side, usedEndings) {
+        if (!item) return '';
+        if (typeof item.override === 'string' && item.override.trim()) {
+            return item.override.trim();
+        }
+        if (item.override && typeof item.override === 'object' && typeof item.override.headline === 'string' && item.override.headline.trim()) {
+            return item.override.headline.trim();
+        }
+        if (typeof item.headline === 'string' && item.headline.trim()) {
+            return item.headline.trim();
+        }
+
         const flow = parseScoreFlow(item.meta_flow);
         const qTop = item.badge_top || '';
+        const seedStr = `${(ctx && ctx.gameKey) || ''}|${side || ''}|${cat || ''}|${qTop}|${item.meta_flow || ''}|${item.main_num || ''}`;
+        const seed = hashCommentSeed(seedStr);
+        let candidates = [];
+
         if (cat === 'offense') {
             if (flow) {
                 if (flow.d0 < 0 && flow.d1 > 0) {
-                    return `${qTop}、${Math.abs(flow.d0)}点差を逆転した連続得点`;
-                }
-                if (flow.d0 < 0 && flow.d1 === 0) {
-                    return `${qTop}、${Math.abs(flow.d0)}点差から同点に追いつく連続得点`;
-                }
-                if (flow.d0 < 0 && flow.d1 > flow.d0) {
-                    return Math.abs(flow.d1) <= 10
-                        ? `${qTop}、${Math.abs(flow.d0)}点差から${Math.abs(flow.d1)}点差へ接近`
-                        : `${qTop}、${Math.abs(flow.d0)}点差から${Math.abs(flow.d1)}点差へ点差を縮める`;
-                }
-                if (flow.d0 === 0 && flow.d1 > 0) {
-                    return (flow.s0 === 0 && flow.o0 === 0)
-                        ? `${qTop}、立ち上がりからの連続得点`
-                        : `${qTop}、同点から${flow.d1}点のリードを奪う`;
-                }
-                if (flow.d0 > 0 && flow.d1 > flow.d0) {
-                    return `${qTop}、リードを${flow.d0}点差から${flow.d1}点差へ拡大`;
+                    const deficit = Math.abs(flow.d0);
+                    candidates = [
+                        { text: `${qTop}、[[${deficit}点差を覆した]]連続得点`, ending: '連続得点' },
+                        { text: `${qTop}に${deficit}点差を覆した[[逆転ラン]]`, ending: 'ラン' },
+                        { text: `劣勢[[${deficit}点差]]をひっくり返した${qTop}の攻勢`, ending: '攻勢' }
+                    ];
+                } else if (flow.d0 < 0 && flow.d1 === 0) {
+                    const deficit = Math.abs(flow.d0);
+                    candidates = [
+                        { text: `${qTop}、${deficit}点差から[[同点へ追いつく]]連続得点`, ending: '連続得点' },
+                        { text: `[[${deficit}点のビハインド]]を戻した${qTop}の反撃`, ending: '反撃' },
+                        { text: `${qTop}に試合を振り出しへ戻した[[一連のスコア]]`, ending: 'スコア' }
+                    ];
+                } else if (flow.d0 < 0 && flow.d1 > flow.d0) {
+                    const d0Abs = Math.abs(flow.d0);
+                    const d1Abs = Math.abs(flow.d1);
+                    if (d1Abs <= 10) {
+                        candidates = [
+                            { text: `${qTop}、[[${d0Abs}点差から${d1Abs}点差]]への急接近`, ending: '急接近' },
+                            { text: `[[${d0Abs}点差を${d1Abs}点差]]まで詰めた${qTop}の反撃`, ending: '反撃' },
+                            { text: `${qTop}に[[${d1Abs}点差へ迫った]]連続スコア`, ending: 'スコア' }
+                        ];
+                    } else {
+                        candidates = [
+                            { text: `${qTop}、[[${d0Abs}点差から${d1Abs}点差]]への点差縮小`, ending: '縮小' },
+                            { text: `${qTop}に粘りを見せ[[${d1Abs}点差]]へ迫る連続得点`, ending: '連続得点' },
+                            { text: `点差を[[${d0Abs}から${d1Abs}へ]]縮めた${qTop}の攻勢`, ending: '攻勢' }
+                        ];
+                    }
+                } else if (flow.d0 === 0 && flow.d1 > 0) {
+                    if (flow.s0 === 0 && flow.o0 === 0) {
+                        candidates = [
+                            { text: `${qTop}立ち上がりからの[[先制連続得点]]`, ending: '連続得点' },
+                            { text: `開始直後に先行した[[${qTop}序盤のラン]]`, ending: 'ラン' },
+                            { text: `${qTop}ティップオフ直後からの[[連続スコア]]`, ending: 'スコア' }
+                        ];
+                    } else {
+                        candidates = [
+                            { text: `${qTop}、同点から[[${flow.d1}点リード]]を奪う連続得点`, ending: '連続得点' },
+                            { text: `均衡を破り一気に[[${flow.d1}点差]]へ抜けた${qTop}のラン`, ending: 'ラン' },
+                            { text: `${qTop}に均衡を崩した[[${flow.d1}点差の攻勢]]`, ending: '攻勢' }
+                        ];
+                    }
+                } else if (flow.d0 > 0 && flow.d1 > flow.d0) {
+                    candidates = [
+                        { text: `${qTop}、リードを[[${flow.d0}点差から${flow.d1}点差]]へ拡大`, ending: '拡大' },
+                        { text: `[[${flow.d0}点差から${flow.d1}点差]]へ広げた${qTop}の連続得点`, ending: '連続得点' },
+                        { text: `${qTop}に[[点差を${flow.d1}点]]とした攻撃の連打`, ending: '連打' }
+                    ];
                 }
             }
-            return item.is_fallback ? `${qTop}にチーム最多得点を記録` : (item.summary || `${qTop}の連続得点`);
-        }
-        if (cat === 'defense') {
+            if (!candidates.length) {
+                if (item.is_fallback) {
+                    candidates = [
+                        { text: `${qTop ? `${qTop}に` : ''}[[チーム最多得点]]を重ねた時間帯`, ending: '時間帯' },
+                        { text: `${qTop ? `${qTop}で` : ''}最も得点が伸びた[[攻撃セクション]]`, ending: 'セクション' },
+                        { text: `${qTop ? `${qTop}が` : ''}最大の得点源となった[[オフェンス]]`, ending: 'オフェンス' }
+                    ];
+                } else {
+                    const runStr = item.main_num ? `${item.main_num}連続得点` : '連続得点';
+                    const runScoreStr = item.main_num ? `${item.main_num}点の連続スコア` : '連続スコア';
+                    candidates = [
+                        { text: `${qTop ? `${qTop}に` : ''}集中した[[${runStr}]]`, ending: '連続得点' },
+                        { text: `テンポよく重ねた${qTop ? `${qTop}の` : ''}[[${runScoreStr}]]`, ending: 'スコア' },
+                        { text: `攻撃が噛み合った${qTop ? `${qTop}の` : ''}[[${runStr}ラン]]`, ending: 'ラン' }
+                    ];
+                }
+            }
+        } else if (cat === 'defense') {
             if (item.mode === 'run') {
-                return flow && flow.d0 < 0 && flow.d1 > 0
-                    ? `${qTop}、守備から逆転へつなげた連続得点`
-                    : `${qTop}、守備から攻撃へつなげた連続得点`;
+                if (flow && flow.d0 < 0 && flow.d1 > 0) {
+                    candidates = [
+                        { text: `${qTop}、[[堅守から逆転]]へ繋げた連続得点`, ending: '連続得点' },
+                        { text: `[[守備の奪取]]を逆転スコアに直結させた${qTop}`, ending: 'Q' },
+                        { text: `${qTop}、ディフェンスから流れを返した[[ラン]]`, ending: 'ラン' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `${qTop}、[[守備からリズム]]を作った連続得点`, ending: '連続得点' },
+                        { text: `[[堅い守り]]から生まれた${qTop}のラン`, ending: 'ラン' },
+                        { text: `${qTop}、守備から攻撃へ転じた[[連続スコア]]`, ending: '連続スコア' }
+                    ];
+                }
+            } else if (item.mode === 'shutout') {
+                candidates = [
+                    { text: `${qTop}、相手の得点を封じた[[無失点区間]]`, ending: '区間' },
+                    { text: `相手スコアを止めた[[${qTop}のディフェンス]]`, ending: 'ディフェンス' },
+                    { text: `${qTop}に[[無失点の時間]]を作った守備の集中`, ending: '集中' }
+                ];
+            } else {
+                candidates = [
+                    { text: `${qTop ? `${qTop}の` : ''}主な[[ディフェンスプレー]]`, ending: 'プレー' },
+                    { text: `${qTop ? `${qTop}に` : ''}見せた[[堅実なチーム守備]]`, ending: '守備' },
+                    { text: `相手の攻撃に立ち向かった${qTop ? `${qTop}の` : ''}[[守り]]`, ending: '守り' }
+                ];
             }
-            if (item.mode === 'shutout') {
-                return `${qTop}、相手の得点を封じた無失点区間`;
+        } else {
+            const spCat = item.cat || item.badge_top || '';
+            if (spCat === 'クラッチ') {
+                candidates = [
+                    { text: '5点差以内の終盤に奪った[[クラッチ得点]]', ending: '得点' },
+                    { text: '[[緊迫した終盤]]の競り合いで奪ったスコア', ending: 'スコア' },
+                    { text: '勝負どころの[[クラッチタイム]]に決めた一撃', ending: '一撃' }
+                ];
+            } else if (spCat === '2nd') {
+                candidates = [
+                    { text: 'OR直後の[[セカンドチャンス得点]]', ending: '得点' },
+                    { text: '[[OR奪取]]からの二次攻撃で奪ったスコア', ending: 'スコア' },
+                    { text: 'ゴール下の執念が実った[[OR直後の連続攻撃]]', ending: '攻撃' }
+                ];
+            } else if (spCat === 'TO得点') {
+                candidates = [
+                    { text: '[[相手のミス・スティール]]直後からの得点', ending: '得点' },
+                    { text: '守備での奪取を即座に繋げた[[トランジション]]', ending: 'トランジション' },
+                    { text: '[[相手のターンオーバー]]から繋いだスコア', ending: 'スコア' }
+                ];
+            } else if (spCat === '3P') {
+                const q3pM = String(item.meta_flow || '').match(/^(OT\d+|[1-4]Q)/);
+                const q3p = q3pM ? q3pM[1] : '';
+                const qp = q3p ? `${q3p}、` : '';
+                if (item.main_num) {
+                    candidates = [
+                        { text: `${qp}[[3Pシュート${item.main_num}本]]が集中した時間帯`, ending: '時間帯' },
+                        { text: `${qp}[[3Pシュート${item.main_num}本]]を沈めて流れを作った攻勢`, ending: '攻勢' },
+                        { text: `${qp}長距離からの[[3P${item.main_num}本連発]]`, ending: '連発' }
+                    ];
+                } else {
+                    candidates = [
+                        { text: `${qp}[[3Pシュート]]が立て続けに決まった時間帯`, ending: '時間帯' },
+                        { text: `${qp}[[アーク外からのショット]]が光った攻撃`, ending: '攻撃' },
+                        { text: `${qp}アウトサイドからリズムを作った[[長距離攻勢]]`, ending: '攻勢' }
+                    ];
+                }
+            } else if (spCat === 'ベンチ') {
+                candidates = [
+                    { text: 'スターター以外の[[控え選手による得点]]', ending: '得点' },
+                    { text: '[[セカンドユニット]]が厚みを見せたベンチスコア', ending: 'スコア' },
+                    { text: '途中出場メンバーが勢いを加えた[[控え陣の攻撃]]', ending: '攻撃' }
+                ];
+            } else if (spCat === 'アシスト') {
+                candidates = [
+                    { text: '[[パスワーク]]で守備を崩し繋いだ連続得点', ending: '連続得点' },
+                    { text: 'チームの連動から生まれた[[アシスト連発]]の得点', ending: '得点' },
+                    { text: '好パスが次々と結びついた[[連携オフェンス]]', ending: 'オフェンス' }
+                ];
+            } else {
+                const rawFb = String(item.summary || item.kicker || '').trim();
+                candidates = rawFb
+                    ? [{ text: rawFb, ending: '概要' }, { text: 'チームの特徴が表れた[[好プレー]]', ending: 'プレー' }]
+                    : [{ text: 'チームの特徴が表れた[[好プレー]]', ending: 'プレー' }];
             }
-            return `${qTop}の主な守備プレー`;
         }
-        const spCat = item.cat || item.badge_top || '';
-        if (spCat === 'クラッチ') return '終盤5点差以内の接戦局面での得点';
-        if (spCat === '2nd') return '攻撃リバウンド直後のポゼッション得点';
-        if (spCat === 'TO得点') return '相手のミス・スティール直後からの得点';
-        if (spCat === '3P') {
-            const q3pM = String(item.meta_flow || '').match(/^(OT\d+|[1-4]Q)/);
-            const q3p = q3pM ? q3pM[1] : '';
-            return item.main_num
-                ? `${q3p ? `${q3p}、` : ''}3Pシュート${item.main_num}本が集中`
-                : `${q3p ? `${q3p}、` : ''}外角から3Pシュートが集中`;
-        }
-        if (spCat === 'ベンチ') return 'スターター以外の控え選手による得点';
-        if (spCat === 'アシスト') return 'パスワークでつないだ連続得点';
-        return item.summary || item.kicker || '';
+
+        return fitCommentLength(candidates, 45, usedEndings, seed, false);
     }
 
     function buildHighlightKpiData(cat, item) {
@@ -3020,14 +3961,15 @@
         return `<span class="sp-hl-no-badge" style="background:${esc(bg)};color:${esc(fg)}">${esc(no)}</span>`;
     }
 
-    function renderHighlightCardHtml(side, teamFull, cat, sideHl, ctx) {
+    function renderHighlightCardHtml(side, teamFull, cat, sideHl, ctx, usedEndings) {
         const item = sideHl && sideHl[cat];
         if (!item) return '';
 
         const isAway = side === 'away';
         const teamNick = getTeamNick(teamFull);
         const postmark = getPostmarkAsset(ctx.divLabel, ctx.dateDot, isAway, false);
-        const headline = buildNeutralHighlightHeadline(cat, item);
+        const usedEndingsSnapshot = usedEndings ? new Set(usedEndings) : new Set();
+        const headline = buildNeutralHighlightHeadline(cat, item, ctx, side, usedEndings);
         const kpi = buildHighlightKpiData(cat, item);
         const subSum = buildHighlightSubSummary(cat, item);
 
@@ -3040,6 +3982,7 @@
             cat,
             item,
             headline,
+            usedEndingsSnapshot,
             kpi,
             subSum,
             ctx
@@ -3174,6 +4117,8 @@
 
         const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark' || document.body.classList.contains('dark-mode');
         const tc = resolveTeamThemeColors(teamFull, isDarkTheme);
+        const cardBgHex = isDarkTheme ? '#161B22' : '#FFFFFF';
+        const emColor = resolveAccessibleAccentColor(resolveRawTeamColor(teamFull).main, cardBgHex, 4.5);
 
         return `
             <article class="sp-card sp-hl-card${isAway ? ' is-away' : ''}" data-sp-hl-card-id="${cardId}" style="${buildTeamColorStyleAttr(tc)}">
@@ -3195,7 +4140,7 @@
                         ${badgeSub ? `<span class="sp-wia-lbl">${esc(badgeSub)}</span>` : ''}
                     </div>
                 </div>
-                <p class="sp-headline">${esc(headline)}</p>
+                <p class="sp-headline">${renderHeadlineHtml(headline, emColor)}</p>
                 <div class="sp-kpi-row">
                     <div class="sp-kpi-item${isAway ? ' is-accent' : ''}">
                         <span class="sp-kpi-label">${esc(kpi.left.label)}</span>
@@ -3237,8 +4182,9 @@
     function renderHighlightsGridForCat(sectionEl, cat) {
         if (!sectionEl || !CURRENT_HL_CTX) return;
         const { ctx, hlData } = CURRENT_HL_CTX;
-        const homeCard = renderHighlightCardHtml('home', ctx.homeFull, cat, hlData.home, ctx);
-        const awayCard = renderHighlightCardHtml('away', ctx.awayFull, cat, hlData.away, ctx);
+        const usedEndings = new Set();
+        const homeCard = renderHighlightCardHtml('home', ctx.homeFull, cat, hlData.home, ctx, usedEndings);
+        const awayCard = renderHighlightCardHtml('away', ctx.awayFull, cat, hlData.away, ctx, usedEndings);
         const gridEl = sectionEl.querySelector('.sp-grid');
         if (gridEl) {
             gridEl.innerHTML = `${homeCard}${awayCard}`;
@@ -3280,7 +4226,14 @@
         const c = canvas.getContext('2d');
         c.scale(scale, scale);
 
-        const { isAway, teamFull, teamNick, cat, item, headline, kpi, subSum, ctx: gameCtx } = state;
+        const { isAway, side, teamFull, teamNick, cat, item, usedEndingsSnapshot, kpi, subSum, ctx: gameCtx } = state;
+        const headline = buildNeutralHighlightHeadline(
+            cat,
+            item,
+            gameCtx,
+            side || (isAway ? 'away' : 'home'),
+            usedEndingsSnapshot ? new Set(usedEndingsSnapshot) : new Set()
+        );
         const tc = resolveTeamThemeColors(teamFull, isDark);
         const topAccent = tc.topLine;
         const teamColors = getUniformColors(teamFull);
@@ -3337,10 +4290,20 @@
             c.restore();
         }
 
-        c.font = `700 16px ${FONT_JP}`;
-        const hlLines = wrapTextLines(c, headline || '', innerW, 2);
+        const hlTokens = tokenizeEmphasis(headline || '');
+        let hlFs = 16;
+        let hlBaseFont = `500 ${hlFs}px ${FONT_JP}`;
+        let hlEmFont = `700 ${+(hlFs + 1).toFixed(1)}px ${FONT_JP}`;
+        let richHlWrap = wrapRichTextLines(c, hlTokens, innerW, 2, hlBaseFont, hlEmFont);
+        while (richHlWrap.hasOverflow && hlFs > 14.5) {
+            hlFs = +(Math.max(14.5, hlFs - 0.5)).toFixed(1);
+            hlBaseFont = `500 ${hlFs}px ${FONT_JP}`;
+            hlEmFont = `700 ${+(hlFs + 1).toFixed(1)}px ${FONT_JP}`;
+            richHlWrap = wrapRichTextLines(c, hlTokens, innerW, 2, hlBaseFont, hlEmFont);
+        }
+        const hlLines = richHlWrap.lines;
         const heroH = 54;
-        const hlLh = 22;
+        const hlLh = Math.round(22 * (hlFs / 16));
         const hlH = hlLines.length * hlLh;
         const kpiH = 82;
         const tblHeadH = 30;
@@ -3396,13 +4359,20 @@
 
         curY += heroH + gapHero;
 
-        c.font = `700 16px ${FONT_JP}`;
-        c.fillStyle = PALETTE.ink;
-        c.textAlign = 'left';
-        c.textBaseline = 'alphabetic';
-        hlLines.forEach((ln, idx) => {
-            c.fillText(ln, innerX, curY + 16 + idx * hlLh);
-        });
+        const hlEmColor = resolveAccessibleAccentColor(resolveRawTeamColor(teamFull).main, PALETTE.cardBg, 4.5);
+        drawRichTextLines(
+            c,
+            hlLines,
+            innerX,
+            curY + Math.round(hlFs),
+            hlLh,
+            hlBaseFont,
+            hlEmFont,
+            PALETTE.ink,
+            hlEmColor,
+            'left',
+            innerW
+        );
         curY += hlH + gapHl;
 
         fillRoundRect(c, innerX, curY, innerW, kpiH, 10, PALETTE.cardSubtle);
@@ -3843,6 +4813,8 @@
             if (!document.body.contains(body) || body.querySelector('.sp-section')) return;
             const gameData = data && data.games ? data.games[ctx.gameKey] : null;
             if (!gameData || !gameData.home || !gameData.away) return;
+            if (ctx.homeScore === '-' && gameData.home.team_pts != null) ctx.homeScore = String(gameData.home.team_pts);
+            if (ctx.awayScore === '-' && gameData.away.team_pts != null) ctx.awayScore = String(gameData.away.team_pts);
 
             // 収録試合が確認できた場合のみ「この試合のチーム別 TOP3」を Boxスコアタブ最上部へ移動
             const top3Grid = body.querySelector('#mc-top3-grid');
