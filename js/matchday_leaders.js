@@ -5,6 +5,7 @@
     'use strict';
 
     const DATA_URL = 'data/matchday_awards.json';
+    const OVERRIDES_URL = 'data/player_overrides.json';
     const WPLUS_LOGO_LIGHT_SRC = 'img/brand-logo-wplus-light.png';
     const WPLUS_LOGO_DARK_SRC = 'img/brand-logo-wplus-256.png';
     const FONT_JP = "'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif";
@@ -14,25 +15,49 @@
     const FONT_CORMORANT = "'Cormorant Garamond', Georgia, serif";
     const POSTMARK_CACHE = new Map();
 
-    // MATCHDAY LEADERS 限定：外国籍／長名選手短縮辞書（元JSON非変更）
-    const MATCHDAY_NAME_OVERRIDES = {
-        'エミリー マデリーン カタリナ ポッター': 'エミリー・ポッター',
-        'オモカロ マリアン アブドゥルカリーム': 'オモカロ・マリアン',
-        'ンウォコ マーベラス アダク ビクター': 'ンウォコ マーベラス',
-        'ジョシュア ンフォンノボン テミトペ': 'ジョシュア テミトペ',
-        'シャノン・ティアラ・フルーカー': 'シャノン・フルーカー',
-        'カースティ・マレー・ブラウン': 'カースティ・ブラウン',
-        'ニコル マーガレット フランソン': 'ニコル・フランソン',
-        'プレッチェル レイン アシュテン': 'プレッチェル レイン',
-        'モハメド ファティマトゥ早野夏': 'モハメド 早野夏',
-        'イシボ オサエルメ ディバイン': 'イシボ ディバイン',
-        'オコンクウォ スーザン アマカ': 'オコンクウォ アマカ',
-        'オシュリン シャリー ブラウン': 'オシュリン・ブラウン',
-        'フーリング サマンサ ジェーン': 'フーリング サマンサ',
-        'シラ ソハナ ファトー ジャ': 'シラ ソハナ',
-        'ダラーメ マレム ドイ': 'ダラーメ ドイ',
-        'ブライディー・ケネディー ハポアーティ': 'ブライディー・ケネディー'
-    };
+    // MATCHDAY LEADERS 限定：外国籍／長名選手短縮辞書（data/player_overrides.json から動的読込）
+    let MATCHDAY_NAME_OVERRIDES = {};
+    let overridesPromise = null;
+
+    function loadPlayerOverrides(forceReload = false) {
+        if (!forceReload && overridesPromise) return overridesPromise;
+        if (typeof fetch !== 'function') return Promise.resolve(MATCHDAY_NAME_OVERRIDES);
+        overridesPromise = fetch(`${OVERRIDES_URL}?t=${Date.now()}`, { cache: 'no-store' })
+            .then(res => (res && res.ok ? res.json() : null))
+            .then(data => {
+                const rawMap = (data && typeof data === 'object' && !Array.isArray(data)
+                    && data.matchday_short_names && typeof data.matchday_short_names === 'object'
+                    && !Array.isArray(data.matchday_short_names))
+                    ? data.matchday_short_names
+                    : null;
+                if (!rawMap) return MATCHDAY_NAME_OVERRIDES;
+                const next = {};
+                Object.keys(rawMap).forEach(k => {
+                    const normKey = normalizeNameKey(k);
+                    const val = String(rawMap[k] || '').trim();
+                    if (normKey && val) next[normKey] = val;
+                });
+                MATCHDAY_NAME_OVERRIDES = next;
+                return MATCHDAY_NAME_OVERRIDES;
+            })
+            .catch(() => MATCHDAY_NAME_OVERRIDES);
+        return overridesPromise;
+    }
+
+    function resetPlayerOverridesCache() {
+        overridesPromise = null;
+        if (awardsData && typeof document !== 'undefined') {
+            const dateSel = document.getElementById('ma-date-select');
+            if (dateSel && dateSel.value) {
+                return loadPlayerOverrides(true).then(() => {
+                    renderDay(dateSel.value);
+                    return MATCHDAY_NAME_OVERRIDES;
+                });
+            }
+        }
+        return Promise.resolve(MATCHDAY_NAME_OVERRIDES);
+    }
+    window.resetMatchdayPlayerOverridesCache = resetPlayerOverridesCache;
 
     function normalizeNameKey(rawName) {
         return String(rawName ?? '')
@@ -2257,7 +2282,10 @@
         });
 
         try {
-            const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+            const [res] = await Promise.all([
+                fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' }),
+                loadPlayerOverrides()
+            ]);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             awardsData = await res.json();
         } catch (err) {

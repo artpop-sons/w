@@ -199,18 +199,18 @@
         '総アシスト': 'Total AST'
     };
 
-    // 英語名欠損・表記補正選手の補完
-    const EXTRA_PLAYER_EN = {
-        '吉田 眞子': 'Mako Yoshida',
-        '吉田眞子': 'Mako Yoshida',
-        'ブライディー・ケネディー ハポアーティ': 'Bride Kennedy-Hopoate',
-        'ブライディー・ケネディーハポアーティ': 'Bride Kennedy-Hopoate'
-    };
+    // 英語名欠損・表記補正選手の補完（data/player_overrides.json から動的読込）
+    const OVERRIDES_URL = 'data/player_overrides.json';
+    let EXTRA_PLAYER_EN = {};
+    let overridesPromise = null;
 
     // 3. 選手英語名フォーマッタ ('ONODERA YUUNA' -> 'Yuuna Onodera')
     function toTitleCaseWord(w) {
         if (!w) return '';
         if (/^[A-Z0-9]{1,2}\.?$/.test(w)) return w;
+        if (w.includes('-')) {
+            return w.split('-').map(toTitleCaseWord).join('-');
+        }
         return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
     }
 
@@ -249,6 +249,52 @@
         PLAYER_MAP = map;
         return map;
     }
+
+    function loadPlayerOverrides(forceReload = false) {
+        if (!forceReload && overridesPromise) return overridesPromise;
+        if (typeof fetch !== 'function') return Promise.resolve(EXTRA_PLAYER_EN);
+        overridesPromise = fetch(`${OVERRIDES_URL}?t=${Date.now()}`, { cache: 'no-store' })
+            .then(res => (res && res.ok ? res.json() : null))
+            .then(data => {
+                const rawMap = (data && typeof data === 'object' && !Array.isArray(data)
+                    && data.en_names && typeof data.en_names === 'object' && !Array.isArray(data.en_names))
+                    ? data.en_names
+                    : null;
+                if (!rawMap) return EXTRA_PLAYER_EN;
+                const next = {};
+                Object.keys(rawMap).forEach(k => {
+                    const jp = String(k || '').trim();
+                    const en = String(rawMap[k] || '').trim();
+                    if (!jp || !en) return;
+                    next[jp] = en;
+                    const noSpace = jp.replace(/[\s\u3000]+/g, '');
+                    if (noSpace && noSpace !== jp) next[noSpace] = en;
+                });
+                EXTRA_PLAYER_EN = next;
+                PLAYER_MAP = null;
+                if (typeof document !== 'undefined' && document.body && document.body.classList.contains('lang-en') && !isApplying) {
+                    isApplying = true;
+                    try {
+                        applyDictionaryToSubtree(document.body);
+                    } finally {
+                        isApplying = false;
+                    }
+                }
+                return EXTRA_PLAYER_EN;
+            })
+            .catch(() => EXTRA_PLAYER_EN);
+        return overridesPromise;
+    }
+
+    function resetPlayerOverridesCache() {
+        PLAYER_MAP = null;
+        overridesPromise = null;
+        if (typeof document !== 'undefined' && document.body && document.body.classList.contains('lang-en')) {
+            return loadPlayerOverrides(true);
+        }
+        return Promise.resolve(EXTRA_PLAYER_EN);
+    }
+    window.resetI18nPlayerOverridesCache = resetPlayerOverridesCache;
 
     // 4. パターン辞書（動的ラベル用）
     function translatePatternText(text) {
@@ -474,6 +520,7 @@
         enable() {
             document.documentElement.lang = 'en';
             document.body.classList.add('lang-en');
+            loadPlayerOverrides();
             isApplying = true;
             try {
                 applyDictionaryToSubtree(document.body);
@@ -484,6 +531,7 @@
             // 自前辞書＋notranslateを先に当ててからGoogle翻訳を起動
             setTimeout(() => activateGoogleTranslate(), 40);
         },
+        resetPlayerOverridesCache,
 
         disable() {
             stopObserver();
