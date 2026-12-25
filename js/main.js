@@ -674,6 +674,9 @@ function initHomeQuickSearch() {
         closeDropdown();
         input.value = '';
         if (clearBtn) clearBtn.hidden = true;
+        if (typeof closeMobileNavAccordion === 'function') {
+            closeMobileNavAccordion();
+        }
         if (typeof window.trackGaEvent === 'function') {
             window.trackGaEvent('quick_search_select', { player_name: playerName });
         }
@@ -756,6 +759,7 @@ function initHomeQuickSearch() {
     });
     form.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (e.isComposing) return;
         if (currentMatches.length > 0) {
             selectPlayer(currentMatches[0].p['選手名']);
         }
@@ -773,6 +777,7 @@ function initHomeQuickSearch() {
         if (!form.contains(e.target)) closeDropdown();
     });
     input.addEventListener('keydown', (e) => {
+        if (e.isComposing) return;
         if (e.key === 'Escape') {
             closeDropdown();
             input.blur();
@@ -1743,12 +1748,56 @@ function renderAchievedMilestoneChipHtml(item) {
     `;
 }
 
+window.renderHomeBirthdayBanner = renderHomeBirthdayBanner;
+window.renderHomeMilestoneBanner = renderHomeMilestoneBanner;
+
 function renderHomeMilestoneBanner() {
     const banner = document.getElementById('home-milestone-banner');
     if (!banner) return;
 
-    const achievedItems = extractRecentAchievedMilestones(MILESTONE_ACHIEVED_WINDOW_DAYS);
+    const isCompactBento = banner.dataset.msCompactMode === 'imminent-2';
+    const achievedItems = isCompactBento ? [] : extractRecentAchievedMilestones(MILESTONE_ACHIEVED_WINDOW_DAYS);
     const items = APP_STATE.bundle?.milestones || [];
+
+    if (isCompactBento) {
+        const imminentItems = items.filter(it => Boolean(it && it.imminent));
+        if (!imminentItems.length) {
+            banner.hidden = true;
+            banner.innerHTML = '';
+            syncHomeTopHighlightsLayout();
+            return;
+        }
+        const visibleImminent = imminentItems.slice(0, 2);
+        banner.hidden = false;
+        banner.innerHTML = `
+            <div class="ms-banner-head">
+                <span class="ms-banner-title">記録達成カウントダウン</span>
+                <span class="ms-banner-sub">まもなく達成 (${visibleImminent.length} / ${imminentItems.length}名)</span>
+            </div>
+            <div class="ms-chips-row">
+                ${visibleImminent.map(renderMilestoneChipHtml).join('')}
+            </div>
+            <div class="ms-footer-row">
+                <button type="button" class="ms-club-jump-btn" id="ms-jump-club-btn">記録達成クラブはこちら →</button>
+            </div>
+        `;
+        banner.querySelectorAll('[data-ms-player]').forEach(btn => {
+            btn.addEventListener('click', () => jumpToPlayerAcrossDivisions(btn.dataset.msPlayer));
+        });
+        const clubJumpBtn = document.getElementById('ms-jump-club-btn');
+        if (clubJumpBtn) {
+            clubJumpBtn.addEventListener('click', () => {
+                switchTab('tab-club');
+                if (typeof window.trackGaEvent === 'function') {
+                    window.trackGaEvent('career_club_jump_from_home');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+        syncHomeTopHighlightsLayout();
+        return;
+    }
+
     if (!items.length && !achievedItems.length) {
         banner.hidden = true;
         banner.innerHTML = '';
@@ -2058,13 +2107,25 @@ function bindGlobalEvents() {
         });
     });
 
-    // レスポンシブ アコーディオンメニュー開閉 (iPad mini以下)
+    // アコーディオンメニュー開閉（全画面サイズ統一：外側クリック・Escape対応、Quick Search操作中は閉じない）
     const navAccordion = document.getElementById('mobile-nav-accordion');
     const navAccordionToggle = document.getElementById('nav-accordion-toggle');
     if (navAccordion && navAccordionToggle) {
         navAccordionToggle.addEventListener('click', () => {
             const isOpen = navAccordion.classList.toggle('is-open');
             navAccordionToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+            if (!navAccordion.classList.contains('is-open')) return;
+            if (navAccordion.contains(e.target) || navAccordionToggle.contains(e.target)) return;
+            closeMobileNavAccordion();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape' || e.isComposing) return;
+            if (!navAccordion.classList.contains('is-open')) return;
+            const qsDrop = document.getElementById('home-quick-search-results');
+            if (qsDrop && !qsDrop.hidden) return;
+            closeMobileNavAccordion();
         });
     }
 
@@ -2081,18 +2142,23 @@ function bindGlobalEvents() {
         });
     });
 
-    // HOME の TOP5 カード「6位以降のランキングはこちら」ボタン
+    // HOME の TOP5 カード「6位以降のランキングはこちら」ボタン・メニューからのセクションジャンプ
     document.querySelectorAll('[data-jump-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
             const targetTab = btn.dataset.jumpTab;
             const targetSec = btn.dataset.jumpSection;
             if (!targetTab) return;
+            closeMobileNavAccordion();
             switchTab(targetTab);
             if (targetSec) {
-                setTimeout(() => {
-                    const el = document.getElementById(targetSec);
-                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 80);
+                const reduced = typeof window.matchMedia === 'function'
+                    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                requestAnimationFrame(() => {
+                    setTimeout(() => {
+                        const el = document.getElementById(targetSec);
+                        if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+                    }, 60);
+                });
             } else {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
@@ -2157,7 +2223,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = 'a748d1b8';
+    const I18N_SCRIPT_VER = 'c9f1db0f';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {
@@ -2846,8 +2912,11 @@ function switchTab(tabId) {
     document.querySelectorAll('.tab-btn').forEach(b => {
         const isActive = b.dataset.tab === tabId;
         b.classList.toggle('active', isActive);
-        if (isActive && !activeLabel) {
-            activeLabel = b.textContent.trim();
+        if (isActive) {
+            b.setAttribute('aria-current', 'page');
+            if (!activeLabel) activeLabel = b.textContent.trim();
+        } else {
+            b.removeAttribute('aria-current');
         }
     });
     const nbaHeaderBtn = document.getElementById('open-nba-tab-btn');
@@ -3645,6 +3714,7 @@ function renderTabIfDirty(tabId) {
         renderTab2PlayerDetail();
     } else if (tabId === 'tab-club') {
         renderCareerClubRoster();
+        renderHomeMilestoneBanner();
     } else if (tabId === 'tab-compare') {
         renderPlayerCheckboxList();
         updateTab1();
@@ -7820,23 +7890,30 @@ function renderFanZoneBest5AndHot() {
         return b.game['ポイント'] - a.game['ポイント'];
     });
 
-    const mvpMedalSvg = `
-        <svg class="best5-mvp-medal" viewBox="0 0 64 70" role="img" aria-label="MVP">
+    function buildBest5MvpMedalSvg(idPrefix, options = {}) {
+        const safePrefix = String(idPrefix || 'best5').replace(/[^a-zA-Z0-9_-]/g, '') || 'best5';
+        const gradId = `${safePrefix}MvpMedalGrad`;
+        const a11yAttr = options.ariaHidden ? 'aria-hidden="true"' : 'role="img" aria-label="MVP"';
+        return `
+        <svg class="best5-mvp-medal" viewBox="0 0 64 70" ${a11yAttr}>
             <polygon points="18,40 12,68 25,60 32,68 32,40" fill="#dc2626"/>
             <polygon points="46,40 52,68 39,60 32,68 32,40" fill="#b91c1c"/>
             <defs>
-                <linearGradient id="best5MvpMedalGrad" x1="0" y1="0" x2="1" y2="1">
+                <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#fde047"/>
                     <stop offset="55%" stop-color="#f59e0b"/>
                     <stop offset="100%" stop-color="#b45309"/>
                 </linearGradient>
             </defs>
-            <circle cx="32" cy="26" r="22" fill="url(#best5MvpMedalGrad)" stroke="#fffbeb" stroke-width="2.5"/>
+            <circle cx="32" cy="26" r="22" fill="url(#${gradId})" stroke="#fffbeb" stroke-width="2.5"/>
             <circle cx="32" cy="26" r="17" fill="none" stroke="#fef08a" stroke-width="1.3" stroke-dasharray="2 2"/>
             <text x="32" y="21" text-anchor="middle" fill="#ffffff" font-size="11">👑</text>
             <text x="32" y="34" text-anchor="middle" fill="#78350f" font-size="12" font-weight="900">MVP</text>
         </svg>
     `;
+    }
+    window.buildBest5MvpMedalSvg = buildBest5MvpMedalSvg;
+    const mvpMedalSvg = buildBest5MvpMedalSvg('best5');
 
     const top5 = dayPerformances.slice(0, 5);
     best5Grid.innerHTML = top5.map((item, idx) => {

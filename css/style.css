@@ -5068,8 +5068,8 @@ tr:hover {
     }
 }
 
-/* タブレット縦・iPad Pro・iPad mini・スマホ共通 (1032px以下): アコーディオンメニュー基盤 */
-@media (max-width: 1032px) {
+/* 全画面サイズ共通: アコーディオンメニュー基盤 */
+@media (min-width: 0px) {
     .app-header {
         padding-bottom: 12px;
     }
@@ -5237,8 +5237,8 @@ tr:hover {
     }
 }
 
-/* タブレット縦・iPad Pro・iPad mini (641px〜1032px): ディビジョン＋集計ルールの右横にメニューボタンを1行統合、展開時は3列×2行＋2列グリッド */
-@media (max-width: 1032px) and (min-width: 641px) {
+/* 641px以上 (タブレット・PC): ディビジョン＋集計ルールの右横にメニューボタンを1行統合、展開時は3列×2行＋2列グリッド */
+@media (min-width: 641px) {
     .app-header {
         padding-left: 12px;
         padding-right: 12px;
@@ -6445,8 +6445,8 @@ body.french-casual-theme .tab-btn.active {
     box-shadow: 0 -2px 8px rgba(27, 39, 66, 0.06);
 }
 
-/* タブレット縦・iPad Pro・スマホのアコーディオンボタン (1032px以下) */
-@media (max-width: 1032px) {
+/* 全画面サイズ共通: french-casual-theme のアコーディオンボタン */
+@media (min-width: 0px) {
     body.french-casual-theme .app-header {
         padding-top: 14px;
     }
@@ -10180,6 +10180,33 @@ body.french-casual-theme .home-quick-search {
     position: relative;
     margin-bottom: 16px;
     z-index: 30;
+}
+
+.nav-accordion .home-quick-search {
+    display: none;
+}
+
+.nav-accordion.is-open .home-quick-search {
+    display: block;
+    margin-bottom: 10px;
+    z-index: 60;
+}
+
+.nav-accordion.is-open .home-quick-search .hqs-box {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+    .nav-accordion.is-open .home-quick-search .hqs-box {
+        padding: 7px 10px;
+        gap: 8px;
+    }
+
+    .nav-accordion.is-open .home-quick-search .hqs-kicker {
+        display: none;
+    }
 }
 
 body.french-casual-theme .hqs-box {

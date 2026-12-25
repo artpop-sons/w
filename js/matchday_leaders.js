@@ -744,7 +744,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="ma-mvp-fact">${esc(mvp.fact_line)}</div>
+                <div class="ma-mvp-fact">${esc(String(mvp.fact_line || '').replace(/。+\s*$/, ''))}</div>
                 <div class="ma-donut-row">
                     <div class="ma-donut-item">
                         ${renderDonutSvgHtml(mvp.fg_pct ?? 0, accentCss)}
@@ -2077,7 +2077,7 @@
             c.textBaseline = 'alphabetic';
             c.fillStyle = pal.ink;
             c.font = `700 13.5px ${FONT_NUM}`;
-            c.fillText(mvp.fact_line, padX + 16, y + 128 + extraMvpH);
+            c.fillText(String(mvp.fact_line || '').replace(/。+\s*$/, ''), padX + 16, y + 128 + extraMvpH);
 
             // 2列ドーナツピル
             const donutY = y + mvpTopH + 2;

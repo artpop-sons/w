@@ -80,17 +80,17 @@
         rel="stylesheet">
     <!-- Plotly.js はグラフ表示時（折りたたみ展開・分析タブ切替時）に js/main.js からオンデマンド遅延読込 -->
     <!-- 外部CSS -->
-    <link rel="stylesheet" href="css/style.css?v=44a09e23">
+    <link rel="stylesheet" href="css/style.css?v=6c502e26">
     <!-- 動画シアター専用CSS -->
     <link rel="stylesheet" href="css/video-theater.css?v=45d26449">
     <!-- 今日のバスケ1分ルール専用CSS -->
     <link rel="stylesheet" href="css/rule-quiz.css?v=f4587612">
     <!-- ダークモード専用CSS (html[data-theme="dark"] 時のみ適用) -->
-    <link rel="stylesheet" href="css/dark-mode.css?v=ac3de531">
+    <link rel="stylesheet" href="css/dark-mode.css?v=a05da61f">
     <!-- モバイルUX・レイアウト調整CSS -->
-    <link rel="stylesheet" href="css/test-ux.css?v=7eef1232">
+    <link rel="stylesheet" href="css/test-ux.css?v=6778c281">
     <!-- 今日のバスケ1分ルール スッキリ整理オーバーライドCSS -->
-    <link rel="stylesheet" href="css/rule-quiz-clean.css?v=bd86e5e2">
+    <link rel="stylesheet" href="css/rule-quiz-clean.css?v=5e16673f">
     <!-- HOME マッチセンター（横並び試合スコアボード）＆ 試合詳細モーダル専用CSS -->
     <link rel="stylesheet" href="css/match-center.css?v=814e0076">
     <!-- 試合詳細モーダル 注目選手(Player Spotlight)＆チームハイライトCSS -->
@@ -104,9 +104,11 @@
     <!-- サイトの更新履歴モーダル専用CSS -->
     <link rel="stylesheet" href="css/update-history.css?v=33f56689">
     <!-- サイト全体 非リンク長丸枠フラット化オーバーライドCSS -->
-    <link rel="stylesheet" href="css/home-flat-clean.css?v=34cf0c5d">
+    <link rel="stylesheet" href="css/home-flat-clean.css?v=fbb9e638">
     <!-- HOME 日替わり3列ウィジェット「TODAY'S W+」専用CSS -->
-    <link rel="stylesheet" href="css/todays-wplus.css?v=de3e85c0">
+    <link rel="stylesheet" href="css/todays-wplus.css?v=bb2caa2e">
+    <!-- W+ハイライト新聞（表紙プレビュー＋本紙モーダル）専用CSS -->
+    <link rel="stylesheet" href="css/highlight-newspaper.css?v=490dbd87">
     <!-- Google Analytics 4 (本番環境のみ自動有効化) -->
     <script src="js/analytics.js?v=d1cd10bc"></script>
     <style>
@@ -341,8 +343,29 @@
             </div>
         </div>
 
-        <!-- ナビゲーションタブ (タブレット・スマホではアコーディオン展開) -->
+        <!-- ナビゲーションメニュー (全画面サイズでアコーディオン展開 + Quick Search内蔵) -->
         <div id="mobile-nav-accordion" class="nav-accordion">
+            <form id="home-quick-search" class="home-quick-search nav-accordion-search" role="search"
+                aria-label="選手クイック検索" autocomplete="off">
+                <div class="hqs-box">
+                    <span class="hqs-kicker" aria-hidden="true">Quick Search</span>
+                    <div class="hqs-input-wrap">
+                        <svg class="hqs-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="11" cy="11" r="7.5"></circle>
+                            <path d="m20 20-3.8-3.8"></path>
+                        </svg>
+                        <input type="search" id="home-quick-search-input" class="hqs-input"
+                            placeholder="選手名・コートネーム・チーム名で検索（中黒なしOK）"
+                            aria-label="選手名・コートネーム・チーム名で検索" autocomplete="off" spellcheck="false">
+                        <button type="button" id="home-quick-search-clear" class="hqs-clear" aria-label="検索をクリア"
+                            hidden>×</button>
+                    </div>
+                </div>
+                <div id="home-quick-search-results" class="hqs-dropdown" role="listbox" aria-label="検索候補" hidden>
+                </div>
+            </form>
             <nav id="main-tab-nav" class="tab-nav">
                 <button class="tab-btn active" data-tab="tab-home">
                     🏠 HOME
@@ -364,6 +387,10 @@
                 </button>
                 <button class="tab-btn" data-tab="tab-links">
                     🔗 観戦・公式リンク
+                </button>
+                <button type="button" id="nav-rule-teaser-btn" class="tab-btn nav-rule-teaser-btn"
+                    data-jump-tab="tab-fanzone" data-jump-section="home-rule-teaser">
+                    📘 今日のバスケ1分ルール
                 </button>
                 <!-- [一時非表示：後日復活予定]
                 <button class="tab-btn" data-tab="tab-compare">
@@ -407,16 +434,13 @@
              TAB 0: HOME ダッシュボード
              ========================================================= -->
         <section id="tab-home" class="tab-panel active">
-            <!-- HOME 当日誕生日の選手バナー（JST 当日のみ表示） -->
-            <section id="home-today-birthday-banner" class="home-today-birthday-banner" data-birthday-mode="today-only" aria-label="本日のお誕生日選手" hidden></section>
-
-            <!-- HOME最上部：表示順自動切替ラッパー（試合日: スコアボード上 / 非試合日: TODAY'S W+上） -->
+            <!-- HOME最上部：表示順自動切替ラッパー（試合日: スコアボード上 / 非試合日: Fun上） -->
             <div id="home-lead-stack" class="home-lead-stack">
                 <!-- HOME最上部：横並び試合スコアボード（マッチセンター） -->
                 <section id="home-match-center" class="card-section home-match-center" aria-label="試合スコアボード" data-show-latest-game-date="true" hidden></section>
 
-                <!-- HOME 日替わり3列ウィジェット：TODAY'S W+ -->
-                <section id="home-todays-wplus" class="card-section home-original-section home-todays-wplus" aria-label="TODAY'S W+" hidden></section>
+                <!-- HOME 日替わりウィジェット：Fun（旧 TODAY'S W+） -->
+                <section id="home-todays-wplus" class="card-section home-original-section home-todays-wplus" aria-label="Fun" data-fun-frame="none" data-fun-layout="bento" hidden></section>
             </div>
 
             <!-- HOME マッチデーリーダーズ（PREMIER / FUTURE） -->
@@ -465,84 +489,8 @@
                 <div id="home-video-feature-grid" class="home-video-feature-grid" aria-live="polite"></div>
             </section>
 
-            <!-- 今日のバスケ1分ルール ＆ 最新ニュース (PC: 1行2列 左=ルール/右=ニュース / スマホ: 上=ルール/下=ニュース) -->
+            <!-- 最新ニュース & Xリアルタイム話題 -->
             <div id="home-rule-news-row" class="home-rule-news-row">
-                <!-- 今日のバスケ1分ルール（省スペース・ティーザー2.5D） -->
-                <section id="home-rule-teaser" class="card-section home-rule-teaser" aria-label="今日のバスケ1分ルール" hidden>
-                    <div class="rt-head rt-head--v2">
-                        <div class="rt-head-left">
-                            <span class="french-kicker">Daily Rule · 3 Picks</span>
-                            <div class="rt-title-row">
-                                <h2 class="section-title">今日のバスケ1分ルール</h2>
-                                <span class="rt-daily-sub">毎日ランダム<span class="rt-daily-sub-ni">に</span>出題</span>
-                                <button type="button" id="rq-rt-rewards-info-btn" class="rt-rewards-info-btn">
-                                    <span class="rt-rewards-icon" aria-hidden="true">🎁</span>
-                                    <span class="rt-rewards-label">全問クリアの特典</span>
-                                    <span class="rt-rewards-chevron" aria-hidden="true">▸</span>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="rt-head-right">
-                            <div class="rt-meta-left">
-                                <span id="rq-rt-cat-pill" class="rt-cat-pill">読込中</span>
-                            </div>
-                            <div class="rt-controls-left">
-                                <div id="rq-rt-daily-tabs" class="rt-daily-tabs" role="tablist" aria-label="今日の3問"></div>
-                                <span id="rq-rt-total-progress" class="rt-total-progress">45問中 0問正解</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="rt-body">
-                        <button type="button" id="rq-rt-stage-trigger" class="rt-stage-trigger" aria-label="1分ルールクイズを開く">
-                            <div id="rq-teaser-board-host" class="board-2d-frame"></div>
-                            <span class="rt-stage-hint">Tap to Quiz</span>
-                        </button>
-
-                        <div class="rt-copy">
-                            <h3 id="rq-rt-case-title" class="rt-case-title"></h3>
-                            <p id="rq-rt-case-lead" class="rt-case-lead"></p>
-                            <div class="rt-actions">
-                                <button type="button" id="rq-rt-open-btn" class="rt-cta-btn">
-                                    <span>クイズに挑戦</span>
-                                </button>
-                                <button type="button" id="rq-rt-next-preview-btn" class="rt-switch-btn">
-                                    次のクイズを表示
-                                </button>
-                                <button type="button" id="rq-rt-bonus-btn" class="rt-bonus-btn" hidden>
-                                    🔥 おかわり挑戦
-                                </button>
-                                <button type="button" id="rq-rt-encyclopedia-btn" class="rt-master-action-btn" hidden>
-                                    📖 全45問ルール図鑑
-                                </button>
-                                <button type="button" id="rq-rt-ex-btn" class="rt-ex-action-btn" hidden>
-                                    ⚖️ 審判レベルEX
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="rq-rt-pc-list" class="rt-pc-list" aria-label="今日のバスケ1分ルール 3問一覧"></div>
-                    <div id="rq-rt-pc-progress" class="rt-pc-progress" aria-label="全45問 攻略進捗">
-                        <div class="rt-pc-progress-head">
-                            <span class="rt-pc-progress-title-group">
-                                <span class="rt-pc-progress-label">全45問 攻略進捗</span>
-                                <button type="button" id="rq-rt-master-btn" class="rt-master-badge-btn" hidden>
-                                    <span aria-hidden="true">★</span>
-                                    <span>RULE MASTER</span>
-                                </button>
-                            </span>
-                            <span id="rq-rt-pc-progress-value" class="rt-pc-progress-value">現在 0 / 45問 正解</span>
-                        </div>
-                        <div class="rt-pc-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0" id="rq-rt-pc-progress-track">
-                            <div id="rq-rt-pc-progress-bar" class="rt-pc-progress-bar" style="width: 0%;"></div>
-                        </div>
-                    </div>
-                    <div id="rq-rt-pc-footer-actions" class="rt-pc-footer-actions" hidden></div>
-
-                    <p class="rt-credit-note">※ JBA（日本バスケットボール協会）「バスケットボール競技規則」を参考に作成しています。</p>
-                </section>
-
                 <!-- 最新ニュース & Xリアルタイム話題 -->
                 <div id="home-news-section" class="card-section home-news-section">
                     <div class="home-news-header">
@@ -577,10 +525,7 @@
                 </div>
             </div>
 
-            <!-- 記録達成カウントダウン（おすすめの対戦カードはHOME最上部マッチセンターへ移動・刷新） -->
-            <div id="home-top-highlights-row" class="home-top-highlights-row">
-                <div id="home-milestone-banner" class="home-milestone-banner" hidden></div>
-            </div>
+            <!-- Birthdays / 記録達成カウントダウンは Fun ベントー内横長タイルへ統合 -->
 
             <!-- 各主要部門リーダー -->
             <div class="card-section home-leaders-section">
@@ -1110,6 +1055,9 @@
                 <div id="career-club-grid" class="career-club-tier-list"></div>
                 <p class="career-club-footnote">※各選手は部門ごとに達成済みの最高クラブに掲載しています（重複表示なし）。</p>
             </div>
+
+            <!-- 記録達成カウントダウン（公式戦通算） -->
+            <div id="home-milestone-banner" class="home-milestone-banner club-milestone-banner" hidden></div>
         </section>
 
         <!-- =========================================================
@@ -2108,7 +2056,8 @@
                 </div>
             </div>
 
-            <!-- 3. 出身高校・出身大学「学閥パワーランキング＆所属選手一覧」 -->
+            <!-- 3. 出身高校・出身大学「学閥パワーランキング＆所属選手一覧」 ＋ 今日のバスケ1分ルール (1134px以上: 1行2列) -->
+            <div id="fanzone-school-rule-row" class="fanzone-school-rule-row">
             <div class="card-section">
                 <div class="section-header">
                     <div>
@@ -2143,6 +2092,83 @@
                         <tbody></tbody>
                     </table>
                 </div>
+            </div>
+
+            <!-- 今日のバスケ1分ルール（省スペース・ティーザー2.5D） -->
+            <section id="home-rule-teaser" class="card-section home-rule-teaser" aria-label="今日のバスケ1分ルール" hidden>
+                <div class="rt-head rt-head--v2">
+                    <div class="rt-head-left">
+                        <span class="french-kicker">Daily Rule · 3 Picks</span>
+                        <div class="rt-title-row">
+                            <h2 class="section-title">今日のバスケ1分ルール</h2>
+                            <span class="rt-daily-sub">毎日ランダム<span class="rt-daily-sub-ni">に</span>出題</span>
+                            <button type="button" id="rq-rt-rewards-info-btn" class="rt-rewards-info-btn">
+                                <span class="rt-rewards-icon" aria-hidden="true">🎁</span>
+                                <span class="rt-rewards-label">全問クリアの特典</span>
+                                <span class="rt-rewards-chevron" aria-hidden="true">▸</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="rt-head-right">
+                        <div class="rt-meta-left">
+                            <span id="rq-rt-cat-pill" class="rt-cat-pill">読込中</span>
+                        </div>
+                        <div class="rt-controls-left">
+                            <div id="rq-rt-daily-tabs" class="rt-daily-tabs" role="tablist" aria-label="今日の3問"></div>
+                            <span id="rq-rt-total-progress" class="rt-total-progress">45問中 0問正解</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rt-body">
+                    <button type="button" id="rq-rt-stage-trigger" class="rt-stage-trigger" aria-label="1分ルールクイズを開く">
+                        <div id="rq-teaser-board-host" class="board-2d-frame"></div>
+                        <span class="rt-stage-hint">Tap to Quiz</span>
+                    </button>
+
+                    <div class="rt-copy">
+                        <h3 id="rq-rt-case-title" class="rt-case-title"></h3>
+                        <p id="rq-rt-case-lead" class="rt-case-lead"></p>
+                        <div class="rt-actions">
+                            <button type="button" id="rq-rt-open-btn" class="rt-cta-btn">
+                                <span>クイズに挑戦</span>
+                            </button>
+                            <button type="button" id="rq-rt-next-preview-btn" class="rt-switch-btn">
+                                次のクイズを表示
+                            </button>
+                            <button type="button" id="rq-rt-bonus-btn" class="rt-bonus-btn" hidden>
+                                🔥 おかわり挑戦
+                            </button>
+                            <button type="button" id="rq-rt-encyclopedia-btn" class="rt-master-action-btn" hidden>
+                                📖 全45問ルール図鑑
+                            </button>
+                            <button type="button" id="rq-rt-ex-btn" class="rt-ex-action-btn" hidden>
+                                ⚖️ 審判レベルEX
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="rq-rt-pc-list" class="rt-pc-list" aria-label="今日のバスケ1分ルール 3問一覧"></div>
+                <div id="rq-rt-pc-progress" class="rt-pc-progress" aria-label="全45問 攻略進捗">
+                    <div class="rt-pc-progress-head">
+                        <span class="rt-pc-progress-title-group">
+                            <span class="rt-pc-progress-label">全45問 攻略進捗</span>
+                            <button type="button" id="rq-rt-master-btn" class="rt-master-badge-btn" hidden>
+                                <span aria-hidden="true">★</span>
+                                <span>RULE MASTER</span>
+                            </button>
+                        </span>
+                        <span id="rq-rt-pc-progress-value" class="rt-pc-progress-value">現在 0 / 45問 正解</span>
+                    </div>
+                    <div class="rt-pc-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0" id="rq-rt-pc-progress-track">
+                        <div id="rq-rt-pc-progress-bar" class="rt-pc-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div id="rq-rt-pc-footer-actions" class="rt-pc-footer-actions" hidden></div>
+
+                <p class="rt-credit-note">※ JBA（日本バスケットボール協会）「バスケットボール競技規則」を参考に作成しています。</p>
+            </section>
             </div>
         </section>
 
@@ -3590,11 +3616,11 @@
     <!-- チームマスタ連携（公式SNS・欠場/不帯同X検索） -->
     <script src="js/teams-sns.js?v=a9a787d6"></script>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=9b0443c8"></script>
+    <script src="js/main.js?v=b8570b7e"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
     <script src="js/video-theater.js?v=345dd033"></script>
     <!-- 今日のバスケ1分ルール専用JS -->
-    <script src="js/rule-quiz.js?v=59f85288"></script>
+    <script src="js/rule-quiz.js?v=57ed558b"></script>
     <!-- ライト / ダーク テーマ切替コントローラ -->
     <script src="js/theme-toggle.js?v=9926917f"></script>
     <!-- モバイルUX・選手カード最上部スクロール制御 -->
@@ -3603,10 +3629,12 @@
     <script src="js/match-center.js?v=491983fe"></script>
     <!-- 試合詳細モーダル 注目選手(Player Spotlight)＆チームハイライトJS -->
     <script src="js/spotlight.js?v=9d78eddf"></script>
+    <!-- W+ハイライト新聞（表紙プレビュー＋本紙モーダル）JS -->
+    <script src="js/highlight-newspaper.js?v=bd23e3be"></script>
     <!-- HOME 日替わり3列ウィジェット「TODAY'S W+」JS -->
-    <script src="js/todays-wplus.js?v=cfdb9150"></script>
+    <script src="js/todays-wplus.js?v=95c120e6"></script>
     <!-- MATCHDAY LEADERS JS -->
-    <script src="js/matchday_leaders.js?v=c7d6955f"></script>
+    <script src="js/matchday_leaders.js?v=5282042f"></script>
     <!-- チーム紹介（チームDNA＆コート図）モーダル専用JS -->
     <script src="js/team-profile.js?v=3e169f23"></script>
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー制御JS -->

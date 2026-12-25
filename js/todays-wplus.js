@@ -12,9 +12,19 @@
     const PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 20,12 8,19" fill="currentColor"></polygon></svg>';
     const VIDEOS_JSON_URL = 'data/w_league_videos.json';
     const EMPRESS_JSON_URL = 'data/empress_cup_93.json';
+    const RULE45_JSON_URL = 'data/rule45.json';
+    const FALLBACK_RULE_QUIZ = {
+        id: 'charge-lateral',
+        category: '接触ファウル',
+        title: 'ディフェンスが横に動きながらぶつかった！判定は？',
+        question: '正面で構えたディフェンスが、ドライブに合わせて横へスライド移動。その途中で胸と胸がドンと接触しました。',
+        choices: ['チャージング（オフェンスファウル）', 'ブロッキング（ディフェンスファウル）', 'ノーコール（試合続行）'],
+        answerIndex: 0,
+        summary: 'ディフェンスが動いていても、正しい位置を取ったあとの「横・後ろ」への移動で、胴体（胸）で受けていればチャージングになります。'
+    };
     const COOLDOWN_EPOCH_YMD = '2026-10-01';
     const MAX_EPOCH_STEPS = 4000;
-    const GAME_DAY_TRIGGER_LABEL = 'タイムスリップ動画などはこちら';
+    const GAME_DAY_TRIGGER_LABEL = 'オリジナルマガジンや名勝負動画はこちら';
 
     function runFromCooldownEpoch(ymdDash, cooldownDays, memoMap, pickOneFn) {
         const memo = memoMap || new Map();
@@ -671,6 +681,7 @@
         const hasGameToday = hasGameOnDate(ymdDash, wSchedule, empressGames);
         const matchedClassics = matchHighlightVideos(wSchedule, videos, spotlightData, overridesData);
         const classic = selectDailyClassicGame(ymdDash, matchedClassics, 5);
+        const mvpPool = buildMvpCandidatePool(data.awardsData || null, wSchedule);
         const facePool = buildPlayerFacePool(videos);
         const faceMemoMap = new Map();
         const playerFaces = selectDailyPlayerFaceVideos(ymdDash, facePool, 2, 7, faceMemoMap);
@@ -680,6 +691,7 @@
             ymdDash,
             hasGameToday,
             classic,
+            mvpPool,
             playerFaces,
             playerFace: playerFaces[0] || null,
             timeMachines,
@@ -705,8 +717,16 @@
         bdayTickerTimer: null,
         bdayTickerTimeout: null,
         bdayTickerIdx: 0,
+        imminentDelayTimer: null,
+        imminentTickerTimer: null,
+        imminentSwapTimer: null,
+        imminentPaused: false,
+        imminentHoverWired: false,
+        selectedMvpKey: null,
+        selectedMvpEntry: null,
         videoMap: new Map(),
         todayBirthdayItems: [],
+        dailyQuiz: null,
         bootSeq: 0
     };
 
@@ -743,7 +763,7 @@
             modal.className = 'twp-modal';
             modal.setAttribute('role', 'dialog');
             modal.setAttribute('aria-modal', 'true');
-            modal.setAttribute('aria-label', "TODAY'S W+");
+            modal.setAttribute('aria-label', 'Fun');
             modal.hidden = true;
             modal.innerHTML = `
                 <button type="button" class="twp-modal-close" aria-label="閉じる">×</button>
@@ -758,24 +778,51 @@
         const slot = document.getElementById('twp-modal-slot');
         if (!UI_STATE.modalEventsBound && triggerBtn && modal) {
             UI_STATE.modalEventsBound = true;
+            let startedOnBackdrop = false;
+            const isBackdropTarget = (target) => {
+                if (!target) return false;
+                if (typeof target.closest === 'function') {
+                    if (target.closest('.twp-modal-close')) return false;
+                    return !target.closest('#home-todays-wplus');
+                }
+                const dialog = modal.querySelector ? modal.querySelector('.twp-modal-dialog') : null;
+                return target === modal || (dialog && target === dialog);
+            };
+            const markBackdropStart = (e) => {
+                if (e && e.button != null && e.button !== 0) {
+                    startedOnBackdrop = false;
+                    return;
+                }
+                startedOnBackdrop = isBackdropTarget(e && e.target);
+            };
+
             triggerBtn.addEventListener('click', () => openTodaysModal());
+            modal.addEventListener('pointerdown', markBackdropStart);
+            modal.addEventListener('mousedown', markBackdropStart);
+            modal.addEventListener('pointercancel', () => {
+                startedOnBackdrop = false;
+            });
             modal.addEventListener('click', (e) => {
-                if (e.target.closest('.twp-modal-close')) {
+                if (e.target && typeof e.target.closest === 'function' && e.target.closest('.twp-modal-close')) {
+                    startedOnBackdrop = false;
                     closeTodaysModal();
                     return;
                 }
-                // 付箋カード・カルーセルドット・横スクロール案内以外の透明余白／バックドロップタップで閉じる
-                if (!e.target.closest('.twp-col-card, .twp-carousel-dots, .twp-scroll-hint')) {
+                // 背景（#home-todays-wplus 外側）で開始し背景上で離したクリックのみ閉じる
+                const shouldClose = startedOnBackdrop && isBackdropTarget(e.target);
+                startedOnBackdrop = false;
+                if (shouldClose) {
                     closeTodaysModal();
                 }
             });
             document.addEventListener('keydown', (e) => {
-                if (e.key !== 'Escape' || !UI_STATE.isModalOpen) return;
-                // 上位モーダル（動画・試合詳細・汎用モーダル）が開いている場合はそちらを優先
+                if (e.defaultPrevented || e.key !== 'Escape' || !UI_STATE.isModalOpen) return;
+                // 上位モーダル（ハイライト新聞・動画・試合詳細・汎用モーダル）が開いている場合はそちらを優先
+                const hnOpen = document.querySelector('#wplus-newspaper-modal:not([hidden])');
                 const vtOpen = document.querySelector('.vt-modal:not([hidden])');
                 const mcOpen = document.querySelector('.mc-modal-backdrop:not([hidden])');
                 const genOpen = document.querySelector('.modal-overlay.open');
-                if (vtOpen || mcOpen || genOpen) return;
+                if (hnOpen || vtOpen || mcOpen || genOpen) return;
                 closeTodaysModal();
             });
         }
@@ -793,8 +840,29 @@
         host.hidden = false;
         modal.hidden = false;
         UI_STATE.isModalOpen = true;
-        document.body.classList.add('twp-modal-open');
+        if (document.documentElement && document.documentElement.classList) {
+            document.documentElement.classList.add('twp-modal-open');
+        }
+        if (document.body && document.body.classList) {
+            document.body.classList.add('twp-modal-open');
+        }
         if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
+
+        const isBentoLayout = host.getAttribute('data-fun-layout') === 'bento';
+        const newspaperTile = host.querySelector('.twp-bento-newspaper-tile');
+        if (isBentoLayout && newspaperTile && !newspaperTile.classList.contains('hn-cover-ready')
+            && globalScope.WPlusHighlightNewspaper && typeof globalScope.WPlusHighlightNewspaper.mountCover === 'function') {
+            globalScope.WPlusHighlightNewspaper.mountCover(newspaperTile);
+        }
+        const quizBoardHost = document.getElementById('twp-bento-quiz-board-host');
+        if (quizBoardHost && UI_STATE.dailyQuiz && globalScope.WLeagueRuleQuiz && typeof globalScope.WLeagueRuleQuiz.renderBoard2D === 'function') {
+            const syncBoard = () => globalScope.WLeagueRuleQuiz.renderBoard2D(quizBoardHost, UI_STATE.dailyQuiz, 'twp-bento');
+            if (typeof globalScope.requestAnimationFrame === 'function') {
+                globalScope.requestAnimationFrame(syncBoard);
+            } else {
+                syncBoard();
+            }
+        }
     }
 
     function closeTodaysModal(options = {}) {
@@ -805,7 +873,12 @@
         const triggerBtn = document.getElementById('twp-game-day-trigger');
         if (modal) modal.hidden = true;
         UI_STATE.isModalOpen = false;
-        document.body.classList.remove('twp-modal-open');
+        if (document.documentElement && document.documentElement.classList) {
+            document.documentElement.classList.remove('twp-modal-open');
+        }
+        if (document.body && document.body.classList) {
+            document.body.classList.remove('twp-modal-open');
+        }
         if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'false');
         if (host && stack && host.parentNode !== stack) {
             stack.appendChild(host);
@@ -1023,6 +1096,273 @@
     // -------------------------------------------------------------------------
     // 6. HTML レンダリング
     // -------------------------------------------------------------------------
+    function pickSpotlightStatRings(mini, pick) {
+        const p = mini && mini.player;
+        if (!p) return [];
+        const sideData = (pick && pick.sideData) || {};
+        const tmpl = String((pick && pick.tmpl) || p.auto_template || '');
+        const comment = String((mini && mini.headlineRaw) || '');
+        const text = `${tmpl} ${comment}`;
+
+        const fgm = Number(p.fgm2 || 0) + Number(p.fgm3 || 0);
+        const fga = Number(p.fga2 || 0) + Number(p.fga3 || 0);
+        const fgm3 = Number(p.fgm3 || 0);
+        const fga3 = Number(p.fga3 || 0);
+        const ftm = Number(p.ftm || 0);
+        const fta = Number(p.fta || 0);
+        const pts = Number(p.pts || 0);
+        const teamPts = Number(sideData.team_pts || 0);
+        const reb = Number(p.reb || 0);
+        const teamReb = Number(sideData.team_reb || 0);
+        const ast = Number(p.ast || 0);
+        const teamAst = Number(sideData.team_ast || 0);
+
+        const mk = (key, label, num, den, unit) => {
+            if (!Number.isFinite(num) || !Number.isFinite(den) || den <= 0 || num < 0) return null;
+            const pct = Math.max(0, Math.min(100, Math.round((num / den) * 100)));
+            return { key, label, num, den, unit, pct, valText: `${num}/${den}${unit}` };
+        };
+
+        const cand3p = mk('3p', '3P成功率', fgm3, fga3, '本');
+        const candFg = mk('fg', 'FG成功率', fgm, fga, '本');
+        const candFt = mk('ft', 'FT成功率', ftm, fta, '本');
+        const candPts = mk('pts_share', 'チーム得点シェア', pts, teamPts, '点');
+        const candReb = mk('reb_share', 'チームREBシェア', reb, teamReb, '本');
+        const candAst = mk('ast_share', 'チームASTシェア', ast, teamAst, '本');
+
+        let first = null;
+        if ((/three_pt|3P|スリー/i.test(text)) && cand3p && fga3 >= 2) first = cand3p;
+        else if ((/ast|アシスト|司令塔|パス/i.test(text)) && candAst && ast > 0) first = candAst;
+        else if ((/reb|リバウンド|ゴール下/i.test(text)) && candReb && reb > 0) first = candReb;
+        else if ((/ft|フリースロー/i.test(text)) && candFt && fta >= 2) first = candFt;
+        else if (candFg && fga >= 4) first = candFg;
+        else first = candPts || candFg || candReb || candAst || cand3p || candFt || null;
+
+        if (!first) return [];
+
+        const secondaryPool = [
+            candPts,
+            candFg,
+            (reb > 0 ? candReb : null),
+            (ast > 0 ? candAst : null),
+            (fga3 >= 1 ? cand3p : null),
+            (fta >= 1 ? candFt : null)
+        ].filter(c => c && c.key !== first.key);
+
+        const second = secondaryPool[0] || null;
+        return second ? [first, second] : [first];
+    }
+
+    function renderSpotlightRingHtml(stat, idx) {
+        if (!stat) return '';
+        const r = 17;
+        const circ = 2 * Math.PI * r;
+        const dash = (stat.pct / 100) * circ;
+        const cls = idx === 1 ? ' is-secondary' : '';
+        return `
+            <div class="twp-sp-ring-card${cls}" aria-label="${esc(stat.label)} ${stat.pct}% (${esc(stat.valText)})">
+                <svg class="twp-sp-ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+                    <circle class="twp-sp-ring-track" cx="22" cy="22" r="${r}" fill="none" stroke-width="5.2" />
+                    <circle class="twp-sp-ring-fill" cx="22" cy="22" r="${r}" fill="none" stroke-width="5.2"
+                        stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}"
+                        stroke-linecap="round" transform="rotate(-90 22 22)" />
+                    <text x="22" y="25.5" text-anchor="middle" class="twp-sp-ring-pct">${stat.pct}%</text>
+                </svg>
+                <div class="twp-sp-ring-meta">
+                    <span class="twp-sp-ring-lbl">${esc(stat.label)}</span>
+                    <span class="twp-sp-ring-val">${esc(stat.valText)}</span>
+                </div>
+            </div>
+        `;
+    }
+
+    function formatSpotlightMonthDay(dateStr) {
+        const m = String(dateStr || '').match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+        if (!m) return '';
+        return `${Number(m[2])}/${Number(m[3])}`;
+    }
+
+    function buildSingleSpotlightRowHtml(ctx, pick, usedEndings, options) {
+        const spApi = globalScope.WLeagueSpotlight;
+        if (!ctx || !pick || !spApi || typeof spApi.buildMiniSpotlight !== 'function') return '';
+        const opts = options || {};
+        const mini = spApi.buildMiniSpotlight(
+            pick.side,
+            pick.teamFull,
+            pick.sideData,
+            pick.ovSide,
+            pick.tmpl,
+            ctx,
+            pick.player,
+            usedEndings || new Set()
+        );
+        if (!mini || !mini.player) return '';
+        const fullName = mini.player.name || '';
+        const surname = extractPlayerSurname(fullName);
+        const cleanSurname = String(surname || '').replace(/[\s\u3000]+/g, '');
+        const isNameGe4 = Array.from(cleanSurname).length >= 4;
+        const styleAttr = `--twp-sp-em-light:${esc(mini.emColorLight)};--twp-sp-em-dark:${esc(mini.emColorDark)}`;
+        const rings = pickSpotlightStatRings(mini, pick);
+        const ringsHtml = rings.length
+            ? `<div class="twp-sp-rings">${rings.map((st, idx) => renderSpotlightRingHtml(st, idx)).join('')}</div>`
+            : '';
+        if (opts.clickableCard) {
+            const fullUniformHtml = (typeof globalScope.getPlayerPhotoHtml === 'function')
+                ? globalScope.getPlayerPhotoHtml({
+                    '選手名': fullName,
+                    'チーム名': pick.teamFull,
+                    '背番号': mini.player.no
+                }, 'hot-avatar')
+                : mini.uniformSvg;
+            const mcDate = esc(opts.mcDate || ctx.dateStr || '');
+            const mcHome = esc(opts.mcHome || ctx.homeFull || '');
+            const mcAway = esc(opts.mcAway || ctx.awayFull || '');
+            return `
+                <div class="twp-mini-sp-row twp-spotlight-card${isNameGe4 ? ' is-name-ge4' : ''}" style="${styleAttr}"
+                    role="button" tabindex="0"
+                    data-twp-mc-date="${mcDate}"
+                    data-twp-mc-a="${mcHome}"
+                    data-twp-mc-b="${mcAway}"
+                    aria-label="${esc(surname)} の試合スコアボードを開く">
+                    <div class="twp-mini-sp-head">
+                        <span class="twp-spotlight-tank-uni">${fullUniformHtml}</span>
+                        <span class="twp-mini-sp-surname">${esc(surname)}</span>
+                        ${ringsHtml}
+                    </div>
+                    <p class="twp-mini-sp-comment">${mini.headlineHtml}</p>
+                </div>
+            `;
+        }
+        return `
+            <div class="twp-mini-sp-row${isNameGe4 ? ' is-name-ge4' : ''}" style="${styleAttr}">
+                <div class="twp-mini-sp-head">
+                    <button type="button" class="twp-mini-sp-player" data-sp-player="${esc(fullName)}" aria-label="${esc(fullName)} の選手詳細を見る">
+                        <span class="twp-mini-sp-uni">${mini.uniformSvg}</span>
+                        <span class="twp-mini-sp-surname">${esc(surname)}</span>
+                    </button>
+                    ${ringsHtml}
+                </div>
+                <p class="twp-mini-sp-comment">${mini.headlineHtml}</p>
+            </div>
+        `;
+    }
+
+    function formatMvpDisplayName(rawName) {
+        const trimmed = String(rawName || '').trim().replace(/[\s\u3000]+/g, ' ');
+        if (!trimmed) return '';
+        const cleanLen = Array.from(trimmed.replace(/[\s\u3000]+/g, '')).length;
+        if (cleanLen >= 7) {
+            return extractPlayerSurname(trimmed);
+        }
+        return trimmed;
+    }
+
+    function formatMvpFactLine(text) {
+        return String(text || '')
+            .replace(/[（(]\s*WIA\+\s*[\d.,]+\s*[）)]/gi, '')
+            .replace(/。+\s*$/, '')
+            .trim();
+    }
+
+    function buildMvpCandidatePool(awardsData, scheduleList) {
+        if (!awardsData || !awardsData.days || typeof awardsData.days !== 'object') return [];
+        const dates = Array.isArray(awardsData.dates_order) && awardsData.dates_order.length
+            ? awardsData.dates_order
+            : Object.keys(awardsData.days);
+        const schedList = Array.isArray(scheduleList) ? scheduleList : [];
+        const pool = [];
+        for (let i = 0; i < dates.length; i++) {
+            const d = String(dates[i] || '').replace(/-/g, '/');
+            const dayObj = awardsData.days[d] || awardsData.days[dates[i]];
+            if (!dayObj) continue;
+            ['premier', 'future'].forEach(div => {
+                const mvp = dayObj[div] && dayObj[div].awards && dayObj[div].awards.mvp;
+                if (!mvp || !mvp.player) return;
+                const teamKey = normText(mvp.team || mvp.team_short || '');
+                const game = schedList.find(g => {
+                    if (!g) return false;
+                    const gd = String(g['試合日'] || '').replace(/-/g, '/');
+                    if (gd !== d) return false;
+                    const h = normText(g['HOME正式名'] || g['HOME'] || '');
+                    const a = normText(g['AWAY正式名'] || g['AWAY'] || '');
+                    return h === teamKey || a === teamKey || (teamKey && (h.includes(teamKey) || a.includes(teamKey)));
+                }) || null;
+                pool.push({
+                    key: `${d}__${div}__${mvp.player}`,
+                    dateStr: d,
+                    div,
+                    mvp,
+                    game
+                });
+            });
+        }
+        return pool;
+    }
+
+    function pickRandomMvpEntry(pool) {
+        if (!Array.isArray(pool) || !pool.length) {
+            UI_STATE.selectedMvpEntry = null;
+            return null;
+        }
+        if (UI_STATE.selectedMvpKey) {
+            const existing = pool.find(item => item.key === UI_STATE.selectedMvpKey);
+            if (existing) {
+                UI_STATE.selectedMvpEntry = existing;
+                return existing;
+            }
+        }
+        const picked = pool[Math.floor(Math.random() * pool.length)] || pool[0];
+        UI_STATE.selectedMvpKey = picked.key;
+        UI_STATE.selectedMvpEntry = picked;
+        return picked;
+    }
+
+    function renderMvpTileHtml(entry) {
+        if (!entry || !entry.mvp) {
+            return `<section id="twp-bento-mvp-tile" class="twp-bento-mvp-tile" aria-label="ランダム・MVP" hidden></section>`;
+        }
+        const mvp = entry.mvp;
+        const md = formatSpotlightMonthDay(entry.dateStr || (entry.game && entry.game['試合日']) || '');
+        const headingText = md ? `ランダム・MVP(${md}のゲーム)` : 'ランダム・MVP';
+        const displayName = formatMvpDisplayName(mvp.player);
+        const teamFull = mvp.team || mvp.team_short || '';
+        const fullUniformHtml = (typeof globalScope.getPlayerPhotoHtml === 'function')
+            ? globalScope.getPlayerPhotoHtml({
+                '選手名': mvp.player,
+                'チーム名': teamFull,
+                '背番号': mvp.jersey != null ? String(mvp.jersey) : ''
+            }, 'hot-avatar')
+            : '';
+        const factText = formatMvpFactLine(mvp.fact_line || '');
+        const mcDate = (entry.game && entry.game['試合日']) || entry.dateStr || '';
+        const mcHome = (entry.game && (entry.game['HOME正式名'] || entry.game['HOME'])) || teamFull;
+        const mcAway = (entry.game && (entry.game['AWAY正式名'] || entry.game['AWAY'])) || '';
+        const mcAttrs = (mcDate && mcHome && mcAway)
+            ? `data-twp-mc-date="${esc(mcDate)}" data-twp-mc-a="${esc(mcHome)}" data-twp-mc-b="${esc(mcAway)}"`
+            : '';
+
+        const mvpMedalHtml = (typeof globalScope.buildBest5MvpMedalSvg === 'function')
+            ? globalScope.buildBest5MvpMedalSvg('twp-mvp', { ariaHidden: true })
+            : '';
+
+        return `
+            <section id="twp-bento-mvp-tile" class="twp-bento-mvp-tile" aria-label="${esc(headingText)}">
+                <div class="twp-bento-mvp-head">
+                    <h3 class="twp-col-title"><span class="twp-col-title-text">${esc(headingText)}</span></h3>
+                </div>
+                <div class="twp-mvp-card" role="button" tabindex="0" ${mcAttrs}
+                    aria-label="${esc(displayName)} の試合スコアボードを開く">
+                    <div class="twp-mvp-card-head">
+                        ${fullUniformHtml ? `<span class="twp-mvp-tank-uni">${fullUniformHtml}</span>` : ''}
+                        <span class="twp-mvp-surname">${esc(displayName)}</span>
+                        ${mvpMedalHtml}
+                    </div>
+                    ${factText ? `<p class="twp-mvp-card-fact">${esc(factText)}</p>` : ''}
+                </div>
+            </section>
+        `;
+    }
+
     function renderMiniSpotlightHtml(classic) {
         const sp = classic && classic.spotlight;
         const spApi = globalScope.WLeagueSpotlight;
@@ -1032,61 +1372,25 @@
         if (!picks.length) return '';
 
         const usedEndings = new Set();
-        const rowsHtml = picks.map(pick => {
-            const mini = spApi.buildMiniSpotlight(
-                pick.side,
-                pick.teamFull,
-                pick.sideData,
-                pick.ovSide,
-                pick.tmpl,
-                sp.ctx,
-                pick.player,
-                usedEndings
-            );
-            if (!mini || !mini.player) return '';
-            const fullName = mini.player.name || '';
-            const surname = extractPlayerSurname(fullName);
-            const styleAttr = `--twp-sp-em-light:${esc(mini.emColorLight)};--twp-sp-em-dark:${esc(mini.emColorDark)}`;
-            return `
-                <div class="twp-mini-sp-row" style="${styleAttr}">
-                    <div class="twp-mini-sp-head">
-                        <button type="button" class="twp-mini-sp-player" data-sp-player="${esc(fullName)}" aria-label="${esc(fullName)} の選手詳細を見る">
-                            <span class="twp-mini-sp-uni">${mini.uniformSvg}</span>
-                            <span class="twp-mini-sp-surname">${esc(surname)}</span>
-                        </button>
-                    </div>
-                    <p class="twp-mini-sp-comment">${mini.headlineHtml}</p>
-                </div>
-            `;
-        }).join('');
+        const rowsHtml = picks.map(pick => buildSingleSpotlightRowHtml(sp.ctx, pick, usedEndings)).join('');
 
         if (!rowsHtml) return '';
         return `<div class="twp-mini-sp-list" aria-label="この試合の注目選手">${rowsHtml}</div>`;
     }
 
-    function renderClassicColumnHtml(classic, fallbackHighlight, fallbackGame) {
+    function renderClassicColumnHtml(classic, fallbackHighlight, fallbackGame, isBentoLayout) {
         if (classic) {
             const g = classic.game;
             const v = classic.video;
-            const isFut = g['リーグ'] === 'フューチャー';
-            const divLabel = isFut ? 'FUTURE' : 'PREMIER';
-            const homeFull = g['HOME正式名'] || g['HOME'] || '';
-            const awayFull = g['AWAY正式名'] || g['AWAY'] || '';
-            const homeNick = getTeamNick(homeFull);
-            const awayNick = getTeamNick(awayFull);
-            const hs = Number(g['HOME得点']);
-            const as = Number(g['AWAY得点']);
-            const hWin = !Number.isNaN(hs) && !Number.isNaN(as) && hs > as;
-            const aWin = !Number.isNaN(hs) && !Number.isNaN(as) && as > hs;
-            const winnerFull = hWin ? homeFull : (aWin ? awayFull : homeFull);
-            const accentColor = resolveTeamAccent(winnerFull);
-            const closeLabel = classic.diff <= 3
-                ? `${classic.diff}点差の熱戦`
-                : (classic.diff <= 8 ? `${classic.diff}点差の接戦` : '注目ハイライト');
             const viewsStr = formatViews(v.view_count);
             const pubStr = formatDateJP(v.published_at);
-            const dowStr = g['曜日'] ? `(${g['曜日']})` : '';
-            const miniSpHtml = renderMiniSpotlightHtml(classic);
+            const miniSpHtml = isBentoLayout ? '' : renderMiniSpotlightHtml(classic);
+            const rawDiff = classic.diff != null
+                ? Number(classic.diff)
+                : Math.abs(Number(g && g['HOME得点']) - Number(g && g['AWAY得点']));
+            const diffBadgeHtml = (Number.isFinite(rawDiff) && rawDiff >= 1)
+                ? `<span class="twp-diff-badge is-top-left">${rawDiff}点差</span>`
+                : '';
 
             return `
                 <div class="twp-classic-stack">
@@ -1097,10 +1401,13 @@
                         <div class="twp-thumb-frame">
                             <img class="twp-thumb-img" src="${esc(getThumbUrl(v.video_id))}" alt="${esc(v.title || '')}" loading="lazy" decoding="async">
                             <span class="twp-play-overlay" aria-hidden="true">${PLAY_SVG}</span>
-                            ${v.duration ? `<span class="twp-dur-badge">${esc(v.duration)}</span>` : ''}
+                            ${diffBadgeHtml}
+                            ${v.duration ? `<span class="twp-dur-badge is-top-right">${esc(v.duration)}</span>` : ''}
+                            <div class="twp-face-title-overlay">
+                                <h4 class="twp-face-title">${esc(v.title || '')}</h4>
+                            </div>
                         </div>
                         <div class="twp-video-info">
-                            <h4 class="twp-video-title">${esc(v.title || '')}</h4>
                             <div class="twp-video-meta">
                                 ${pubStr ? `<span>${esc(pubStr)}</span>` : ''}
                                 ${viewsStr ? `<span>${esc(viewsStr)}再生</span>` : ''}
@@ -1108,35 +1415,7 @@
                         </div>
                     </button>
 
-                    <div class="twp-postit-box">
-                        <button type="button" class="twp-classic-score-btn"
-                            style="--twp-classic-accent:${esc(accentColor)}"
-                            data-twp-mc-date="${esc(g['試合日'])}"
-                            data-twp-mc-a="${esc(homeFull)}"
-                            data-twp-mc-b="${esc(awayFull)}"
-                            aria-label="${esc(homeNick)} 対 ${esc(awayNick)} の試合スコア詳細を開く">
-                            <div class="twp-classic-score-top">
-                                <span class="twp-classic-meta-left">
-                                    <span class="twp-div-tag${isFut ? ' is-future' : ''}">${divLabel}</span>
-                                    <span>${esc(g['試合日'])}${esc(dowStr)}</span>
-                                </span>
-                                <span class="twp-close-tag">${esc(closeLabel)}</span>
-                            </div>
-                            <div class="twp-score-teams">
-                                <div class="twp-score-row${hWin ? ' is-winner' : ''}">
-                                    <span class="twp-score-team">${getTeamLogo(homeFull)}<span class="twp-score-team-name">${esc(homeNick)}</span></span>
-                                    <span class="twp-score-num">${Number.isNaN(hs) ? '-' : hs}</span>
-                                </div>
-                                <div class="twp-score-row${aWin ? ' is-winner' : ''}">
-                                    <span class="twp-score-team">${getTeamLogo(awayFull)}<span class="twp-score-team-name">${esc(awayNick)}</span></span>
-                                    <span class="twp-score-num">${Number.isNaN(as) ? '-' : as}</span>
-                                </div>
-                            </div>
-                            <div class="twp-score-cta">スコア・スタッツを見る →</div>
-                        </button>
-
-                        ${miniSpHtml}
-                    </div>
+                    ${miniSpHtml ? `<div class="twp-postit-box">${miniSpHtml}</div>` : ''}
                 </div>
             `;
         }
@@ -1154,10 +1433,12 @@
                         <div class="twp-thumb-frame">
                             <img class="twp-thumb-img" src="${esc(getThumbUrl(v.video_id))}" alt="${esc(v.title || '')}" loading="lazy" decoding="async">
                             <span class="twp-play-overlay" aria-hidden="true">${PLAY_SVG}</span>
-                            ${v.duration ? `<span class="twp-dur-badge">${esc(v.duration)}</span>` : ''}
+                            ${v.duration ? `<span class="twp-dur-badge is-top-right">${esc(v.duration)}</span>` : ''}
+                            <div class="twp-face-title-overlay">
+                                <h4 class="twp-face-title">${esc(v.title || '')}</h4>
+                            </div>
                         </div>
                         <div class="twp-video-info">
-                            <h4 class="twp-video-title">${esc(v.title || '')}</h4>
                             <div class="twp-video-meta">
                                 ${pubStr ? `<span>${esc(pubStr)}</span>` : ''}
                                 ${viewsStr ? `<span>${esc(viewsStr)}再生</span>` : ''}
@@ -1275,7 +1556,7 @@
         return `${years}年前`;
     }
 
-    function renderTimeMachineHtml(videos, ymdDash) {
+    function renderTimeMachineHtml(videos, ymdDash, isBentoLayout) {
         const list = Array.isArray(videos)
             ? videos.filter(v => v && v.video_id)
             : (videos && videos.video_id ? [videos] : []);
@@ -1283,7 +1564,7 @@
             return '<div class="twp-empty-box">タイムマシン動画を準備中です。</div>';
         }
 
-        const itemsHtml = list.map(video => {
+        const itemsHtml = list.map((video, idx) => {
             const thumbUrl = getThumbUrl(video.video_id);
             const yearsStr = calcYearsAgoLabel(video.published_at, ymdDash);
             const pubStr = formatDateJP(video.published_at);
@@ -1292,9 +1573,10 @@
                 ? `<div class="twp-tm-meta">${yearsStr ? `<span class="twp-tm-years-badge">${esc(yearsStr)}</span>` : ''}${pubStr ? `<span>${esc(pubStr)}</span>` : ''}${viewsStr ? `<span>${esc(viewsStr)}再生</span>` : ''}</div>`
                 : '';
             const tagsHtml = buildVideoTagsHtml(video);
+            const extraCls = (isBentoLayout && idx >= 1) ? ' is-timemachine-extra' : '';
 
             return `
-                <div class="twp-tm-item">
+                <div class="twp-tm-item${extraCls}">
                     <button type="button" class="twp-video-btn"
                         data-twp-play="${esc(video.video_id)}"
                         data-twp-play-source="timemachine"
@@ -1379,7 +1661,118 @@
                     if (globalScope.WLeagueVideoTheater && typeof globalScope.WLeagueVideoTheater.openVideo === 'function') {
                         globalScope.WLeagueVideoTheater.openVideo(vid, vObj);
                     }
+                    return;
                 }
+                const quizBtn = e.target.closest('[data-twp-quiz-choice]');
+                if (quizBtn) {
+                    const tile = quizBtn.closest('.twp-bento-quiz-tile');
+                    if (!tile || tile.dataset.quizAnswered === '1') return;
+                    const chosen = Number(quizBtn.dataset.twpQuizChoice);
+                    const ansIdx = Number(tile.dataset.quizAnswerIndex);
+                    tile.dataset.quizAnswered = '1';
+                    tile.querySelectorAll('[data-twp-quiz-choice]').forEach(btn => {
+                        const idx = Number(btn.dataset.twpQuizChoice);
+                        btn.disabled = true;
+                        btn.setAttribute('aria-pressed', idx === chosen ? 'true' : 'false');
+                        if (idx === ansIdx) btn.classList.add('is-correct');
+                        else if (idx === chosen) btn.classList.add('is-wrong');
+                    });
+                    const fb = tile.querySelector('.twp-bento-quiz-feedback');
+                    const statusEl = tile.querySelector('.twp-bento-quiz-status');
+                    if (statusEl) {
+                        const ok = chosen === ansIdx;
+                        statusEl.textContent = ok ? '正解！' : '不正解';
+                        statusEl.classList.toggle('is-correct', ok);
+                        statusEl.classList.toggle('is-wrong', !ok);
+                    }
+                    if (fb) fb.hidden = false;
+                    return;
+                }
+                const jumpRuleBtn = e.target.closest('[data-twp-jump-rule]');
+                if (jumpRuleBtn) {
+                    if (UI_STATE.isModalOpen) closeTodaysModal();
+                    if (typeof globalScope.switchTab === 'function') {
+                        globalScope.switchTab('tab-fanzone');
+                    }
+                    const reduced = typeof globalScope.matchMedia === 'function'
+                        && globalScope.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    setTimeout(() => {
+                        const el = document.getElementById('home-rule-teaser');
+                        if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+                    }, 70);
+                    return;
+                }
+                const openRuleModalBtn = e.target.closest('[data-twp-open-rule-modal]');
+                if (openRuleModalBtn) {
+                    const caseId = openRuleModalBtn.dataset.twpOpenRuleModal || '';
+                    if (UI_STATE.isModalOpen) closeTodaysModal();
+                    if (globalScope.WLeagueRuleQuiz && typeof globalScope.WLeagueRuleQuiz.openCaseById === 'function') {
+                        globalScope.WLeagueRuleQuiz.openCaseById(caseId);
+                    }
+                    return;
+                }
+                const imminentPlayerBtn = e.target.closest('[data-twp-imminent-player]');
+                if (imminentPlayerBtn) {
+                    const pName = imminentPlayerBtn.dataset.twpImminentPlayer;
+                    if (UI_STATE.isModalOpen) closeTodaysModal();
+                    if (pName && typeof globalScope.jumpToPlayerAcrossDivisions === 'function') {
+                        globalScope.jumpToPlayerAcrossDivisions(pName);
+                    }
+                    return;
+                }
+                const jumpMsBtn = e.target.closest('[data-twp-jump-milestones]');
+                if (jumpMsBtn) {
+                    if (UI_STATE.isModalOpen) closeTodaysModal();
+                    if (typeof globalScope.switchTab === 'function') {
+                        globalScope.switchTab('tab-club');
+                    }
+                    if (typeof globalScope.renderHomeMilestoneBanner === 'function') {
+                        globalScope.renderHomeMilestoneBanner();
+                    }
+                    const reduced = typeof globalScope.matchMedia === 'function'
+                        && globalScope.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    const scrollTarget = () => {
+                        const el = document.getElementById('home-milestone-banner');
+                        if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+                    };
+                    if (typeof globalScope.requestAnimationFrame === 'function') {
+                        globalScope.requestAnimationFrame(() => setTimeout(scrollTarget, 60));
+                    } else {
+                        setTimeout(scrollTarget, 60);
+                    }
+                    return;
+                }
+                const mobileToggleBtn = e.target.closest('[data-twp-mobile-toggle]');
+                if (mobileToggleBtn) {
+                    const key = mobileToggleBtn.dataset.twpMobileToggle || '';
+                    const cur = host.dataset.mobileOpen || '';
+                    const next = (cur === key) ? '' : key;
+                    host.dataset.mobileOpen = next;
+                    host.querySelectorAll('[data-twp-mobile-toggle]').forEach(btn => {
+                        const active = btn.dataset.twpMobileToggle === next;
+                        btn.setAttribute('aria-expanded', active ? 'true' : 'false');
+                        btn.classList.toggle('is-open', active);
+                    });
+                    if (next === 'quiz' && UI_STATE.dailyQuiz) {
+                        const qHost = document.getElementById('twp-bento-quiz-board-host');
+                        if (qHost && globalScope.WLeagueRuleQuiz && typeof globalScope.WLeagueRuleQuiz.renderBoard2D === 'function') {
+                            const syncBoard = () => globalScope.WLeagueRuleQuiz.renderBoard2D(qHost, UI_STATE.dailyQuiz, 'twp-bento');
+                            if (typeof globalScope.requestAnimationFrame === 'function') {
+                                globalScope.requestAnimationFrame(syncBoard);
+                            } else {
+                                syncBoard();
+                            }
+                        }
+                    }
+                }
+            });
+
+            host.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                const spCard = e.target.closest('.twp-mvp-card[data-twp-mc-date], .twp-spotlight-card[data-twp-mc-date]');
+                if (!spCard) return;
+                e.preventDefault();
+                spCard.click();
             });
         }
 
@@ -1496,7 +1889,7 @@
                         </text>
                         <text x="112" y="112" dy="0.06em" text-anchor="middle" dominant-baseline="central" font-family="'Josefin Sans', sans-serif" font-size="28" font-weight="700" letter-spacing="0.1" stroke="none">${esc(dotDate)}</text>
                         <text font-family="'Josefin Sans', sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" stroke="none">
-                            <textPath href="#twp-postmark-arc-bot" startOffset="50%" text-anchor="middle">TODAY'S W+</textPath>
+                            <textPath href="#twp-postmark-arc-bot" startOffset="50%" text-anchor="middle">W+ FUN</textPath>
                         </text>
                         <g fill="none" stroke-width="2" stroke-linecap="round" opacity="0.72">
                             <path d="M 216 94 C 228 89, 238 99, 250 94 C 258 90, 264 98, 270 94" />
@@ -1509,7 +1902,189 @@
         `;
     }
 
-    function renderTodaysWidget(host, bundle, videosList, scheduleList) {
+    function pickDailyRuleQuiz(ymdDash, ruleCases) {
+        const list = Array.isArray(ruleCases) && ruleCases.length
+            ? ruleCases.filter(c => c && c.question && Array.isArray(c.choices) && c.choices.length > 0 && Number.isInteger(c.answerIndex))
+            : [];
+        const pool = list.length ? list : [FALLBACK_RULE_QUIZ];
+        const idx = fnv1a32(`twp-rule-quiz-${ymdDash || 'default'}`) % pool.length;
+        return pool[idx];
+    }
+
+    function renderRuleQuizTileHtml(quiz, isBentoBeige) {
+        const q = quiz || FALLBACK_RULE_QUIZ;
+        const titleText = String(q.title || q.question || '').trim();
+        const bodyText = String(q.question || '').trim();
+        const normCmp = (s) => s.replace(/[\s\u3000]+/g, '');
+        const showBody = Boolean(bodyText && normCmp(bodyText) !== normCmp(titleText));
+        return `
+            <section id="twp-bento-quiz-tile" class="twp-bento-quiz-tile${isBentoBeige ? ' is-bento-beige' : ''}" aria-label="今日のルールクイズ" data-quiz-id="${esc(q.id || '')}">
+                <div class="twp-bento-quiz-head">
+                    <h3 class="twp-col-title"><span class="twp-col-title-text">今日のルールクイズ</span></h3>
+                    <button type="button" class="twp-bento-quiz-open-btn" data-twp-open-rule-modal="${esc(q.id || '')}">クイズに挑戦</button>
+                </div>
+                ${titleText ? `<p class="twp-bento-quiz-title">${esc(titleText)}</p>` : ''}
+                ${showBody ? `<p class="twp-bento-quiz-body twp-bento-quiz-q">${esc(bodyText)}</p>` : ''}
+                <div class="twp-bento-quiz-board-wrap">
+                    <div id="twp-bento-quiz-board-host" class="board-2d-frame twp-bento-quiz-board"></div>
+                </div>
+            </section>
+        `;
+    }
+
+    const IMMINENT_INTERVAL_MS = 5200;
+    const IMMINENT_OFFSET_MS = Math.floor(IMMINENT_INTERVAL_MS / 2);
+
+    function stopImminentTicker() {
+        if (UI_STATE.imminentDelayTimer) {
+            clearTimeout(UI_STATE.imminentDelayTimer);
+            UI_STATE.imminentDelayTimer = null;
+        }
+        if (UI_STATE.imminentTickerTimer) {
+            clearInterval(UI_STATE.imminentTickerTimer);
+            UI_STATE.imminentTickerTimer = null;
+        }
+        if (UI_STATE.imminentSwapTimer) {
+            clearTimeout(UI_STATE.imminentSwapTimer);
+            UI_STATE.imminentSwapTimer = null;
+        }
+    }
+
+    function renderBentoImminentMilestones() {
+        stopImminentTicker();
+        const tile = document.getElementById('twp-bento-imminent-milestones');
+        const divider = document.getElementById('twp-bento-imminent-divider');
+        if (!tile) return;
+
+        const st = (typeof APP_STATE !== 'undefined' && APP_STATE) ? APP_STATE : globalScope.APP_STATE;
+        const bundle = (st && st.bundle) || globalScope.W_LEAGUE_BUNDLE;
+        const allItems = (bundle && Array.isArray(bundle.milestones)) ? bundle.milestones : [];
+        const imminentItems = allItems.filter(it => Boolean(it && it.imminent));
+
+        if (!imminentItems.length) {
+            tile.hidden = true;
+            tile.innerHTML = '';
+            if (divider) divider.hidden = true;
+            return;
+        }
+
+        if (divider) divider.hidden = false;
+        tile.hidden = false;
+        tile.innerHTML = `
+            <div class="twp-imminent-inline-head">
+                <span class="twp-imminent-inline-title">もうすぐ記録達成</span>
+                <button type="button" class="bday-more-modal-btn twp-imminent-list-btn" data-twp-jump-milestones="true">一覧(${imminentItems.length})</button>
+            </div>
+            <div class="twp-imminent-ticker-stage" aria-live="polite"></div>
+        `;
+
+        const stage = tile.querySelector('.twp-imminent-ticker-stage');
+        if (!stage) return;
+
+        const allPlayers = [
+            ...((bundle && bundle.premier && Array.isArray(bundle.premier.players)) ? bundle.premier.players : []),
+            ...((bundle && bundle.future && Array.isArray(bundle.future.players)) ? bundle.future.players : []),
+            ...((st && Array.isArray(st.players)) ? st.players : [])
+        ];
+        const findPlayerForImminent = (item) => {
+            const targetName = normText(item.name);
+            const targetTeam = normText(item.team || '');
+            let found = allPlayers.find(pl => pl && normText(pl['選手名']) === targetName && (!targetTeam || normText(pl['チーム名']) === targetTeam));
+            if (!found) {
+                found = allPlayers.find(pl => pl && normText(pl['選手名']) === targetName);
+            }
+            if (found) {
+                return {
+                    '選手名': found['選手名'] || item.name || '',
+                    'チーム名': found['チーム名'] || item.team || '',
+                    '背番号': found['背番号'] != null ? String(found['背番号']) : ''
+                };
+            }
+            return {
+                '選手名': item.name || '',
+                'チーム名': item.team || '',
+                '背番号': ''
+            };
+        };
+
+        const buildImminentChip = (item) => {
+            const targetFmt = Number(item.target).toLocaleString('ja-JP');
+            const pNick = getTeamNick(item.team || '');
+            const recText = `通算${targetFmt}${item.shortLabel || item.label || ''}`;
+            const remText = `あと${item.remaining}${item.unit || ''}`;
+            const pObj = findPlayerForImminent(item);
+            const avatarHtml = (typeof globalScope.getPlayerPhotoHtml === 'function')
+                ? globalScope.getPlayerPhotoHtml(pObj, 'birthday-avatar')
+                : '';
+            const wrap = document.createElement('div');
+            wrap.innerHTML = `
+                <button type="button" class="twp-imminent-item twp-imminent-ticker-item is-entering"
+                    data-twp-imminent-player="${esc(item.name)}"
+                    title="${esc(item.name)}（${esc(item.team || '')}）の選手詳細を見る">
+                    ${avatarHtml}
+                    <span class="twp-imminent-name">${esc(item.name)}</span>
+                    ${pNick ? `<span class="twp-imminent-team">${esc(pNick)}</span>` : ''}
+                    <span class="twp-imminent-rec">${esc(recText)}</span>
+                    <span class="twp-imminent-rem">${esc(remText)}</span>
+                </button>
+            `.trim();
+            return wrap.firstElementChild;
+        };
+
+        let currentIdx = 0;
+        const mountImminent = (idx, animate) => {
+            const item = imminentItems[idx];
+            if (!item || !stage) return;
+            const chip = buildImminentChip(item);
+            if (!chip) return;
+            if (!animate) chip.classList.remove('is-entering');
+            stage.innerHTML = '';
+            stage.appendChild(chip);
+        };
+
+        mountImminent(0, false);
+
+        const reduced = typeof globalScope.matchMedia === 'function'
+            && globalScope.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (imminentItems.length <= 1 || reduced) {
+            return;
+        }
+
+        if (!tile.dataset || tile.dataset.hoverBound !== '1') {
+            if (tile.dataset) tile.dataset.hoverBound = '1';
+            tile.addEventListener('mouseenter', () => { UI_STATE.imminentPaused = true; });
+            tile.addEventListener('mouseleave', () => { UI_STATE.imminentPaused = false; });
+            tile.addEventListener('focusin', () => { UI_STATE.imminentPaused = true; });
+            tile.addEventListener('focusout', () => { UI_STATE.imminentPaused = false; });
+        }
+
+        const advanceImminent = () => {
+            if (UI_STATE.imminentPaused || (typeof document !== 'undefined' && document.hidden) || !stage.isConnected) {
+                if (!stage.isConnected) stopImminentTicker();
+                return;
+            }
+            const currentEl = stage.querySelector('.twp-imminent-ticker-item');
+            if (currentEl) {
+                currentEl.classList.remove('is-entering');
+                currentEl.classList.add('is-leaving');
+            }
+            if (UI_STATE.imminentSwapTimer) clearTimeout(UI_STATE.imminentSwapTimer);
+            UI_STATE.imminentSwapTimer = setTimeout(() => {
+                UI_STATE.imminentSwapTimer = null;
+                if (!stage.isConnected || (typeof document !== 'undefined' && document.hidden)) return;
+                currentIdx = (currentIdx + 1) % imminentItems.length;
+                mountImminent(currentIdx, true);
+            }, 760);
+        };
+
+        UI_STATE.imminentDelayTimer = setTimeout(() => {
+            UI_STATE.imminentDelayTimer = null;
+            advanceImminent();
+            UI_STATE.imminentTickerTimer = setInterval(advanceImminent, IMMINENT_INTERVAL_MS);
+        }, IMMINENT_OFFSET_MS);
+    }
+
+    function renderTodaysWidget(host, bundle, videosList, scheduleList, ruleCases) {
         if (!host) return;
 
         const videoMap = new Map();
@@ -1534,34 +2109,148 @@
             ? scheduleList.find(g => g && g['実施済'])
             : null;
 
-        const classicHtml = renderClassicColumnHtml(bundle.classic, fallbackHighlight, fallbackGame);
-        const faceHtml = renderPlayerFaceColumnHtml(faceVideos);
-        const timeMachineHtml = renderTimeMachineHtml(tmVideos, bundle.ymdDash);
-        const postmarkHtml = renderPostmarkStampHtml(bundle.ymdDash);
+        if (!host.hasAttribute('data-fun-frame')) {
+            host.setAttribute('data-fun-frame', 'none');
+        }
+        if (!host.hasAttribute('data-fun-layout')) {
+            host.setAttribute('data-fun-layout', 'bento');
+        }
+        if (!host.hasAttribute('data-fun-header-frame')) {
+            host.setAttribute('data-fun-header-frame', 'sticky');
+        }
 
+        const isBentoLayout = host.getAttribute('data-fun-layout') === 'bento';
+        const classicHtml = renderClassicColumnHtml(bundle.classic, fallbackHighlight, fallbackGame, isBentoLayout);
+        const faceListForRender = isBentoLayout ? faceVideos.slice(0, 1) : faceVideos;
+        const tmListForRender = isBentoLayout ? tmVideos.slice(0, 2) : tmVideos;
+        const faceHtml = renderPlayerFaceColumnHtml(faceListForRender);
+        const timeMachineHtml = renderTimeMachineHtml(tmListForRender, bundle.ymdDash, isBentoLayout);
+        const postmarkHtml = renderPostmarkStampHtml(bundle.ymdDash);
+        const dailyQuiz = pickDailyRuleQuiz(bundle.ymdDash, ruleCases);
+        UI_STATE.dailyQuiz = dailyQuiz;
+        const quizTileHtml = renderRuleQuizTileHtml(dailyQuiz, isBentoLayout);
+        const mvpEntry = isBentoLayout ? pickRandomMvpEntry(bundle.mvpPool || []) : null;
+        const mvpTileHtml = isBentoLayout ? renderMvpTileHtml(mvpEntry) : '';
+        const newspaperTileHtml = isBentoLayout
+            ? `<section class="twp-bento-newspaper-tile is-bento-beige" aria-label="W+ハイライト新聞">
+                    <h3 class="twp-col-title"><span class="twp-col-title-text">W+ハイライト新聞</span></h3>
+                    <p class="twp-bento-newspaper-body">ただいま準備中です</p>
+                </section>`
+            : '';
+        const mobileAccBarHtml = isBentoLayout
+            ? `<div class="twp-mobile-acc-bar" aria-label="スマホ用詳細メニュー">
+                    <button type="button" class="twp-mobile-acc-btn" data-twp-mobile-toggle="quiz" aria-expanded="false" aria-controls="twp-bento-quiz-tile">
+                        <span class="twp-mobile-acc-label">今日のルールクイズ</span>
+                        <span class="twp-mobile-acc-plus" aria-hidden="true">＋</span>
+                    </button>
+                    <button type="button" class="twp-mobile-acc-btn" data-twp-mobile-toggle="mvp" aria-expanded="false" aria-controls="twp-bento-mvp-tile"${mvpEntry ? '' : ' hidden'}>
+                        <span class="twp-mobile-acc-label">ランダム・MVP</span>
+                        <span class="twp-mobile-acc-plus" aria-hidden="true">＋</span>
+                    </button>
+                </div>`
+            : '';
+        host.dataset.mobileOpen = '';
+
+        const classicGame = (bundle.classic && bundle.classic.game) || fallbackGame || null;
+        const classicScoreBtnHtml = classicGame
+            ? `<button type="button" class="twp-bento-quiz-open-btn twp-classic-head-btn"
+                    data-twp-mc-date="${esc(classicGame['試合日'])}"
+                    data-twp-mc-a="${esc(classicGame['HOME正式名'] || classicGame['HOME'] || '')}"
+                    data-twp-mc-b="${esc(classicGame['AWAY正式名'] || classicGame['AWAY'] || '')}"
+                    aria-label="この試合のスコアボードを開く">スコアボードを見る→</button>`
+            : '';
         const isGameDay = Boolean(bundle.hasGameToday);
         syncLeadStackOrder(isGameDay);
         if (!isGameDay) {
             host.hidden = false;
         }
+        const dateInfo = getJstDateInfo(bundle.ymdDash);
+        const dotDate = dateInfo.ymdSlash.replace(/\//g, '.');
+        const bentoGridInnerHtml = isBentoLayout
+            ? `
+                <div class="twp-bento-row twp-bento-row-1">
+                    <header class="twp-bento-header" aria-label="Fun">
+                        <div class="twp-bento-header-top">
+                            <span class="twp-bento-kicker">DAILY CLIP</span>
+                            <span class="twp-bento-date">毎日更新</span>
+                        </div>
+                        <p class="twp-bento-sub">オリジナルマガジン・タイムスリップ動画などをお届け</p>
+                        <hr class="twp-bento-divider" aria-hidden="true">
+                        <section id="home-birthday-banner" class="home-birthday-banner bday-ticker-bar twp-bento-bday-inline" aria-label="誕生日が近い選手" hidden></section>
+                        <hr id="twp-bento-imminent-divider" class="twp-bento-divider" aria-hidden="true" hidden>
+                        <section id="twp-bento-imminent-milestones" class="twp-bento-imminent-inline" aria-label="もうすぐ記録達成" hidden></section>
+                    </header>
+                    <div class="twp-bento-video-pair">
+                        <article class="twp-col-card is-face" aria-label="すきま時間に ちょっとひと息 今日の2本">
+                            <h3 class="twp-col-title"><span class="twp-col-title-text">すきま時間に<br>ちょっとひと息</span></h3>
+                            <div class="twp-col-body">${faceHtml}</div>
+                        </article>
+                        <article class="twp-col-card is-timemachine" aria-label="あの頃にタイムスリップ 懐かしの2本">
+                            <h3 class="twp-col-title"><span class="twp-col-title-text">あの頃に<br>タイムスリップ</span></h3>
+                            <div class="twp-col-body">${timeMachineHtml}</div>
+                        </article>
+                    </div>
+                </div>
+                <div class="twp-bento-row twp-bento-row-2">
+                    <div class="twp-bento-row2-left-stack">
+                        ${mvpTileHtml}
+                        ${quizTileHtml}
+                    </div>
+                    <article class="twp-col-card is-classic" aria-label="今シーズンの名勝負をもう一度 スコアと動画">
+                        ${postmarkHtml}
+                        <div class="twp-classic-head-row">
+                            <h3 class="twp-col-title"><span class="twp-col-title-text">今シーズンの名勝負をもう一度</span></h3>
+                            ${classicScoreBtnHtml}
+                        </div>
+                        <div class="twp-col-body">${classicHtml}</div>
+                    </article>
+                    ${newspaperTileHtml}
+                </div>
+                ${mobileAccBarHtml}
+            `
+            : `
+                <div class="twp-bento-col is-col-left">
+                    <header class="twp-bento-header" aria-label="Fun">
+                        <div class="twp-bento-header-top">
+                            <span class="twp-bento-kicker">DAILY CLIP</span>
+                            <span class="twp-bento-date">毎日更新</span>
+                        </div>
+                        <p class="twp-bento-sub">オリジナルマガジン・タイムスリップ動画などをお届け</p>
+                        <hr class="twp-bento-divider" aria-hidden="true">
+                        <section id="home-birthday-banner" class="home-birthday-banner bday-ticker-bar twp-bento-bday-inline" aria-label="誕生日が近い選手" hidden></section>
+                    </header>
+                    <article class="twp-col-card is-face" aria-label="すきま時間に ちょっとひと息 今日の2本">
+                        <h3 class="twp-col-title"><span class="twp-col-title-text">すきま時間に<br>ちょっとひと息</span></h3>
+                        <div class="twp-col-body">${faceHtml}</div>
+                    </article>
+                    ${newspaperTileHtml}
+                </div>
+                ${mobileAccBarHtml}
+                <div class="twp-bento-col is-col-center">
+                    <article class="twp-col-card is-classic" aria-label="今シーズンの名勝負をもう一度 スコアと動画">
+                        ${postmarkHtml}
+                        <div class="twp-classic-head-row">
+                            <h3 class="twp-col-title"><span class="twp-col-title-text">今シーズンの名勝負をもう一度</span></h3>
+                            ${classicScoreBtnHtml}
+                        </div>
+                        <div class="twp-col-body">${classicHtml}</div>
+                    </article>
+                    <section id="twp-bento-imminent-milestones" class="twp-bento-imminent-tile" aria-label="もうすぐ記録達成" hidden></section>
+                </div>
+                <div class="twp-bento-col is-col-right">
+                    ${quizTileHtml}
+                    <article class="twp-col-card is-timemachine" aria-label="あの頃にタイムスリップ 懐かしの2本">
+                        <h3 class="twp-col-title"><span class="twp-col-title-text">あの頃に<br>タイムスリップ</span></h3>
+                        <div class="twp-col-body">${timeMachineHtml}</div>
+                    </article>
+                </div>
+            `;
         host.innerHTML = `
             <div class="twp-scroll-hint table-scroll-hint" aria-hidden="true">
                 <span class="table-scroll-hint-pill">⇄ 横にスクロールできます <span class="table-scroll-hint-arrow">→</span></span>
             </div>
             <div id="twp-grid" class="twp-grid">
-                <article class="twp-col-card is-classic" aria-label="今シーズンの名勝負をもう一度 スコアと動画">
-                    ${postmarkHtml}
-                    <h3 class="twp-col-title"><span class="twp-col-title-text">今シーズンの名勝負をもう一度</span></h3>
-                    <div class="twp-col-body">${classicHtml}</div>
-                </article>
-                <article class="twp-col-card is-face" aria-label="すきま時間に ちょっとひと息 今日の2本">
-                    <h3 class="twp-col-title"><span class="twp-col-title-text">すきま時間に<br>ちょっとひと息</span></h3>
-                    <div class="twp-col-body">${faceHtml}</div>
-                </article>
-                <article class="twp-col-card is-timemachine" aria-label="あの頃にタイムスリップ 懐かしの2本">
-                    <h3 class="twp-col-title"><span class="twp-col-title-text">あの頃に<br>タイムスリップ</span></h3>
-                    <div class="twp-col-body">${timeMachineHtml}</div>
-                </article>
+                ${bentoGridInnerHtml}
             </div>
             <div class="twp-carousel-dots" aria-label="ウィジェット位置">
                 <button type="button" class="twp-carousel-dot is-active" aria-label="1列目 今シーズンの名勝負をもう一度" aria-pressed="true"></button>
@@ -1571,6 +2260,26 @@
         `;
 
         bindWidgetEvents(host, videoMap);
+        if (isBentoLayout && globalScope.WPlusHighlightNewspaper && typeof globalScope.WPlusHighlightNewspaper.mountCover === 'function') {
+            globalScope.WPlusHighlightNewspaper.mountCover(host.querySelector('.twp-bento-newspaper-tile'));
+        }
+        const quizBoardHost = document.getElementById('twp-bento-quiz-board-host');
+        if (quizBoardHost) {
+            const mountBoard = () => {
+                if (globalScope.WLeagueRuleQuiz && typeof globalScope.WLeagueRuleQuiz.renderBoard2D === 'function') {
+                    globalScope.WLeagueRuleQuiz.renderBoard2D(quizBoardHost, dailyQuiz, 'twp-bento');
+                    return true;
+                }
+                return false;
+            };
+            if (!mountBoard()) {
+                setTimeout(mountBoard, 120);
+            }
+        }
+        renderBentoImminentMilestones();
+        if (typeof globalScope.renderHomeBirthdayBanner === 'function') {
+            globalScope.renderHomeBirthdayBanner();
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -1605,12 +2314,37 @@
                 })
                 .catch(() => null);
 
-        const [spAssets, videosJson, empressJson] = await Promise.all([spPromise, videosPromise, empressPromise]);
+        const rulePromise = globalScope.W_LEAGUE_RULE45_DATA
+            ? Promise.resolve(globalScope.W_LEAGUE_RULE45_DATA)
+            : fetch(`${RULE45_JSON_URL}?v=${Math.floor(Date.now() / 3600000)}`, { cache: 'no-cache' })
+                .then(r => (r.ok ? r.json() : null))
+                .then(json => {
+                    if (json) globalScope.W_LEAGUE_RULE45_DATA = json;
+                    return json;
+                })
+                .catch(() => null);
+
+        const awardsPromise = globalScope.W_LEAGUE_AWARDS_DATA
+            ? Promise.resolve(globalScope.W_LEAGUE_AWARDS_DATA)
+            : fetch(`data/matchday_awards.json?v=${Math.floor(Date.now() / 3600000)}`, { cache: 'no-cache' })
+                .then(r => (r.ok ? r.json() : null))
+                .then(json => {
+                    if (json) globalScope.W_LEAGUE_AWARDS_DATA = json;
+                    return json;
+                })
+                .catch(() => null);
+
+        const [spAssets, videosJson, empressJson, ruleJson, awardsJson] = await Promise.all([spPromise, videosPromise, empressPromise, rulePromise, awardsPromise]);
+        const ruleCases = Array.isArray(ruleJson)
+            ? ruleJson
+            : (ruleJson && Array.isArray(ruleJson.cases) ? ruleJson.cases : []);
         return {
             spotlightData: spAssets ? spAssets.data : null,
             overridesData: spAssets ? spAssets.overrides : {},
             videos: (videosJson && Array.isArray(videosJson.videos)) ? videosJson.videos : [],
-            empressGames: (empressJson && Array.isArray(empressJson.games)) ? empressJson.games : []
+            empressGames: (empressJson && Array.isArray(empressJson.games)) ? empressJson.games : [],
+            ruleCases,
+            awardsData: awardsJson || null
         };
     }
 
@@ -1636,12 +2370,13 @@
             empressGames: assets.empressGames,
             videos: assets.videos,
             spotlightData: assets.spotlightData,
-            overridesData: assets.overridesData
+            overridesData: assets.overridesData,
+            awardsData: assets.awardsData
         });
 
         syncLeadStackOrder(bundle.hasGameToday);
         refreshTodayBirthdayBanner(info.ymdDash);
-        renderTodaysWidget(host, bundle, assets.videos, latestSchedule);
+        renderTodaysWidget(host, bundle, assets.videos, latestSchedule, assets.ruleCases);
     }
 
     // -------------------------------------------------------------------------
@@ -1667,6 +2402,8 @@
         getTodayBirthdayPlayers,
         renderTodayBirthdayBannerHtml,
         refreshBirthdays: refreshTodayBirthdayBanner,
+        openModal: openTodaysModal,
+        closeModal: closeTodaysModal,
         boot: bootTodaysWPlus,
         refresh: bootTodaysWPlus
     };

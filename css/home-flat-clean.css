@@ -132,7 +132,8 @@ html[data-theme="dark"] #tab-home #home-video-section .hv-slot-pill {
 }
 
 /* 4. 今日のバスケ1分ルール：ヘッダー内カテゴリラベル */
-#tab-home #home-rule-teaser .rt-cat-pill {
+#tab-home #home-rule-teaser .rt-cat-pill,
+#tab-fanzone #home-rule-teaser .rt-cat-pill {
     background: transparent !important;
     border: none !important;
     border-radius: 0 !important;
@@ -141,7 +142,8 @@ html[data-theme="dark"] #tab-home #home-video-section .hv-slot-pill {
     font-weight: 600;
 }
 
-html[data-theme="dark"] #tab-home #home-rule-teaser .rt-cat-pill {
+html[data-theme="dark"] #tab-home #home-rule-teaser .rt-cat-pill,
+html[data-theme="dark"] #tab-fanzone #home-rule-teaser .rt-cat-pill {
     color: #AEB8C5 !important;
 }
 

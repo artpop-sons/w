@@ -877,7 +877,7 @@
         const modalBoard = new Board2DRenderer(modalHost, "modal");
 
         const dom = {
-            homePanel: document.getElementById("tab-home"),
+            homePanel: teaserSection.closest(".tab-panel") || document.getElementById("tab-home"),
             rtMasterBtn: document.getElementById("rq-rt-master-btn"),
             rtRewardsInfoBtn: document.getElementById("rq-rt-rewards-info-btn"),
             rtEncyclopediaBtn: document.getElementById("rq-rt-encyclopedia-btn"),
@@ -2257,6 +2257,38 @@
                 syncTeaser();
                 syncPlayButton();
             });
+        };
+
+        window.WLeagueRuleQuiz = {
+            renderBoard2D(hostEl, caseObj, uid = "twp-bento") {
+                if (!hostEl || !caseObj) return null;
+                const board = new Board2DRenderer(hostEl, uid);
+                board.setCase(caseObj, false);
+                const t = (caseObj.contact && typeof caseObj.contact.t === "number")
+                    ? Math.max(0.25, Math.min(0.95, caseObj.contact.t))
+                    : 0.78;
+                board.renderProgress(t);
+                return board;
+            },
+            openCaseById(caseId) {
+                const targetId = String(caseId || "");
+                const dailyIdx = dailyCases.findIndex(c => c && c.id === targetId);
+                if (dailyIdx >= 0) {
+                    currentDailyIdx = dailyIdx;
+                    openModal("daily");
+                    return true;
+                }
+                const encIdx = allCases.findIndex(c => c && c.id === targetId);
+                if (encIdx >= 0) {
+                    encCategory = "all";
+                    encQuery = "";
+                    currentEncIdx = encIdx;
+                    openModal("encyclopedia");
+                    return true;
+                }
+                openModal("daily");
+                return false;
+            }
         };
 
         loadCasesFromServer().finally(() => {

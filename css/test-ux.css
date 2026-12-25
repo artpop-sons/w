@@ -170,7 +170,7 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
     display: none;
 }
 
-@media (max-width: 1032px) {
+@media (min-width: 0px) {
     /* ヘッダー上部の管理人メッセージボタンは隠し、メニュー内（用語集の下）へ移動 */
     .brand-badge-row .admin-msg-trigger {
         display: none !important;
@@ -607,11 +607,45 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
     min-width: 0;
 }
 
+#home-rule-teaser,
+#home-milestone-banner {
+    scroll-margin-top: 96px;
+}
+
+#tab-club .club-milestone-banner {
+    margin-top: 18px;
+}
+
+/* #tab-fanzone: スマホ & iPad mini (<= 1133px) は 1列縦積み、1134px以上は 学閥(左) + 1分ルール(右) の 1行2列 */
+.fanzone-school-rule-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.fanzone-school-rule-row > .card-section {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+@media (min-width: 1134px) {
+    .fanzone-school-rule-row {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 18px;
+        align-items: start;
+    }
+}
+
 @media (min-width: 1025px) {
     .home-rule-news-row {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 18px;
         align-items: stretch;
+    }
+
+    .home-rule-news-row:not(:has(> #home-rule-teaser)) {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .home-rule-news-row > .home-rule-teaser,
@@ -643,40 +677,40 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
 }
 
 @media (min-width: 768px) {
-    .home-rule-news-row #home-rule-teaser {
+    #home-rule-teaser {
         display: flex;
         flex-direction: column;
         gap: 12px;
     }
 
-    .home-rule-news-row #home-rule-teaser[hidden] {
+    #home-rule-teaser[hidden] {
         display: none;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-head {
+    #home-rule-teaser .rt-head {
         margin-bottom: 0 !important;
         padding-bottom: 10px !important;
     }
 
-    .home-rule-news-row #home-rule-teaser #rq-rt-daily-tabs,
-    .home-rule-news-row #home-rule-teaser #rq-rt-cat-pill,
-    .home-rule-news-row #home-rule-teaser #rq-rt-total-progress,
-    .home-rule-news-row #home-rule-teaser #rq-rt-next-preview-btn {
+    #home-rule-teaser #rq-rt-daily-tabs,
+    #home-rule-teaser #rq-rt-cat-pill,
+    #home-rule-teaser #rq-rt-total-progress,
+    #home-rule-teaser #rq-rt-next-preview-btn {
         display: none !important;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-head-right {
+    #home-rule-teaser .rt-head-right {
         display: flex;
         align-items: center;
         gap: 8px;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-head-right:not(:has(#rq-rt-master-btn:not([hidden]))) {
+    #home-rule-teaser .rt-head-right:not(:has(#rq-rt-master-btn:not([hidden]))) {
         display: none;
     }
 
     /* 上段：選択中のメイン1問エリア */
-    .home-rule-news-row #home-rule-teaser .rt-body {
+    #home-rule-teaser .rt-body {
         display: flex !important;
         flex-direction: column;
         align-items: stretch;
@@ -684,21 +718,21 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         flex: 0 0 auto;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-stage-trigger {
+    #home-rule-teaser .rt-stage-trigger {
         width: 100%;
         padding: 10px 14px 14px;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-stage-trigger .board-2d-frame {
+    #home-rule-teaser .rt-stage-trigger .board-2d-frame {
         max-width: 320px;
         margin: 0 auto;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-copy {
+    #home-rule-teaser .rt-copy {
         gap: 6px;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-case-title {
+    #home-rule-teaser .rt-case-title {
         font-size: 1rem;
         line-height: 1.42;
         white-space: normal;
@@ -707,7 +741,7 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         display: block;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-case-lead {
+    #home-rule-teaser .rt-case-lead {
         font-size: 0.84rem;
         line-height: 1.5;
         display: -webkit-box;
@@ -716,19 +750,19 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         overflow: hidden;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-actions {
+    #home-rule-teaser .rt-actions {
         margin-top: 4px;
     }
 
     /* 中段：本日のピックアップ3問クイック切り替えリスト */
-    .home-rule-news-row #home-rule-teaser .rt-pc-list {
+    #home-rule-teaser .rt-pc-list {
         display: flex;
         flex-direction: column;
         gap: 6px;
         margin: 0;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-item {
+    #home-rule-teaser .rt-pc-item {
         appearance: none;
         width: 100%;
         text-align: left;
@@ -744,23 +778,23 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-item:hover {
+    #home-rule-teaser .rt-pc-item:hover {
         border-color: var(--fc-primary, #1B2742);
         background: #FAF7F2;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active {
+    #home-rule-teaser .rt-pc-item.is-active {
         border-color: var(--fc-primary, #1B2742);
         background: #F4EFE8;
         box-shadow: 0 2px 8px rgba(27, 39, 66, 0.08);
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
+    #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
         background: #FAF8F4;
         border-color: #DCD3C6;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-qnum {
+    #home-rule-teaser .rt-pc-qnum {
         font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
         font-size: 0.72rem;
         font-weight: 700;
@@ -772,12 +806,12 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         flex-shrink: 0;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
+    #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
         color: #FDFAF6;
         background: #1B2742;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+    #home-rule-teaser .rt-pc-cat {
         font-size: 0.67rem;
         font-weight: 700;
         color: #475569;
@@ -790,7 +824,7 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         flex-shrink: 0;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-title {
+    #home-rule-teaser .rt-pc-title {
         font-size: 0.83rem;
         font-weight: 700;
         color: #151F33;
@@ -801,7 +835,7 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         min-width: 0;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-status {
+    #home-rule-teaser .rt-pc-status {
         font-size: 0.82rem;
         font-weight: 800;
         color: #64748B;
@@ -810,16 +844,16 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         flex-shrink: 0;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-status:not(.is-solved) {
+    #home-rule-teaser .rt-pc-item.is-active .rt-pc-status:not(.is-solved) {
         color: #1B2742;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-status.is-solved {
+    #home-rule-teaser .rt-pc-status.is-solved {
         color: #2E5E4E;
     }
 
     /* 下段：全45問 攻略進捗メーター */
-    .home-rule-news-row #home-rule-teaser .rt-pc-progress {
+    #home-rule-teaser .rt-pc-progress {
         display: flex;
         flex-direction: column;
         gap: 6px;
@@ -829,7 +863,7 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         border: 1px solid #E5DED6;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-progress-head {
+    #home-rule-teaser .rt-pc-progress-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -838,18 +872,18 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         line-height: 1.3;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-progress-label {
+    #home-rule-teaser .rt-pc-progress-label {
         font-weight: 800;
         color: #151F33;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-progress-value {
+    #home-rule-teaser .rt-pc-progress-value {
         font-weight: 700;
         color: #4B5870;
         font-variant-numeric: tabular-nums;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-progress-track {
+    #home-rule-teaser .rt-pc-progress-track {
         width: 100%;
         height: 7px;
         border-radius: 999px;
@@ -857,147 +891,147 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         overflow: hidden;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-progress-bar {
+    #home-rule-teaser .rt-pc-progress-bar {
         height: 100%;
         border-radius: 999px;
         background: linear-gradient(90deg, #1B2742 0%, #2E5E4E 100%);
         transition: width 0.35s ease;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-pc-footer-actions:not([hidden]) {
+    #home-rule-teaser .rt-pc-footer-actions:not([hidden]) {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         margin-bottom: 0;
     }
 
-    .home-rule-news-row #home-rule-teaser .rt-credit-note {
+    #home-rule-teaser .rt-credit-note {
         margin-top: auto;
         padding-top: 2px;
     }
 
     /* PC表示時のフォントサイズ切替連動 (S / L) */
-    body.french-casual-theme.font-size-small .home-rule-news-row #home-rule-teaser .rt-case-title {
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-case-title {
         font-size: 0.9rem;
     }
 
-    body.french-casual-theme.font-size-small .home-rule-news-row #home-rule-teaser .rt-case-lead {
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-case-lead {
         font-size: 0.76rem;
     }
 
-    body.french-casual-theme.font-size-small .home-rule-news-row #home-rule-teaser .rt-pc-qnum {
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-pc-qnum {
         font-size: 0.66rem;
     }
 
-    body.french-casual-theme.font-size-small .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-pc-cat {
         font-size: 0.62rem;
     }
 
-    body.french-casual-theme.font-size-small .home-rule-news-row #home-rule-teaser .rt-pc-title,
-    body.french-casual-theme.font-size-small .home-rule-news-row #home-rule-teaser .rt-pc-status {
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-pc-title,
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-pc-status {
         font-size: 0.75rem;
     }
 
-    body.french-casual-theme.font-size-small .home-rule-news-row #home-rule-teaser .rt-pc-progress-head {
+    body.french-casual-theme.font-size-small #home-rule-teaser .rt-pc-progress-head {
         font-size: 0.7rem;
     }
 
-    body.french-casual-theme.font-size-large .home-rule-news-row #home-rule-teaser .rt-case-title {
+    body.french-casual-theme.font-size-large #home-rule-teaser .rt-case-title {
         font-size: 1.15rem;
     }
 
-    body.french-casual-theme.font-size-large .home-rule-news-row #home-rule-teaser .rt-case-lead {
+    body.french-casual-theme.font-size-large #home-rule-teaser .rt-case-lead {
         font-size: 0.96rem;
     }
 
-    body.french-casual-theme.font-size-large .home-rule-news-row #home-rule-teaser .rt-pc-qnum {
+    body.french-casual-theme.font-size-large #home-rule-teaser .rt-pc-qnum {
         font-size: 0.8rem;
     }
 
-    body.french-casual-theme.font-size-large .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+    body.french-casual-theme.font-size-large #home-rule-teaser .rt-pc-cat {
         font-size: 0.75rem;
     }
 
-    body.french-casual-theme.font-size-large .home-rule-news-row #home-rule-teaser .rt-pc-title,
-    body.french-casual-theme.font-size-large .home-rule-news-row #home-rule-teaser .rt-pc-status {
+    body.french-casual-theme.font-size-large #home-rule-teaser .rt-pc-title,
+    body.french-casual-theme.font-size-large #home-rule-teaser .rt-pc-status {
         font-size: 0.95rem;
     }
 
-    body.french-casual-theme.font-size-large .home-rule-news-row #home-rule-teaser .rt-pc-progress-head {
+    body.french-casual-theme.font-size-large #home-rule-teaser .rt-pc-progress-head {
         font-size: 0.88rem;
     }
 
     /* ダークモード対応 */
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-item {
         background: var(--dm-bg-subtle, #1E242C);
         border-color: var(--dm-border-subtle, #30363D);
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item:hover {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-item:hover {
         border-color: #58A6FF;
         background: #232B35;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-active {
         border-color: #58A6FF;
         background: rgba(31, 78, 163, 0.22);
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
         background: #181E26;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-qnum {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-qnum {
         background: var(--dm-bg-card, #161B22);
         color: #C9D1D9;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
         background: var(--dm-active-bg, #1F4EA3);
         color: #F0F6FC;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-cat {
         background: var(--dm-bg-card, #161B22);
         border-color: var(--dm-border-subtle, #30363D);
         color: #9198A1;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-title {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-title {
         color: #E6EDF3;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-status {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-status {
         color: #8B949E;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-status:not(.is-solved) {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-active .rt-pc-status:not(.is-solved) {
         color: #93C5FD;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-status.is-solved {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-status.is-solved {
         color: #34D399;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-progress {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-progress {
         background: var(--dm-bg-subtle, #1E242C);
         border-color: var(--dm-border-subtle, #30363D);
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-progress-label {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-progress-label {
         color: #E6EDF3;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-progress-value {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-progress-value {
         color: #9198A1;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-progress-track {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-progress-track {
         background: #30363D;
     }
 
-    html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-progress-bar {
+    html[data-theme="dark"] #home-rule-teaser .rt-pc-progress-bar {
         background: linear-gradient(90deg, #1F4EA3 0%, #34D399 100%);
     }
 }

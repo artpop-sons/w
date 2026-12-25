@@ -1,0 +1,1581 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-25T21:24:08+09:00",
+  "issues": [
+    {
+      "issueId": "2026-12-19-20",
+      "issueNumber": 8,
+      "dateLabel": "2026.12.19-20",
+      "editionLabel": "WEEKEND EDITION",
+      "cards": [
+        {
+          "id": "wia-p90fae185-20261219",
+          "template": "wia_spotlight",
+          "span": "hero",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.12.19 単試合",
+          "date": "2026.12.19",
+          "playerName": "シャノン・ティアラ・フルーカー",
+          "team": "東京羽田ヴィッキーズ",
+          "number": "#33",
+          "wiaScore": 205.6,
+          "seasonWia": 197.5,
+          "leagueAvgWia": 100.0,
+          "headline": "25分間で34得点24リバウンド、WIA+ 205.6の圧倒的支配力。",
+          "summaryLine": "88-81 vs SMBC / OR 11本 / FG 14-20 (70.0%) / EFF 52",
+          "metrics": [
+            {
+              "label": "WIA+ (総合貢献度)",
+              "value": "205.6",
+              "sub": "本人平均 197.5 / リーグ基準 100.0",
+              "pct": 100
+            },
+            {
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "11",
+              "sub": "OR 11本 / フューチャー平均 1.87",
+              "pct": 100
+            },
+            {
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "17",
+              "sub": "DR 13 + 2×BLK 2（平均 4.50）",
+              "pct": 100
+            },
+            {
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "15.5",
+              "sub": "62÷4TO（フューチャー平均 10.79）",
+              "pct": 78
+            }
+          ],
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年12月19日 東京羽田 88-81 SMBC",
+          "gameKey": {
+            "date": "2026/12/19",
+            "teamA": "東京羽田ヴィッキーズ",
+            "teamB": "SMBC TOKYO SOLUA"
+          }
+        },
+        {
+          "id": "hotline-p7a313289-p62f71c9c-20261220",
+          "template": "hotline",
+          "span": "tall",
+          "kicker": "THE DUO",
+          "periodLabel": "2026-27 シーズン累計（12/20時点）",
+          "date": "12/20 時点",
+          "team": "富士通 レッドウェーブ",
+          "passer": {
+            "name": "町田 瑠唯",
+            "number": "#10",
+            "role": "PASSER"
+          },
+          "scorer": {
+            "name": "フーリング サマンサ ジェーン",
+            "number": "#3",
+            "role": "SCORER"
+          },
+          "createdPts": 79,
+          "astCount": 34,
+          "ast2p": 13,
+          "ast3p": 16,
+          "astFt": 5,
+          "headline": "プレミア最多の79得点を生み出すホットライン。",
+          "summaryLine": "AST 34本（2P 13本・3P 16本・FT 5本）から79得点を創出",
+          "source": "出典 W+独自集計 (hotlines) | 2026-27 シーズン累計（2026年12月20日時点）",
+          "multiGame": true
+        },
+        {
+          "id": "hothand-p9be11929-20261219",
+          "template": "hothand",
+          "span": "medium",
+          "kicker": "HOT HAND",
+          "periodLabel": "2026.12.19 単試合",
+          "date": "2026.12.19",
+          "playerName": "カイラ・オールデーカー",
+          "team": "三菱電機 コアラーズ",
+          "number": "#27",
+          "headline": "FG成功率84.6%、第1〜3Qに9連続成功。",
+          "heroFraction": "11/13",
+          "pctLabel": "FG 84.6%",
+          "subStatLabel": "22得点 / 最長9連続成功",
+          "shots": [
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 0,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 0,
+              "t": 2
+            },
+            {
+              "q": 4,
+              "m": 1,
+              "t": 2
+            }
+          ],
+          "source": "出典 W+独自集計 (match_spotlight) | 2026年12月19日 三菱電機 101-71 広島",
+          "gameKey": {
+            "date": "2026/12/19",
+            "teamA": "三菱電機 コアラーズ",
+            "teamB": "広島イーグレッツ"
+          }
+        },
+        {
+          "id": "onenumber-top5share-20261220",
+          "template": "one_number",
+          "span": "compact",
+          "kicker": "TEAM PULSE",
+          "badgeText": "ROTATION ✦",
+          "subjectType": "team",
+          "teamName": "トヨタ自動車 アンテロープス",
+          "compareNote": "リーグ平均 61.7%（全15チーム最小）",
+          "periodLabel": "2026-27 シーズン累計（12/20時点）",
+          "date": "12/20 時点",
+          "heroNumber": "52.7",
+          "heroUnit": "% TOP5 SHARE",
+          "captionLine1": "全15チーム最小。トヨタ自動車の主力5人出場時間シェアは52.7%。",
+          "captionLine2": "残り47.3%をベンチ陣が担い、リーグ平均61.7%を9.0pt下回る厚い選手層（最多＝新潟 72.1%）。",
+          "source": "出典 W+独自集計 (team_profiles / 全112試合) | 2026-27 シーズン累計（2026年12月20日時点）",
+          "multiGame": true
+        }
+      ]
+    },
+    {
+      "issueId": "2026-12-11-13",
+      "issueNumber": 7,
+      "dateLabel": "2026.12.11-13",
+      "editionLabel": "WEEKEND EDITION",
+      "cards": [
+        {
+          "id": "sixthman-p83acd3ff-20261212",
+          "template": "sixth_man",
+          "span": "hero",
+          "kicker": "6TH PLAYER",
+          "periodLabel": "2026.12.12 単試合 / 6thプレイヤー1位",
+          "date": "2026.12.12",
+          "playerName": "渡嘉敷 来夢",
+          "team": "トヨタ自動車 アンテロープス",
+          "number": "#10",
+          "headline": "途中出場30分で26得点・4BLK、ベンチ発の最大衝撃。",
+          "gameWia": 180.6,
+          "benchAvgWia": 122.2,
+          "benchGames": 13,
+          "playedGames": 14,
+          "summaryLine": "12/12 vs デンソー（65-58） / 2P 8-11・FT 10-10 / EFF 31",
+          "metrics": [
+            {
+              "label": "12/12 単試合 WIA+",
+              "value": "180.6",
+              "sub": "リーグ基準 100.0 の 1.8倍",
+              "pct": 90
+            },
+            {
+              "label": "ベンチ平均 WIA+ (プレミア1位)",
+              "value": "122.2",
+              "sub": "ベンチ出場 13 / 14 試合（平均12.0得点）",
+              "pct": 61
+            },
+            {
+              "label": "12/12 TS% / EFF",
+              "value": "84.4%",
+              "sub": "EFF 31 / 2P 8-11・FT 10-10",
+              "pct": 84
+            },
+            {
+              "label": "12/12 守備的圧力",
+              "value": "11",
+              "sub": "DR 3 + 2×BLK 4 / 堅実性 16.0",
+              "pct": 79
+            }
+          ],
+          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年12月12日 デンソー 58-65 トヨタ自動車",
+          "gameKey": {
+            "date": "2026/12/12",
+            "teamA": "デンソー アイリス",
+            "teamB": "トヨタ自動車 アンテロープス"
+          }
+        },
+        {
+          "id": "wia-p28f98e0d-20261212",
+          "template": "wia_spotlight",
+          "span": "tall",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.12.12 単試合",
+          "date": "2026.12.12",
+          "playerName": "池上 慶",
+          "team": "山梨クィーンビーズ",
+          "number": "#24",
+          "wiaScore": 176.7,
+          "seasonWia": 95.8,
+          "leagueAvgWia": 100.0,
+          "headline": "26得点9REBに守備でも存在感、単試合WIA+ 176.7。",
+          "summaryLine": "92-96 vs SMBC / 3P 4-10 / FG 10-19 (52.6%) / EFF 36",
+          "metrics": [
+            {
+              "label": "WIA+ (総合貢献度)",
+              "value": "176.7",
+              "sub": "時点平均 95.8 / リーグ基準 100.0",
+              "pct": 88
+            },
+            {
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "8",
+              "sub": "OR 3本 + STL 5本 / フューチャー平均 1.85",
+              "pct": 100
+            },
+            {
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "16",
+              "sub": "DR 6 + 2×STL 5（平均 4.51）",
+              "pct": 100
+            },
+            {
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "41.0",
+              "sub": "41÷1TO（フューチャー平均 10.94）",
+              "pct": 100
+            }
+          ],
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年12月12日 山梨QB 92-96 SMBC",
+          "gameKey": {
+            "date": "2026/12/12",
+            "teamA": "山梨クィーンビーズ",
+            "teamB": "SMBC TOKYO SOLUA"
+          }
+        },
+        {
+          "id": "hothand-p60df5d78-20261212",
+          "template": "hothand",
+          "span": "medium",
+          "kicker": "HOT HAND",
+          "periodLabel": "2026.12.12 単試合",
+          "date": "2026.12.12",
+          "playerName": "若林 紅葉",
+          "team": "広島イーグレッツ",
+          "number": "#8",
+          "headline": "FG成功率77.8%、第3〜4Qに5連続成功。",
+          "heroFraction": "7/9",
+          "pctLabel": "FG 77.8%",
+          "subStatLabel": "16得点 / 最長5連続成功",
+          "shots": [
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 0,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 0,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 4,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 4,
+              "m": 1,
+              "t": 2
+            }
+          ],
+          "source": "出典 W+独自集計 (match_spotlight) | 2026年12月12日 広島 87-76 新潟",
+          "gameKey": {
+            "date": "2026/12/12",
+            "teamA": "広島イーグレッツ",
+            "teamB": "新潟アルビレックスBBラビッツ"
+          }
+        },
+        {
+          "id": "onenumber-minmargin-20261213",
+          "template": "one_number",
+          "span": "compact",
+          "kicker": "ONE NUMBER",
+          "badgeText": "CLOSE GAME ✦",
+          "subjectType": "game",
+          "matchup": "三菱電機 vs 東京羽田",
+          "periodLabel": "2026.12.13 単試合",
+          "date": "2026.12.13",
+          "heroNumber": "2",
+          "heroUnit": "PTS DIFF",
+          "captionLine1": "12/11-13 全14試合で最少点差の49-47接戦決着。",
+          "captionLine2": "三菱電機 コアラーズが東京羽田ヴィッキーズを2点差で振り切った一戦。",
+          "source": "出典 Wリーグ公式試合結果 | 2026年12月13日 三菱電機 49-47 東京羽田",
+          "multiGame": false,
+          "gameKey": {
+            "date": "2026/12/13",
+            "teamA": "三菱電機 コアラーズ",
+            "teamB": "東京羽田ヴィッキーズ"
+          }
+        }
+      ]
+    },
+    {
+      "issueId": "2026-12-05-06",
+      "issueNumber": 6,
+      "dateLabel": "2026.12.05-06",
+      "editionLabel": "WEEKEND EDITION",
+      "cards": [
+        {
+          "id": "sixthman-p7ca4bde4-20261206",
+          "template": "sixth_man",
+          "span": "hero",
+          "kicker": "6TH PLAYER",
+          "periodLabel": "2026.12.06 単試合 / 6thプレイヤー3位",
+          "date": "2026.12.06",
+          "playerName": "プレッチェル レイン アシュテン",
+          "team": "ENEOSサンフラワーズ",
+          "number": "#11",
+          "headline": "途中出場35分で13得点・5BLK、ベンチ発の最大衝撃。",
+          "gameWia": 145.8,
+          "benchAvgWia": 105.0,
+          "benchGames": 6,
+          "playedGames": 6,
+          "summaryLine": "12/6 vs トヨタ紡織（85-89） / 2P 5-6・3P 0-5・FT 3-3 / EFF 31",
+          "metrics": [
+            {
+              "label": "12/6 単試合 WIA+",
+              "value": "145.8",
+              "sub": "リーグ基準 100.0 の 1.5倍",
+              "pct": 73
+            },
+            {
+              "label": "ベンチ平均 WIA+ (プレミア3位)",
+              "value": "105.0",
+              "sub": "ベンチ出場 6 / 6 試合（平均8.3得点）",
+              "pct": 52
+            },
+            {
+              "label": "12/6 TS% / EFF",
+              "value": "52.8%",
+              "sub": "EFF 31 / 2P 5-6・3P 0-5・FT 3-3",
+              "pct": 53
+            },
+            {
+              "label": "12/6 守備的圧力",
+              "value": "21",
+              "sub": "DR 11 + 2×BLK 5 / 堅実性 17.0",
+              "pct": 100
+            }
+          ],
+          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年12月6日 ENEOS 85-89 トヨタ紡織",
+          "gameKey": {
+            "date": "2026/12/06",
+            "teamA": "ENEOSサンフラワーズ",
+            "teamB": "トヨタ紡織 サンシャインラビッツ"
+          }
+        },
+        {
+          "id": "wia-p9be11929-20261206",
+          "template": "wia_spotlight",
+          "span": "tall",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.12.06 単試合",
+          "date": "2026.12.06",
+          "playerName": "カイラ・オールデーカー",
+          "team": "三菱電機 コアラーズ",
+          "number": "#27",
+          "wiaScore": 186.7,
+          "seasonWia": 141.2,
+          "leagueAvgWia": 100.0,
+          "headline": "24得点10REBに守備でも存在感、単試合WIA+ 186.7。",
+          "summaryLine": "88-52 vs 山梨QB / FG 9-10 (90.0%) / EFF 38",
+          "metrics": [
+            {
+              "label": "WIA+ (総合貢献度)",
+              "value": "186.7",
+              "sub": "時点平均 141.2 / リーグ基準 100.0",
+              "pct": 93
+            },
+            {
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "9",
+              "sub": "OR 4本 + STL 5本 / フューチャー平均 1.83",
+              "pct": 100
+            },
+            {
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "20",
+              "sub": "DR 6 + 2×(STL 5+BLK 2)（平均 4.42）",
+              "pct": 100
+            },
+            {
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "38.0",
+              "sub": "38÷1TO（フューチャー平均 10.81）",
+              "pct": 100
+            }
+          ],
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年12月6日 山梨QB 52-88 三菱電機",
+          "gameKey": {
+            "date": "2026/12/06",
+            "teamA": "山梨クィーンビーズ",
+            "teamB": "三菱電機 コアラーズ"
+          }
+        },
+        {
+          "id": "hothand-p5ec5129c-20261206",
+          "template": "hothand",
+          "span": "medium",
+          "kicker": "HOT HAND",
+          "periodLabel": "2026.12.06 単試合",
+          "date": "2026.12.06",
+          "playerName": "ニアン ンディクンバ",
+          "team": "プレステージインターナショナル アランマーレ",
+          "number": "#8",
+          "headline": "FG 8/10（80.0%）の高確率で20得点。",
+          "heroFraction": "8/10",
+          "pctLabel": "FG 80.0%",
+          "subStatLabel": "20得点 / 最長3連続成功",
+          "shots": [
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 0,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 0,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            }
+          ],
+          "source": "出典 W+独自集計 (match_spotlight) | 2026年12月6日 アランマーレ秋田 92-62 SMBC",
+          "gameKey": {
+            "date": "2026/12/06",
+            "teamA": "プレステージインターナショナル アランマーレ",
+            "teamB": "SMBC TOKYO SOLUA"
+          }
+        },
+        {
+          "id": "onenumber-ot-20261206",
+          "template": "one_number",
+          "span": "compact",
+          "kicker": "ONE NUMBER",
+          "badgeText": "OVERTIME ✦",
+          "subjectType": "game",
+          "matchup": "ENEOS vs トヨタ紡織",
+          "periodLabel": "2026.12.06 延長戦",
+          "date": "2026.12.06",
+          "heroNumber": "174",
+          "heroUnit": "OT TOTAL PTS",
+          "captionLine1": "12/5-6 唯一の延長戦は両軍計174得点の85-89激闘。",
+          "captionLine2": "トヨタ紡織 サンシャインラビッツがENEOSサンフラワーズとのオーバータイムを4点差で制した。",
+          "source": "出典 Wリーグ公式試合結果 (w_game_details) | 2026年12月6日 ENEOS 85-89 トヨタ紡織 (OT)",
+          "multiGame": false,
+          "gameKey": {
+            "date": "2026/12/06",
+            "teamA": "ENEOSサンフラワーズ",
+            "teamB": "トヨタ紡織 サンシャインラビッツ"
+          }
+        }
+      ]
+    },
+    {
+      "issueId": "2026-11-28-29",
+      "issueNumber": 5,
+      "dateLabel": "2026.11.28-29",
+      "editionLabel": "WEEKEND EDITION",
+      "cards": [
+        {
+          "id": "wia-p90fae185-20261129",
+          "template": "wia_spotlight",
+          "span": "hero",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.11.29 単試合",
+          "date": "2026.11.29",
+          "playerName": "シャノン・ティアラ・フルーカー",
+          "team": "東京羽田ヴィッキーズ",
+          "number": "#33",
+          "wiaScore": 180.9,
+          "seasonWia": 157.9,
+          "leagueAvgWia": 100.0,
+          "headline": "26分間で32得点15リバウンド、WIA+ 180.9の圧倒的支配力。",
+          "summaryLine": "84-63 vs 広島 / OR 6本 / FG 11-20 (55.0%) / EFF 37",
+          "metrics": [
+            {
+              "label": "WIA+ (総合貢献度)",
+              "value": "180.9",
+              "sub": "時点平均 157.9 / リーグ基準 100.0",
+              "pct": 90
+            },
+            {
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "6",
+              "sub": "OR 6本 / フューチャー平均 1.83",
+              "pct": 100
+            },
+            {
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "11",
+              "sub": "DR 9 + 2×BLK 1（平均 4.43）",
+              "pct": 79
+            },
+            {
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "25.0",
+              "sub": "50÷2TO（フューチャー平均 11.07）",
+              "pct": 100
+            }
+          ],
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年11月29日 東京羽田 84-63 広島",
+          "gameKey": {
+            "date": "2026/11/29",
+            "teamA": "東京羽田ヴィッキーズ",
+            "teamB": "広島イーグレッツ"
+          }
+        },
+        {
+          "id": "sixthman-pac79f357-20261129",
+          "template": "sixth_man",
+          "span": "tall",
+          "kicker": "6TH PLAYER",
+          "periodLabel": "2026.11.29 単試合 / 6thプレイヤー9位",
+          "date": "2026.11.29",
+          "playerName": "花島 百香",
+          "team": "ENEOSサンフラワーズ",
+          "number": "#8",
+          "headline": "途中出場6分で8得点、ベンチからチームを勢いづけたWIA+ 138.0。",
+          "gameWia": 138.0,
+          "benchAvgWia": 98.8,
+          "benchGames": 10,
+          "playedGames": 10,
+          "summaryLine": "11/29 vs デンソー（61-66） / 2P 1-2・3P 1-1・FT 3-3 / EFF 11",
+          "metrics": [
+            {
+              "label": "11/29 単試合 WIA+",
+              "value": "138.0",
+              "sub": "リーグ基準 100.0 の 1.4倍",
+              "pct": 69
+            },
+            {
+              "label": "ベンチ平均 WIA+ (プレミア9位)",
+              "value": "98.8",
+              "sub": "ベンチ出場 10 / 10 試合（平均6.4得点）",
+              "pct": 49
+            },
+            {
+              "label": "11/29 TS% / EFF",
+              "value": "92.6%",
+              "sub": "EFF 11 / 2P 1-2・3P 1-1・FT 3-3",
+              "pct": 93
+            },
+            {
+              "label": "11/29 守備的圧力",
+              "value": "5",
+              "sub": "DR 1 + 2×BLK 2 / 堅実性 11.0",
+              "pct": 36
+            }
+          ],
+          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年11月29日 ENEOS 61-66 デンソー",
+          "gameKey": {
+            "date": "2026/11/29",
+            "teamA": "ENEOSサンフラワーズ",
+            "teamB": "デンソー アイリス"
+          }
+        },
+        {
+          "id": "hothand-pbfcc157c-20261129",
+          "template": "hothand",
+          "span": "medium",
+          "kicker": "HOT HAND",
+          "periodLabel": "2026.11.29 単試合",
+          "date": "2026.11.29",
+          "playerName": "岡本 美優",
+          "team": "トヨタ自動車 アンテロープス",
+          "number": "#11",
+          "headline": "FG成功率87.5%、第3〜4Qに4連続成功。",
+          "heroFraction": "7/8",
+          "pctLabel": "FG 87.5%",
+          "subStatLabel": "17得点 / 最長4連続成功",
+          "shots": [
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 3
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 0,
+              "t": 3
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 3
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 3
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 4,
+              "m": 1,
+              "t": 2
+            }
+          ],
+          "source": "出典 W+独自集計 (match_spotlight) | 2026年11月29日 日立ハイテク 51-66 トヨタ自動車",
+          "gameKey": {
+            "date": "2026/11/29",
+            "teamA": "日立ハイテク クーガーズ",
+            "teamB": "トヨタ自動車 アンテロープス"
+          }
+        },
+        {
+          "id": "onenumber-close5-20261129",
+          "template": "one_number",
+          "span": "compact",
+          "kicker": "ONE NUMBER",
+          "badgeText": "CLUTCH WEEKEND ✦",
+          "subjectType": "game",
+          "matchup": "11/28-29 全14試合",
+          "periodLabel": "11/28-29 節集計",
+          "date": "11/28-29",
+          "heroNumber": "2",
+          "heroUnit": "CLOSE GAMES",
+          "captionLine1": "11/28-29 全14試合のうち5点差以内の接戦が2試合。",
+          "captionLine2": "最少点差はトヨタ紡織 86-90 シャンソン（4点差）。",
+          "source": "出典 Wリーグ公式試合結果 | 11/28-29 全14試合",
+          "multiGame": true
+        }
+      ]
+    },
+    {
+      "issueId": "2026-11-21-22",
+      "issueNumber": 4,
+      "dateLabel": "2026.11.21-22",
+      "editionLabel": "WEEKEND EDITION",
+      "cards": [
+        {
+          "id": "wia-p9be11929-20261121",
+          "template": "wia_spotlight",
+          "span": "hero",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.11.21 単試合",
+          "date": "2026.11.21",
+          "playerName": "カイラ・オールデーカー",
+          "team": "三菱電機 コアラーズ",
+          "number": "#27",
+          "wiaScore": 205.1,
+          "seasonWia": 147.6,
+          "leagueAvgWia": 100.0,
+          "headline": "21分間で37得点15リバウンド、WIA+ 205.1の圧倒的支配力。",
+          "summaryLine": "97-77 vs SMBC / OR 7本 / FG 17-20 (85.0%) / EFF 50",
+          "metrics": [
+            {
+              "label": "WIA+ (総合貢献度)",
+              "value": "205.1",
+              "sub": "時点平均 147.6 / リーグ基準 100.0",
+              "pct": 100
+            },
+            {
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "10",
+              "sub": "OR 7本 + STL 3本 / フューチャー平均 1.77",
+              "pct": 100
+            },
+            {
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "18",
+              "sub": "DR 8 + 2×(STL 3+BLK 2)（平均 4.36）",
+              "pct": 100
+            },
+            {
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "17.7",
+              "sub": "53÷3TO（フューチャー平均 11.08）",
+              "pct": 88
+            }
+          ],
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年11月21日 SMBC 77-97 三菱電機",
+          "gameKey": {
+            "date": "2026/11/21",
+            "teamA": "SMBC TOKYO SOLUA",
+            "teamB": "三菱電機 コアラーズ"
+          }
+        },
+        {
+          "id": "sixthman-p83acd3ff-20261121",
+          "template": "sixth_man",
+          "span": "tall",
+          "kicker": "6TH PLAYER",
+          "periodLabel": "2026.11.21 単試合 / 6thプレイヤー1位",
+          "date": "2026.11.21",
+          "playerName": "渡嘉敷 来夢",
+          "team": "トヨタ自動車 アンテロープス",
+          "number": "#10",
+          "headline": "途中出場24分で17得点、ベンチからチームを勢いづけたWIA+ 151.7。",
+          "gameWia": 151.7,
+          "benchAvgWia": 119.0,
+          "benchGames": 8,
+          "playedGames": 8,
+          "summaryLine": "11/21 vs ENEOS（75-58） / 2P 6-9・FT 5-6 / EFF 23",
+          "metrics": [
+            {
+              "label": "11/21 単試合 WIA+",
+              "value": "151.7",
+              "sub": "リーグ基準 100.0 の 1.5倍",
+              "pct": 76
+            },
+            {
+              "label": "ベンチ平均 WIA+ (プレミア1位)",
+              "value": "119.0",
+              "sub": "ベンチ出場 8 / 8 試合（平均10.6得点）",
+              "pct": 60
+            },
+            {
+              "label": "11/21 TS% / EFF",
+              "value": "73.0%",
+              "sub": "EFF 23 / 2P 6-9・FT 5-6",
+              "pct": 73
+            },
+            {
+              "label": "11/21 守備的圧力",
+              "value": "7",
+              "sub": "DR 3 + 2×(STL 1+BLK 1) / 堅実性 25.0",
+              "pct": 50
+            }
+          ],
+          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年11月21日 トヨタ自動車 75-58 ENEOS",
+          "gameKey": {
+            "date": "2026/11/21",
+            "teamA": "トヨタ自動車 アンテロープス",
+            "teamB": "ENEOSサンフラワーズ"
+          }
+        },
+        {
+          "id": "hothand-p5ec5129c-20261122",
+          "template": "hothand",
+          "span": "medium",
+          "kicker": "HOT HAND",
+          "periodLabel": "2026.11.22 単試合",
+          "date": "2026.11.22",
+          "playerName": "ニアン ンディクンバ",
+          "team": "プレステージインターナショナル アランマーレ",
+          "number": "#8",
+          "headline": "FG成功率90.9%、第3〜4Qに7連続成功。",
+          "heroFraction": "10/11",
+          "pctLabel": "FG 90.9%",
+          "subStatLabel": "28得点 / 最長7連続成功",
+          "shots": [
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 0,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 4,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 4,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 4,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 4,
+              "m": 1,
+              "t": 2
+            }
+          ],
+          "source": "出典 W+独自集計 (match_spotlight) | 2026年11月22日 アランマーレ秋田 75-56 新潟",
+          "gameKey": {
+            "date": "2026/11/22",
+            "teamA": "プレステージインターナショナル アランマーレ",
+            "teamB": "新潟アルビレックスBBラビッツ"
+          }
+        },
+        {
+          "id": "onenumber-minmargin-20261121",
+          "template": "one_number",
+          "span": "compact",
+          "kicker": "ONE NUMBER",
+          "badgeText": "CLOSE GAME ✦",
+          "subjectType": "game",
+          "matchup": "富士通 vs 日立ハイテク",
+          "periodLabel": "2026.11.21 単試合",
+          "date": "2026.11.21",
+          "heroNumber": "1",
+          "heroUnit": "PTS DIFF",
+          "captionLine1": "11/21-22 全14試合で最少点差の73-74接戦決着。",
+          "captionLine2": "日立ハイテク クーガーズが富士通 レッドウェーブを1点差で振り切った一戦。",
+          "source": "出典 Wリーグ公式試合結果 | 2026年11月21日 富士通 73-74 日立ハイテク",
+          "multiGame": false,
+          "gameKey": {
+            "date": "2026/11/21",
+            "teamA": "富士通 レッドウェーブ",
+            "teamB": "日立ハイテク クーガーズ"
+          }
+        }
+      ]
+    },
+    {
+      "issueId": "2026-11-13-15",
+      "issueNumber": 3,
+      "dateLabel": "2026.11.13-15",
+      "editionLabel": "WEEKEND EDITION",
+      "cards": [
+        {
+          "id": "sixthman-peb988f7a-20261115",
+          "template": "sixth_man",
+          "span": "hero",
+          "kicker": "6TH PLAYER",
+          "periodLabel": "2026.11.15 単試合 / 6thプレイヤー8位",
+          "date": "2026.11.15",
+          "playerName": "池田 沙紀",
+          "team": "ENEOSサンフラワーズ",
+          "number": "#2",
+          "headline": "途中出場15分で8得点、ベンチからチームを勢いづけたWIA+ 152.0。",
+          "gameWia": 152.0,
+          "benchAvgWia": 100.0,
+          "benchGames": 6,
+          "playedGames": 6,
+          "summaryLine": "11/15 vs 日立ハイテク（78-55） / 2P 1-2・3P 2-2 / EFF 13",
+          "metrics": [
+            {
+              "label": "11/15 単試合 WIA+",
+              "value": "152.0",
+              "sub": "リーグ基準 100.0 の 1.5倍",
+              "pct": 76
+            },
+            {
+              "label": "ベンチ平均 WIA+ (プレミア8位)",
+              "value": "100.0",
+              "sub": "ベンチ出場 6 / 6 試合（平均2.5得点）",
+              "pct": 50
+            },
+            {
+              "label": "11/15 TS% / EFF",
+              "value": "100.0%",
+              "sub": "EFF 13 / 2P 1-2・3P 2-2",
+              "pct": 100
+            },
+            {
+              "label": "11/15 守備的圧力",
+              "value": "10",
+              "sub": "DR 0 + 2×(STL 4+BLK 1) / 堅実性 10.0",
+              "pct": 71
+            }
+          ],
+          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年11月15日 日立ハイテク 55-78 ENEOS",
+          "gameKey": {
+            "date": "2026/11/15",
+            "teamA": "日立ハイテク クーガーズ",
+            "teamB": "ENEOSサンフラワーズ"
+          }
+        },
+        {
+          "id": "wia-p90fae185-20261114",
+          "template": "wia_spotlight",
+          "span": "tall",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.11.14 単試合",
+          "date": "2026.11.14",
+          "playerName": "シャノン・ティアラ・フルーカー",
+          "team": "東京羽田ヴィッキーズ",
+          "number": "#33",
+          "wiaScore": 181.9,
+          "seasonWia": 157.3,
+          "leagueAvgWia": 100.0,
+          "headline": "26分間で29得点21リバウンド、WIA+ 181.9の圧倒的支配力。",
+          "summaryLine": "91-61 vs 山梨QB / OR 5本 / FG 13-19 (68.4%) / EFF 45",
+          "metrics": [
+            {
+              "label": "WIA+ (総合貢献度)",
+              "value": "181.9",
+              "sub": "時点平均 157.3 / リーグ基準 100.0",
+              "pct": 91
+            },
+            {
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "6",
+              "sub": "OR 5本 + STL 1本 / フューチャー平均 1.84",
+              "pct": 100
+            },
+            {
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "22",
+              "sub": "DR 16 + 2×(STL 1+BLK 2)（平均 4.42）",
+              "pct": 100
+            },
+            {
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "26.5",
+              "sub": "53÷2TO（フューチャー平均 10.67）",
+              "pct": 100
+            }
+          ],
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年11月14日 東京羽田 91-61 山梨QB",
+          "gameKey": {
+            "date": "2026/11/14",
+            "teamA": "東京羽田ヴィッキーズ",
+            "teamB": "山梨クィーンビーズ"
+          }
+        },
+        {
+          "id": "hothand-p7b420887-20261114",
+          "template": "hothand",
+          "span": "medium",
+          "kicker": "HOT HAND",
+          "periodLabel": "2026.11.14 単試合",
+          "date": "2026.11.14",
+          "playerName": "出原 菜月",
+          "team": "東京羽田ヴィッキーズ",
+          "number": "#72",
+          "headline": "FG成功率77.8%、第1〜3Qに5連続成功。",
+          "heroFraction": "7/9",
+          "pctLabel": "FG 77.8%",
+          "subStatLabel": "16得点 / 最長5連続成功",
+          "shots": [
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 3
+            },
+            {
+              "q": 3,
+              "m": 0,
+              "t": 3
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 0,
+              "t": 3
+            },
+            {
+              "q": 4,
+              "m": 1,
+              "t": 3
+            }
+          ],
+          "source": "出典 W+独自集計 (match_spotlight) | 2026年11月14日 東京羽田 91-61 山梨QB",
+          "gameKey": {
+            "date": "2026/11/14",
+            "teamA": "東京羽田ヴィッキーズ",
+            "teamB": "山梨クィーンビーズ"
+          }
+        },
+        {
+          "id": "onenumber-maxpts-20261115",
+          "template": "one_number",
+          "span": "compact",
+          "kicker": "ONE NUMBER",
+          "badgeText": "HIGH SCORE ✦",
+          "subjectType": "game",
+          "matchup": "SMBC vs 新潟",
+          "periodLabel": "2026.11.15 単試合",
+          "date": "2026.11.15",
+          "heroNumber": "175",
+          "heroUnit": "TOTAL PTS",
+          "captionLine1": "11/13-15 全14試合で最多となる両軍合計175得点の打ち合い。",
+          "captionLine2": "SMBC TOKYO SOLUA vs 新潟アルビレックスBBラビッツ（83-92）がハイスコアゲームに。",
+          "source": "出典 Wリーグ公式試合結果 | 2026年11月15日 SMBC 83-92 新潟",
+          "multiGame": false,
+          "gameKey": {
+            "date": "2026/11/15",
+            "teamA": "SMBC TOKYO SOLUA",
+            "teamB": "新潟アルビレックスBBラビッツ"
+          }
+        }
+      ]
+    },
+    {
+      "issueId": "2026-11-07-08",
+      "issueNumber": 2,
+      "dateLabel": "2026.11.07-08",
+      "editionLabel": "WEEKEND EDITION",
+      "cards": [
+        {
+          "id": "wia-pbfcc157c-20261107",
+          "template": "wia_spotlight",
+          "span": "hero",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.11.07 単試合",
+          "date": "2026.11.07",
+          "playerName": "岡本 美優",
+          "team": "トヨタ自動車 アンテロープス",
+          "number": "#11",
+          "wiaScore": 185.6,
+          "seasonWia": 124.3,
+          "leagueAvgWia": 100.0,
+          "headline": "25分間で21得点・6REB・3AST、単試合WIA+ 185.6。",
+          "summaryLine": "96-71 vs アイシン / FG 8-10 (80.0%) / EFF 30",
+          "metrics": [
+            {
+              "label": "WIA+ (総合貢献度)",
+              "value": "185.6",
+              "sub": "時点平均 124.3 / リーグ基準 100.0",
+              "pct": 93
+            },
+            {
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "4",
+              "sub": "OR 3本 + STL 1本 / プレミア平均 1.92",
+              "pct": 67
+            },
+            {
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "7",
+              "sub": "DR 3 + 2×(STL 1+BLK 1)（平均 4.68）",
+              "pct": 50
+            },
+            {
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "30.0",
+              "sub": "30÷1TO (0TO)（プレミア平均 12.99）",
+              "pct": 100
+            }
+          ],
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年11月7日 アイシン 71-96 トヨタ自動車",
+          "gameKey": {
+            "date": "2026/11/07",
+            "teamA": "アイシン ウィングス",
+            "teamB": "トヨタ自動車 アンテロープス"
+          }
+        },
+        {
+          "id": "sixthman-pc0b0cf7a-20261107",
+          "template": "sixth_man",
+          "span": "tall",
+          "kicker": "6TH PLAYER",
+          "periodLabel": "2026.11.07 単試合 / 6thプレイヤー3位",
+          "date": "2026.11.07",
+          "playerName": "ニコル マーガレット フランソン",
+          "team": "広島イーグレッツ",
+          "number": "#1",
+          "headline": "途中出場18分で18得点10リバウンド、WIA+ 148.5の躍動。",
+          "gameWia": 148.5,
+          "benchAvgWia": 107.5,
+          "benchGames": 4,
+          "playedGames": 4,
+          "summaryLine": "11/7 vs SMBC（90-87） / 2P 8-15・3P 0-1・FT 2-3 / EFF 22",
+          "metrics": [
+            {
+              "label": "11/7 単試合 WIA+",
+              "value": "148.5",
+              "sub": "リーグ基準 100.0 の 1.5倍",
+              "pct": 74
+            },
+            {
+              "label": "ベンチ平均 WIA+ (フューチャー3位)",
+              "value": "107.5",
+              "sub": "ベンチ出場 4 / 4 試合（平均11.5得点）",
+              "pct": 54
+            },
+            {
+              "label": "11/7 TS% / EFF",
+              "value": "52.0%",
+              "sub": "EFF 22 / 2P 8-15・3P 0-1・FT 2-3",
+              "pct": 52
+            },
+            {
+              "label": "11/7 守備的圧力",
+              "value": "8",
+              "sub": "DR 6 + 2×BLK 1 / 堅実性 16.0",
+              "pct": 57
+            }
+          ],
+          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年11月7日 広島 90-87 SMBC",
+          "gameKey": {
+            "date": "2026/11/07",
+            "teamA": "広島イーグレッツ",
+            "teamB": "SMBC TOKYO SOLUA"
+          }
+        },
+        {
+          "id": "hothand-p0969c81b-20261108",
+          "template": "hothand",
+          "span": "medium",
+          "kicker": "HOT HAND",
+          "periodLabel": "2026.11.08 単試合",
+          "date": "2026.11.08",
+          "playerName": "エミリー マデリーン カタリナ ポッター",
+          "team": "アイシン ウィングス",
+          "number": "#10",
+          "headline": "FG成功率81.8%、第1〜3Qに6連続成功。",
+          "heroFraction": "9/11",
+          "pctLabel": "FG 81.8%",
+          "subStatLabel": "24得点 / 最長6連続成功",
+          "shots": [
+            {
+              "q": 1,
+              "m": 1,
+              "t": 3
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 3
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 3
+            },
+            {
+              "q": 3,
+              "m": 0,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 0,
+              "t": 2
+            },
+            {
+              "q": 4,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 4,
+              "m": 1,
+              "t": 3
+            }
+          ],
+          "source": "出典 W+独自集計 (match_spotlight) | 2026年11月8日 アイシン 78-98 トヨタ自動車",
+          "gameKey": {
+            "date": "2026/11/08",
+            "teamA": "アイシン ウィングス",
+            "teamB": "トヨタ自動車 アンテロープス"
+          }
+        },
+        {
+          "id": "onenumber-close5-20261108",
+          "template": "one_number",
+          "span": "compact",
+          "kicker": "ONE NUMBER",
+          "badgeText": "CLUTCH WEEKEND ✦",
+          "subjectType": "game",
+          "matchup": "11/7-8 全14試合",
+          "periodLabel": "11/7-8 節集計",
+          "date": "11/7-8",
+          "heroNumber": "6",
+          "heroUnit": "CLOSE GAMES",
+          "captionLine1": "11/7-8 全14試合のうち5点差以内の接戦が6試合。",
+          "captionLine2": "最少点差はトヨタ紡織 51-52 デンソー（1点差）。",
+          "source": "出典 Wリーグ公式試合結果 | 11/7-8 全14試合",
+          "multiGame": true
+        }
+      ]
+    },
+    {
+      "issueId": "2026-10-31-11-01",
+      "issueNumber": 1,
+      "dateLabel": "2026.10.31-11.01",
+      "editionLabel": "WEEKEND EDITION",
+      "cards": [
+        {
+          "id": "wia-p331f0495-20261031",
+          "template": "wia_spotlight",
+          "span": "hero",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.10.31 単試合",
+          "date": "2026.10.31",
+          "playerName": "クエイ・ミラー",
+          "team": "日立ハイテク クーガーズ",
+          "number": "#3",
+          "wiaScore": 208.1,
+          "seasonWia": 153.6,
+          "leagueAvgWia": 100.0,
+          "headline": "28分間で32得点18リバウンド、WIA+ 208.1の圧倒的支配力。",
+          "summaryLine": "95-79 vs アイシン / OR 7本 / FG 13-23 (56.5%) / EFF 42",
+          "metrics": [
+            {
+              "label": "WIA+ (総合貢献度)",
+              "value": "208.1",
+              "sub": "時点平均 153.6 / リーグ基準 100.0",
+              "pct": 100
+            },
+            {
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "9",
+              "sub": "OR 7本 + STL 2本 / プレミア平均 2.51",
+              "pct": 100
+            },
+            {
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "17",
+              "sub": "DR 11 + 2×(STL 2+BLK 1)（平均 6.18）",
+              "pct": 92
+            },
+            {
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "52.0",
+              "sub": "52÷1TO (0TO)（プレミア平均 12.60）",
+              "pct": 100
+            }
+          ],
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年10月31日 日立ハイテク 95-79 アイシン",
+          "gameKey": {
+            "date": "2026/10/31",
+            "teamA": "日立ハイテク クーガーズ",
+            "teamB": "アイシン ウィングス"
+          }
+        },
+        {
+          "id": "sixthman-p3d88da58-20261031",
+          "template": "sixth_man",
+          "span": "tall",
+          "kicker": "6TH PLAYER",
+          "periodLabel": "2026.10.31 単試合 / 6thプレイヤー3位",
+          "date": "2026.10.31",
+          "playerName": "金澤 英果",
+          "team": "東京羽田ヴィッキーズ",
+          "number": "#77",
+          "headline": "途中出場で11得点・5アシスト、流れを引き寄せたWIA+ 141.3。",
+          "gameWia": 141.3,
+          "benchAvgWia": 107.6,
+          "benchGames": 2,
+          "playedGames": 2,
+          "summaryLine": "10/31 vs SMBC（91-58） / 2P 4-5・3P 0-1・FT 3-4 / EFF 17",
+          "metrics": [
+            {
+              "label": "10/31 単試合 WIA+",
+              "value": "141.3",
+              "sub": "リーグ基準 100.0 の 1.4倍",
+              "pct": 71
+            },
+            {
+              "label": "ベンチ平均 WIA+ (フューチャー3位)",
+              "value": "107.6",
+              "sub": "ベンチ出場 2 / 2 試合（平均6.5得点）",
+              "pct": 54
+            },
+            {
+              "label": "10/31 TS% / EFF",
+              "value": "70.9%",
+              "sub": "EFF 17 / 2P 4-5・3P 0-1・FT 3-4",
+              "pct": 71
+            },
+            {
+              "label": "10/31 守備的圧力",
+              "value": "3",
+              "sub": "DR 3 + 2×Stocks 0 / 堅実性 20.0",
+              "pct": 16
+            }
+          ],
+          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年10月31日 SMBC 58-91 東京羽田",
+          "gameKey": {
+            "date": "2026/10/31",
+            "teamA": "SMBC TOKYO SOLUA",
+            "teamB": "東京羽田ヴィッキーズ"
+          }
+        },
+        {
+          "id": "hothand-p90fae185-20261031",
+          "template": "hothand",
+          "span": "medium",
+          "kicker": "HOT HAND",
+          "periodLabel": "2026.10.31 単試合",
+          "date": "2026.10.31",
+          "playerName": "シャノン・ティアラ・フルーカー",
+          "team": "東京羽田ヴィッキーズ",
+          "number": "#33",
+          "headline": "FG成功率81.8%、第2〜3Qに7連続成功。",
+          "heroFraction": "9/11",
+          "pctLabel": "FG 81.8%",
+          "subStatLabel": "20得点 / 最長7連続成功",
+          "shots": [
+            {
+              "q": 1,
+              "m": 0,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 0,
+              "t": 3
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 3,
+              "m": 1,
+              "t": 3
+            }
+          ],
+          "source": "出典 W+独自集計 (match_spotlight) | 2026年10月31日 SMBC 58-91 東京羽田",
+          "gameKey": {
+            "date": "2026/10/31",
+            "teamA": "SMBC TOKYO SOLUA",
+            "teamB": "東京羽田ヴィッキーズ"
+          }
+        },
+        {
+          "id": "onenumber-minmargin-20261101",
+          "template": "one_number",
+          "span": "compact",
+          "kicker": "ONE NUMBER",
+          "badgeText": "CLOSE GAME ✦",
+          "subjectType": "game",
+          "matchup": "ENEOS vs シャンソン",
+          "periodLabel": "2026.11.01 単試合",
+          "date": "2026.11.01",
+          "heroNumber": "3",
+          "heroUnit": "PTS DIFF",
+          "captionLine1": "10/31-11/1 全14試合で最少点差の63-60接戦決着。",
+          "captionLine2": "ENEOSサンフラワーズがシャンソン化粧品 シャンソンVマジックを3点差で振り切った一戦。",
+          "source": "出典 Wリーグ公式試合結果 | 2026年11月1日 ENEOS 63-60 シャンソン",
+          "multiGame": false,
+          "gameKey": {
+            "date": "2026/11/01",
+            "teamA": "ENEOSサンフラワーズ",
+            "teamB": "シャンソン化粧品 シャンソンVマジック"
+          }
+        }
+      ]
+    }
+  ]
+}

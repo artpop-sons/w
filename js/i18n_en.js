@@ -97,6 +97,16 @@
         '📖 EFF・TS％等の用語集はこちら': 'Stats Glossary (EFF / TS% / WIA+)',
         '🏠 HOME': 'HOME',
         '🌟 試合日程＆見どころ': 'Schedule & Previews',
+        '📘 今日のバスケ1分ルール': 'Daily 1-Min Rule',
+        '今日のルールクイズ': 'Daily Rule Quiz',
+        'クイズに挑戦': 'Take Quiz',
+        'スコアボードを見る→': 'View Scoreboard →',
+        'スコアボードを見る →': 'View Scoreboard →',
+        '毎日更新': 'Updated Daily',
+        'もうすぐ記録達成': 'Milestone Watch',
+        'W+ハイライト新聞': 'W+ Highlight Paper',
+        'ランダム・MVP': 'Random MVP',
+        'ただいま準備中です': 'Coming soon',
         '🏆 チーム順位＆個人成績': 'Standings & Leaders',
         '⛹️‍♀️ 選手プロフィール＆成績': 'Player Profiles',
         '記録達成クラブ': 'Career Club',
@@ -316,8 +326,20 @@
                 .replace(/\(日\)/g, '(Sun)').replace(/〜/g, '–');
             return `${divEn} Wk ${m[2]} · ${span} (${m[4]} matchups)`;
         }
+        if ((m = text.match(/^一覧\((\d+)\)$/))) {
+            return `All (${m[1]})`;
+        }
+        if ((m = text.match(/^ランダム・MVP\((\d{1,2}\/\d{1,2})のゲーム\)$/))) {
+            return `Random MVP (${m[1]} Game)`;
+        }
         if ((m = text.match(/^全15チーム・前2日〜後7日\s*\((\d+)名\)$/))) {
             return `All 15 Teams · -2d to +7d (${m[1]})`;
+        }
+        if ((m = text.match(/^他(\d+)名を見る\s*→$/))) {
+            return `See ${m[1]} more →`;
+        }
+        if ((m = text.match(/^(\d+)点差$/))) {
+            return `${m[1]}-pt margin`;
         }
         if ((m = text.match(/^⚔️\s*対戦予習$/))) {
             return 'Preview';

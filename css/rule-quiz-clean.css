@@ -61,12 +61,12 @@ html[data-theme="dark"] #home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn 
 }
 
 /* 5. Q1〜Q3 リスト（選択カード）：囲み枠を廃止し、細い下線＋選択行のみ左3pxルージュラインの端正なリストへ */
-.home-rule-news-row #home-rule-teaser .rt-pc-list {
+#home-rule-teaser .rt-pc-list {
     gap: 0 !important;
     border-top: 1px solid #E8E1D8;
 }
 
-.home-rule-news-row #home-rule-teaser .rt-pc-item {
+#home-rule-teaser .rt-pc-item {
     gap: 4px 8px;
     padding: 9px 10px 9px 11px !important;
     border: none !important;
@@ -78,22 +78,22 @@ html[data-theme="dark"] #home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn 
     transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.home-rule-news-row #home-rule-teaser .rt-pc-item:hover {
+#home-rule-teaser .rt-pc-item:hover {
     background: rgba(27, 39, 66, 0.035) !important;
     border-left-color: rgba(27, 39, 66, 0.28) !important;
 }
 
-.home-rule-news-row #home-rule-teaser .rt-pc-item.is-active {
+#home-rule-teaser .rt-pc-item.is-active {
     background: rgba(214, 54, 73, 0.045) !important;
     border-left-color: #D63649 !important;
     box-shadow: none !important;
 }
 
-.home-rule-news-row #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
+#home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
     background: transparent !important;
 }
 
-.home-rule-news-row #home-rule-teaser .rt-pc-qnum {
+#home-rule-teaser .rt-pc-qnum {
     background: transparent !important;
     border: none !important;
     border-radius: 0 !important;
@@ -106,19 +106,19 @@ html[data-theme="dark"] #home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn 
     flex-shrink: 0;
 }
 
-.home-rule-news-row #home-rule-teaser .rt-pc-qnum::after {
+#home-rule-teaser .rt-pc-qnum::after {
     content: " ·";
     margin-left: 2px;
     opacity: 0.65;
 }
 
-.home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
+#home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
     background: transparent !important;
     color: #D63649 !important;
     font-weight: 700;
 }
 
-.home-rule-news-row #home-rule-teaser .rt-pc-cat {
+#home-rule-teaser .rt-pc-cat {
     background: transparent !important;
     border: none !important;
     border-radius: 0 !important;
@@ -129,73 +129,73 @@ html[data-theme="dark"] #home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn 
     flex-shrink: 0;
 }
 
-.home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-cat {
+#home-rule-teaser .rt-pc-item.is-active .rt-pc-cat {
     color: #475569 !important;
 }
 
-.home-rule-news-row #home-rule-teaser .rt-pc-title {
+#home-rule-teaser .rt-pc-title {
     color: #151F33;
     font-weight: 700;
     margin-left: 2px;
 }
 
-.home-rule-news-row #home-rule-teaser .rt-pc-item:not(.is-active) .rt-pc-title {
+#home-rule-teaser .rt-pc-item:not(.is-active) .rt-pc-title {
     color: #243047;
     font-weight: 600;
 }
 
-html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-list {
+html[data-theme="dark"] #home-rule-teaser .rt-pc-list {
     border-top-color: #262D38;
 }
 
-html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item {
+html[data-theme="dark"] #home-rule-teaser .rt-pc-item {
     background: transparent !important;
     border-bottom-color: #262D38 !important;
     border-left-color: transparent !important;
     box-shadow: none !important;
 }
 
-html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item:hover {
+html[data-theme="dark"] #home-rule-teaser .rt-pc-item:hover {
     background: rgba(255, 255, 255, 0.035) !important;
     border-left-color: rgba(147, 197, 253, 0.4) !important;
 }
 
-html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active {
+html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-active {
     background: rgba(251, 113, 133, 0.08) !important;
     border-left-color: #FB7185 !important;
     box-shadow: none !important;
 }
 
-html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
+html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
     background: transparent !important;
 }
 
-html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-qnum,
-html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+html[data-theme="dark"] #home-rule-teaser .rt-pc-qnum,
+html[data-theme="dark"] #home-rule-teaser .rt-pc-cat {
     background: transparent !important;
     border: none !important;
     color: #8B949E !important;
 }
 
-html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
+html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
     background: transparent !important;
     color: #FB7185 !important;
 }
 
-html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item.is-active .rt-pc-cat {
+html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-active .rt-pc-cat {
     color: #B6C0CC !important;
 }
 
-html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-title {
+html[data-theme="dark"] #home-rule-teaser .rt-pc-title {
     color: #F0F6FC;
 }
 
-html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item:not(.is-active) .rt-pc-title {
+html[data-theme="dark"] #home-rule-teaser .rt-pc-item:not(.is-active) .rt-pc-title {
     color: #D0D7DE;
 }
 
 /* 5.5. 「全45問 攻略進捗」エリア：背景・囲み枠を撤去してスッキリ表示 */
-.home-rule-news-row #home-rule-teaser .rt-pc-progress,
+#home-rule-teaser .rt-pc-progress,
 #home-rule-teaser .rt-pc-progress {
     background: transparent !important;
     border: none !important;
@@ -283,8 +283,8 @@ html[data-theme="dark"] .home-rule-news-row #home-rule-teaser .rt-pc-item:not(.i
 
 /* 文字サイズ切替（M / L）連動 */
 body.french-casual-theme:not(.font-size-small) #home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn,
-body.french-casual-theme:not(.font-size-small) .home-rule-news-row #home-rule-teaser .rt-pc-qnum,
-body.french-casual-theme:not(.font-size-small) .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+body.french-casual-theme:not(.font-size-small) #home-rule-teaser .rt-pc-qnum,
+body.french-casual-theme:not(.font-size-small) #home-rule-teaser .rt-pc-cat {
     font-size: 12.5px;
 }
 
@@ -293,8 +293,8 @@ body.french-casual-theme:not(.font-size-small) #home-rule-teaser .rt-pc-progress
 }
 
 body.french-casual-theme.font-size-large #home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn,
-body.french-casual-theme.font-size-large .home-rule-news-row #home-rule-teaser .rt-pc-qnum,
-body.french-casual-theme.font-size-large .home-rule-news-row #home-rule-teaser .rt-pc-cat {
+body.french-casual-theme.font-size-large #home-rule-teaser .rt-pc-qnum,
+body.french-casual-theme.font-size-large #home-rule-teaser .rt-pc-cat {
     font-size: 14px;
 }
 
