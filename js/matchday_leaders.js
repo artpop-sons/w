@@ -14,6 +14,11 @@
     const FONT_SERIF = "'Fraunces', Georgia, serif";
     const FONT_CORMORANT = "'Cormorant Garamond', Georgia, serif";
     const POSTMARK_CACHE = new Map();
+    const MATCHDAY_FOOTER_LINES = [
+        'DEF: STL+BLK合算 | 6TH: 先発以外の得点 | 2ND: 攻撃リバウンド',
+        '上限3名（超過時は効率指標・WIA+で調整）',
+        'Wリーグ公式の試合記録を基に、W+がオリジナル基準でピックアップ。'
+    ];
 
     // MATCHDAY LEADERS 限定：外国籍／長名選手短縮辞書（data/player_overrides.json から動的読込）
     let MATCHDAY_NAME_OVERRIDES = {};
@@ -968,8 +973,7 @@
                     ${categoriesHtml}
                     <div class="ma-card-bottom">
                         <div class="ma-card-footer">
-                            <div>守備はスティール+ブロック、シックスはベンチスタートの選手の得点、SECOND CHANCEはオフェンスリバウンド。</div>
-                            <div>掲載は各部門最大3名。超過時は効率指標（最終判定はWIA+）で選出。</div>
+                            ${MATCHDAY_FOOTER_LINES.map(line => `<div>${esc(line)}</div>`).join('')}
                         </div>
                         <div class="ma-save-footer" data-html2canvas-ignore="true">
                             <button type="button" class="ma-save-img-btn" data-ma-save-div="${divKey}" data-ma-save-date="${esc(dayObj.date)}" aria-label="${divLabel} マッチデーリーダーズを画像として保存">
@@ -2240,9 +2244,9 @@
         c.globalAlpha = 0.78;
         c.font = `500 9.5px ${FONT_JP}`;
         c.textAlign = 'left';
-        c.fillText('DEF：STL＋BLK合算 ｜ 6TH：先発以外の得点 ｜ 2ND：攻撃リバウンド', padX, y + 6);
-        c.fillText('上限3名（超過時は効率指標・WIA+で調整）', padX, y + 19);
-        c.fillText('Wリーグ公式の試合記録を基に、W+がオリジナル基準でピックアップ。', padX, y + 32);
+        MATCHDAY_FOOTER_LINES.forEach((line, idx) => {
+            c.fillText(line, padX, y + 6 + idx * 13);
+        });
         c.restore();
 
         // 右下ブランド行（spotlight.js 準拠：[W+ロゴ] ダブリュー・プラス）
