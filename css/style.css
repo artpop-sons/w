@@ -3479,7 +3479,7 @@ tr:hover {
 
 .stat-pill-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
     gap: 10px;
 }
 
@@ -3487,14 +3487,18 @@ tr:hover {
     background: var(--bg-subtle);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    padding: 10px 12px;
+    padding: 10px 8px;
     text-align: center;
+    min-width: 0;
 }
 
 .stat-pill .s-label {
     font-size: 11px;
     color: var(--text-muted);
     font-weight: 700;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
 }
 
 .stat-pill .s-val {
@@ -13631,7 +13635,7 @@ body.french-casual-theme.font-size-large .ap-footer-ghost-btn { font-size: 14.5p
 }
 
 /* --- Mサイズ（デフォルト: :not(.font-size-small)） --- */
-body.french-casual-theme:not(.font-size-small) .stat-pill .s-label { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .stat-pill .s-label { font-size: 12px; letter-spacing: -0.03em; }
 body.french-casual-theme:not(.font-size-small) .stat-pill .s-val { font-size: 21px; }
 body.french-casual-theme:not(.font-size-small) .stat-pill .s-rank { font-size: 12px; }
 body.french-casual-theme:not(.font-size-small) .conn-card h3 { font-size: 15.5px; }
@@ -13694,7 +13698,7 @@ body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-today
 body.french-casual-theme:not(.font-size-small) #fanzone-hot-grid .hot-card b { font-size: 14.5px; }
 
 /* --- Lサイズ (.font-size-large) --- */
-body.french-casual-theme.font-size-large .stat-pill .s-label { font-size: 14px; }
+body.french-casual-theme.font-size-large .stat-pill .s-label { font-size: 13px; letter-spacing: -0.03em; }
 body.french-casual-theme.font-size-large .stat-pill .s-val { font-size: 23.5px; }
 body.french-casual-theme.font-size-large .stat-pill .s-rank { font-size: 13.5px; }
 body.french-casual-theme.font-size-large .conn-card h3 { font-size: 17px; }

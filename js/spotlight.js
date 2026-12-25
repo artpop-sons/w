@@ -2841,9 +2841,9 @@
             });
         }
 
-        function nameLinesFirstWidth(fs, tightW, fullW) {
+        function nameLinesFirstWidth(fs, tightW) {
             c.font = `700 ${fs}px ${FONT_JP}`;
-            return c.measureText(p.name).width <= tightW ? tightW : fullW;
+            return tightW;
         }
 
         curY += heroH + gapHero;

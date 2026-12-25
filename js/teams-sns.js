@@ -30,6 +30,20 @@
             .replace(/'/g, '&#39;');
     }
 
+    function safeHttpUrl(raw) {
+        const cleaned = String(raw == null ? '' : raw).replace(/[\x00-\x1F\x7F]+/g, '').trim();
+        if (!cleaned || !/^https?:\/\//i.test(cleaned)) return '';
+        if (typeof URL === 'function') {
+            try {
+                const parsed = new URL(cleaned);
+                if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+            } catch (_) {
+                return '';
+            }
+        }
+        return cleaned;
+    }
+
     function buildNormalizedIndex(data) {
         const map = new Map();
         if (!data || typeof data !== 'object') return map;
@@ -121,33 +135,37 @@
             : teamName;
 
         const links = [];
+        const xUrl = safeHttpUrl(sns.x);
+        const igUrl = safeHttpUrl(sns.instagram);
+        const ttUrl = safeHttpUrl(sns.tiktok);
+        const webUrl = safeHttpUrl(sns.official_site);
 
-        if (sns.x) {
+        if (xUrl) {
             links.push(
-                `<a href="${escapeAttr(sns.x)}" target="_blank" rel="noopener noreferrer" class="team-sns-pill is-x" title="${escapeAttr(nick)} 公式X">`
+                `<a href="${escapeAttr(xUrl)}" target="_blank" rel="noopener noreferrer" class="team-sns-pill is-x" title="${escapeAttr(nick)} 公式X">`
                 + `<span class="team-sns-glyph" aria-hidden="true">𝕏</span><span>公式</span></a>`
             );
         }
-        if (sns.instagram) {
+        if (igUrl) {
             links.push(
-                `<a href="${escapeAttr(sns.instagram)}" target="_blank" rel="noopener noreferrer" class="team-sns-pill is-ig" title="${escapeAttr(nick)} 公式Instagram">`
+                `<a href="${escapeAttr(igUrl)}" target="_blank" rel="noopener noreferrer" class="team-sns-pill is-ig" title="${escapeAttr(nick)} 公式Instagram">`
                 + `<span>IG</span></a>`
             );
         }
-        if (sns.tiktok) {
+        if (ttUrl) {
             links.push(
-                `<a href="${escapeAttr(sns.tiktok)}" target="_blank" rel="noopener noreferrer" class="team-sns-pill is-tt" title="${escapeAttr(nick)} 公式TikTok">`
+                `<a href="${escapeAttr(ttUrl)}" target="_blank" rel="noopener noreferrer" class="team-sns-pill is-tt" title="${escapeAttr(nick)} 公式TikTok">`
                 + `<span>TikTok</span></a>`
             );
         }
-        if (sns.official_site) {
+        if (webUrl) {
             links.push(
-                `<a href="${escapeAttr(sns.official_site)}" target="_blank" rel="noopener noreferrer" class="team-sns-pill is-web" title="${escapeAttr(nick)} 公式サイト">`
+                `<a href="${escapeAttr(webUrl)}" target="_blank" rel="noopener noreferrer" class="team-sns-pill is-web" title="${escapeAttr(nick)} 公式サイト">`
                 + `<span>公式HP ↗</span></a>`
             );
         }
 
-        const absenceUrl = buildAbsenceSearchUrl(master, nick);
+        const absenceUrl = safeHttpUrl(buildAbsenceSearchUrl(master, nick));
         if (absenceUrl) {
             links.push(
                 `<a href="${escapeAttr(absenceUrl)}" target="_blank" rel="noopener noreferrer" class="team-sns-pill is-absence" title="${escapeAttr(nick)} の欠場・不帯同情報をX最新順で検索">`
@@ -181,6 +199,7 @@
         getTeamMaster,
         buildAbsenceSearchUrl,
         renderTeamSnsLinksHtml,
+        safeHttpUrl,
         resetCache: resetTeamsMasterCache
     };
 })(window);

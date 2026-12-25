@@ -655,7 +655,7 @@ function initHomeQuickSearch() {
     if (!form || !input || !dropdown) return;
     _homeQuickSearchBound = true;
 
-    const normText = (s) => String(s || '').toLowerCase().replace(/[\s\u3000]+/g, '');
+    const normText = (s) => String(s || '').toLowerCase().replace(/[\s\u3000・]+/g, '');
     let currentMatches = [];
 
     const getAllDivisionPlayers = () => {
@@ -1459,8 +1459,8 @@ function renderHomeMatchupsBanner() {
             ? venues[0].replace(/（.*?）$/, '')
             : (cities.length > 0 ? cities.join(' / ') : (venues[0] || ''));
 
-        const ticketUrl = (gList.find(g => g['チケットURL']) || {})['チケットURL'] || '';
-        const liveUrl = (gList.find(g => g['ライブ配信URL']) || {})['ライブ配信URL'] || '';
+        const ticketUrl = safeHttpUrl((gList.find(g => g['チケットURL']) || {})['チケットURL'] || '');
+        const liveUrl = safeHttpUrl((gList.find(g => g['ライブ配信URL']) || {})['ライブ配信URL'] || '');
         const extLinksHtml = (ticketUrl || liveUrl) ? `
             <div class="home-mu-ext-links">
                 ${ticketUrl ? `<a href="${escapeHtmlStr(ticketUrl)}" target="_blank" rel="noopener noreferrer" class="home-mu-ext-btn is-ticket" title="この試合のチケット販売ページを開く">観戦チケットはこちら ↗</a>` : ''}
@@ -1887,8 +1887,24 @@ function escapeHtmlStr(str) {
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
+
+function safeHttpUrl(raw) {
+    const cleaned = String(raw == null ? '' : raw).replace(/[\x00-\x1F\x7F]+/g, '').trim();
+    if (!cleaned || !/^https?:\/\//i.test(cleaned)) return '';
+    if (typeof URL === 'function') {
+        try {
+            const parsed = new URL(cleaned);
+            if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+        } catch (_) {
+            return '';
+        }
+    }
+    return cleaned;
+}
+window.safeHttpUrl = safeHttpUrl;
 
 function formatDowHtml(dow) {
     if (!dow) return '';
@@ -1975,6 +1991,12 @@ function renderHomeNewsSection() {
             `<button type="button" class="news-player-pill" data-news-player="${escapeHtmlStr(pn)}" title="${escapeHtmlStr(pn)} 選手の個人詳細スタッツを開く">⛹️‍♀️ ${escapeHtmlStr(pn)}</button>`
         ).join('');
 
+        const safeNewsUrl = safeHttpUrl(it.url);
+        const newsLinkInner = `${teamBadges}<span class="home-news-headline">${escapeHtmlStr(it.title)}</span>`;
+        const newsHeadlineHtml = safeNewsUrl
+            ? `<a href="${escapeHtmlStr(safeNewsUrl)}" target="_blank" rel="noopener noreferrer" class="home-news-link">${newsLinkInner}</a>`
+            : `<span class="home-news-link">${newsLinkInner}</span>`;
+
         return `
             <article class="home-news-item">
                 <div class="home-news-meta">
@@ -1983,9 +2005,7 @@ function renderHomeNewsSection() {
                     <span class="news-cat-pill ${cInfo.cls}">${escapeHtmlStr(cInfo.text)}</span>
                 </div>
                 <div class="home-news-body">
-                    <a href="${escapeHtmlStr(it.url)}" target="_blank" rel="noopener noreferrer" class="home-news-link">
-                        ${teamBadges}<span class="home-news-headline">${escapeHtmlStr(it.title)}</span>
-                    </a>
+                    ${newsHeadlineHtml}
                     <div class="home-news-sub">
                         <span class="news-source">${escapeHtmlStr(it.source || '')}</span>
                         ${playerPills}
@@ -8027,10 +8047,12 @@ function renderFanZoneMatchup() {
         .sort((a, b) => String(a['試合日'] || '').localeCompare(String(b['試合日'] || '')));
 
     const renderUpcomingChip = (s) => {
-        const extLinks = (s['チケットURL'] || s['ライブ配信URL']) ? `
+        const upTicketUrl = safeHttpUrl(s['チケットURL']);
+        const upLiveUrl = safeHttpUrl(s['ライブ配信URL']);
+        const extLinks = (upTicketUrl || upLiveUrl) ? `
             <span class="matchup-sched-ext-links">
-                ${s['チケットURL'] ? `<a href="${escapeHtmlStr(s['チケットURL'])}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-ticket">観戦チケットはこちら ↗</a>` : ''}
-                ${s['ライブ配信URL'] ? `<a href="${escapeHtmlStr(s['ライブ配信URL'])}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-live">バスケットLIVEで観る ↗</a>` : ''}
+                ${upTicketUrl ? `<a href="${escapeHtmlStr(upTicketUrl)}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-ticket">観戦チケットはこちら ↗</a>` : ''}
+                ${upLiveUrl ? `<a href="${escapeHtmlStr(upLiveUrl)}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-live">バスケットLIVEで観る ↗</a>` : ''}
             </span>
         ` : '';
         const rawTipoff = String(s['開始時間'] || '').trim();
@@ -8476,15 +8498,18 @@ function createScheduleRowElement(s, teamObjMap) {
     const shortDate = String(s['試合日'] || '').replace(/^\d{4}[\/\-]/, '');
 
     const extBtns = [];
+    const schedTicketUrl = safeHttpUrl(s['チケットURL']);
+    const schedLiveUrl = safeHttpUrl(s['ライブ配信URL']);
+    const schedVodUrl = safeHttpUrl(s['見逃し配信URL']);
     if (!s['実施済']) {
-        if (s['チケットURL']) {
-            extBtns.push(`<a href="${escapeHtmlStr(s['チケットURL'])}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-ticket">観戦チケットはこちら ↗</a>`);
+        if (schedTicketUrl) {
+            extBtns.push(`<a href="${escapeHtmlStr(schedTicketUrl)}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-ticket">観戦チケットはこちら ↗</a>`);
         }
-        if (s['ライブ配信URL']) {
-            extBtns.push(`<a href="${escapeHtmlStr(s['ライブ配信URL'])}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-live">バスケットLIVEで観る ↗</a>`);
+        if (schedLiveUrl) {
+            extBtns.push(`<a href="${escapeHtmlStr(schedLiveUrl)}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-live">バスケットLIVEで観る ↗</a>`);
         }
-    } else if (s['見逃し配信URL']) {
-        extBtns.push(`<a href="${escapeHtmlStr(s['見逃し配信URL'])}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-vod">見逃し配信 ↗</a>`);
+    } else if (schedVodUrl) {
+        extBtns.push(`<a href="${escapeHtmlStr(schedVodUrl)}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-vod">見逃し配信 ↗</a>`);
     }
     const watchCellHtml = extBtns.length > 0
         ? `<div class="sched-ext-wrap">${extBtns.join('')}</div>`
