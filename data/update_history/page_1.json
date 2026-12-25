@@ -3,11 +3,44 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 1,
   "per_page": 5,
-  "total_entries": 24,
+  "total_entries": 25,
   "total_pages": 5,
   "has_next": true,
-  "generated_at": "2026-12-25T21:31:39+09:00",
+  "generated_at": "2026-12-25T21:55:24+09:00",
   "entries": [
+    {
+      "id": "20261225-215524",
+      "updated_at": "2026-12-25T21:55:24+09:00",
+      "updated_at_label": "2026/12/25(金) 21:55 JST",
+      "trigger_label": "手動実行",
+      "summary": "公式記録の訂正を1試合に反映しました。",
+      "counts": {
+        "new_games": 0,
+        "revised_games": 1,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "revised",
+          "division": "future",
+          "division_label": "フューチャー",
+          "date": "2026/12/25",
+          "dow": "金",
+          "home": "東京羽田",
+          "away": "アランマーレ秋田",
+          "home_score": 92,
+          "away_score": 63,
+          "venue": "",
+          "pbp_file": "20261225_01",
+          "revision_note": "Play-by-Play記録の公式訂正を反映"
+        }
+      ]
+    },
     {
       "id": "20261225-213139",
       "updated_at": "2026-12-25T21:31:39+09:00",
@@ -234,45 +267,12 @@
       ],
       "games": [],
       "link_note": "今後の開催カードにおけるバスケットLIVE配信URL・チケット購入リンクを最新化"
-    },
-    {
-      "id": "20261221-071517",
-      "updated_at": "2026-12-21T07:15:17+09:00",
-      "updated_at_label": "2026/12/21(月) 07:15 JST",
-      "trigger_label": "翌朝チェック・公式訂正確認 (07:12)",
-      "summary": "公式記録の訂正を1試合に反映しました。",
-      "counts": {
-        "new_games": 0,
-        "revised_games": 1,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "revised",
-          "division": "future",
-          "division_label": "フューチャー",
-          "date": "2026/12/20",
-          "dow": "日",
-          "home": "アランマーレ秋田",
-          "away": "山梨QB",
-          "home_score": 54,
-          "away_score": 56,
-          "venue": "",
-          "pbp_file": "20261220_05",
-          "revision_note": "出場時間等の公式訂正を反映（1選手）"
-        }
-      ]
     }
   ],
   "latest_game_date": "2026/12/25",
   "latest_game_dow": "金",
   "summary_totals": {
     "new_games": 29,
-    "revised_games": 33
+    "revised_games": 34
   }
 }

@@ -3,11 +3,44 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 2,
   "per_page": 5,
-  "total_entries": 24,
+  "total_entries": 25,
   "total_pages": 5,
   "has_next": true,
-  "generated_at": "2026-12-25T21:31:39+09:00",
+  "generated_at": "2026-12-25T21:55:24+09:00",
   "entries": [
+    {
+      "id": "20261221-071517",
+      "updated_at": "2026-12-21T07:15:17+09:00",
+      "updated_at_label": "2026/12/21(月) 07:15 JST",
+      "trigger_label": "翌朝チェック・公式訂正確認 (07:12)",
+      "summary": "公式記録の訂正を1試合に反映しました。",
+      "counts": {
+        "new_games": 0,
+        "revised_games": 1,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "revised",
+          "division": "future",
+          "division_label": "フューチャー",
+          "date": "2026/12/20",
+          "dow": "日",
+          "home": "アランマーレ秋田",
+          "away": "山梨QB",
+          "home_score": 54,
+          "away_score": 56,
+          "venue": "",
+          "pbp_file": "20261220_05",
+          "revision_note": "出場時間等の公式訂正を反映（1選手）"
+        }
+      ]
+    },
     {
       "id": "20261220-185341",
       "updated_at": "2026-12-20T18:53:41+09:00",
@@ -135,39 +168,6 @@
           "away_score": 85,
           "venue": "",
           "pbp_file": "20261220_06"
-        }
-      ]
-    },
-    {
-      "id": "20261220-171354",
-      "updated_at": "2026-12-20T17:13:54+09:00",
-      "updated_at_label": "2026/12/20(日) 17:13 JST",
-      "trigger_label": "試合日 定期自動取得 (30分間隔)",
-      "summary": "公式記録の訂正を1試合に反映しました。",
-      "counts": {
-        "new_games": 0,
-        "revised_games": 1,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "revised",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/20",
-          "dow": "日",
-          "home": "アイシン",
-          "away": "日立ハイテク",
-          "home_score": 68,
-          "away_score": 84,
-          "venue": "",
-          "pbp_file": "20261220_04",
-          "revision_note": "Play-by-Play記録の公式訂正を反映"
         }
       ]
     }

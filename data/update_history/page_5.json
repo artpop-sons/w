@@ -3,11 +3,43 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 5,
   "per_page": 5,
-  "total_entries": 24,
+  "total_entries": 25,
   "total_pages": 5,
   "has_next": false,
-  "generated_at": "2026-12-25T21:31:39+09:00",
+  "generated_at": "2026-12-25T21:55:24+09:00",
   "entries": [
+    {
+      "id": "20261219-155131",
+      "updated_at": "2026-12-19T15:51:31+09:00",
+      "updated_at_label": "2026/12/19(土) 15:51 JST",
+      "trigger_label": "手動実行",
+      "summary": "新規終了試合を1試合（プレミア1）取り込みました。",
+      "counts": {
+        "new_games": 1,
+        "revised_games": 0,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "new",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/19",
+          "dow": "土",
+          "home": "トヨタ紡織",
+          "away": "トヨタ自動車",
+          "home_score": 57,
+          "away_score": 64,
+          "venue": "",
+          "pbp_file": "20261219_01"
+        }
+      ]
+    },
     {
       "id": "20261216-0829",
       "updated_at": "2026-12-16T08:29:00+09:00",
