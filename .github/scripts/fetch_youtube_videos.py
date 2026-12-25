@@ -627,7 +627,7 @@ def save_videos_json(videos, views_updated_at=""):
         "videos": videos,
     }
     with open(OUTPUT_JSON_PATH, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
 
     # HOMEタブ用：最新動画を中心に上位12本だけを抽出した超軽量JSON（数KB）
     home_payload = {
