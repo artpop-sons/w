@@ -510,6 +510,131 @@
         return l.length >= 3 || r.length >= 3 || Math.abs(l.length - r.length) >= 2;
     }
 
+    /**
+     * 6部門（SCORER → 3PT → PLAYMAKER → 2ND → DEF → 6TH）を段階に応じて行グループ化する。
+     * stage 0: 固定ペア (0,1), (2,3), (4,5) で shouldStackPair により 1列/2列を切替
+     * stage 1: 1〜2名部門同士を優先ペアリングし、3名以上は単独1列
+     * stage 2: 全3行×2列化（3名部門同士を優先ペアリングし高さを最小化）
+     */
+    function groupAwardCategories(cats, stage) {
+        const list = Array.isArray(cats) ? cats : [];
+        const rows = [];
+        if (stage === 0) {
+            for (let i = 0; i < list.length; i += 2) {
+                const a = list[i];
+                const b = list[i + 1];
+                if (!b) {
+                    rows.push({ cells: [a], stacked: true });
+                } else if (shouldStackPair(a.items, b.items)) {
+                    rows.push({ cells: [a], stacked: true });
+                    rows.push({ cells: [b], stacked: true });
+                } else {
+                    rows.push({ cells: [a, b], stacked: false });
+                }
+            }
+            return rows;
+        }
+        if (stage === 1) {
+            const used = new Set();
+            for (let i = 0; i < list.length; i++) {
+                if (used.has(i)) continue;
+                const a = list[i];
+                const aLen = a.items.length;
+                if (aLen >= 3) {
+                    used.add(i);
+                    rows.push({ cells: [a], stacked: true });
+                    continue;
+                }
+                let partnerIdx = -1;
+                for (let j = i + 1; j < list.length; j++) {
+                    if (used.has(j)) continue;
+                    const b = list[j];
+                    if (b.items.length < 3 && !shouldStackPair(a.items, b.items)) {
+                        partnerIdx = j;
+                        break;
+                    }
+                }
+                used.add(i);
+                if (partnerIdx >= 0) {
+                    used.add(partnerIdx);
+                    rows.push({ cells: [a, list[partnerIdx]], stacked: false });
+                } else {
+                    rows.push({ cells: [a], stacked: true });
+                }
+            }
+            return rows;
+        }
+        // stage 2: 全3行×2列（3名以上同士を優先ペアリングして高さを抑えつつ元順序を尊重）
+        const indexed = list.map((item, idx) => ({ item, idx }));
+        const heavy = indexed.filter(x => x.item.items.length >= 3);
+        const light = indexed.filter(x => x.item.items.length < 3);
+        const pairs = [];
+        while (heavy.length >= 2) {
+            const p1 = heavy.shift();
+            const p2 = heavy.shift();
+            pairs.push({ minIdx: Math.min(p1.idx, p2.idx), cells: [p1.item, p2.item], stacked: false });
+        }
+        if (heavy.length === 1) {
+            const p1 = heavy.shift();
+            if (light.length > 0) {
+                // 元位置に最も近い軽量部門とペアにする
+                let bestIdx = 0;
+                let bestDist = Math.abs(light[0].idx - p1.idx);
+                for (let k = 1; k < light.length; k++) {
+                    const d = Math.abs(light[k].idx - p1.idx);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        bestIdx = k;
+                    }
+                }
+                const p2 = light.splice(bestIdx, 1)[0];
+                const ordered = p1.idx < p2.idx ? [p1.item, p2.item] : [p2.item, p1.item];
+                pairs.push({ minIdx: Math.min(p1.idx, p2.idx), cells: ordered, stacked: false });
+            } else {
+                pairs.push({ minIdx: p1.idx, cells: [p1.item], stacked: true });
+            }
+        }
+        while (light.length >= 2) {
+            const p1 = light.shift();
+            const p2 = light.shift();
+            pairs.push({ minIdx: Math.min(p1.idx, p2.idx), cells: [p1.item, p2.item], stacked: false });
+        }
+        if (light.length === 1) {
+            const p1 = light.shift();
+            pairs.push({ minIdx: p1.idx, cells: [p1.item], stacked: true });
+        }
+        pairs.sort((a, b) => a.minIdx - b.minIdx);
+        return pairs.map(p => ({ cells: p.cells, stacked: p.stacked }));
+    }
+
+    /**
+     * グルーピング結果から論理高さを概算する（Web側・Canvas初期判定共通）。
+     */
+    function estimateAwardRowsHeight(rows, compactMode) {
+        const lineH = compactMode ? 20 : 23;
+        const barH = compactMode ? 21 : 24;
+        const rowPad = compactMode ? 28 : 36;
+        return rows.reduce((sum, row) => {
+            const maxItems = Math.max(...row.cells.map(c => Math.max(1, c.items.length)));
+            const maxBars = Math.max(...row.cells.map(c => Math.max(1, c.items.length)));
+            return sum + rowPad + maxItems * lineH + maxBars * barH;
+        }, 0);
+    }
+
+    function determineWebAwardLayout(cats) {
+        const baseOverhead = 440; // header + mvp + footer + margins 概算
+        const limitH = 906;       // 680px幅における 3:4 上限
+        const s0 = groupAwardCategories(cats, 0);
+        if (baseOverhead + estimateAwardRowsHeight(s0, false) <= limitH) {
+            return { stage: 0, rows: s0 };
+        }
+        const s1 = groupAwardCategories(cats, 1);
+        if (baseOverhead + estimateAwardRowsHeight(s1, false) <= limitH) {
+            return { stage: 1, rows: s1 };
+        }
+        return { stage: 2, rows: groupAwardCategories(cats, 2) };
+    }
+
     function splitRowValParts(val) {
         const s = String(val ?? '');
         const m = s.match(/^([^\d+-]*?(?:3P[^\d+-]*)?)([+-]?\d+(?:\.\d+)?)(.*)$/);
@@ -686,34 +811,9 @@
             `;
         }).join('') : '';
 
-        const topStacked = shouldStackPair(scorerWinners, shooterWinners);
-        const duoTopHtml = `
-            <div class="ma-duo-top-grid${topStacked ? ' is-stacked' : ''}">
-                <div class="ma-duo-top-cell">
-                    ${buildRowInnerHtml({
-                        cat: 'TOP SCORER',
-                        bodyHtml: scorerBody,
-                        val: scorer ? scorer.value_label : '該当なし',
-                        isEmpty: !scorer,
-                        barsHtml: scorerBars
-                    })}
-                </div>
-                <div class="ma-duo-top-cell">
-                    ${buildRowInnerHtml({
-                        cat: '3PT LEADER',
-                        bodyHtml: shooterBody,
-                        val: shooter ? shooter.value_label : '該当なし',
-                        isEmpty: !shooter,
-                        barsHtml: shooterBars
-                    })}
-                </div>
-            </div>
-        `;
-
-        // 3. BEST DEFENDER (STL + BLK 2色スタック横バー)
+        // 6部門を定義順（SCORER → 3PT → PLAYMAKER → 2ND → DEF → 6TH）で構築し共通グルーピングを適用
         const defender = aw.defender;
         const defenderWinners = defender && Array.isArray(defender.winners) ? defender.winners.slice(0, 3) : [];
-        const defenderCompact = Boolean(defenderWinners.length >= 3);
         const defenderBody = defenderWinners.length ? defenderWinners.map(renderWinnerItemHtml).join('') : '<div class="ma-row-empty">該当なし</div>';
         const defenderBars = defenderWinners.length ? defenderWinners.map(w => {
             const tot = Math.max(1, Number(w.stocks) || (w.stl + w.blk) || 1);
@@ -740,7 +840,6 @@
             `;
         }).join('') : '';
 
-        // 4. BEST SIXTH PLAYER (2P/3P/FT 3色スタック横バー)
         const sixth = aw.sixth;
         const sixthWinners = sixth && Array.isArray(sixth.winners) ? sixth.winners.slice(0, 3) : [];
         const sixthBody = sixthWinners.length ? sixthWinners.map(renderWinnerItemHtml).join('') : '<div class="ma-row-empty">該当なし</div>';
@@ -775,32 +874,6 @@
             `;
         }).join('') : '';
 
-        const bottomStacked = shouldStackPair(defenderWinners, sixthWinners);
-        const duoBottomHtml = `
-            <div class="ma-duo-top-grid is-bottom-row${bottomStacked ? ' is-stacked' : ''}">
-                <div class="ma-duo-top-cell">
-                    ${buildRowInnerHtml({
-                        cat: 'BEST DEFENDER',
-                        bodyHtml: defenderBody,
-                        val: defender ? defender.value_label : '該当なし',
-                        isEmpty: !defender,
-                        isCompact: defenderCompact,
-                        barsHtml: defenderBars
-                    })}
-                </div>
-                <div class="ma-duo-top-cell">
-                    ${buildRowInnerHtml({
-                        cat: 'BEST SIXTH PLAYER',
-                        bodyHtml: sixthBody,
-                        val: sixth ? sixth.value_label : '該当なし',
-                        isEmpty: !sixth,
-                        barsHtml: sixthBars
-                    })}
-                </div>
-            </div>
-        `;
-
-        // 5. PLAYMAKER & 6. SECOND CHANCE (3行目: 1行2列 / shouldStackPair で 1行1列切替)
         const pm = aw.playmaker;
         const pmItems = pm && Array.isArray(pm.items) ? pm.items.slice(0, 3) : [];
         const pmBody = pmItems.length ? pmItems.map(renderWinnerItemHtml).join('') : '<div class="ma-row-empty">該当なし</div>';
@@ -853,31 +926,33 @@
             `;
         }).join('') : '';
 
-        const thirdStacked = shouldStackPair(pmItems, scWinners);
-        const duoMiddleHtml = `
-            <div class="ma-duo-top-grid${thirdStacked ? ' is-stacked' : ''}">
+        const webCats = [
+            { cat: 'TOP SCORER', items: scorerWinners, bodyHtml: scorerBody, val: scorer ? scorer.value_label : '該当なし', isEmpty: !scorer, barsHtml: scorerBars },
+            { cat: '3PT LEADER', items: shooterWinners, bodyHtml: shooterBody, val: shooter ? shooter.value_label : '該当なし', isEmpty: !shooter, barsHtml: shooterBars },
+            { cat: 'PLAYMAKER', items: pmItems, bodyHtml: pmBody, val: pm ? pm.value_label : '該当なし', isEmpty: !pm, barsHtml: pmBars },
+            { cat: 'SECOND CHANCE', items: scWinners, bodyHtml: scBody, val: sc ? sc.value_label : '該当なし', isEmpty: !sc, barsHtml: scBars },
+            { cat: 'BEST DEFENDER', items: defenderWinners, bodyHtml: defenderBody, val: defender ? defender.value_label : '該当なし', isEmpty: !defender, barsHtml: defenderBars },
+            { cat: 'BEST SIXTH PLAYER', items: sixthWinners, bodyHtml: sixthBody, val: sixth ? sixth.value_label : '該当なし', isEmpty: !sixth, barsHtml: sixthBars }
+        ];
+        const webLayout = determineWebAwardLayout(webCats);
+        const categoriesHtml = webLayout.rows.map((row, rIdx) => {
+            const isLast = rIdx === webLayout.rows.length - 1;
+            const stackedCls = row.cells.length === 1 ? ' is-stacked' : '';
+            const lastCls = isLast ? ' is-bottom-row' : '';
+            const cellsHtml = row.cells.map(cell => `
                 <div class="ma-duo-top-cell">
                     ${buildRowInnerHtml({
-                        cat: 'PLAYMAKER',
-                        bodyHtml: pmBody,
-                        val: pm ? pm.value_label : '該当なし',
-                        isEmpty: !pm,
-                        isCompact: pmItems.length >= 3,
-                        barsHtml: pmBars
+                        cat: cell.cat,
+                        bodyHtml: cell.bodyHtml,
+                        val: cell.val,
+                        isEmpty: cell.isEmpty,
+                        isCompact: cell.items.length >= 3,
+                        barsHtml: cell.barsHtml
                     })}
                 </div>
-                <div class="ma-duo-top-cell">
-                    ${buildRowInnerHtml({
-                        cat: 'SECOND CHANCE',
-                        bodyHtml: scBody,
-                        val: sc ? sc.value_label : '該当なし',
-                        isEmpty: !sc,
-                        isCompact: scWinners.length >= 3,
-                        barsHtml: scBars
-                    })}
-                </div>
-            </div>
-        `;
+            `).join('');
+            return `<div class="ma-duo-top-grid${stackedCls}${lastCls}">${cellsHtml}</div>`;
+        }).join('');
 
         return `
             <div class="ma-card-shell is-${divKey}${activeCls}" data-div="${divKey}">
@@ -890,9 +965,7 @@
                         <span class="ma-card-date">${esc(dateDot)} <span class="ma-card-date-games">全${divData.games_count}試合</span></span>
                     </div>
                     ${heroHtml}
-                    ${duoTopHtml}
-                    ${duoMiddleHtml}
-                    ${duoBottomHtml}
+                    ${categoriesHtml}
                     <div class="ma-card-bottom">
                         <div class="ma-card-footer">
                             <div>守備はスティール+ブロック、シックスはベンチスタートの選手の得点、SECOND CHANCEはオフェンスリバウンド。</div>
@@ -984,7 +1057,7 @@
         off.width = w;
         off.height = h;
         const octx = off.getContext('2d');
-        const inkColor = isDark ? '#94A3B8' : '#475569';
+        const inkColor = isDark ? '#CBD5E1' : '#475569';
 
         octx.strokeStyle = inkColor;
         octx.fillStyle = inkColor;
@@ -1397,33 +1470,6 @@
         const defenderWinners = aw.defender && Array.isArray(aw.defender.winners) ? aw.defender.winners.slice(0, 3) : [];
         const sixthWinners = aw.sixth && Array.isArray(aw.sixth.winners) ? aw.sixth.winners.slice(0, 3) : [];
 
-        const duoTopLeft = {
-            cat: 'TOP SCORER',
-            lines: scorerWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
-            bars: scorerWinners.map(w => {
-                const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
-                return {
-                    left: (scorerWinners.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '') + `チーム得点の ${w.pts_share ?? 0}%`,
-                    right: `${w.pts}/${w.team_pts || w.pts}点`,
-                    segs: [{ pct: w.pts_share ?? 0, col: barCols.seg1 }]
-                };
-            }),
-            val: aw.scorer ? aw.scorer.value_label : '該当なし'
-        };
-        const duoTopRight = {
-            cat: '3PT LEADER',
-            lines: shooterWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
-            bars: shooterWinners.map(w => {
-                const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
-                return {
-                    left: (shooterWinners.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '') + '3P成功率',
-                    right: `${w.tpm}/${w.tpa} (${w.tp_pct ?? 0}%)`,
-                    segs: [{ pct: w.tp_pct ?? 0, col: barCols.seg1 }]
-                };
-            }),
-            val: aw.shooter ? aw.shooter.value_label : '該当なし'
-        };
-
         const assignStackPalette = (rawSegs, barCols) => {
             const cols = [barCols.seg1, barCols.seg2, barCols.seg3];
             return rawSegs.filter(s => s.pct > 0).map((s, idx) => ({
@@ -1432,9 +1478,93 @@
             }));
         };
 
-        const rowDefs = [
+        const pm = aw.playmaker;
+        const pmItems = pm && Array.isArray(pm.items) ? pm.items.slice(0, 3) : [];
+        const sc = aw.second_chance;
+        const scWinners = sc && Array.isArray(sc.winners) ? sc.winners.slice(0, 3) : [];
+
+        const canvasCats = [
+            {
+                cat: 'TOP SCORER',
+                items: scorerWinners,
+                compact: false,
+                lines: scorerWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                bars: scorerWinners.map(w => {
+                    const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
+                    return {
+                        left: (scorerWinners.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '') + `チーム得点の ${w.pts_share ?? 0}%`,
+                        right: `${w.pts}/${w.team_pts || w.pts}点`,
+                        segs: [{ pct: w.pts_share ?? 0, col: barCols.seg1 }]
+                    };
+                }),
+                val: aw.scorer ? aw.scorer.value_label : '該当なし'
+            },
+            {
+                cat: '3PT LEADER',
+                items: shooterWinners,
+                compact: false,
+                lines: shooterWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                bars: shooterWinners.map(w => {
+                    const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
+                    return {
+                        left: (shooterWinners.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '') + '3P成功率',
+                        right: `${w.tpm}/${w.tpa} (${w.tp_pct ?? 0}%)`,
+                        segs: [{ pct: w.tp_pct ?? 0, col: barCols.seg1 }]
+                    };
+                }),
+                val: aw.shooter ? aw.shooter.value_label : '該当なし'
+            },
+            {
+                cat: 'PLAYMAKER',
+                items: pmItems,
+                compact: pmItems.length >= 3,
+                lines: pmItems.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                bars: pmItems.map(w => {
+                    const ast = Number(w.ast) || 0;
+                    const teamAst = Number(w.team_ast) || ast || 1;
+                    const astPct = Math.max(0, Math.min(100, Math.round((Number(w.ast_share) || 0) * 100)));
+                    const pref = pmItems.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '';
+                    const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
+                    return {
+                        left: `${pref}チームASTの ${astPct}%`,
+                        badge: Number(w.to) === 0 ? 'ターンオーバーなし' : '',
+                        right: `${ast}/${teamAst}本`,
+                        segs: [{ pct: astPct, col: barCols.seg1 }]
+                    };
+                }),
+                val: pm ? pm.value_label : '該当なし'
+            },
+            {
+                cat: 'SECOND CHANCE',
+                items: scWinners,
+                compact: scWinners.length >= 3,
+                lines: scWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                bars: scWinners.map(w => {
+                    const orb = Number(w.orb) || 0;
+                    const drb = Number(w.drb) || 0;
+                    const reb = Number(w.reb) || (orb + drb);
+                    const tot = Math.max(1, reb);
+                    const orbPct = Math.round((orb / tot) * 100);
+                    const pref = scWinners.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '';
+                    const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
+                    return {
+                        left: formatNonZeroBreakdown([
+                            { label: 'ORB', value: orb },
+                            { label: 'DRB', value: drb }
+                        ], pref),
+                        right: `計${reb}本`,
+                        isStacked: true,
+                        segs: assignStackPalette([
+                            { pct: orb > 0 ? orbPct : 0 },
+                            { pct: drb > 0 ? (100 - orbPct) : 0 }
+                        ], barCols)
+                    };
+                }),
+                val: sc ? sc.value_label : '該当なし'
+            },
             {
                 cat: 'BEST DEFENDER',
+                items: defenderWinners,
                 compact: Boolean(defenderWinners.length >= 3),
                 lines: defenderWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
                 bars: defenderWinners.map(w => {
@@ -1458,6 +1588,8 @@
             },
             {
                 cat: 'BEST SIXTH PLAYER',
+                items: sixthWinners,
+                compact: false,
                 lines: sixthWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
                 bars: sixthWinners.map(w => {
                     const tot = Math.max(1, Number(w.pts) || 1);
@@ -1486,58 +1618,6 @@
                 val: aw.sixth ? aw.sixth.value_label : '該当なし'
             }
         ];
-
-        const pm = aw.playmaker;
-        const pmItems = pm && Array.isArray(pm.items) ? pm.items.slice(0, 3) : [];
-        const pmRow = {
-            cat: 'PLAYMAKER',
-            compact: pmItems.length >= 3,
-            lines: pmItems.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
-            bars: pmItems.map(w => {
-                const ast = Number(w.ast) || 0;
-                const teamAst = Number(w.team_ast) || ast || 1;
-                const astPct = Math.max(0, Math.min(100, Math.round((Number(w.ast_share) || 0) * 100)));
-                const pref = pmItems.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '';
-                const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
-                return {
-                    left: `${pref}チームASTの ${astPct}%`,
-                    badge: Number(w.to) === 0 ? 'ターンオーバーなし' : '',
-                    right: `${ast}/${teamAst}本`,
-                    segs: [{ pct: astPct, col: barCols.seg1 }]
-                };
-            }),
-            val: pm ? pm.value_label : '該当なし'
-        };
-
-        const sc = aw.second_chance;
-        const scWinners = sc && Array.isArray(sc.winners) ? sc.winners.slice(0, 3) : [];
-        const scRow = {
-            cat: 'SECOND CHANCE',
-            compact: scWinners.length >= 3,
-            lines: scWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
-            bars: scWinners.map(w => {
-                const orb = Number(w.orb) || 0;
-                const drb = Number(w.drb) || 0;
-                const reb = Number(w.reb) || (orb + drb);
-                const tot = Math.max(1, reb);
-                const orbPct = Math.round((orb / tot) * 100);
-                const pref = scWinners.length > 1 ? getLeaderDisplayName(w.player).split(/[\s・]/)[0] + ' ' : '';
-                const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
-                return {
-                    left: formatNonZeroBreakdown([
-                        { label: 'ORB', value: orb },
-                        { label: 'DRB', value: drb }
-                    ], pref),
-                    right: `計${reb}本`,
-                    isStacked: true,
-                    segs: assignStackPalette([
-                        { pct: orb > 0 ? orbPct : 0 },
-                        { pct: drb > 0 ? (100 - orbPct) : 0 }
-                    ], barCols)
-                };
-            }),
-            val: sc ? sc.value_label : '該当なし'
-        };
 
         const logicalW = 680;
         const padX = 32;
@@ -1595,13 +1675,13 @@
 
                 if (nw <= maxTextW) {
                     if (ln.sub && nw + 6 + sw <= maxTextW) {
-                        drawn.push({ name: ln.name, nfs, subInline: ln.sub, team: ln.sub, jersey: ln.jersey, showIcon: true, yOff: curYOffset, subNextLine: false });
+                        drawn.push({ name: ln.name, nfs, maxTextW, subInline: ln.sub, team: ln.sub, jersey: ln.jersey, showIcon: true, yOff: curYOffset, subNextLine: false });
                         curYOffset += lineStep;
                     } else if (ln.sub) {
-                        drawn.push({ name: ln.name, nfs, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: true, yOff: curYOffset, subNextLine: true, subText: ln.sub });
-                        curYOffset += lineStep + 16;
+                        drawn.push({ name: ln.name, nfs, maxTextW, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: true, yOff: curYOffset, subNextLine: true, subText: ln.sub });
+                        curYOffset += lineStep + 14;
                     } else {
-                        drawn.push({ name: ln.name, nfs, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: true, yOff: curYOffset, subNextLine: false });
+                        drawn.push({ name: ln.name, nfs, maxTextW, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: true, yOff: curYOffset, subNextLine: false });
                         curYOffset += lineStep;
                     }
                 } else {
@@ -1612,14 +1692,14 @@
                         if (isLast && ln.sub) {
                             const lw = tc.measureText(wLine).width;
                             if (lw + 6 + sw <= maxTextW) {
-                                drawn.push({ name: wLine, nfs, subInline: ln.sub, team: ln.sub, jersey: ln.jersey, showIcon: wIdx === 0, yOff: curYOffset, subNextLine: false });
+                                drawn.push({ name: wLine, nfs, maxTextW, subInline: ln.sub, team: ln.sub, jersey: ln.jersey, showIcon: wIdx === 0, yOff: curYOffset, subNextLine: false });
                                 curYOffset += lineStep;
                             } else {
-                                drawn.push({ name: wLine, nfs, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: wIdx === 0, yOff: curYOffset, subNextLine: true, subText: ln.sub });
-                                curYOffset += lineStep + 16;
+                                drawn.push({ name: wLine, nfs, maxTextW, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: wIdx === 0, yOff: curYOffset, subNextLine: true, subText: ln.sub });
+                                curYOffset += lineStep + 14;
                             }
                         } else {
-                            drawn.push({ name: wLine, nfs, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: wIdx === 0, yOff: curYOffset, subNextLine: false });
+                            drawn.push({ name: wLine, nfs, maxTextW, subInline: '', team: ln.sub, jersey: ln.jersey, showIcon: wIdx === 0, yOff: curYOffset, subNextLine: false });
                             curYOffset += lineStep;
                         }
                     });
@@ -1628,58 +1708,70 @@
             return { drawn, totalH: Math.max(lineStep, curYOffset) };
         };
 
-        const topStacked = shouldStackPair(scorerWinners, shooterWinners);
-        const bottomStacked = shouldStackPair(defenderWinners, sixthWinners);
-        const thirdStacked = shouldStackPair(pmItems, scWinners);
-
         const duoZoneW = logicalW / 2 - padX - 16;
         const fullZoneW = logicalW - padX * 2 - 4;
-        const topZoneW = topStacked ? fullZoneW : duoZoneW;
-        const botZoneW = bottomStacked ? fullZoneW : duoZoneW;
-        const thirdZoneW = thirdStacked ? fullZoneW : duoZoneW;
+        const TARGET_MAX_H = Math.floor(logicalW * 1.25);  // 4:5 (850px)
+        const LIMIT_MAX_H = Math.floor(logicalW * 1.333);  // 3:4 (906px)
 
-        duoTopLeft.nameFs = 17.5;
-        duoTopRight.nameFs = 17.5;
-        duoTopLeft.layout = layoutWinnerItems(duoTopLeft.lines, 17.5, 11.5, topZoneW, duoTopLeft.val, 19, 23);
-        duoTopRight.layout = layoutWinnerItems(duoTopRight.lines, 17.5, 11.5, topZoneW, duoTopRight.val, 19, 23);
-        const duoTopLCellH = 26 + duoTopLeft.layout.totalH + 8 + Math.max(1, duoTopLeft.bars.length) * 24 + 8;
-        const duoTopRCellH = 26 + duoTopRight.layout.totalH + 8 + Math.max(1, duoTopRight.bars.length) * 24 + 8;
-        const duoNamesH = Math.max(duoTopLeft.layout.totalH, duoTopRight.layout.totalH);
-        const duoMaxBars = Math.max(1, duoTopLeft.bars.length, duoTopRight.bars.length);
-        const duoTopH = topStacked
-            ? duoTopLCellH + 8 + duoTopRCellH + 4
-            : 26 + duoNamesH + 8 + duoMaxBars * 24 + 10;
+        const measureCanvasPlan = (stage, tightMode) => {
+            const grouped = groupAwardCategories(canvasCats, stage);
+            const barStep = tightMode ? 21 : 24;
+            const topPad = tightMode ? 23 : 26;
+            const rowPadBottom = tightMode ? 7 : 10;
+            const headerH = tightMode ? 74 : 78;
+            const footerH = tightMode ? 84 : 88;
+            const topMargin = tightMode ? 18 : 22;
+            const preFooterGap = tightMode ? 8 : 12;
+            const bottomMargin = tightMode ? 14 : 18;
 
-        const duoBottomLeft = rowDefs[0];
-        const duoBottomRight = rowDefs[1];
-        duoBottomLeft.nameFs = (!bottomStacked && duoBottomLeft.compact) ? 15.5 : 17.5;
-        duoBottomRight.nameFs = 17.5;
-        duoBottomLeft.layout = layoutWinnerItems(duoBottomLeft.lines, duoBottomLeft.nameFs, 11.5, botZoneW, duoBottomLeft.val, 19, (!bottomStacked && duoBottomLeft.compact) ? 21 : 23);
-        duoBottomRight.layout = layoutWinnerItems(duoBottomRight.lines, 17.5, 11.5, botZoneW, duoBottomRight.val, 19, 23);
-        const duoBotLCellH = 26 + duoBottomLeft.layout.totalH + 8 + Math.max(1, duoBottomLeft.bars.length) * 24 + 8;
-        const duoBotRCellH = 26 + duoBottomRight.layout.totalH + 8 + Math.max(1, duoBottomRight.bars.length) * 24 + 8;
-        const duoBotNamesH = Math.max(duoBottomLeft.layout.totalH, duoBottomRight.layout.totalH);
-        const duoBotMaxBars = Math.max(1, duoBottomLeft.bars.length, duoBottomRight.bars.length);
-        const duoBottomH = bottomStacked
-            ? duoBotLCellH + 8 + duoBotRCellH + 4
-            : 26 + duoBotNamesH + 8 + duoBotMaxBars * 24 + 10;
+            const measuredRows = grouped.map((row) => {
+                const isTwoCol = row.cells.length === 2;
+                const zoneW = isTwoCol ? duoZoneW : fullZoneW;
+                const cells = row.cells.map((orig) => {
+                    const cell = Object.assign({}, orig);
+                    const isThreeInTwoCol = isTwoCol && cell.lines.length >= 3;
+                    const baseFs = isThreeInTwoCol ? (tightMode ? 14.2 : 14.8) : ((isTwoCol && cell.compact) ? 15.5 : 17.5);
+                    const subFs = isThreeInTwoCol ? 10.5 : 11.5;
+                    const lineStep = isThreeInTwoCol ? (tightMode ? 18 : 20) : (tightMode ? 20 : ((isTwoCol && cell.compact) ? 21 : 23));
+                    cell.nameFs = baseFs;
+                    cell.subFs = subFs;
+                    cell.layout = layoutWinnerItems(cell.lines, baseFs, subFs, zoneW, cell.val, 19, lineStep);
+                    return cell;
+                });
 
-        pmRow.nameFs = (!thirdStacked && pmRow.compact) ? 15.5 : 17.5;
-        scRow.nameFs = (!thirdStacked && scRow.compact) ? 15.5 : 17.5;
-        pmRow.layout = layoutWinnerItems(pmRow.lines, pmRow.nameFs, 11.5, thirdZoneW, pmRow.val, 19, (!thirdStacked && pmRow.compact) ? 21 : 23);
-        scRow.layout = layoutWinnerItems(scRow.lines, scRow.nameFs, 11.5, thirdZoneW, scRow.val, 19, (!thirdStacked && scRow.compact) ? 21 : 23);
-        const pmCellH = 26 + pmRow.layout.totalH + 8 + Math.max(1, pmRow.bars.length) * 24 + 8;
-        const scCellH = 26 + scRow.layout.totalH + 8 + Math.max(1, scRow.bars.length) * 24 + 8;
-        const thirdNamesH = Math.max(pmRow.layout.totalH, scRow.layout.totalH);
-        const thirdMaxBars = Math.max(1, pmRow.bars.length, scRow.bars.length);
-        const duoThirdH = thirdStacked
-            ? pmCellH + 8 + scCellH + 4
-            : 26 + thirdNamesH + 8 + thirdMaxBars * 24 + 10;
+                const namesH = Math.max(...cells.map(cl => cl.layout.totalH));
+                const maxBars = Math.max(1, ...cells.map(cl => cl.bars.length));
+                const rowH = topPad + namesH + 8 + maxBars * barStep + rowPadBottom;
+                return { cells, isTwoCol, namesH, barStep, topPad, rowH };
+            });
 
-        const listH = duoBottomH + duoThirdH;
-        const headerH = 78;
-        const footerH = 88;
-        const logicalH = 22 + headerH + mvpH + 8 + duoTopH + listH + 12 + footerH + 18;
+            const listH = measuredRows.reduce((acc, r) => acc + r.rowH, 0);
+            const logicalH = topMargin + headerH + mvpH + 8 + listH + preFooterGap + footerH + bottomMargin;
+            return { stage, tightMode, rows: measuredRows, logicalH, headerH, footerH, preFooterGap };
+        };
+
+        let activePlan = measureCanvasPlan(0, false);
+        if (activePlan.logicalH > LIMIT_MAX_H) {
+            const s1 = measureCanvasPlan(1, false);
+            if (s1.logicalH <= LIMIT_MAX_H) {
+                activePlan = s1;
+            } else {
+                const s1Tight = measureCanvasPlan(1, true);
+                if (s1Tight.logicalH <= LIMIT_MAX_H) {
+                    activePlan = s1Tight;
+                } else {
+                    const s2 = measureCanvasPlan(2, false);
+                    if (s2.logicalH <= TARGET_MAX_H) {
+                        activePlan = s2;
+                    } else {
+                        const s2Tight = measureCanvasPlan(2, true);
+                        activePlan = s2Tight.logicalH <= s2.logicalH ? s2Tight : s2;
+                    }
+                }
+            }
+        }
+
+        const logicalH = activePlan.logicalH;
         const scale = 2;
 
         const canvas = document.createElement('canvas');
@@ -1693,19 +1785,6 @@
 
         c.fillStyle = pal.accent;
         c.fillRect(0, 0, logicalW, 7);
-
-        // テキストより背面（下層）に消印スタンプを描画
-        const postmark = getPostmarkAsset(divLabel, formatDotDateOnly(dayObj.date), isDark);
-        if (postmark && postmark.canvas) {
-            c.save();
-            const pmW = 144;
-            const pmH = 108;
-            c.translate(38, logicalH - 18);
-            c.rotate((-12 * Math.PI) / 180);
-            c.globalAlpha = isDark ? 0.34 : 0.21;
-            c.drawImage(postmark.canvas, -pmW * 0.37, -pmH / 2, pmW, pmH);
-            c.restore();
-        }
 
         const drawDonutCanvas = (cx, cy, r, pct, strokeCol) => {
             const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
@@ -1732,13 +1811,21 @@
         const drawSlimBar = (bx, by, bw, barItem) => {
             c.textBaseline = 'alphabetic';
             c.font = `700 11px ${FONT_NUM}`;
+            const rightW = c.measureText(String(barItem.right || '')).width;
+            let bdgW = 0;
+            if (barItem.badge) {
+                c.font = `700 9.5px ${FONT_JP}`;
+                bdgW = c.measureText(barItem.badge).width + 10;
+            }
+            const leftMaxW = Math.max(40, bw - rightW - 8 - (bdgW ? bdgW + 5 : 0));
+
+            c.font = `700 11px ${FONT_NUM}`;
             c.fillStyle = pal.sub;
             c.textAlign = 'left';
-            c.fillText(barItem.left, bx, by + 10);
+            c.fillText(barItem.left, bx, by + 10, leftMaxW);
             if (barItem.badge) {
-                const lw = c.measureText(barItem.left).width;
+                const lw = Math.min(leftMaxW, c.measureText(barItem.left).width);
                 c.font = `700 9.5px ${FONT_JP}`;
-                const bdgW = c.measureText(barItem.badge).width + 10;
                 const bdgX = bx + lw + 5;
                 const bdgY = by - 0.5;
                 drawRoundRect(c, bdgX, bdgY, bdgW, 13, 6.5);
@@ -1792,7 +1879,7 @@
             }
         };
 
-        let y = 28;
+        let y = activePlan.tightMode ? 24 : 28;
         c.textBaseline = 'alphabetic';
 
         // Eyebrow & Title & Date（PC閲覧 .ma-card-head-top と同一構成）
@@ -1812,7 +1899,9 @@
         c.fillStyle = pal.sub;
         c.font = `700 13.5px ${FONT_NUM}`;
         c.fillText(`${formatDotDate(dayObj.date, dayObj.dow)} 全${divData.games_count}試合`, logicalW - padX, y + 42);
-        y += 68;
+
+        y += activePlan.tightMode ? 64 : 68;
+        const mvpTopY = y;
 
         // MVP Box（案C：背面台紙＋角丸実線＋内側ステッチ＋マステ風ラベル）
         const mvpBoxW = logicalW - padX * 2;
@@ -2018,11 +2107,12 @@
                 c.fillText(d.lbl, bx + 60, donutY + 48);
             });
         }
+
         y += mvpH + 8;
 
-        // TOP SCORER / 3PT LEADER & BEST DEFENDER / BEST SIXTH PLAYER (動的 1行2列 / 1行1列切替)
+        // 6部門描画（共通グルーピング結果に基づく 1行2列 / 1行1列動的描画）
         const midX = logicalW / 2;
-        const drawDuoCellAt = (cell, startY, leftX, rightX, namesH) => {
+        const drawDuoCellAt = (cell, startY, leftX, rightX, namesH, topPad, barStep) => {
             c.textBaseline = 'alphabetic';
             c.textAlign = 'left';
             let catX = leftX;
@@ -2034,32 +2124,35 @@
             });
 
             const nfs = cell.nameFs || 17.5;
+            const sfs = cell.subFs || 11.5;
             if (!cell.layout.drawn.length) {
                 c.textAlign = 'left';
                 c.fillStyle = pal.muted;
                 c.font = `600 13.5px ${FONT_JP}`;
-                c.fillText('該当なし', leftX, startY + 39);
+                c.fillText('該当なし', leftX, startY + 38);
             } else {
                 cell.layout.drawn.forEach((d) => {
-                    const ly = startY + 39 + d.yOff;
+                    const ly = startY + 38 + d.yOff;
                     const itemFs = d.nfs || nfs;
                     if (d.showIcon) {
                         drawCircularUniformCanvas(c, leftX + 10, ly - 5, 10, d.team, d.jersey, isDark);
                     }
                     const tx = leftX + 25;
+                    const maxW = d.maxTextW || (rightX - tx - 40);
                     c.textAlign = 'left';
                     c.fillStyle = pal.ink;
                     c.font = `800 ${itemFs}px ${FONT_JP}`;
-                    c.fillText(d.name, tx, ly);
+                    c.fillText(d.name, tx, ly, maxW);
                     if (d.subInline) {
-                        const nw = c.measureText(d.name).width;
+                        const nw = Math.min(maxW, c.measureText(d.name).width);
+                        const remW = Math.max(20, maxW - nw - 4);
                         c.fillStyle = pal.muted;
-                        c.font = `600 11.5px ${FONT_JP}`;
-                        c.fillText(` ${d.subInline}`, tx + 4 + nw, ly);
+                        c.font = `600 ${sfs}px ${FONT_JP}`;
+                        c.fillText(` ${d.subInline}`, tx + 4 + nw, ly, remW);
                     } else if (d.subNextLine && d.subText) {
                         c.fillStyle = pal.muted;
-                        c.font = `600 11.5px ${FONT_JP}`;
-                        c.fillText(d.subText, tx, ly + 15);
+                        c.font = `600 ${sfs}px ${FONT_JP}`;
+                        c.fillText(d.subText, tx, ly + 13, maxW);
                     }
                 });
             }
@@ -2070,14 +2163,14 @@
                 c.textAlign = 'right';
                 c.fillStyle = valColor;
                 c.font = `600 13px ${FONT_JP}`;
-                c.fillText(cell.val, rightX, startY + 39);
+                c.fillText(cell.val, rightX, startY + 38);
             } else {
                 const p = splitRowValParts(cell.val);
                 if (!p.matched) {
                     c.textAlign = 'right';
                     c.fillStyle = valColor;
                     c.font = `800 19px ${FONT_NUM}`;
-                    c.fillText(p.raw, rightX, startY + 39);
+                    c.fillText(p.raw, rightX, startY + 38);
                 } else {
                     const totalW = getRowValPartsWidth(c, cell.val, false);
                     let curX = rightX - totalW;
@@ -2085,100 +2178,53 @@
                     c.fillStyle = valColor;
                     if (p.pre) {
                         c.font = `700 14px ${FONT_NUM}`;
-                        c.fillText(p.pre, curX, startY + 39);
+                        c.fillText(p.pre, curX, startY + 38);
                         curX += c.measureText(p.pre).width;
                     }
                     c.font = `900 22px ${FONT_NUM}`;
-                    c.fillText(p.num, curX, startY + 39);
+                    c.fillText(p.num, curX, startY + 38);
                     curX += c.measureText(p.num).width;
                     if (p.suf) {
                         c.font = `700 14px ${FONT_NUM}`;
-                        c.fillText(p.suf, curX, startY + 39);
+                        c.fillText(p.suf, curX, startY + 38);
                     }
                 }
             }
 
-            const barStartY = startY + 26 + namesH + 4;
+            const barStartY = startY + topPad + namesH + 4;
             cell.bars.forEach((b, bIdx) => {
-                drawSlimBar(leftX, barStartY + bIdx * 24, rightX - leftX, b);
+                drawSlimBar(leftX, barStartY + bIdx * barStep, rightX - leftX, b);
             });
         };
 
-        if (topStacked) {
-            drawDuoCellAt(duoTopLeft, y, padX + 2, logicalW - padX - 2, duoTopLeft.layout.totalH);
-            const sepY = y + duoTopLCellH + 2;
-            c.strokeStyle = pal.border;
-            c.beginPath();
-            c.moveTo(padX, sepY);
-            c.lineTo(logicalW - padX, sepY);
-            c.stroke();
-            drawDuoCellAt(duoTopRight, sepY + 4, padX + 2, logicalW - padX - 2, duoTopRight.layout.totalH);
-            c.beginPath();
-            c.moveTo(padX, y + duoTopH);
-            c.lineTo(logicalW - padX, y + duoTopH);
-            c.stroke();
-        } else {
-            drawDuoCellAt(duoTopLeft, y, padX + 2, midX - 14, duoNamesH);
-            drawDuoCellAt(duoTopRight, y, midX + 14, logicalW - padX - 2, duoNamesH);
-            c.strokeStyle = pal.border;
-            c.beginPath();
-            c.moveTo(midX, y + 4);
-            c.lineTo(midX, y + duoTopH - 4);
-            c.moveTo(padX, y + duoTopH);
-            c.lineTo(logicalW - padX, y + duoTopH);
-            c.stroke();
-        }
+        activePlan.rows.forEach((row, rIdx) => {
+            const isLast = rIdx === activePlan.rows.length - 1;
+            if (row.isTwoCol) {
+                drawDuoCellAt(row.cells[0], y, padX + 2, midX - 14, row.namesH, row.topPad, row.barStep);
+                drawDuoCellAt(row.cells[1], y, midX + 14, logicalW - padX - 2, row.namesH, row.topPad, row.barStep);
+                c.strokeStyle = pal.border;
+                c.beginPath();
+                c.moveTo(midX, y + 4);
+                c.lineTo(midX, y + row.rowH - 4);
+                if (!isLast) {
+                    c.moveTo(padX, y + row.rowH);
+                    c.lineTo(logicalW - padX, y + row.rowH);
+                }
+                c.stroke();
+            } else {
+                drawDuoCellAt(row.cells[0], y, padX + 2, logicalW - padX - 2, row.namesH, row.topPad, row.barStep);
+                if (!isLast) {
+                    c.strokeStyle = pal.border;
+                    c.beginPath();
+                    c.moveTo(padX, y + row.rowH);
+                    c.lineTo(logicalW - padX, y + row.rowH);
+                    c.stroke();
+                }
+            }
+            y += row.rowH;
+        });
 
-        y += duoTopH;
-
-        if (thirdStacked) {
-            drawDuoCellAt(pmRow, y, padX + 2, logicalW - padX - 2, pmRow.layout.totalH);
-            const sepY = y + pmCellH + 2;
-            c.strokeStyle = pal.border;
-            c.beginPath();
-            c.moveTo(padX, sepY);
-            c.lineTo(logicalW - padX, sepY);
-            c.stroke();
-            drawDuoCellAt(scRow, sepY + 4, padX + 2, logicalW - padX - 2, scRow.layout.totalH);
-        } else {
-            drawDuoCellAt(pmRow, y, padX + 2, midX - 14, thirdNamesH);
-            drawDuoCellAt(scRow, y, midX + 14, logicalW - padX - 2, thirdNamesH);
-            c.strokeStyle = pal.border;
-            c.beginPath();
-            c.moveTo(midX, y + 4);
-            c.lineTo(midX, y + duoThirdH - 4);
-            c.stroke();
-        }
-        y += duoThirdH;
-
-        c.strokeStyle = pal.border;
-        c.beginPath();
-        c.moveTo(padX, y);
-        c.lineTo(logicalW - padX, y);
-        c.stroke();
-
-        if (bottomStacked) {
-            drawDuoCellAt(duoBottomLeft, y, padX + 2, logicalW - padX - 2, duoBottomLeft.layout.totalH);
-            const sepY = y + duoBotLCellH + 2;
-            c.strokeStyle = pal.border;
-            c.beginPath();
-            c.moveTo(padX, sepY);
-            c.lineTo(logicalW - padX, sepY);
-            c.stroke();
-            drawDuoCellAt(duoBottomRight, sepY + 4, padX + 2, logicalW - padX - 2, duoBottomRight.layout.totalH);
-        } else {
-            drawDuoCellAt(duoBottomLeft, y, padX + 2, midX - 14, duoBotNamesH);
-            drawDuoCellAt(duoBottomRight, y, midX + 14, logicalW - padX - 2, duoBotNamesH);
-            c.strokeStyle = pal.border;
-            c.beginPath();
-            c.moveTo(midX, y + 4);
-            c.lineTo(midX, y + duoBottomH - 4);
-            c.stroke();
-        }
-
-        y += duoBottomH;
-
-        y += 8;
+        y += activePlan.tightMode ? 4 : 8;
         c.strokeStyle = pal.border;
         c.setLineDash([4, 4]);
         c.beginPath();
@@ -2188,16 +2234,15 @@
         c.setLineDash([]);
 
         y += 16;
+        c.save();
         c.textBaseline = 'alphabetic';
         c.fillStyle = pal.muted;
-        c.font = `600 11px ${FONT_JP}`;
-        c.textAlign = 'left';
-        c.fillText('DEF：STL＋BLK合算 ｜ 6TH：先発以外の得点 ｜ 2ND：攻撃リバウンド', padX, y + 6);
-        c.fillText('上限3名（超過時は効率指標・WIA+で調整）', padX, y + 21);
-        c.save();
         c.globalAlpha = 0.78;
         c.font = `500 9.5px ${FONT_JP}`;
-        c.fillText('Wリーグ公式の試合記録を基に、W+がオリジナル基準でピックアップ。', padX, y + 36);
+        c.textAlign = 'left';
+        c.fillText('DEF：STL＋BLK合算 ｜ 6TH：先発以外の得点 ｜ 2ND：攻撃リバウンド', padX, y + 6);
+        c.fillText('上限3名（超過時は効率指標・WIA+で調整）', padX, y + 19);
+        c.fillText('Wリーグ公式の試合記録を基に、W+がオリジナル基準でピックアップ。', padX, y + 32);
         c.restore();
 
         // 右下ブランド行（spotlight.js 準拠：[W+ロゴ] ダブリュー・プラス）
@@ -2236,6 +2281,32 @@
             c.textAlign = 'center';
             c.textBaseline = 'middle';
             c.fillText('W+', bx + bw / 2, brandMidY + 0.5);
+        }
+
+        // 最前面レイヤー：消印スタンプを ★ MATCHDAY MVP 大枠の右上角に重ねて描画
+        const postmark = getPostmarkAsset(divLabel, formatDotDateOnly(dayObj.date), isDark);
+        if (postmark && postmark.canvas) {
+            c.save();
+            const pmW = 114;
+            const pmH = 90;
+            const rad = (-12 * Math.PI) / 180;
+            const cosA = Math.abs(Math.cos(rad));
+            const sinA = Math.abs(Math.sin(rad));
+            const dxL = pmW * (115 / 290);
+            const dxR = pmW - dxL;
+            const dyT = pmH * (115 / 230);
+            const dyB = pmH - dyT;
+            const halfExtR = dxR * cosA + dyB * sinA;
+            const halfExtT = dxR * sinA + dyT * cosA;
+
+            const mvpRightX = padX + mvpBoxW;
+            const stampCx = Math.min(logicalW - 2 - halfExtR, mvpRightX - 48);
+            const stampCy = Math.max(2 + halfExtT, mvpTopY - 8);
+            c.translate(stampCx, stampCy);
+            c.rotate(rad);
+            c.globalAlpha = isDark ? 0.42 : 0.26;
+            c.drawImage(postmark.canvas, -dxL, -dyT, pmW, pmH);
+            c.restore();
         }
 
         return canvas;

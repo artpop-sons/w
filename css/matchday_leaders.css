@@ -742,6 +742,7 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
 .ma-winner-text {
     flex: 1 1 auto;
     min-width: 0;
+    overflow: hidden;
     line-height: 1.28;
 }
 
@@ -759,12 +760,16 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
 }
 
 .ma-winner-sub {
+    display: inline-block;
     font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
     font-size: calc(0.70rem * var(--w-font-scale, 1));
     font-weight: 600;
     font-variant-numeric: lining-nums tabular-nums;
     white-space: nowrap;
     max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
     margin-left: 4px;
     color: var(--fc-ink-muted, #56637A);
 }
@@ -839,6 +844,7 @@ html[data-theme="dark"] .is-future .ma-row-val {
 .ma-bar-meta > span:first-child {
     min-width: 0;
     flex: 1 1 auto;
+    overflow-wrap: anywhere;
     line-height: 1.35;
 }
 
