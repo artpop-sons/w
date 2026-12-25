@@ -1678,7 +1678,7 @@
 
         const listH = duoBottomH + duoThirdH;
         const headerH = 78;
-        const footerH = 74;
+        const footerH = 88;
         const logicalH = 22 + headerH + mvpH + 8 + duoTopH + listH + 12 + footerH + 18;
         const scale = 2;
 
@@ -2192,11 +2192,16 @@
         c.fillStyle = pal.muted;
         c.font = `600 11px ${FONT_JP}`;
         c.textAlign = 'left';
-        c.fillText('守備はスティール+ブロック、シックスはベンチスタートの選手の得点、SECOND CHANCEはオフェンスリバウンド。', padX, y + 6);
-        c.fillText('掲載は各部門最大3名。超過時は成功率・出場時間等の効率指標（最終判定はWIA+）で選出。', padX, y + 22);
+        c.fillText('DEF：STL＋BLK合算 ｜ 6TH：先発以外の得点 ｜ 2ND：攻撃リバウンド', padX, y + 6);
+        c.fillText('上限3名（超過時は効率指標・WIA+で調整）', padX, y + 21);
+        c.save();
+        c.globalAlpha = 0.78;
+        c.font = `500 9.5px ${FONT_JP}`;
+        c.fillText('Wリーグ公式の試合記録を基に、W+がオリジナル基準でピックアップ。', padX, y + 36);
+        c.restore();
 
         // 右下ブランド行（spotlight.js 準拠：[W+ロゴ] ダブリュー・プラス）
-        const brandMidY = y + 40;
+        const brandMidY = y + 54;
         const labelText = 'ダブリュー・プラス';
         c.font = `700 9.5px ${FONT_UI}`;
         c.fillStyle = pal.muted;
