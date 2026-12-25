@@ -22,7 +22,7 @@
     function loadPlayerOverrides(forceReload = false) {
         if (!forceReload && overridesPromise) return overridesPromise;
         if (typeof fetch !== 'function') return Promise.resolve(MATCHDAY_NAME_OVERRIDES);
-        overridesPromise = fetch(`${OVERRIDES_URL}?t=${Date.now()}`, { cache: 'no-store' })
+        overridesPromise = fetch(OVERRIDES_URL, { cache: forceReload ? 'reload' : 'no-cache' })
             .then(res => (res && res.ok ? res.json() : null))
             .then(data => {
                 const rawMap = (data && typeof data === 'object' && !Array.isArray(data)
@@ -44,20 +44,71 @@
         return overridesPromise;
     }
 
+    function applyAwardsDataToDom(data, preserveSelected = false) {
+        if (!data || !data.days) return false;
+        awardsData = data;
+        renderLatestGameDateBadge(awardsData);
+
+        if (typeof document === 'undefined') return true;
+        const dateSel = document.getElementById('ma-date-select');
+        const dates = awardsData.dates_order || [];
+        if (dateSel) {
+            const prevVal = preserveSelected ? dateSel.value : '';
+            dateSel.innerHTML = dates.map(d => {
+                const obj = awardsData.days[d];
+                const label = `${formatDotDate(d, obj.dow)}${obj.week ? ' ' + obj.week : ''}`;
+                return `<option value="${esc(d)}">${esc(label)}</option>`;
+            }).join('');
+
+            const nextVal = (prevVal && awardsData.days[prevVal])
+                ? prevVal
+                : (awardsData.latest_date || dates[0] || '');
+            if (nextVal) dateSel.value = nextVal;
+            if (dateSel.value) renderDay(dateSel.value);
+        }
+        return true;
+    }
+
+    async function refreshMatchdayLeaders({ reloadAwards = false, reloadOverrides = false } = {}) {
+        const tasks = [];
+        if (reloadOverrides) {
+            overridesPromise = null;
+            tasks.push(loadPlayerOverrides(true));
+        }
+        let nextAwards = null;
+        if (reloadAwards && typeof fetch === 'function') {
+            const awardsUrl = `${DATA_URL}?t=${Date.now()}`;
+            tasks.push(
+                fetch(awardsUrl, { cache: 'no-store' })
+                    .then(r => (r && r.ok ? r.json() : null))
+                    .then(d => {
+                        if (d && d.days) nextAwards = d;
+                    })
+                    .catch(() => null)
+            );
+        }
+        await Promise.all(tasks);
+        if (nextAwards) {
+            applyAwardsDataToDom(nextAwards, true);
+        } else if (awardsData && typeof document !== 'undefined') {
+            const dateSel = document.getElementById('ma-date-select');
+            if (dateSel && dateSel.value) renderDay(dateSel.value);
+        }
+        return MATCHDAY_NAME_OVERRIDES;
+    }
+
     function resetPlayerOverridesCache() {
         overridesPromise = null;
-        if (awardsData && typeof document !== 'undefined') {
-            const dateSel = document.getElementById('ma-date-select');
-            if (dateSel && dateSel.value) {
-                return loadPlayerOverrides(true).then(() => {
-                    renderDay(dateSel.value);
-                    return MATCHDAY_NAME_OVERRIDES;
-                });
-            }
-        }
-        return Promise.resolve(MATCHDAY_NAME_OVERRIDES);
+        if (!awardsData) return Promise.resolve(MATCHDAY_NAME_OVERRIDES);
+        return refreshMatchdayLeaders({ reloadOverrides: true });
     }
+
+    function resetAwardsCache() {
+        return refreshMatchdayLeaders({ reloadAwards: true });
+    }
+
     window.resetMatchdayPlayerOverridesCache = resetPlayerOverridesCache;
+    window.resetMatchdayAwardsCache = resetAwardsCache;
 
     function normalizeNameKey(rawName) {
         return String(rawName ?? '')
@@ -2281,13 +2332,14 @@
             exportAwardCard(btn.dataset.maSaveDiv, btn.dataset.maSaveDate, btn);
         });
 
+        let initialAwards = null;
         try {
             const [res] = await Promise.all([
                 fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' }),
                 loadPlayerOverrides()
             ]);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            awardsData = await res.json();
+            initialAwards = await res.json();
         } catch (err) {
             if (gridEl) {
                 gridEl.innerHTML = `<div class="ma-empty-card">アワードデータの読み込みに失敗しました: ${esc(err.message)}</div>`;
@@ -2295,20 +2347,9 @@
             return;
         }
 
-        renderLatestGameDateBadge(awardsData);
-
-        const dates = awardsData.dates_order || [];
+        applyAwardsDataToDom(initialAwards, false);
         if (dateSel) {
-            dateSel.innerHTML = dates.map(d => {
-                const obj = awardsData.days[d];
-                const label = `${formatDotDate(d, obj.dow)}${obj.week ? ' ' + obj.week : ''}`;
-                return `<option value="${esc(d)}">${esc(label)}</option>`;
-            }).join('');
-
-            const latest = awardsData.latest_date || dates[0];
-            if (latest) dateSel.value = latest;
             dateSel.addEventListener('change', () => renderDay(dateSel.value));
-            renderDay(dateSel.value);
         }
 
         window.addEventListener('resize', () => {

@@ -253,7 +253,7 @@
     function loadPlayerOverrides(forceReload = false) {
         if (!forceReload && overridesPromise) return overridesPromise;
         if (typeof fetch !== 'function') return Promise.resolve(EXTRA_PLAYER_EN);
-        overridesPromise = fetch(`${OVERRIDES_URL}?t=${Date.now()}`, { cache: 'no-store' })
+        overridesPromise = fetch(OVERRIDES_URL, { cache: forceReload ? 'reload' : 'no-cache' })
             .then(res => (res && res.ok ? res.json() : null))
             .then(data => {
                 const rawMap = (data && typeof data === 'object' && !Array.isArray(data)
