@@ -436,6 +436,19 @@ html[data-theme="dark"] .is-future .ma-mvp-box::after {
     color: var(--fc-ink-sub, #404D64);
 }
 
+.ma-mvp-sub-stats {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: calc(0.73rem * var(--w-font-scale, 1));
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--fc-ink-muted, #56637A);
+    margin-top: 2px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .ma-mvp-metrics {
     display: flex;
     align-items: center;
@@ -705,7 +718,7 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
     color: var(--fc-ink-muted, #56637A);
 }
 
-@container mvp-card (max-width: 450px) {
+@container mvp-card (max-width: 390px) {
     .ma-mvp-body-grid {
         grid-template-columns: 1fr;
     }
@@ -723,6 +736,86 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
 
     .ma-mvp-donut-meta {
         align-items: flex-start;
+    }
+}
+
+@container mvp-card (min-width: 391px) and (max-width: 475px) {
+    .ma-mvp-top {
+        gap: 6px;
+    }
+
+    .ma-mvp-identity {
+        gap: 7px;
+        min-width: 0;
+    }
+
+    .ma-mvp-identity svg {
+        width: 50px;
+        height: 50px;
+    }
+
+    .ma-mvp-name {
+        font-size: calc(1.06rem * var(--w-font-scale, 1));
+        line-height: 1.18;
+    }
+
+    .ma-mvp-name.is-long-name {
+        font-size: calc(0.92rem * var(--w-font-scale, 1));
+        line-height: 1.2;
+    }
+
+    .ma-mvp-team {
+        font-size: calc(0.74rem * var(--w-font-scale, 1));
+    }
+
+    .ma-mvp-sub-stats {
+        font-size: calc(0.69rem * var(--w-font-scale, 1));
+    }
+
+    .ma-mvp-metrics {
+        gap: 8px;
+    }
+
+    .ma-metric-num {
+        font-size: calc(1.65rem * var(--w-font-scale, 1));
+    }
+
+    .ma-metric-col.is-wia-mobile {
+        min-width: calc(56px * var(--w-font-scale, 1));
+        min-height: calc(56px * var(--w-font-scale, 1));
+    }
+
+    .ma-mvp-body-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(128px, 140px);
+        gap: 8px;
+    }
+
+    .ma-mvp-reason-card {
+        padding: 8px 9px;
+    }
+
+    .ma-mvp-reason-headline {
+        font-size: calc(0.84rem * var(--w-font-scale, 1));
+    }
+
+    .ma-mvp-reason-sub {
+        font-size: calc(0.69rem * var(--w-font-scale, 1));
+        letter-spacing: -0.01em;
+    }
+
+    .ma-mvp-reason-badges,
+    .ma-mvp-reason-chips {
+        flex-wrap: wrap;
+    }
+
+    .ma-mvp-donut-card {
+        padding: 8px 6px;
+        gap: 4px;
+    }
+
+    .ma-donut-svg.is-featured {
+        width: 74px;
+        height: 74px;
     }
 }
 
@@ -1393,6 +1486,10 @@ html[data-theme="dark"] .ma-row-team-float,
 html[data-theme="dark"] .ma-bar-meta,
 html[data-theme="dark"] .ma-save-img-btn {
     color: #C9D1D9;
+}
+
+html[data-theme="dark"] .ma-mvp-sub-stats {
+    color: #9BA5B4;
 }
 
 html[data-theme="dark"] .ma-mvp-tag {

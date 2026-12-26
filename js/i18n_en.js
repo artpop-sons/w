@@ -329,8 +329,8 @@
         '総リバウンド': 'Total REB',
         '総アシスト': 'Total AST',
         '(暫定)': '(Provisional)',
-        '全試合のスタッツを集計中です': 'Stats for all games are currently being compiled.',
-        '対象日の全試合が確定次第、MATCHDAY LEADERS を公開します。': 'Matchday Leaders will be published once all games for the day are finalized.'
+        '公式記録の確定を待っています': 'Waiting for Official Results',
+        '対象日の全試合の公式記録が確定次第、MATCHDAY LEADERS を公開します。': 'MATCHDAY LEADERS will be published once official results for all games that day are finalized.',
     };
 
     // 属性翻訳辞書（placeholder / aria-label / title / data-tooltip）
@@ -981,6 +981,15 @@
             return `${m[1]} PTS & ${m[2]} AST`;
         }
         if ((m = text.match(/^(\d+)得点を記録$/))) {
+            return `${m[1]} PTS`;
+        }
+        if ((m = text.match(/^(\d+)得点・(\d+)(REB|AST)$/))) {
+            return `${m[1]} PTS · ${m[2]} ${m[3]}`;
+        }
+        if ((m = text.match(/^(\d+)REB・(\d+)AST$/))) {
+            return `${m[1]} REB · ${m[2]} AST`;
+        }
+        if ((m = text.match(/^(\d+)得点$/))) {
             return `${m[1]} PTS`;
         }
         if ((m = text.match(/^(\d+)\s*\/\s*(\d+)本$/))) {

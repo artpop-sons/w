@@ -863,63 +863,44 @@
         return 'scorer';
     }
 
+    function toMvpStatInt(v) {
+        if (v === null || v === undefined || v === '') return null;
+        const n = Number(v);
+        return Number.isFinite(n) && n >= 0 ? Math.round(n) : null;
+    }
+
     function resolveMvpHeroStats(mvp, role = 'scorer') {
         if (!mvp) return [];
-        const res = [];
-        const toPosInt = (v) => {
-            const n = Number(v);
-            return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
-        };
+        const pts = toMvpStatInt(mvp.pts);
+        const reb = toMvpStatInt(mvp.reb);
+        const ast = toMvpStatInt(mvp.ast);
 
-        const pts = toPosInt(mvp.pts);
-        const reb = toPosInt(mvp.reb);
-        if (pts > 0) res.push({ key: 'pts', label: '得点', value: pts });
-        if (reb > 0) res.push({ key: 'reb', label: 'リバウンド', value: reb });
-
-        const cands = [
-            { key: 'ast', label: 'アシスト', value: toPosInt(mvp.ast), order: 0 },
-            { key: 'stl', label: 'スティール', value: toPosInt(mvp.stl), order: 1 },
-            { key: 'blk', label: 'ブロック', value: toPosInt(mvp.blk), order: 2 }
-        ];
-
-        const h3 = mvp.hero_stat_3;
-        if (h3 && h3.label && toPosInt(h3.value) > 0 && res.length < 3) {
-            const exists = res.some(x => x.label === h3.label);
-            if (!exists) {
-                const h3Key = h3.label === 'アシスト' ? 'ast' : (h3.label === 'スティール' ? 'stl' : (h3.label === 'ブロック' ? 'blk' : 'hero3'));
-                res.push({ key: h3Key, label: String(h3.label), value: toPosInt(h3.value) });
-            }
+        if (role === 'playmaker') {
+            return [{ key: 'ast', label: 'アシスト', value: ast ?? 0, emphasis: 'accent' }];
         }
-
-        const usedLabels = new Set(res.map(x => x.label));
-        const rem = cands
-            .filter(c => c.value > 0 && !usedLabels.has(c.label))
-            .sort((a, b) => (b.value - a.value) || (a.order - b.order));
-
-        for (const c of rem) {
-            if (res.length >= 3) break;
-            res.push({ key: c.key, label: c.label, value: c.value });
+        if (role === 'rebounder') {
+            return [{ key: 'reb', label: 'リバウンド', value: reb ?? 0, emphasis: 'accent' }];
         }
+        return [{ key: 'pts', label: '得点', value: pts ?? 0, emphasis: 'accent' }];
+    }
 
-        const sliced = res.slice(0, 3);
-        const astVal = toPosInt(mvp.ast);
-        const balancedSecondKey = astVal >= 8 ? 'ast' : (reb >= 10 ? 'reb' : '');
-
-        return sliced.map((st, idx) => {
-            let emphasis = 'neutral';
-            if (role === 'playmaker') {
-                emphasis = st.key === 'ast' ? 'accent' : 'neutral';
-            } else if (role === 'rebounder') {
-                emphasis = st.key === 'reb' ? 'accent' : 'neutral';
-            } else if (role === 'balanced') {
-                if (st.key === 'pts') emphasis = 'accent';
-                else if (balancedSecondKey && st.key === balancedSecondKey) emphasis = 'sub';
-                else emphasis = 'neutral';
-            } else {
-                emphasis = idx === 0 ? 'accent' : 'neutral';
-            }
-            return { ...st, emphasis };
-        });
+    function resolveMvpSubStatsLine(mvp, role = 'scorer') {
+        if (!mvp) return '';
+        const pts = toMvpStatInt(mvp.pts);
+        const reb = toMvpStatInt(mvp.reb);
+        const ast = toMvpStatInt(mvp.ast);
+        const parts = [];
+        if (role === 'playmaker') {
+            if (pts !== null) parts.push(`${pts}得点`);
+            if (reb !== null) parts.push(`${reb}REB`);
+        } else if (role === 'rebounder') {
+            if (pts !== null) parts.push(`${pts}得点`);
+            if (ast !== null) parts.push(`${ast}AST`);
+        } else {
+            if (reb !== null) parts.push(`${reb}REB`);
+            if (ast !== null) parts.push(`${ast}AST`);
+        }
+        return parts.join('・');
     }
 
     function formatMvpFactLine(mvp, role, ctx) {
@@ -1252,6 +1233,7 @@
         const mvpRole = mvp ? classifyMvpRole(mvp, mvpCtx) : 'scorer';
         const mvpRoleAccentCss = resolveMvpRoleAccent(mvpRole, isPremier, isDark);
         const heroStats = mvp ? resolveMvpHeroStats(mvp, mvpRole) : [];
+        const mvpSubStatsLine = mvp ? resolveMvpSubStatsLine(mvp, mvpRole) : '';
         const heroMetricsHtml = heroStats.map((st) => {
             const roleCls = st.emphasis === 'accent'
                 ? 'is-accent'
@@ -1301,6 +1283,7 @@
                                 <div class="ma-mvp-name${mvpLongCls}" data-ma-player="${esc(mvp.player)}">${renderTokenizedNameHtml(mvp.player)}</div>
                                 <div class="ma-mvp-team">${esc(mvp.team_short)}</div>
                             </div>
+                            ${mvpSubStatsLine ? `<div class="ma-mvp-sub-stats">${esc(mvpSubStatsLine)}</div>` : ''}
                         </div>
                     </div>
                     <div class="ma-mvp-metrics">
@@ -1560,8 +1543,8 @@
             if (mobileTabsEl) mobileTabsEl.hidden = true;
             gridEl.innerHTML = `
                 <div class="ma-pending-card" role="status" aria-live="polite">
-                    <div class="ma-pending-title">全試合のスタッツを集計中です</div>
-                    <p class="ma-pending-sub">対象日の全試合が確定次第、MATCHDAY LEADERS を公開します。</p>
+                    <div class="ma-pending-title">公式記録の確定を待っています</div>
+                    <p class="ma-pending-sub">対象日の全試合の公式記録が確定次第、MATCHDAY LEADERS を公開します。</p>
                 </div>
             `;
             return;
@@ -2223,12 +2206,13 @@
         const mvpIsLong = Boolean(mvpDispName.length >= 11);
         const mvpNameSize = mvpIsLong ? 21 : 26;
         tc.font = `900 ${mvpNameSize}px ${FONT_JP}`;
-        const mvpNameLines = mvp ? wrapCanvasTokens(tc, mvp.player, 230) : [];
+        const mvpNameLines = mvp ? wrapCanvasTokens(tc, mvp.player, 320) : [];
         const extraMvpH = Math.max(0, mvpNameLines.length - 1) * 26;
-        const mvpTopH = 114 + extraMvpH;
 
         const mvpCtx = mvp ? resolveMvpContext(mvp, aw) : null;
         const mvpRole = mvp ? classifyMvpRole(mvp, mvpCtx) : 'scorer';
+        const mvpSubStatsLine = mvp ? resolveMvpSubStatsLine(mvp, mvpRole) : '';
+        const mvpTopH = (mvpSubStatsLine ? 124 : 114) + extraMvpH;
         const mvpRoleAccent = resolveMvpRoleAccent(mvpRole, isPremier, isDark);
         const mvpFeaturedDonut = mvp ? resolveMvpFeaturedDonut(mvp, mvpRole, mvpCtx, mvpRoleAccent) : null;
         const mvpReasonData = mvp ? buildMvpReasonData(mvp, mvpRole, mvpCtx, mvpFeaturedDonut ? mvpFeaturedDonut.kind : '') : null;
@@ -2604,7 +2588,7 @@
             c.font = `700 14px ${FONT_NUM}`;
             c.fillText(mvp.team_short, idX, y + 74 + extraMvpH);
 
-            // 右端 WIA+ 角丸正方形枠 + 3大指標
+            // 右端 WIA+ 角丸正方形枠 + 主役 1 指標
             const wiaSize = 68;
             const wiaX = logicalW - padX - 16 - wiaSize;
             const wiaY = y + 20 + Math.floor(extraMvpH / 2);
@@ -2638,7 +2622,7 @@
                     : (st.emphasis === 'sub' ? pal.teal : pal.ink)
             }));
             metrics.slice().reverse().forEach((m, revIdx) => {
-                const cx = mRight - revIdx * 70 - 20;
+                const cx = mRight - revIdx * 70 - 28;
                 c.textAlign = 'center';
                 c.textBaseline = 'alphabetic';
                 c.fillStyle = m.color;
@@ -2648,6 +2632,22 @@
                 c.font = `700 11.5px ${FONT_JP}`;
                 c.fillText(m.lbl, cx, y + 78 + Math.floor(extraMvpH / 2));
             });
+
+            if (mvpSubStatsLine) {
+                const subMaxW = Math.max(120, mRight - 72 - idX);
+                c.textAlign = 'left';
+                c.textBaseline = 'alphabetic';
+                c.fillStyle = pal.muted;
+                c.font = `600 12px ${FONT_NUM}`;
+                let subDraw = mvpSubStatsLine;
+                if (c.measureText(subDraw).width > subMaxW) {
+                    while (subDraw.length > 1 && c.measureText(subDraw + '…').width > subMaxW) {
+                        subDraw = subDraw.slice(0, -1);
+                    }
+                    subDraw += '…';
+                }
+                c.fillText(subDraw, idX, y + 94 + extraMvpH);
+            }
 
             // 上辺またぎ マステ風 ★ MATCHDAY MVP ラベル
             c.save();
@@ -3323,8 +3323,8 @@
             if (isProv) {
                 bodyEl.innerHTML = `
                     <div class="ma-pending-card" role="status" aria-live="polite">
-                        <div class="ma-pending-title">全試合のスタッツを集計中です</div>
-                        <p class="ma-pending-sub">対象日の全試合が確定次第、MATCHDAY LEADERS を公開します。</p>
+                        <div class="ma-pending-title">公式記録の確定を待っています</div>
+                        <p class="ma-pending-sub">対象日の全試合の公式記録が確定次第、MATCHDAY LEADERS を公開します。</p>
                     </div>
                 `;
             } else {
