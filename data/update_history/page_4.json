@@ -3,11 +3,44 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 4,
   "per_page": 5,
-  "total_entries": 29,
+  "total_entries": 30,
   "total_pages": 6,
   "has_next": true,
-  "generated_at": "2026-12-26T15:15:35+09:00",
+  "generated_at": "2026-12-26T15:22:07+09:00",
   "entries": [
+    {
+      "id": "20261220-171354",
+      "updated_at": "2026-12-20T17:13:54+09:00",
+      "updated_at_label": "2026/12/20(日) 17:13 JST",
+      "trigger_label": "試合日 定期自動取得 (30分間隔)",
+      "summary": "公式記録の訂正を1試合に反映しました。",
+      "counts": {
+        "new_games": 0,
+        "revised_games": 1,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "revised",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/20",
+          "dow": "日",
+          "home": "アイシン",
+          "away": "日立ハイテク",
+          "home_score": 68,
+          "away_score": 84,
+          "venue": "",
+          "pbp_file": "20261220_04",
+          "revision_note": "Play-by-Play記録の公式訂正を反映"
+        }
+      ]
+    },
     {
       "id": "20261220-170403",
       "updated_at": "2026-12-20T17:04:03+09:00",
@@ -162,51 +195,6 @@
           "away_score": 84,
           "venue": "",
           "pbp_file": "20261220_04"
-        }
-      ]
-    },
-    {
-      "id": "20261220-153952",
-      "updated_at": "2026-12-20T15:39:52+09:00",
-      "updated_at_label": "2026/12/20(日) 15:39 JST",
-      "trigger_label": "手動実行",
-      "summary": "新規終了試合を2試合（プレミア2）取り込みました。",
-      "counts": {
-        "new_games": 2,
-        "revised_games": 0,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/20",
-          "dow": "日",
-          "home": "トヨタ紡織",
-          "away": "トヨタ自動車",
-          "home_score": 51,
-          "away_score": 62,
-          "venue": "",
-          "pbp_file": "20261220_01"
-        },
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/20",
-          "dow": "日",
-          "home": "デンソー",
-          "away": "富士通",
-          "home_score": 76,
-          "away_score": 46,
-          "venue": "",
-          "pbp_file": "20261220_02"
         }
       ]
     }

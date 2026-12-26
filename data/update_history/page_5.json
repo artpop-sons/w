@@ -3,11 +3,56 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 5,
   "per_page": 5,
-  "total_entries": 29,
+  "total_entries": 30,
   "total_pages": 6,
   "has_next": true,
-  "generated_at": "2026-12-26T15:15:35+09:00",
+  "generated_at": "2026-12-26T15:22:07+09:00",
   "entries": [
+    {
+      "id": "20261220-153952",
+      "updated_at": "2026-12-20T15:39:52+09:00",
+      "updated_at_label": "2026/12/20(日) 15:39 JST",
+      "trigger_label": "手動実行",
+      "summary": "新規終了試合を2試合（プレミア2）取り込みました。",
+      "counts": {
+        "new_games": 2,
+        "revised_games": 0,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "new",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/20",
+          "dow": "日",
+          "home": "トヨタ紡織",
+          "away": "トヨタ自動車",
+          "home_score": 51,
+          "away_score": 62,
+          "venue": "",
+          "pbp_file": "20261220_01"
+        },
+        {
+          "action": "new",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/20",
+          "dow": "日",
+          "home": "デンソー",
+          "away": "富士通",
+          "home_score": 76,
+          "away_score": 46,
+          "venue": "",
+          "pbp_file": "20261220_02"
+        }
+      ]
+    },
     {
       "id": "20261219-184401",
       "updated_at": "2026-12-19T18:44:01+09:00",
@@ -159,38 +204,6 @@
           "away_score": 62,
           "venue": "",
           "pbp_file": "20261219_02"
-        }
-      ]
-    },
-    {
-      "id": "20261219-155131",
-      "updated_at": "2026-12-19T15:51:31+09:00",
-      "updated_at_label": "2026/12/19(土) 15:51 JST",
-      "trigger_label": "手動実行",
-      "summary": "新規終了試合を1試合（プレミア1）取り込みました。",
-      "counts": {
-        "new_games": 1,
-        "revised_games": 0,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/19",
-          "dow": "土",
-          "home": "トヨタ紡織",
-          "away": "トヨタ自動車",
-          "home_score": 57,
-          "away_score": 64,
-          "venue": "",
-          "pbp_file": "20261219_01"
         }
       ]
     }
