@@ -102,7 +102,7 @@
         '🏠 HOME': 'Home',
         '🌟 試合日程＆見どころ': 'Schedule & Previews',
         '🏆 チーム順位＆個人成績': 'Standings & Leaders',
-        '⛹️‍♀️ チーム＆選手': 'Teams & Players',
+        '⛹️‍♀️ チーム＆選手プロフィール': 'Teams & Players',
         '記録達成クラブ': 'Career Club',
         '🎬 動画シアター': 'Video Theater',
         '🔗 観戦・公式リンク': 'Watch & Official Links',

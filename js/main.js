@@ -2287,7 +2287,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = '513dc5df';
+    const I18N_SCRIPT_VER = '9d54a23d';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {
@@ -3036,7 +3036,7 @@ function getTabDisplayLabel(tabId) {
         'tab-home': '🏠 HOME',
         'tab-highlights': '🏆 チーム順位＆個人成績',
         'tab-fanzone': '🌟 試合日程＆見どころ',
-        'tab-player': '⛹️‍♀️ チーム＆選手',
+        'tab-player': '⛹️‍♀️ チーム＆選手プロフィール',
         'tab-club': '記録達成クラブ',
         'tab-compare': '📊 分析：選手比較',
         'tab-pbp': '⚡ 分析：起用・戦術',
