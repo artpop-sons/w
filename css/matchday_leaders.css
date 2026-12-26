@@ -1095,6 +1095,43 @@ html[data-theme="dark"] .is-future .ma-save-img-btn:hover:not(:disabled) {
     font-weight: 700;
 }
 
+/* 全試合確定前の集計中カード */
+.ma-pending-card {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--fc-bg-subtle, #F7F2EC);
+    border: 1px dashed var(--fc-border, #E5DED6);
+    border-radius: 12px;
+    padding: 44px 20px;
+    text-align: center;
+}
+
+.ma-pending-title {
+    color: var(--fc-ink, #151F33);
+    font-size: calc(1.02rem * var(--w-font-scale, 1));
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.ma-pending-sub {
+    margin: 0;
+    color: var(--fc-ink-muted, #56637A);
+    font-size: calc(0.84rem * var(--w-font-scale, 1));
+    line-height: 1.5;
+}
+
+html[data-theme="dark"] .ma-pending-title {
+    color: var(--dm-active-text, #F0F6FC);
+}
+
+html[data-theme="dark"] .ma-pending-sub {
+    color: #C9D1D9;
+}
+
 /* ダークモード高コントラスト調整 */
 html[data-theme="dark"] .ma-card-headline,
 html[data-theme="dark"] .ma-mvp-name,

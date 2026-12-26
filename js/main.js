@@ -1020,10 +1020,11 @@ function updateHeaderLastUpdatedBadge() {
 
     const dowPart = formatDowHtml(latestDow);
     const isInProgress = totalGames > 0 && finishedGames > 0 && finishedGames < totalGames;
+    const hasUnfinishedGames = totalGames > 0 && finishedGames < totalGames;
     const suffixHtml = isInProgress
         ? `<span class="last-updated-progress">(${finishedGames}/${totalGames}試合)</span>`
         : '迄';
-    const provisionalHtml = isProvisionalDay
+    const provisionalHtml = (isProvisionalDay || hasUnfinishedGames)
         ? '<span class="wplus-provisional" tabindex="0" role="note" aria-label="暫定データ（公式確定後に更新されます）" data-tooltip="公式確定後に更新されます">(暫定)</span>'
         : '';
 
@@ -1043,6 +1044,9 @@ function updateHeaderLastUpdatedBadge() {
     if (mcDateEl) {
         mcDateEl.classList.toggle('is-in-progress', isInProgress);
         mcDateEl.innerHTML = gameDataHtml.replace('試合データ：', 'スコアデータ：');
+    }
+    if (typeof window.syncMatchdayLeadersStatus === 'function') {
+        window.syncMatchdayLeadersStatus();
     }
 }
 window.updateHeaderLastUpdatedBadge = updateHeaderLastUpdatedBadge;
@@ -2283,7 +2287,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = '53e00400';
+    const I18N_SCRIPT_VER = '513dc5df';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {

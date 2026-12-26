@@ -277,7 +277,10 @@
         '総得点 (通算)': 'Total PTS',
         '1人あたり平均PPG': 'Avg PPG',
         '総リバウンド': 'Total REB',
-        '総アシスト': 'Total AST'
+        '総アシスト': 'Total AST',
+        '(暫定)': '(Provisional)',
+        '全試合のスタッツを集計中です': 'Stats for all games are currently being compiled.',
+        '対象日の全試合が確定次第、MATCHDAY LEADERS を公開します。': 'Matchday Leaders will be published once all games for the day are finalized.'
     };
 
     // 属性翻訳辞書（placeholder / aria-label / title / data-tooltip）
@@ -730,6 +733,9 @@
         if ((m = text.match(/^(\d{1,2}\/\d{1,2})\s*(?:[（(]([月火水木金土日])[）)])?\s*迄$/))) {
             const dowPart = m[2] ? ` (${DOW_EN_MAP[m[2]] || m[2]})` : '';
             return `thru ${m[1]}${dowPart}`;
+        }
+        if ((m = text.match(/^\((\d+)\/(\d+)試合\)$/))) {
+            return `(${m[1]}/${m[2]} Games)`;
         }
         if ((m = text.match(/^(\d{4}\/\d{1,2}\/\d{1,2})[（(]([月火水木金土日])[）)]\s+(.+)$/))) {
             return `${m[1]} (${DOW_EN_MAP[m[2]] || m[2]}) ${m[3]}`;

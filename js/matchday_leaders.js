@@ -440,14 +440,63 @@
         return `(${esc(dow)})`;
     }
 
+    function getScheduleList() {
+        if (typeof window === 'undefined') return [];
+        const appSched = window.APP_STATE && window.APP_STATE.bundle && Array.isArray(window.APP_STATE.bundle.schedule)
+            ? window.APP_STATE.bundle.schedule
+            : null;
+        if (appSched) return appSched;
+        const globalSched = window.W_LEAGUE_BUNDLE && Array.isArray(window.W_LEAGUE_BUNDLE.schedule)
+            ? window.W_LEAGUE_BUNDLE.schedule
+            : null;
+        return globalSched || [];
+    }
+
+    function getLatestFinishedScheduleDate() {
+        const sched = getScheduleList();
+        let latest = '';
+        for (let i = 0; i < sched.length; i++) {
+            const s = sched[i];
+            if (!s || !s['実施済']) continue;
+            const d = s['試合日'];
+            if (d && d > latest) latest = d;
+        }
+        return latest;
+    }
+
+    function isDateProvisional(dateStr, data) {
+        const target = String(dateStr || '').trim();
+        if (!target) return false;
+        const src = data || awardsData;
+        const dayObj = src && src.days ? src.days[target] : null;
+        if (src && src.latest_date === target && src.is_provisional) return true;
+        if (dayObj && dayObj.is_provisional) return true;
+
+        const sched = getScheduleList();
+        if (sched.length > 0) {
+            const dayGames = sched.filter(s => s && s['試合日'] === target);
+            if (dayGames.length > 0) {
+                const finishedCount = dayGames.filter(s => Boolean(s['実施済'])).length;
+                if (finishedCount < dayGames.length) return true;
+                if (dayGames.some(s => Boolean(s && s['is_provisional']))) return true;
+            }
+        }
+        return false;
+    }
+
     function renderLatestGameDateBadge(data) {
         const el = document.getElementById('ma-latest-game-date');
         if (!el || !data || !data.latest_date) return;
+        const schedLatest = getLatestFinishedScheduleDate();
+        if (schedLatest && schedLatest > data.latest_date) {
+            el.dataset.provisionalPreview = 'false';
+            return;
+        }
         const latestObj = data.days && data.days[data.latest_date];
         const parts = String(data.latest_date).split('/');
         const mmdd = parts.length === 3 ? `${parseInt(parts[1], 10)}/${parseInt(parts[2], 10)}` : data.latest_date;
         const dow = latestObj ? latestObj.dow : '';
-        const isProvisional = Boolean(data.is_provisional || (latestObj && latestObj.is_provisional));
+        const isProvisional = isDateProvisional(data.latest_date, data);
         const provisionalHtml = isProvisional
             ? '<span class="wplus-provisional" tabindex="0" role="note" aria-label="暫定データ（公式確定後に更新されます）" data-tooltip="公式確定後に更新されます">(暫定)</span>'
             : '';
@@ -1009,8 +1058,34 @@
         const gridEl = document.getElementById('ma-grid');
         if (!gridEl) return;
 
+        const mobileTabsEl = document.querySelector('#home-awards-section .ma-mobile-tabs');
+        if (isDateProvisional(dateStr, awardsData)) {
+            if (mobileTabsEl) mobileTabsEl.hidden = true;
+            gridEl.innerHTML = `
+                <div class="ma-pending-card" role="status" aria-live="polite">
+                    <div class="ma-pending-title">全試合のスタッツを集計中です</div>
+                    <p class="ma-pending-sub">対象日の全試合が確定次第、MATCHDAY LEADERS を公開します。</p>
+                </div>
+            `;
+            return;
+        }
+
+        if (mobileTabsEl) mobileTabsEl.hidden = false;
         gridEl.innerHTML = buildDivisionCardHtml('premier', dayObj) + buildDivisionCardHtml('future', dayObj);
         requestAnimationFrame(syncHeroBoxHeights);
+    }
+
+    function syncMatchdayLeadersStatus() {
+        if (!awardsData) return;
+        renderLatestGameDateBadge(awardsData);
+        const dateSel = typeof document !== 'undefined' ? document.getElementById('ma-date-select') : null;
+        if (dateSel && dateSel.value) {
+            renderDay(dateSel.value);
+        }
+    }
+
+    if (typeof window !== 'undefined') {
+        window.syncMatchdayLeadersStatus = syncMatchdayLeadersStatus;
     }
 
     function syncMobileTabs() {
