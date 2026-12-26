@@ -224,6 +224,14 @@
         'チームREBシェア': 'Team REB Share',
         'チームASTシェア': 'Team AST Share',
         'OR割合': 'ORB Share',
+        'ベンチ出場': 'Off the Bench',
+        '少ないミスで攻撃を組み立て、チームオフェンスを牽引': 'Directed the offense cleanly with minimal turnovers',
+        '的確なパスワークで味方の得点を次々と創出': 'Created scoring chances consistently with sharp passing',
+        '粘り強いリバウンドでセカンドチャンスと守備を支えた': 'Anchored the glass to fuel second chances and defense',
+        '得点とゲームメイクの両面でチームオフェンスを牽引': 'Led the offense as both scorer and playmaker',
+        '得点とリバウンドの両輪で攻守に安定した存在感を発揮': 'Delivered two-way impact with scoring and rebounding',
+        '勝負どころでの確実な得点力でチームの勝利に貢献': 'Delivered timely scoring to propel the win',
+        'TO 0（ミスなし）': '0 TO (Clean)',
 
         // 表ヘッダー・基本スタッツラベル
         '順位': 'Rank',
@@ -890,6 +898,63 @@
         }
         if ((m = text.match(/^(2P|3P|FT|FG)\s*(\d+)本\s*\((\d+)点\)$/))) {
             return `${m[1]}: ${m[2]} (${m[3]} PTS)`;
+        }
+        if ((m = text.match(/^(\d+)分(?:(\d+)秒)?で(\d+)AST、40分換算([\d.]+)本$/))) {
+            return `${m[3]} AST in ${m[1]}:${(m[2] || '00').padStart(2, '0')} (${m[4]} per 40)`;
+        }
+        if ((m = text.match(/^(\d+)分(?:(\d+)秒)?で(\d+)REB、40分換算([\d.]+)本$/))) {
+            return `${m[3]} REB in ${m[1]}:${(m[2] || '00').padStart(2, '0')} (${m[4]} per 40)`;
+        }
+        if ((m = text.match(/^(\d+)得点・(\d+)アシストのダブルダブル$/))) {
+            return `${m[1]} PTS & ${m[2]} AST Double-Double`;
+        }
+        if ((m = text.match(/^(\d+)得点・(\d+)リバウンドのダブルダブル$/))) {
+            return `${m[1]} PTS & ${m[2]} REB Double-Double`;
+        }
+        if ((m = text.match(/^FG (\d+)\/(\d+)で(\d+)得点（チーム得点の(\d+)%）$/))) {
+            return `${m[3]} PTS on ${m[1]}/${m[2]} FG (${m[4]}% of Team PTS)`;
+        }
+        if ((m = text.match(/^FG (\d+)\/(\d+)で(\d+)得点を記録$/))) {
+            return `${m[3]} PTS on ${m[1]}/${m[2]} FG`;
+        }
+        if ((m = text.match(/^(\d+)得点（チーム得点の(\d+)%）$/))) {
+            return `${m[1]} PTS (${m[2]}% of Team PTS)`;
+        }
+        if ((m = text.match(/^少ないミスと(\d+)分(強)?の出場で試合を支配$/))) {
+            return `Controlled the game in ${m[1]}${m[2] ? '+' : ''} MIN with minimal turnovers`;
+        }
+        if ((m = text.match(/^オフェンスリバウンド(\d+)本を含む働きで流れを引き寄せた$/))) {
+            return `Shifted momentum with ${m[1]} offensive rebounds`;
+        }
+        if ((m = text.match(/^(\d+)スティールの激しい守備からリズムを作り得点を量産$/))) {
+            return `Turned ${m[1]} steals into scoring momentum`;
+        }
+        if ((m = text.match(/^(\d+)ブロックの守備の要としても機能し攻守で圧倒$/))) {
+            return `Dominated both ends with ${m[1]} blocks and scoring`;
+        }
+        if ((m = text.match(/^高い決定力（FG (\d+)%）でチームオフェンスを牽引$/))) {
+            return `Powered the offense with efficient shooting (${m[1]}% FG)`;
+        }
+        if ((m = text.match(/^TO (\d+)（A\/TO ([\d.]+)）$/))) {
+            return `${m[1]} TO (A/TO ${m[2]})`;
+        }
+        if ((m = text.match(/^チーム得点シェア (\d+)%$/))) {
+            return `Team PTS Share ${m[1]}%`;
+        }
+        if ((m = text.match(/^REBシェア (\d+)%$/))) {
+            return `REB Share ${m[1]}%`;
+        }
+        if ((m = text.match(/^FG (\d+)\/(\d+)（(\d+)%）$/))) {
+            return `FG ${m[1]}/${m[2]} (${m[3]}%)`;
+        }
+        if ((m = text.match(/^FG成功率 (\d+)%$/))) {
+            return `FG% ${m[1]}%`;
+        }
+        if ((m = text.match(/^出場 (\d+)分(?:(\d+)秒)?$/))) {
+            return `${m[1]}:${(m[2] || '00').padStart(2, '0')} MIN`;
+        }
+        if ((m = text.match(/^vs (.+?) (W|L) (\d+-\d+)$/))) {
+            return `vs ${translateEntityName(m[1], true)} ${m[2]} ${m[3]}`;
         }
         if ((m = text.match(/^(\d+)アシストでチームASTの(\d+)%を記録$/))) {
             return `${m[1]} AST (${m[2]}% of Team AST)`;

@@ -409,18 +409,25 @@
         </span>`;
     }
 
-    function renderDonutSvgHtml(pct, colorCss) {
+    function renderDonutSvgHtml(pct, colorCss, size = 44) {
         const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
-        const r = 17;
+        const isLarge = size >= 70;
+        const r = isLarge ? 35 : 17;
+        const strokeW = isLarge ? 8.5 : 5.5;
+        const vb = isLarge ? 88 : 44;
+        const c = vb / 2;
         const circ = 2 * Math.PI * r;
         const dash = (clamped / 100) * circ;
+        const cls = isLarge ? 'ma-donut-svg is-featured' : 'ma-donut-svg';
+        const txtCls = isLarge ? 'ma-donut-pct-txt is-featured' : 'ma-donut-pct-txt';
+        const ty = isLarge ? (c + 7) : 25.5;
         return `
-            <svg class="ma-donut-svg" viewBox="0 0 44 44" aria-hidden="true">
-                <circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--ma-bar-track)" stroke-width="5.5"/>
-                <circle cx="22" cy="22" r="${r}" fill="none" stroke="${colorCss}" stroke-width="5.5"
+            <svg class="${cls}" viewBox="0 0 ${vb} ${vb}" aria-hidden="true">
+                <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--ma-bar-track)" stroke-width="${strokeW}"/>
+                <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${colorCss}" stroke-width="${strokeW}"
                     stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}"
-                    stroke-linecap="round" transform="rotate(-90 22 22)"/>
-                <text x="22" y="25.5" text-anchor="middle" class="ma-donut-pct-txt">${clamped}%</text>
+                    stroke-linecap="round" transform="rotate(-90 ${c} ${c})"/>
+                <text x="${c}" y="${ty}" text-anchor="middle" class="${txtCls}">${clamped}%</text>
             </svg>
         `;
     }
@@ -527,7 +534,14 @@
             rebSharePct: null,
             orb: null,
             drb: null,
-            to: null
+            to: null,
+            pf: null,
+            minSec: null,
+            isStarter: null,
+            oppShort: null,
+            teamScore: null,
+            oppScore: null,
+            won: null
         };
         if (!mvp) return ctx;
 
@@ -571,7 +585,263 @@
         if (rawTo !== null && rawTo !== undefined && Number.isFinite(Number(rawTo))) {
             ctx.to = Math.max(0, Math.round(Number(rawTo)));
         }
+        if (mvp.pf !== null && mvp.pf !== undefined && Number.isFinite(Number(mvp.pf))) {
+            ctx.pf = Math.max(0, Math.round(Number(mvp.pf)));
+        }
+        const rawMinSec = mvp.min_sec ?? (scMatch ? scMatch.min_sec : null);
+        if (rawMinSec !== null && rawMinSec !== undefined && Number.isFinite(Number(rawMinSec)) && Number(rawMinSec) > 0) {
+            ctx.minSec = Math.round(Number(rawMinSec));
+        }
+        if (typeof mvp.is_starter === 'boolean') {
+            ctx.isStarter = mvp.is_starter;
+        }
+        if (mvp.opp_short) {
+            ctx.oppShort = String(mvp.opp_short);
+        }
+        if (mvp.team_score !== null && mvp.team_score !== undefined && Number.isFinite(Number(mvp.team_score))) {
+            ctx.teamScore = Math.round(Number(mvp.team_score));
+        }
+        if (mvp.opp_score !== null && mvp.opp_score !== undefined && Number.isFinite(Number(mvp.opp_score))) {
+            ctx.oppScore = Math.round(Number(mvp.opp_score));
+        }
+        if (typeof mvp.won === 'boolean') {
+            ctx.won = mvp.won;
+        }
         return ctx;
+    }
+
+    function resolveMvpRoleAccent(role, isPremier, isDark) {
+        if (role === 'playmaker') {
+            return isDark ? '#38BDF8' : '#0284C7';
+        }
+        if (role === 'rebounder') {
+            return isDark ? '#4ADEAA' : '#2E5E4E';
+        }
+        return isPremier
+            ? (isDark ? '#FB7185' : '#D63649')
+            : (isDark ? '#4ADEAA' : '#2E5E4E');
+    }
+
+    function formatMinSecJa(minSec) {
+        const total = Math.max(0, Math.round(Number(minSec) || 0));
+        const m = Math.floor(total / 60);
+        const s = total % 60;
+        return s === 0 ? `${m}分` : `${m}分${String(s).padStart(2, '0')}秒`;
+    }
+
+    function resolveMvpFeaturedDonut(mvp, role, ctx, accentCol) {
+        if (!mvp) return null;
+        const pts = Number(mvp.pts) || 0;
+        const reb = Number(mvp.reb) || 0;
+        const ast = Number(mvp.ast) || 0;
+        const fga = Number(mvp.fga) || 0;
+        const fgPct = Number(mvp.fg_pct) || 0;
+        const ptsShare = Number(mvp.pts_share) || 0;
+
+        const fgDonut = () => ({
+            kind: 'fg',
+            pct: fgPct,
+            val: `${mvp.fgm ?? 0} / ${fga}本`,
+            lbl: 'FG成功率',
+            col: accentCol
+        });
+        const ptsShareDonut = () => ({
+            kind: 'pts_share',
+            pct: ptsShare,
+            val: `${pts} / ${mvp.team_pts ?? pts}点`,
+            lbl: 'チーム得点シェア',
+            col: accentCol
+        });
+
+        if (role === 'playmaker') {
+            if (ctx && ctx.teamAst > 0 && ctx.astSharePct !== null && ctx.astSharePct !== undefined) {
+                return {
+                    kind: 'ast_share',
+                    pct: ctx.astSharePct,
+                    val: `${ast} / ${ctx.teamAst}本`,
+                    lbl: 'チームASTシェア',
+                    col: accentCol
+                };
+            }
+            return fga > 0 ? fgDonut() : ptsShareDonut();
+        }
+
+        if (role === 'rebounder') {
+            if (ctx && ctx.teamReb > 0 && ctx.rebSharePct !== null && ctx.rebSharePct !== undefined) {
+                return {
+                    kind: 'reb_share',
+                    pct: ctx.rebSharePct,
+                    val: `${reb} / ${ctx.teamReb}本`,
+                    lbl: 'チームREBシェア',
+                    col: accentCol
+                };
+            }
+            if (ctx && ctx.orb > 0 && reb > 0) {
+                return {
+                    kind: 'orb_share',
+                    pct: Math.max(0, Math.min(100, Math.round((ctx.orb / reb) * 100))),
+                    val: `${ctx.orb} / ${reb}本`,
+                    lbl: 'OR割合',
+                    col: accentCol
+                };
+            }
+            return fga > 0 ? fgDonut() : ptsShareDonut();
+        }
+
+        if (fgPct >= 60 && fga >= 6) {
+            return fgDonut();
+        }
+        if (ptsShare >= 30) {
+            return ptsShareDonut();
+        }
+        return fga > 0 ? fgDonut() : ptsShareDonut();
+    }
+
+    function buildMvpReasonData(mvp, role, ctx, featuredKind) {
+        if (!mvp) {
+            return { kicker: 'MVPの決め手', badges: [], headline: '', subline: '', chips: [] };
+        }
+        const pts = Number(mvp.pts) || 0;
+        const reb = Number(mvp.reb) || 0;
+        const ast = Number(mvp.ast) || 0;
+        const stl = Number(mvp.stl) || 0;
+        const blk = Number(mvp.blk) || 0;
+        const fgm = Number(mvp.fgm) || 0;
+        const fga = Number(mvp.fga) || 0;
+        const fgPct = Number(mvp.fg_pct) || 0;
+        const ptsShare = Number(mvp.pts_share) || 0;
+
+        const badges = [];
+        if (ctx && ctx.isStarter === false) {
+            badges.push({ kind: 'bench', text: 'ベンチ出場' });
+        }
+        if (ctx && ctx.oppShort && ctx.teamScore !== null && ctx.oppScore !== null) {
+            const wl = ctx.won === false ? 'L' : 'W';
+            badges.push({ kind: 'game', text: `vs ${ctx.oppShort} ${wl} ${ctx.teamScore}-${ctx.oppScore}` });
+        }
+
+        const minSec = ctx ? ctx.minSec : null;
+        let headline = '';
+        if (role === 'playmaker') {
+            if (minSec > 0) {
+                const per40 = (ast / (minSec / 60) * 40).toFixed(1);
+                headline = `${formatMinSecJa(minSec)}で${ast}AST、40分換算${per40}本`;
+            } else {
+                headline = `${ast}アシストでゲームを牽引`;
+            }
+        } else if (role === 'rebounder') {
+            if (minSec > 0) {
+                const per40 = (reb / (minSec / 60) * 40).toFixed(1);
+                headline = `${formatMinSecJa(minSec)}で${reb}REB、40分換算${per40}本`;
+            } else {
+                headline = `${reb}リバウンドでゴール下を支配`;
+            }
+        } else if (role === 'balanced') {
+            if (ast >= 10) {
+                headline = `${pts}得点・${ast}アシストのダブルダブル`;
+            } else if (reb >= 10) {
+                headline = `${pts}得点・${reb}リバウンドのダブルダブル`;
+            } else {
+                headline = `${pts}得点・${ast}アシストを記録`;
+            }
+        } else {
+            if (fga >= 3 && ptsShare > 0) {
+                headline = `FG ${fgm}/${fga}で${pts}得点（チーム得点の${ptsShare}%）`;
+            } else if (fga >= 3) {
+                headline = `FG ${fgm}/${fga}で${pts}得点を記録`;
+            } else if (ptsShare > 0) {
+                headline = `${pts}得点（チーム得点の${ptsShare}%）`;
+            } else {
+                headline = `${pts}得点を記録`;
+            }
+        }
+
+        let subline = '';
+        if (role === 'playmaker') {
+            const toVal = ctx ? ctx.to : null;
+            const lowTo = toVal !== null && (toVal <= 1 || (toVal > 0 && ast / toVal >= 4));
+            if (lowTo && minSec > 0 && minSec <= 24 * 60) {
+                const mins = Math.floor(minSec / 60);
+                const secs = minSec % 60;
+                const minLabel = secs === 0 ? `${mins}分` : `${mins}分強`;
+                subline = `少ないミスと${minLabel}の出場で試合を支配`;
+            } else if (lowTo) {
+                subline = '少ないミスで攻撃を組み立て、チームオフェンスを牽引';
+            } else {
+                subline = '的確なパスワークで味方の得点を次々と創出';
+            }
+        } else if (role === 'rebounder') {
+            if (ctx && ctx.orb >= 4) {
+                subline = `オフェンスリバウンド${ctx.orb}本を含む働きで流れを引き寄せた`;
+            } else {
+                subline = '粘り強いリバウンドでセカンドチャンスと守備を支えた';
+            }
+        } else if (role === 'balanced') {
+            subline = ast >= 8
+                ? '得点とゲームメイクの両面でチームオフェンスを牽引'
+                : '得点とリバウンドの両輪で攻守に安定した存在感を発揮';
+        } else {
+            if (stl >= 4) {
+                subline = `${stl}スティールの激しい守備からリズムを作り得点を量産`;
+            } else if (blk >= 3) {
+                subline = `${blk}ブロックの守備の要としても機能し攻守で圧倒`;
+            } else if (fgPct >= 65 && fga >= 6) {
+                subline = `高い決定力（FG ${fgPct}%）でチームオフェンスを牽引`;
+            } else {
+                subline = '勝負どころでの確実な得点力でチームの勝利に貢献';
+            }
+        }
+
+        const chips = [];
+        const pushChip = (text, muted = false) => {
+            if (text && chips.length < 4) chips.push({ text, muted });
+        };
+
+        if (role === 'playmaker') {
+            if (ctx && ctx.to !== null) {
+                if (ctx.to === 0) {
+                    pushChip('TO 0（ミスなし）');
+                } else {
+                    pushChip(`TO ${ctx.to}（A/TO ${(ast / ctx.to).toFixed(1)}）`);
+                }
+            }
+            if (ctx && ctx.pf !== null) pushChip(`PF ${ctx.pf}`);
+            if (stl >= 1) pushChip(`STL ${stl}`);
+            else if (blk >= 1) pushChip(`BLK ${blk}`);
+            if (fga > 0) pushChip(`FG ${fgm}/${fga}`, fga <= 5 || fgPct < 45);
+        } else if (role === 'rebounder') {
+            if (featuredKind !== 'reb_share' && ctx && ctx.rebSharePct !== null) {
+                pushChip(`REBシェア ${ctx.rebSharePct}%`);
+            } else if (ctx && ctx.orb > 0) {
+                pushChip(`ORB ${ctx.orb}`);
+            }
+            if (ctx && ctx.drb > 0) pushChip(`DRB ${ctx.drb}`);
+            if (blk >= 1) pushChip(`BLK ${blk}`);
+            else if (stl >= 1) pushChip(`STL ${stl}`);
+            if (fga > 0) pushChip(`FG ${fgm}/${fga}`, fga <= 5 || fgPct < 45);
+        } else {
+            if (featuredKind === 'fg' && ptsShare > 0) {
+                pushChip(`チーム得点シェア ${ptsShare}%`);
+            } else if (featuredKind !== 'fg' && fga > 0) {
+                pushChip(`FG成功率 ${fgPct}%`);
+            }
+            if (minSec > 0) pushChip(`出場 ${formatMinSecJa(minSec)}`);
+            if (stl >= 1) pushChip(`STL ${stl}`);
+            if (blk >= 1) pushChip(`BLK ${blk}`);
+            if (chips.length < 4 && ctx && ctx.to !== null && ctx.to === 0 && ast >= 5) {
+                pushChip('TO 0（ミスなし）');
+            }
+            if (chips.length < 4 && ctx && ctx.orb >= 3) {
+                pushChip(`ORB ${ctx.orb}`);
+            }
+        }
+
+        return {
+            badges,
+            headline,
+            subline,
+            chips: chips.slice(0, 4)
+        };
     }
 
     function classifyMvpRole(mvp, ctx) {
@@ -646,7 +916,7 @@
                 else if (balancedSecondKey && st.key === balancedSecondKey) emphasis = 'sub';
                 else emphasis = 'neutral';
             } else {
-                emphasis = idx === 0 ? 'accent' : (idx === 2 ? 'sub' : 'neutral');
+                emphasis = idx === 0 ? 'accent' : 'neutral';
             }
             return { ...st, emphasis };
         });
@@ -977,32 +1247,45 @@
         const mvp = aw.mvp;
         const mvpDispName = mvp ? getLeaderDisplayName(mvp.player) : '';
         const mvpLongCls = mvpDispName.length >= 11 ? ' is-long-name' : '';
-        const accentCss = isPremier ? 'var(--fc-accent, #D63649)' : 'var(--fc-sage, #2E5E4E)';
-        const tealCss = 'var(--ma-teal-accent, #0E7490)';
 
         const mvpCtx = mvp ? resolveMvpContext(mvp, aw) : null;
         const mvpRole = mvp ? classifyMvpRole(mvp, mvpCtx) : 'scorer';
+        const mvpRoleAccentCss = resolveMvpRoleAccent(mvpRole, isPremier, isDark);
         const heroStats = mvp ? resolveMvpHeroStats(mvp, mvpRole) : [];
-        const heroMetricsHtml = heroStats.map((st, idx) => {
+        const heroMetricsHtml = heroStats.map((st) => {
             const roleCls = st.emphasis === 'accent'
                 ? 'is-accent'
                 : (st.emphasis === 'sub' ? 'is-sub-accent' : 'is-neutral');
             return `
                         <div class="ma-metric-col">
-                            <span class="ma-metric-num is-m${idx + 1} ${roleCls}">${st.value}</span>
+                            <span class="ma-metric-num ${roleCls}">${st.value}</span>
                             <span class="ma-metric-lbl">${esc(st.label)}</span>
                         </div>`;
         }).join('');
-        const mvpFactText = mvp ? formatMvpFactLine(mvp, mvpRole, mvpCtx) : '';
-        const mvpDonuts = mvp ? resolveMvpDonuts(mvp, mvpRole, mvpCtx, accentCss, tealCss) : [];
-        const mvpDonutsHtml = mvpDonuts.map(d => `
-                    <div class="ma-donut-item">
-                        ${renderDonutSvgHtml(d.pct, d.col)}
-                        <div class="ma-donut-meta">
-                            <span class="ma-donut-val">${esc(d.val)}</span>
-                            <span class="ma-donut-lbl">${esc(d.lbl)}</span>
+        const featuredDonut = mvp ? resolveMvpFeaturedDonut(mvp, mvpRole, mvpCtx, mvpRoleAccentCss) : null;
+        const reasonData = mvp ? buildMvpReasonData(mvp, mvpRole, mvpCtx, featuredDonut ? featuredDonut.kind : '') : null;
+        const reasonBadgesHtml = (reasonData && reasonData.badges.length)
+            ? `<div class="ma-mvp-reason-head">${reasonData.badges.map(b => `<span class="ma-mvp-reason-badge is-${esc(b.kind)}">${esc(b.text)}</span>`).join('')}</div>`
+            : '';
+        const reasonChipsHtml = (reasonData && reasonData.chips.length)
+            ? `<div class="ma-mvp-chips">${reasonData.chips.map(ch => `<span class="ma-mvp-chip${ch.muted ? ' is-muted' : ''}">${esc(ch.text)}</span>`).join('')}</div>`
+            : '';
+        const mvpBodyHtml = (mvp && reasonData && featuredDonut) ? `
+                <div class="ma-mvp-body-grid">
+                    <div class="ma-mvp-reason-card">
+                        ${reasonBadgesHtml}
+                        <div class="ma-mvp-reason-headline">${esc(reasonData.headline)}</div>
+                        <div class="ma-mvp-reason-sub">${esc(reasonData.subline)}</div>
+                        ${reasonChipsHtml}
+                    </div>
+                    <div class="ma-mvp-donut-card">
+                        ${renderDonutSvgHtml(featuredDonut.pct, featuredDonut.col, 88)}
+                        <div class="ma-mvp-donut-meta">
+                            <span class="ma-mvp-donut-val">${esc(featuredDonut.val)}</span>
+                            <span class="ma-mvp-donut-lbl">${esc(featuredDonut.lbl)}</span>
                         </div>
-                    </div>`).join('');
+                    </div>
+                </div>` : '';
 
         const heroHtml = mvp ? `
             <div class="ma-mvp-box" data-mvp-role="${mvpRole}">
@@ -1028,10 +1311,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="ma-mvp-fact">${esc(mvpFactText)}</div>
-                <div class="ma-donut-row">
-                    ${mvpDonutsHtml}
-                </div>
+                ${mvpBodyHtml}
             </div>
         ` : '';
 
@@ -1918,6 +2198,24 @@
         const logicalW = 680;
         const padX = 32;
 
+        const wrapCanvasChars = (ctx, text, maxW) => {
+            const s = String(text || '');
+            if (!s) return [];
+            const lines = [];
+            let cur = '';
+            for (const ch of s) {
+                const next = cur + ch;
+                if (cur && ctx.measureText(next).width > maxW) {
+                    lines.push(cur);
+                    cur = ch;
+                } else {
+                    cur = next;
+                }
+            }
+            if (cur) lines.push(cur);
+            return lines;
+        };
+
         const mvp = aw.mvp;
         const tmpCanvas = document.createElement('canvas');
         const tc = tmpCanvas.getContext('2d');
@@ -1927,9 +2225,44 @@
         tc.font = `900 ${mvpNameSize}px ${FONT_JP}`;
         const mvpNameLines = mvp ? wrapCanvasTokens(tc, mvp.player, 230) : [];
         const extraMvpH = Math.max(0, mvpNameLines.length - 1) * 26;
-        const mvpTopH = 136 + extraMvpH;
-        const donutH = 66;
-        const mvpH = mvpTopH + donutH + 12;
+        const mvpTopH = 114 + extraMvpH;
+
+        const mvpCtx = mvp ? resolveMvpContext(mvp, aw) : null;
+        const mvpRole = mvp ? classifyMvpRole(mvp, mvpCtx) : 'scorer';
+        const mvpRoleAccent = resolveMvpRoleAccent(mvpRole, isPremier, isDark);
+        const mvpFeaturedDonut = mvp ? resolveMvpFeaturedDonut(mvp, mvpRole, mvpCtx, mvpRoleAccent) : null;
+        const mvpReasonData = mvp ? buildMvpReasonData(mvp, mvpRole, mvpCtx, mvpFeaturedDonut ? mvpFeaturedDonut.kind : '') : null;
+
+        const mvpInnerW = logicalW - padX * 2 - 32;
+        const mvpColGap = 12;
+        const reasonCardW = Math.round(mvpInnerW * 0.635);
+        const donutCardW = mvpInnerW - reasonCardW - mvpColGap;
+        const reasonTextW = reasonCardW - 24;
+
+        tc.font = `800 15px ${FONT_JP}`;
+        const reasonHeadlineLines = mvpReasonData ? wrapCanvasChars(tc, mvpReasonData.headline, reasonTextW) : [];
+        tc.font = `600 11.5px ${FONT_JP}`;
+        const reasonSubLines = mvpReasonData ? wrapCanvasChars(tc, mvpReasonData.subline, reasonTextW) : [];
+
+        let chipRows = 0;
+        if (mvpReasonData && mvpReasonData.chips.length) {
+            chipRows = 1;
+            let rowW = 0;
+            tc.font = `700 10.5px ${FONT_NUM}`;
+            mvpReasonData.chips.forEach((ch) => {
+                const w = tc.measureText(ch.text).width + 14;
+                if (rowW > 0 && rowW + 5 + w > reasonTextW) {
+                    chipRows += 1;
+                    rowW = w;
+                } else {
+                    rowW += (rowW > 0 ? 5 : 0) + w;
+                }
+            });
+        }
+        const hasReasonBadges = Boolean(mvpReasonData && mvpReasonData.badges.length);
+        const reasonNeedH = (hasReasonBadges ? 34 : 16) + reasonHeadlineLines.length * 19 + 4 + reasonSubLines.length * 15 + (chipRows > 0 ? 8 + chipRows * 22 : 0) + 10;
+        const mvpBodyH = Math.max(134, reasonNeedH);
+        const mvpH = mvpTopH + mvpBodyH + 14;
 
         const getRowValPartsWidth = (ctx, valStr, isEmpty) => {
             if (isEmpty) {
@@ -2082,22 +2415,22 @@
         c.fillStyle = pal.accent;
         c.fillRect(0, 0, logicalW, 7);
 
-        const drawDonutCanvas = (cx, cy, r, pct, strokeCol) => {
+        const drawDonutCanvas = (cx, cy, r, pct, strokeCol, lineW = 6, fontSize = 12) => {
             const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
             c.beginPath();
             c.arc(cx, cy, r, 0, Math.PI * 2);
             c.strokeStyle = pal.barTrack;
-            c.lineWidth = 6;
+            c.lineWidth = lineW;
             c.stroke();
             if (clamped > 0) {
                 c.beginPath();
                 c.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * clamped) / 100);
                 c.strokeStyle = strokeCol;
-                c.lineWidth = 6;
+                c.lineWidth = lineW;
                 c.lineCap = 'round';
                 c.stroke();
             }
-            c.font = `800 12px ${FONT_NUM}`;
+            c.font = `800 ${fontSize}px ${FONT_NUM}`;
             c.fillStyle = pal.ink;
             c.textAlign = 'center';
             c.textBaseline = 'middle';
@@ -2296,14 +2629,12 @@
             c.fillText('WIA+', wiaX + wiaSize / 2, wiaY + 52);
 
             const mRight = wiaX - 14;
-            const mvpCtx = resolveMvpContext(mvp, aw);
-            const mvpRole = classifyMvpRole(mvp, mvpCtx);
             const heroStats = resolveMvpHeroStats(mvp, mvpRole);
             const metrics = heroStats.map(st => ({
                 val: st.value,
                 lbl: st.label,
                 color: st.emphasis === 'accent'
-                    ? pal.accent
+                    ? mvpRoleAccent
                     : (st.emphasis === 'sub' ? pal.teal : pal.ink)
             }));
             metrics.slice().reverse().forEach((m, revIdx) => {
@@ -2372,36 +2703,116 @@
             c.lineTo(logicalW - padX - 16, y + 106 + extraMvpH);
             c.stroke();
 
-            c.textAlign = 'left';
-            c.textBaseline = 'alphabetic';
-            c.fillStyle = pal.ink;
-            c.font = `700 13.5px ${FONT_NUM}`;
-            c.fillText(formatMvpFactLine(mvp, mvpRole, mvpCtx), padX + 16, y + 128 + extraMvpH);
+            const bodyY = y + mvpTopH;
+            const reasonX = padX + 16;
+            const donutX = reasonX + reasonCardW + mvpColGap;
+            const cardBg = (isDark && isPremier) ? 'rgba(255, 244, 214, 0.03)' : pal.card;
+            const cardBorder = (isDark && isPremier) ? 'rgba(212, 175, 95, 0.18)' : pal.border;
 
-            // 2列ドーナツピル
-            const donutY = y + mvpTopH + 2;
-            const innerW = logicalW - padX * 2 - 32;
-            const boxW = (innerW - 12) / 2;
-            const donuts = resolveMvpDonuts(mvp, mvpRole, mvpCtx, pal.accent, pal.teal);
-            donuts.forEach((d, idx) => {
-                const bx = padX + 16 + idx * (boxW + 12);
-                drawRoundRect(c, bx, donutY, boxW, donutH, 9);
-                c.fillStyle = (isDark && isPremier) ? 'rgba(255, 244, 214, 0.03)' : pal.card;
-                c.fill();
-                c.strokeStyle = (isDark && isPremier) ? 'rgba(212, 175, 95, 0.18)' : pal.border;
-                c.lineWidth = 1;
-                c.stroke();
+            // 左枠：選出理由カード
+            drawRoundRect(c, reasonX, bodyY, reasonCardW, mvpBodyH, 10);
+            c.fillStyle = cardBg;
+            c.fill();
+            c.strokeStyle = cardBorder;
+            c.lineWidth = 1;
+            c.stroke();
 
-                drawDonutCanvas(bx + 32, donutY + donutH / 2, 19, d.pct, d.col);
-                c.textBaseline = 'alphabetic';
+            if (mvpReasonData) {
+                let ry = bodyY + 20;
                 c.textAlign = 'left';
-                c.font = `800 14px ${FONT_NUM}`;
+                c.textBaseline = 'alphabetic';
+                if (mvpReasonData.badges.length) {
+                    let rx = reasonX + 12;
+                    mvpReasonData.badges.forEach((b) => {
+                        c.font = `700 9.5px ${FONT_JP}`;
+                        const bw = c.measureText(b.text).width + 12;
+                        if (rx + bw <= reasonX + reasonCardW - 10) {
+                            drawRoundRect(c, rx, ry - 11, bw, 15, 7.5);
+                            if (b.kind === 'bench') {
+                                c.fillStyle = isDark ? 'rgba(56, 189, 248, 0.16)' : 'rgba(14, 116, 144, 0.12)';
+                                c.fill();
+                                c.fillStyle = isDark ? '#38BDF8' : '#0E7490';
+                            } else {
+                                c.fillStyle = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(27, 39, 66, 0.06)';
+                                c.fill();
+                                c.fillStyle = pal.sub;
+                            }
+                            c.fillText(b.text, rx + 6, ry);
+                            rx += bw + 5;
+                        }
+                    });
+                    ry += 20;
+                } else {
+                    ry += 2;
+                }
+                c.font = `800 15px ${FONT_JP}`;
                 c.fillStyle = pal.ink;
-                c.fillText(d.val, bx + 60, donutY + 30);
+                reasonHeadlineLines.forEach((ln) => {
+                    c.fillText(ln, reasonX + 12, ry);
+                    ry += 19;
+                });
+
+                ry += 2;
+                c.font = `600 11.5px ${FONT_JP}`;
+                c.fillStyle = pal.sub;
+                reasonSubLines.forEach((ln) => {
+                    c.fillText(ln, reasonX + 12, ry);
+                    ry += 15;
+                });
+
+                if (mvpReasonData.chips.length) {
+                    let cxPos = reasonX + 12;
+                    let cyPos = ry + 6;
+                    mvpReasonData.chips.forEach((ch) => {
+                        c.font = `700 10.5px ${FONT_NUM}`;
+                        const cw = c.measureText(ch.text).width + 14;
+                        if (cxPos > reasonX + 12 && cxPos + cw > reasonX + reasonCardW - 10) {
+                            cxPos = reasonX + 12;
+                            cyPos += 22;
+                        }
+                        drawRoundRect(c, cxPos, cyPos, cw, 18, 5);
+                        if (ch.muted) {
+                            c.fillStyle = isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(27, 39, 66, 0.03)';
+                            c.fill();
+                            c.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.10)' : 'rgba(27, 39, 66, 0.12)';
+                            c.lineWidth = 1;
+                            c.stroke();
+                            c.fillStyle = pal.muted;
+                        } else {
+                            c.fillStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(27, 39, 66, 0.06)';
+                            c.fill();
+                            c.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(27, 39, 66, 0.15)';
+                            c.lineWidth = 1;
+                            c.stroke();
+                            c.fillStyle = pal.ink;
+                        }
+                        c.fillText(ch.text, cxPos + 7, cyPos + 12.5);
+                        cxPos += cw + 5;
+                    });
+                }
+            }
+
+            // 右枠：強調円グラフカード（1つだけ・大きめ表示）
+            drawRoundRect(c, donutX, bodyY, donutCardW, mvpBodyH, 10);
+            c.fillStyle = cardBg;
+            c.fill();
+            c.strokeStyle = cardBorder;
+            c.lineWidth = 1;
+            c.stroke();
+
+            if (mvpFeaturedDonut) {
+                const centerX = donutX + donutCardW / 2;
+                const ringY = bodyY + Math.round((mvpBodyH - 36) / 2) + 4;
+                drawDonutCanvas(centerX, ringY, 34, mvpFeaturedDonut.pct, mvpFeaturedDonut.col, 8, 18);
+                c.textAlign = 'center';
+                c.textBaseline = 'alphabetic';
+                c.font = `800 13.5px ${FONT_NUM}`;
+                c.fillStyle = pal.ink;
+                c.fillText(mvpFeaturedDonut.val, centerX, bodyY + mvpBodyH - 25);
                 c.font = `700 11px ${FONT_JP}`;
                 c.fillStyle = pal.muted;
-                c.fillText(d.lbl, bx + 60, donutY + 48);
-            });
+                c.fillText(mvpFeaturedDonut.lbl, centerX, bodyY + mvpBodyH - 10);
+            }
         }
 
         y += mvpH + 8;

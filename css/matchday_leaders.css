@@ -475,6 +475,14 @@ html[data-theme="dark"] .is-future .ma-metric-num.is-accent {
     color: #0E7490;
 }
 
+.ma-mvp-box[data-mvp-role="playmaker"] .ma-metric-num.is-accent {
+    color: #0284C7;
+}
+
+.ma-mvp-box[data-mvp-role="rebounder"] .ma-metric-num.is-accent {
+    color: var(--fc-sage, #2E5E4E);
+}
+
 /* PC/タブレットでは右端正方形枠として常時表示する */
 .ma-metric-col.is-wia-mobile {
     display: flex;
@@ -521,38 +529,186 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
     margin-top: 4px;
 }
 
-.ma-mvp-fact {
+/* MVP 破線下：左「選出理由カード」＋右「大きめ円グラフ1つ」 */
+.ma-mvp-body-grid {
     position: relative;
     z-index: 1;
-    margin-top: 8px;
-    padding-top: 6px;
-    border-top: 1px dashed var(--fc-border, #E5DED6);
-    font-size: calc(0.79rem * var(--w-font-scale, 1));
-    font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums;
-    color: #1B2742;
-    line-height: 1.4;
-}
-
-/* MVP 下段 2列ドーナツゲージ（スポットライト準拠） */
-.ma-donut-row {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
     margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--fc-border, #E5DED6);
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(175px, 0.95fr);
+    gap: 10px;
+    align-items: stretch;
 }
 
-.ma-donut-item {
+.ma-mvp-reason-card {
     display: flex;
-    align-items: center;
-    gap: 7px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
     background: var(--fc-bg-card, #FDFAF6);
     border: 1px solid var(--fc-border, #E5DED6);
-    border-radius: 8px;
-    padding: 6px 8px;
+    border-radius: 10px;
+    padding: 10px 12px;
     min-width: 0;
+}
+
+.ma-mvp-reason-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+.ma-mvp-reason-kicker {
+    font-size: calc(0.68rem * var(--w-font-scale, 1));
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--fc-accent, #D63649);
+}
+
+.is-future .ma-mvp-reason-kicker {
+    color: var(--fc-sage, #2E5E4E);
+}
+
+.ma-mvp-box[data-mvp-role="playmaker"] .ma-mvp-reason-kicker {
+    color: #0284C7;
+}
+
+.ma-mvp-box[data-mvp-role="rebounder"] .ma-mvp-reason-kicker {
+    color: var(--fc-sage, #2E5E4E);
+}
+
+.ma-mvp-reason-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: calc(0.64rem * var(--w-font-scale, 1));
+    font-weight: 700;
+    line-height: 1.4;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ma-mvp-reason-badge.is-bench {
+    background: rgba(14, 116, 144, 0.12);
+    color: #0E7490;
+}
+
+.ma-mvp-reason-badge.is-game {
+    background: rgba(27, 39, 66, 0.06);
+    color: var(--fc-ink-sub, #404D64);
+}
+
+.ma-mvp-reason-headline {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: calc(0.95rem * var(--w-font-scale, 1));
+    font-weight: 800;
+    line-height: 1.3;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: #1B2742;
+}
+
+.ma-mvp-reason-sub {
+    font-size: calc(0.73rem * var(--w-font-scale, 1));
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--fc-ink-sub, #404D64);
+}
+
+.ma-mvp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.ma-mvp-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: calc(0.67rem * var(--w-font-scale, 1));
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    background: rgba(27, 39, 66, 0.055);
+    border: 1px solid rgba(27, 39, 66, 0.14);
+    color: #1B2742;
+}
+
+.ma-mvp-chip.is-muted {
+    background: rgba(27, 39, 66, 0.025);
+    border-color: rgba(27, 39, 66, 0.09);
+    color: var(--fc-ink-muted, #56637A);
+    font-weight: 600;
+}
+
+.ma-mvp-donut-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--fc-bg-card, #FDFAF6);
+    border: 1px solid var(--fc-border, #E5DED6);
+    border-radius: 10px;
+    padding: 10px 10px 9px;
+    text-align: center;
+    min-width: 0;
+}
+
+.ma-donut-svg.is-featured {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+}
+
+.ma-donut-pct-txt.is-featured {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.ma-mvp-donut-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+}
+
+.ma-mvp-donut-val {
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: calc(0.82rem * var(--w-font-scale, 1));
+    font-weight: 800;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1.2;
+    color: #1B2742;
+}
+
+.ma-mvp-donut-lbl {
+    font-size: calc(0.68rem * var(--w-font-scale, 1));
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--fc-ink-muted, #56637A);
+}
+
+@media (max-width: 560px) {
+    .ma-mvp-body-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ma-mvp-donut-card {
+        flex-direction: row;
+        justify-content: center;
+        gap: 14px;
+        text-align: left;
+    }
+
+    .ma-mvp-donut-meta {
+        align-items: flex-start;
+    }
 }
 
 .ma-donut-svg {
@@ -1142,10 +1298,52 @@ html[data-theme="dark"] .ma-card-headline,
 html[data-theme="dark"] .ma-mvp-name,
 html[data-theme="dark"] .ma-metric-num.is-m2,
 html[data-theme="dark"] .ma-metric-num.is-neutral,
-html[data-theme="dark"] .ma-mvp-fact,
+html[data-theme="dark"] .ma-mvp-reason-headline,
+html[data-theme="dark"] .ma-mvp-donut-val,
+html[data-theme="dark"] .ma-mvp-chip,
 html[data-theme="dark"] .ma-donut-val,
 html[data-theme="dark"] .ma-winner-name {
     color: var(--dm-active-text, #F0F6FC);
+}
+
+html[data-theme="dark"] .ma-mvp-reason-sub,
+html[data-theme="dark"] .ma-mvp-reason-badge.is-game,
+html[data-theme="dark"] .ma-mvp-donut-lbl {
+    color: #C9D1D9;
+}
+
+html[data-theme="dark"] .ma-mvp-reason-badge.is-bench {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38BDF8;
+}
+
+html[data-theme="dark"] .ma-mvp-reason-badge.is-game {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+html[data-theme="dark"] .ma-mvp-chip {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] .ma-mvp-chip.is-muted {
+    background: rgba(255, 255, 255, 0.025);
+    border-color: rgba(255, 255, 255, 0.09);
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .ma-mvp-box[data-mvp-role="playmaker"] .ma-metric-num.is-accent,
+html[data-theme="dark"] .ma-mvp-box[data-mvp-role="playmaker"] .ma-mvp-reason-kicker {
+    color: #38BDF8;
+}
+
+html[data-theme="dark"] .ma-mvp-box[data-mvp-role="rebounder"] .ma-metric-num.is-accent,
+html[data-theme="dark"] .ma-mvp-box[data-mvp-role="rebounder"] .ma-mvp-reason-kicker {
+    color: #4ADEAA;
+}
+
+html[data-theme="dark"] .is-future .ma-mvp-reason-kicker {
+    color: #4ADEAA;
 }
 
 html[data-theme="dark"] .ma-donut-pct-txt {
@@ -1176,11 +1374,12 @@ html[data-theme="dark"] .is-premier .ma-mvp-tag {
     color: #FEF08A;
 }
 
-html[data-theme="dark"] .is-premier .ma-mvp-fact {
+html[data-theme="dark"] .is-premier .ma-mvp-body-grid {
     border-top-color: rgba(212, 175, 95, 0.20);
 }
 
-html[data-theme="dark"] .is-premier .ma-donut-item {
+html[data-theme="dark"] .is-premier .ma-mvp-reason-card,
+html[data-theme="dark"] .is-premier .ma-mvp-donut-card {
     background: rgba(255, 244, 214, 0.03);
     border-color: rgba(212, 175, 95, 0.18);
 }
