@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-26T15:45:47+09:00",
+  "updatedAt": "2026-12-26T16:09:45+09:00",
   "issues": [
     {
       "issueId": "2026-12-25-26",
@@ -9,51 +9,52 @@
       "editionLabel": "WEEKEND EDITION",
       "cards": [
         {
-          "id": "wia-p0eba88b2-20261225",
-          "template": "wia_spotlight",
+          "id": "sixthman-p4de7aa55-20261226",
+          "template": "sixth_man",
           "span": "hero",
-          "kicker": "WIA+ SPOTLIGHT",
-          "periodLabel": "2026.12.25 単試合",
-          "date": "2026.12.25",
-          "playerName": "中村 華祈",
-          "team": "東京羽田ヴィッキーズ",
-          "number": "#24",
-          "wiaScore": 144.7,
-          "seasonWia": 124.0,
-          "leagueAvgWia": 100.0,
-          "headline": "24分間で13得点・4REB・5AST、単試合WIA+ 144.7。",
-          "summaryLine": "92-63 vs アランマーレ秋田 / FG 6-9 (66.7%) / EFF 19",
+          "kicker": "6TH PLAYER",
+          "periodLabel": "2026.12.26 単試合 / 6thプレイヤー4位",
+          "date": "2026.12.26",
+          "playerName": "安間 志織",
+          "team": "トヨタ自動車 アンテロープス",
+          "number": "#15",
+          "headline": "途中出場で2得点・11アシスト、流れを引き寄せたWIA+ 146.0。",
+          "gameWia": 146.0,
+          "benchAvgWia": 120.4,
+          "benchGames": 17,
+          "playedGames": 17,
+          "summaryLine": "12/26 vs アイシン（83-63） / 2P 1-3 / EFF 15",
           "metrics": [
             {
-              "label": "WIA+ (総合貢献度)",
-              "value": "144.7",
-              "sub": "本人平均 124.0 / リーグ基準 100.0",
-              "pct": 72
+              "label": "12/26 単試合 WIA+",
+              "value": "146.0",
+              "sub": "リーグ基準 100.0 の 1.5倍",
+              "pct": 73
             },
             {
-              "label": "攻撃権創出 (OR+STL)",
-              "value": "1",
-              "sub": "OR 1本 / フューチャー平均 1.86",
-              "pct": 17
+              "label": "ベンチ平均 WIA+ (プレミア4位)",
+              "value": "120.4",
+              "sub": "ベンチ出場 17 / 17 試合（平均5.4得点）",
+              "pct": 60
             },
             {
-              "label": "守備的圧力 (DR+2×Stocks)",
-              "value": "5",
-              "sub": "DR 3 + 2×BLK 1（平均 4.49）",
-              "pct": 36
+              "label": "12/26 TS% / EFF",
+              "value": "33.3%",
+              "sub": "EFF 15 / 2P 1-3",
+              "pct": 33
             },
             {
-              "label": "堅実性 ((P+R+A)/TO)",
-              "value": "22.0",
-              "sub": "22÷1TO（フューチャー平均 10.74）",
-              "pct": 100
+              "label": "12/26 守備的圧力",
+              "value": "6",
+              "sub": "DR 4 + 2×STL 1 / 堅実性 17.0",
+              "pct": 43
             }
           ],
-          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年12月25日 東京羽田 92-63 アランマーレ秋田",
+          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年12月26日 トヨタ自動車 83-63 アイシン",
           "gameKey": {
-            "date": "2026/12/25",
-            "teamA": "東京羽田ヴィッキーズ",
-            "teamB": "プレステージインターナショナル アランマーレ"
+            "date": "2026/12/26",
+            "teamA": "トヨタ自動車 アンテロープス",
+            "teamB": "アイシン ウィングス"
           }
         },
         {
@@ -842,7 +843,7 @@
           "number": "#8",
           "headline": "途中出場6分で8得点、ベンチからチームを勢いづけたWIA+ 138.6。",
           "gameWia": 138.6,
-          "benchAvgWia": 98.9,
+          "benchAvgWia": 98.8,
           "benchGames": 10,
           "playedGames": 10,
           "summaryLine": "11/29 vs デンソー（61-66） / 2P 1-2・3P 1-1・FT 3-3 / EFF 11",
@@ -855,7 +856,7 @@
             },
             {
               "label": "ベンチ平均 WIA+ (プレミア9位)",
-              "value": "98.9",
+              "value": "98.8",
               "sub": "ベンチ出場 10 / 10 試合（平均6.4得点）",
               "pct": 49
             },
