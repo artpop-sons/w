@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-26T19:51:58+09:00",
+  "updatedAt": "2026-12-26T20:58:01+09:00",
   "issues": [
     {
       "issueId": "2026-12-25-26",
@@ -149,23 +149,23 @@
           }
         },
         {
-          "id": "onenumber-maxpts-20261225",
+          "id": "onenumber-maxpts-20261226",
           "template": "one_number",
           "span": "compact",
           "kicker": "ONE NUMBER",
           "badgeText": "HIGH SCORE ✦",
           "subjectType": "game",
           "matchup": "東京羽田 vs アランマーレ秋田",
-          "periodLabel": "2026.12.25 単試合",
-          "date": "2026.12.25",
-          "heroNumber": "155",
+          "periodLabel": "2026.12.26 単試合",
+          "date": "2026.12.26",
+          "heroNumber": "160",
           "heroUnit": "TOTAL PTS",
-          "captionLine1": "12/25-26 全7試合で最多となる両軍合計155得点の打ち合い。",
-          "captionLine2": "東京羽田ヴィッキーズ vs プレステージインターナショナル アランマーレ（92-63）がハイスコアゲームに。",
-          "source": "出典 Wリーグ公式試合結果 | 2026年12月25日 東京羽田 92-63 アランマーレ秋田",
+          "captionLine1": "12/25-26 全8試合で最多となる両軍合計160得点の打ち合い。",
+          "captionLine2": "東京羽田ヴィッキーズ vs プレステージインターナショナル アランマーレ（84-76）がハイスコアゲームに。",
+          "source": "出典 Wリーグ公式試合結果 | 2026年12月26日 東京羽田 84-76 アランマーレ秋田",
           "multiGame": false,
           "gameKey": {
-            "date": "2026/12/25",
+            "date": "2026/12/26",
             "teamA": "東京羽田ヴィッキーズ",
             "teamB": "プレステージインターナショナル アランマーレ"
           }
@@ -188,15 +188,15 @@
           "playerName": "シャノン・ティアラ・フルーカー",
           "team": "東京羽田ヴィッキーズ",
           "number": "#33",
-          "wiaScore": 206.2,
+          "wiaScore": 206.3,
           "seasonWia": 153.0,
           "leagueAvgWia": 100.0,
-          "headline": "25分間で34得点24リバウンド、WIA+ 206.2の圧倒的支配力。",
+          "headline": "25分間で34得点24リバウンド、WIA+ 206.3の圧倒的支配力。",
           "summaryLine": "88-81 vs SMBC / OR 11本 / FG 14-20 (70.0%) / EFF 52",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "206.2",
+              "value": "206.3",
               "sub": "時点平均 153.0 / リーグ基準 100.0",
               "pct": 100
             },
@@ -447,16 +447,16 @@
           "playerName": "池上 慶",
           "team": "山梨クィーンビーズ",
           "number": "#24",
-          "wiaScore": 176.9,
-          "seasonWia": 95.9,
+          "wiaScore": 176.7,
+          "seasonWia": 95.7,
           "leagueAvgWia": 100.0,
-          "headline": "26得点9REBに守備でも存在感、単試合WIA+ 176.9。",
+          "headline": "26得点9REBに守備でも存在感、単試合WIA+ 176.7。",
           "summaryLine": "92-96 vs SMBC / 3P 4-10 / FG 10-19 (52.6%) / EFF 36",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "176.9",
-              "sub": "時点平均 95.9 / リーグ基準 100.0",
+              "value": "176.7",
+              "sub": "時点平均 95.7 / リーグ基準 100.0",
               "pct": 88
             },
             {
@@ -593,16 +593,16 @@
           "playerName": "カイラ・オールデーカー",
           "team": "三菱電機 コアラーズ",
           "number": "#27",
-          "wiaScore": 187.5,
-          "seasonWia": 141.7,
+          "wiaScore": 187.4,
+          "seasonWia": 141.6,
           "leagueAvgWia": 100.0,
-          "headline": "24得点10REBに守備でも存在感、単試合WIA+ 187.5。",
+          "headline": "24得点10REBに守備でも存在感、単試合WIA+ 187.4。",
           "summaryLine": "88-52 vs 山梨QB / FG 9-10 (90.0%) / EFF 38",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "187.5",
-              "sub": "時点平均 141.7 / リーグ基準 100.0",
+              "value": "187.4",
+              "sub": "時点平均 141.6 / リーグ基準 100.0",
               "pct": 94
             },
             {
@@ -978,16 +978,16 @@
           "playerName": "カイラ・オールデーカー",
           "team": "三菱電機 コアラーズ",
           "number": "#27",
-          "wiaScore": 206.0,
-          "seasonWia": 148.2,
+          "wiaScore": 205.9,
+          "seasonWia": 148.0,
           "leagueAvgWia": 100.0,
-          "headline": "21分間で37得点15リバウンド、WIA+ 206.0の圧倒的支配力。",
+          "headline": "21分間で37得点15リバウンド、WIA+ 205.9の圧倒的支配力。",
           "summaryLine": "97-77 vs SMBC / OR 7本 / FG 17-20 (85.0%) / EFF 50",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "206.0",
-              "sub": "時点平均 148.2 / リーグ基準 100.0",
+              "value": "205.9",
+              "sub": "時点平均 148.0 / リーグ基準 100.0",
               "pct": 100
             },
             {
@@ -1232,15 +1232,15 @@
           "playerName": "シャノン・ティアラ・フルーカー",
           "team": "東京羽田ヴィッキーズ",
           "number": "#33",
-          "wiaScore": 182.3,
+          "wiaScore": 182.4,
           "seasonWia": 157.6,
           "leagueAvgWia": 100.0,
-          "headline": "26分間で29得点21リバウンド、WIA+ 182.3の圧倒的支配力。",
+          "headline": "26分間で29得点21リバウンド、WIA+ 182.4の圧倒的支配力。",
           "summaryLine": "91-61 vs 山梨QB / OR 5本 / FG 13-19 (68.4%) / EFF 45",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "182.3",
+              "value": "182.4",
               "sub": "時点平均 157.6 / リーグ基準 100.0",
               "pct": 91
             },
@@ -1426,22 +1426,22 @@
           "playerName": "ニコル マーガレット フランソン",
           "team": "広島イーグレッツ",
           "number": "#1",
-          "headline": "途中出場18分で18得点10リバウンド、WIA+ 148.5の躍動。",
-          "gameWia": 148.5,
-          "benchAvgWia": 107.5,
+          "headline": "途中出場18分で18得点10リバウンド、WIA+ 148.4の躍動。",
+          "gameWia": 148.4,
+          "benchAvgWia": 107.4,
           "benchGames": 4,
           "playedGames": 4,
           "summaryLine": "11/7 vs SMBC（90-87） / 2P 8-15・3P 0-1・FT 2-3 / EFF 22",
           "metrics": [
             {
               "label": "11/7 単試合 WIA+",
-              "value": "148.5",
+              "value": "148.4",
               "sub": "リーグ基準 100.0 の 1.5倍",
               "pct": 74
             },
             {
               "label": "ベンチ平均 WIA+ (フューチャー3位)",
-              "value": "107.5",
+              "value": "107.4",
               "sub": "ベンチ出場 4 / 4 試合（平均11.5得点）",
               "pct": 54
             },
@@ -1626,8 +1626,8 @@
           "playerName": "金澤 英果",
           "team": "東京羽田ヴィッキーズ",
           "number": "#77",
-          "headline": "途中出場で11得点・5アシスト、流れを引き寄せたWIA+ 141.5。",
-          "gameWia": 141.5,
+          "headline": "途中出場で11得点・5アシスト、流れを引き寄せたWIA+ 141.6。",
+          "gameWia": 141.6,
           "benchAvgWia": 107.7,
           "benchGames": 2,
           "playedGames": 2,
@@ -1635,7 +1635,7 @@
           "metrics": [
             {
               "label": "10/31 単試合 WIA+",
-              "value": "141.5",
+              "value": "141.6",
               "sub": "リーグ基準 100.0 の 1.4倍",
               "pct": 71
             },
