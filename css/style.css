@@ -2833,9 +2833,26 @@ select:focus,
     }
 }
 
-@media (max-width: 768px) {
+/* 744px未満（スマホ）：1列表示 */
+@media (max-width: 743.98px) {
     .home-top5-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* 744px〜768px（iPad mini 縦）：2列表示時の余白・狭幅調整 */
+@media (min-width: 744px) and (max-width: 768px) {
+    .home-top5-grid {
+        gap: 10px;
+    }
+
+    .home-top5-card {
+        padding: 13px 12px;
+    }
+
+    .home-top5-row {
+        gap: 6px;
+        padding: 6px 7px;
     }
 }
 
