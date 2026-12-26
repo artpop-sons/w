@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-26T21:39:51+09:00",
+  "updatedAt": "2026-12-26T22:18:50+09:00",
   "issues": [
     {
       "issueId": "2026-12-25-26",
@@ -33,7 +33,7 @@
             {
               "label": "攻撃権創出 (OR+STL)",
               "value": "2",
-              "sub": "OR 1本 + STL 1本 / フューチャー平均 1.86",
+              "sub": "OR 1本 + STL 1本 / フューチャー平均 1.87",
               "pct": 33
             },
             {
@@ -45,7 +45,7 @@
             {
               "label": "堅実性 ((P+R+A)/TO)",
               "value": "12.5",
-              "sub": "25÷2TO（フューチャー平均 10.99）",
+              "sub": "25÷2TO（フューチャー平均 10.96）",
               "pct": 62
             }
           ],
@@ -583,57 +583,9 @@
       "editionLabel": "WEEKEND EDITION",
       "cards": [
         {
-          "id": "wia-p9be11929-20261206",
-          "template": "wia_spotlight",
-          "span": "hero",
-          "kicker": "WIA+ SPOTLIGHT",
-          "periodLabel": "2026.12.06 単試合",
-          "date": "2026.12.06",
-          "playerName": "カイラ・オールデーカー",
-          "team": "三菱電機 コアラーズ",
-          "number": "#27",
-          "wiaScore": 187.4,
-          "seasonWia": 141.6,
-          "leagueAvgWia": 100.0,
-          "headline": "24得点10REBに守備でも存在感、単試合WIA+ 187.4。",
-          "summaryLine": "88-52 vs 山梨QB / FG 9-10 (90.0%) / EFF 38",
-          "metrics": [
-            {
-              "label": "WIA+ (総合貢献度)",
-              "value": "187.4",
-              "sub": "時点平均 141.6 / リーグ基準 100.0",
-              "pct": 94
-            },
-            {
-              "label": "攻撃権創出 (OR+STL)",
-              "value": "9",
-              "sub": "OR 4本 + STL 5本 / フューチャー平均 1.83",
-              "pct": 100
-            },
-            {
-              "label": "守備的圧力 (DR+2×Stocks)",
-              "value": "20",
-              "sub": "DR 6 + 2×(STL 5+BLK 2)（平均 4.42）",
-              "pct": 100
-            },
-            {
-              "label": "堅実性 ((P+R+A)/TO)",
-              "value": "38.0",
-              "sub": "38÷1TO（フューチャー平均 10.81）",
-              "pct": 100
-            }
-          ],
-          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年12月6日 山梨QB 52-88 三菱電機",
-          "gameKey": {
-            "date": "2026/12/06",
-            "teamA": "山梨クィーンビーズ",
-            "teamB": "三菱電機 コアラーズ"
-          }
-        },
-        {
           "id": "sixthman-p7ca4bde4-20261206",
           "template": "sixth_man",
-          "span": "tall",
+          "span": "hero",
           "kicker": "6TH PLAYER",
           "periodLabel": "2026.12.06 単試合 / 6thプレイヤー3位",
           "date": "2026.12.06",
@@ -677,6 +629,54 @@
             "date": "2026/12/06",
             "teamA": "ENEOSサンフラワーズ",
             "teamB": "トヨタ紡織 サンシャインラビッツ"
+          }
+        },
+        {
+          "id": "wia-p9be11929-20261206",
+          "template": "wia_spotlight",
+          "span": "tall",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.12.06 単試合",
+          "date": "2026.12.06",
+          "playerName": "カイラ・オールデーカー",
+          "team": "三菱電機 コアラーズ",
+          "number": "#27",
+          "wiaScore": 187.2,
+          "seasonWia": 141.5,
+          "leagueAvgWia": 100.0,
+          "headline": "24得点10REBに守備でも存在感、単試合WIA+ 187.2。",
+          "summaryLine": "88-52 vs 山梨QB / FG 9-10 (90.0%) / EFF 38",
+          "metrics": [
+            {
+              "label": "WIA+ (総合貢献度)",
+              "value": "187.2",
+              "sub": "時点平均 141.5 / リーグ基準 100.0",
+              "pct": 94
+            },
+            {
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "9",
+              "sub": "OR 4本 + STL 5本 / フューチャー平均 1.83",
+              "pct": 100
+            },
+            {
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "20",
+              "sub": "DR 6 + 2×(STL 5+BLK 2)（平均 4.42）",
+              "pct": 100
+            },
+            {
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "38.0",
+              "sub": "38÷1TO（フューチャー平均 10.81）",
+              "pct": 100
+            }
+          ],
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年12月6日 山梨QB 52-88 三菱電機",
+          "gameKey": {
+            "date": "2026/12/06",
+            "teamA": "山梨クィーンビーズ",
+            "teamB": "三菱電機 コアラーズ"
           }
         },
         {
@@ -977,16 +977,16 @@
           "playerName": "カイラ・オールデーカー",
           "team": "三菱電機 コアラーズ",
           "number": "#27",
-          "wiaScore": 205.9,
-          "seasonWia": 148.0,
+          "wiaScore": 205.7,
+          "seasonWia": 147.9,
           "leagueAvgWia": 100.0,
-          "headline": "21分間で37得点15リバウンド、WIA+ 205.9の圧倒的支配力。",
+          "headline": "21分間で37得点15リバウンド、WIA+ 205.7の圧倒的支配力。",
           "summaryLine": "97-77 vs SMBC / OR 7本 / FG 17-20 (85.0%) / EFF 50",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "205.9",
-              "sub": "時点平均 148.0 / リーグ基準 100.0",
+              "value": "205.7",
+              "sub": "時点平均 147.9 / リーグ基準 100.0",
               "pct": 100
             },
             {
@@ -1232,7 +1232,7 @@
           "team": "東京羽田ヴィッキーズ",
           "number": "#33",
           "wiaScore": 182.4,
-          "seasonWia": 157.6,
+          "seasonWia": 157.7,
           "leagueAvgWia": 100.0,
           "headline": "26分間で29得点21リバウンド、WIA+ 182.4の圧倒的支配力。",
           "summaryLine": "91-61 vs 山梨QB / OR 5本 / FG 13-19 (68.4%) / EFF 45",
@@ -1240,7 +1240,7 @@
             {
               "label": "WIA+ (総合貢献度)",
               "value": "182.4",
-              "sub": "時点平均 157.6 / リーグ基準 100.0",
+              "sub": "時点平均 157.7 / リーグ基準 100.0",
               "pct": 91
             },
             {
