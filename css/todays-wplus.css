@@ -2591,8 +2591,25 @@ html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .twp-bento-d
     }
 }
 
+/* PC表示用：is-classic のタイトルをサムネイル下に配置（SPでは非表示） */
+.twp-classic-title-pc {
+    display: none;
+}
+
 /* スマホ以外（>= 744px）：スマホ専用アコーディオン非表示＆選手名4文字以上は円グラフ1個 */
 @media (min-width: 744px) {
+    .twp-col-card.is-classic .twp-face-title-overlay {
+        display: none;
+    }
+
+    .twp-col-card.is-classic .twp-classic-title-pc {
+        display: -webkit-box;
+    }
+
+    #home-todays-wplus[data-fun-layout="bento"] .twp-col-card.is-classic .twp-thumb-frame .twp-play-overlay {
+        top: 50%;
+    }
+
     #home-todays-wplus[data-fun-layout="bento"] .twp-mobile-acc-bar {
         display: none;
     }

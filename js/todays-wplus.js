@@ -1408,6 +1408,7 @@
                             </div>
                         </div>
                         <div class="twp-video-info">
+                            <h4 class="twp-video-title twp-classic-title-pc">${esc(v.title || '')}</h4>
                             <div class="twp-video-meta">
                                 ${pubStr ? `<span>${esc(pubStr)}</span>` : ''}
                                 ${viewsStr ? `<span>${esc(viewsStr)}再生</span>` : ''}
@@ -1439,6 +1440,7 @@
                             </div>
                         </div>
                         <div class="twp-video-info">
+                            <h4 class="twp-video-title twp-classic-title-pc">${esc(v.title || '')}</h4>
                             <div class="twp-video-meta">
                                 ${pubStr ? `<span>${esc(pubStr)}</span>` : ''}
                                 ${viewsStr ? `<span>${esc(viewsStr)}再生</span>` : ''}
