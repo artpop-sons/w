@@ -3,11 +3,44 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 4,
   "per_page": 5,
-  "total_entries": 33,
+  "total_entries": 34,
   "total_pages": 7,
   "has_next": true,
-  "generated_at": "2026-12-26T16:15:51+09:00",
+  "generated_at": "2026-12-26T19:34:01+09:00",
   "entries": [
+    {
+      "id": "20261220-185341",
+      "updated_at": "2026-12-20T18:53:41+09:00",
+      "updated_at_label": "2026/12/20(日) 18:53 JST",
+      "trigger_label": "試合日 定期自動取得 (30分間隔)",
+      "summary": "公式記録の訂正を1試合に反映しました。",
+      "counts": {
+        "new_games": 0,
+        "revised_games": 1,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "revised",
+          "division": "future",
+          "division_label": "フューチャー",
+          "date": "2026/12/20",
+          "dow": "日",
+          "home": "三菱電機",
+          "away": "広島",
+          "home_score": 78,
+          "away_score": 85,
+          "venue": "",
+          "pbp_file": "20261220_06",
+          "revision_note": "Play-by-Play記録の公式訂正を反映"
+        }
+      ]
+    },
     {
       "id": "20261220-183402",
       "updated_at": "2026-12-20T18:34:02+09:00",
@@ -134,39 +167,6 @@
           "away_score": 84,
           "venue": "",
           "pbp_file": "20261220_04",
-          "revision_note": "Play-by-Play記録の公式訂正を反映"
-        }
-      ]
-    },
-    {
-      "id": "20261220-170403",
-      "updated_at": "2026-12-20T17:04:03+09:00",
-      "updated_at_label": "2026/12/20(日) 17:04 JST",
-      "trigger_label": "試合日 定期自動取得 (30分間隔)",
-      "summary": "公式記録の訂正を1試合に反映しました。",
-      "counts": {
-        "new_games": 0,
-        "revised_games": 1,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "revised",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/20",
-          "dow": "日",
-          "home": "シャンソン",
-          "away": "ENEOS",
-          "home_score": 66,
-          "away_score": 64,
-          "venue": "",
-          "pbp_file": "20261220_03",
           "revision_note": "Play-by-Play記録の公式訂正を反映"
         }
       ]

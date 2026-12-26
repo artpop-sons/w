@@ -3,11 +3,44 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 1,
   "per_page": 5,
-  "total_entries": 33,
+  "total_entries": 34,
   "total_pages": 7,
   "has_next": true,
-  "generated_at": "2026-12-26T16:15:51+09:00",
+  "generated_at": "2026-12-26T19:34:01+09:00",
   "entries": [
+    {
+      "id": "20261226-193401",
+      "updated_at": "2026-12-26T19:34:01+09:00",
+      "updated_at_label": "2026/12/26(土) 19:34 JST",
+      "trigger_label": "試合日 定期自動取得 (30分間隔)",
+      "summary": "公式記録の訂正を1試合に反映しました。",
+      "counts": {
+        "new_games": 0,
+        "revised_games": 1,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "revised",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/26",
+          "dow": "土",
+          "home": "ENEOS",
+          "away": "富士通",
+          "home_score": 54,
+          "away_score": 81,
+          "venue": "",
+          "pbp_file": "20261226_05",
+          "revision_note": "得点・2P試投/成功等の公式訂正を反映（24選手）"
+        }
+      ]
+    },
     {
       "id": "20261226-161551",
       "updated_at": "2026-12-26T16:15:51+09:00",
@@ -152,44 +185,12 @@
           "revision_note": "ターンオーバー・リバウンド等の公式訂正を反映（7選手）"
         }
       ]
-    },
-    {
-      "id": "20261226-151535",
-      "updated_at": "2026-12-26T15:15:35+09:00",
-      "updated_at_label": "2026/12/26(土) 15:15 JST",
-      "trigger_label": "試合日 定期自動取得 (30分間隔)",
-      "summary": "新規終了試合を1試合（プレミア1）取り込みました。",
-      "counts": {
-        "new_games": 1,
-        "revised_games": 0,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/26",
-          "dow": "土",
-          "home": "日立ハイテク",
-          "away": "シャンソン",
-          "home_score": 68,
-          "away_score": 73,
-          "venue": "",
-          "pbp_file": "20261226_04"
-        }
-      ]
     }
   ],
   "latest_game_date": "2026/12/26",
   "latest_game_dow": "土",
   "summary_totals": {
     "new_games": 34,
-    "revised_games": 38
+    "revised_games": 39
   }
 }
