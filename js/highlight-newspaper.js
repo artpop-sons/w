@@ -325,19 +325,17 @@
             `).join('')}</ul>`
             : '';
 
-        const totalNoteHtml = cards.length > 3
-            ? `<span class="hn-zine-total-note">全${cards.length}本</span>`
-            : '';
-
         return `
             <div class="hn-zine-sheet">
                 <div class="hn-zine-catch-row">
-                    <span class="hn-zine-catch-copy"><span class="hn-zine-dot" aria-hidden="true">●</span> 数字でめくる週末。</span>
-                    <span class="hn-zine-weekend-pill">WEEKEND</span>
+                    <span class="hn-zine-catch-copy"><span class="hn-zine-dot" aria-hidden="true">●</span> 週末のWリーグ、やさしくおさらい。</span>
                 </div>
                 <header class="hn-zine-masthead">
                     <div class="hn-zine-brand-wrap">
-                        <span class="hn-zine-brand">W+ PRESS</span>
+                        <div class="hn-zine-brand-row">
+                            <span class="hn-zine-brand">W+ PRESS</span>
+                            <span class="hn-zine-weekend-pill">MAGAZINE</span>
+                        </div>
                         <span class="hn-zine-vol-sub">${dateLabel}</span>
                     </div>
                     <div class="hn-zine-sticker" aria-label="VOL.${issueNum}">
@@ -362,7 +360,6 @@
                     <div class="hn-zine-index-col${tocItems.length === 0 ? ' is-no-toc' : ''}">
                         ${tocListHtml}
                         <div class="hn-zine-cta-row">
-                            ${totalNoteHtml}
                             <span class="hn-zine-cta-ticket">
                                 <span class="hn-zine-cta-left">
                                     <span class="hn-zine-cta-issue">ISSUE</span>
@@ -528,7 +525,7 @@
                                 <h3 class="hn-duo-player-name">${formatPlayerNameChunks(passer.name || '')}</h3>
                             </div>
                         </div>
-                        <span class="hn-duo-connector" aria-hidden="true">×</span>
+                        <span class="hn-duo-connector" aria-hidden="true"><svg viewBox="0 0 28 16" width="24" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h22"/><path d="M18 3l6 5-6 5"/></svg></span>
                         <div class="hn-duo-member">
                             ${sUniform}
                             <div class="hn-duo-member-info">

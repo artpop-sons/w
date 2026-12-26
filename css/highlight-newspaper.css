@@ -171,18 +171,20 @@ html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .hn-zine-dot
 #home-todays-wplus[data-fun-layout="bento"] .hn-zine-weekend-pill {
     flex: 0 0 auto;
     font-family: "Josefin Sans", sans-serif;
-    font-size: calc(0.52rem * var(--w-font-scale, 1));
+    font-size: calc(0.48rem * var(--w-font-scale, 1));
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
+    line-height: 1.1;
     padding: 2px 6px;
     border-radius: 999px;
-    border: 1px solid #1E1B18;
-    color: #1E1B18;
+    border: 1px solid rgba(30, 27, 24, 0.36);
+    color: #6F665E;
+    white-space: nowrap;
 }
 
 html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .hn-zine-weekend-pill {
-    border-color: rgba(246, 241, 236, 0.48);
-    color: #F6F1EC;
+    border-color: rgba(246, 241, 236, 0.36);
+    color: #B5ABA2;
 }
 
 #home-todays-wplus[data-fun-layout="bento"] .hn-zine-masthead {
@@ -205,6 +207,14 @@ html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .hn-zine-mas
     display: flex;
     flex-direction: column;
     gap: 2px;
+    min-width: 0;
+}
+
+#home-todays-wplus[data-fun-layout="bento"] .hn-zine-brand-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px 7px;
     min-width: 0;
 }
 
@@ -1590,15 +1600,27 @@ html[data-theme="dark"] #wplus-newspaper-modal .hn-duo-role {
 #wplus-newspaper-modal .hn-duo-connector {
     align-self: start;
     margin-top: 12px;
-    font-family: "Fraunces", Georgia, serif;
-    font-weight: 700;
-    font-size: 1.24rem;
-    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 24px;
+    border-radius: 999px;
+    background: rgba(206, 61, 98, 0.12);
+    border: 1px solid rgba(206, 61, 98, 0.32);
     color: #CE3D62;
-    padding: 0 2px;
+    flex: 0 0 auto;
+}
+
+#wplus-newspaper-modal .hn-duo-connector svg {
+    display: block;
+    width: 22px;
+    height: 12px;
 }
 
 html[data-theme="dark"] #wplus-newspaper-modal .hn-duo-connector {
+    background: rgba(244, 120, 150, 0.16);
+    border-color: rgba(244, 120, 150, 0.42);
     color: #F47896;
 }
 
@@ -2127,5 +2149,16 @@ html[data-theme="dark"] #wplus-newspaper-modal .hn-pane-onenumber {
 
     #wplus-newspaper-modal .hn-duo-player-name {
         font-size: calc(1.02rem * var(--w-font-scale, 1));
+    }
+
+    #wplus-newspaper-modal .hn-duo-connector {
+        width: 28px;
+        height: 22px;
+        margin-top: 13px;
+    }
+
+    #wplus-newspaper-modal .hn-duo-connector svg {
+        width: 18px;
+        height: 11px;
     }
 }
