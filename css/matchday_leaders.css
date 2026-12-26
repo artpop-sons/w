@@ -171,6 +171,11 @@ html[data-theme="dark"] .is-future .ma-card-eyebrow-bar {
     text-align: right;
 }
 
+.ma-card-date-games {
+    display: inline-block;
+    white-space: nowrap;
+}
+
 @media (max-width: 640px) {
     .ma-card-date-games {
         display: block;
@@ -220,6 +225,8 @@ html[data-theme="dark"] .is-future .ma-card-headline .ma-hl-accent {
 .ma-mvp-box {
     position: relative;
     z-index: 1;
+    container-type: inline-size;
+    container-name: mvp-card;
     background: var(--fc-bg-subtle, #F7F2EC);
     border: 1.5px solid #DBD3C9;
     border-radius: 12px;
@@ -590,6 +597,8 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
     font-weight: 700;
     line-height: 1.4;
     font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+    max-width: 100%;
 }
 
 .ma-mvp-reason-badge.is-bench {
@@ -637,6 +646,8 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
     background: rgba(27, 39, 66, 0.055);
     border: 1px solid rgba(27, 39, 66, 0.14);
     color: #1B2742;
+    white-space: nowrap;
+    max-width: 100%;
 }
 
 .ma-mvp-chip.is-muted {
@@ -694,9 +705,34 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
     color: var(--fc-ink-muted, #56637A);
 }
 
+@container mvp-card (max-width: 450px) {
+    .ma-mvp-body-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ma-mvp-reason-headline {
+        font-size: calc(0.86rem * var(--w-font-scale, 1));
+    }
+
+    .ma-mvp-donut-card {
+        flex-direction: row;
+        justify-content: center;
+        gap: 14px;
+        text-align: left;
+    }
+
+    .ma-mvp-donut-meta {
+        align-items: flex-start;
+    }
+}
+
 @media (max-width: 560px) {
     .ma-mvp-body-grid {
         grid-template-columns: 1fr;
+    }
+
+    .ma-mvp-reason-headline {
+        font-size: calc(0.86rem * var(--w-font-scale, 1));
     }
 
     .ma-mvp-donut-card {
