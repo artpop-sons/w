@@ -1322,7 +1322,25 @@
         }
     }
 
+    let _fullVideosPromise = null;
+
+    function ensureAllVideosLoaded() {
+        if (STATE.loaded && STATE.allVideos.length > 0) {
+            return Promise.resolve(STATE.allVideos);
+        }
+        if (_fullVideosPromise) return _fullVideosPromise;
+        _fullVideosPromise = loadVideosIfNeeded({ force: false })
+            .then(() => STATE.allVideos)
+            .catch(() => STATE.allVideos)
+            .finally(() => {
+                _fullVideosPromise = null;
+            });
+        return _fullVideosPromise;
+    }
+
     window.WLeagueVideoTheater = {
+        ensureAllVideosLoaded,
+        getThumbUrl,
         applyVideosData: (data, options) => {
             const isFull = Boolean(options && options.isFull);
             return isFull ? applyFullVideosData(data) : applyHomeVideosData(data);

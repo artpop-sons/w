@@ -2889,3 +2889,217 @@ html[data-theme="dark"] .wplus-provisional::after {
     border-color: #30363D;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
+
+/* 選手プロフィール: Bリーグ風 KPI / 出身校折りたたみ (Dark) */
+html[data-theme="dark"] body.french-casual-theme #tab-player .stat-pill {
+    background: transparent;
+    border-bottom-color: rgba(48, 54, 61, 0.9);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .stat-pill .s-val {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .stat-pill .s-label,
+html[data-theme="dark"] body.french-casual-theme #tab-player .stat-pill .s-rank {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] #tab-player .alumni-toggle-btn {
+    border-color: rgba(88, 166, 255, 0.4);
+    color: #79C0FF;
+}
+
+html[data-theme="dark"] #tab-player .alumni-toggle-btn:hover {
+    background: rgba(88, 166, 255, 0.14);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .stat-rank-badge.is-top3 {
+    background: rgba(245, 158, 11, 0.16);
+    color: #FBBF24;
+    border-color: rgba(245, 158, 11, 0.38);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .stat-rank-badge.is-top10 {
+    background: rgba(56, 189, 248, 0.14);
+    color: #7DD3FC;
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-donut-track {
+    stroke: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-donut-fill {
+    stroke: #60A5FA;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-donut-fill.is-pts {
+    stroke: #E8C57B;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-donut-fill.is-reb {
+    stroke: #79C0FF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-donut-fill.is-ast {
+    stroke: #56D364;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-donut-fill.is-gp {
+    stroke: #93C5FD;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-donut-fill.is-imminent {
+    stroke: #FB7185;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-donut-pct,
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-ms-title {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-ms-rem {
+    color: #79C0FF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-ms-rem.is-imminent {
+    color: #FB7185;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .career-ms-ratio {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] #tab-player .profile-bio-toggle-btn {
+    background: var(--dm-bg-card, #161B22);
+    border-color: rgba(88, 166, 255, 0.35);
+    color: #79C0FF;
+}
+
+html[data-theme="dark"] #tab-player .profile-bio-toggle-btn:hover,
+html[data-theme="dark"] #tab-player .profile-bio-toggle-btn[aria-expanded="true"] {
+    background: rgba(88, 166, 255, 0.14);
+    border-color: #58A6FF;
+}
+
+html[data-theme="dark"] #tab-player .profile-bio-toggle-btn:focus-visible {
+    outline-color: #58A6FF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .profile-team-highlights {
+    background: rgba(22, 27, 34, 0.7);
+    border-color: #30363D;
+    border-top-color: #58A6FF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .pth-head {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .pth-title,
+html[data-theme="dark"] #tab-player .pth-opp,
+html[data-theme="dark"] #tab-player .pth-title-fallback {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .pth-yt-link,
+html[data-theme="dark"] #tab-player .pth-date {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-player .pth-yt-link:hover {
+    color: #79C0FF;
+}
+
+html[data-theme="dark"] #tab-player .pth-card {
+    background: #161B22;
+    border-color: #30363D;
+}
+
+html[data-theme="dark"] #tab-player .pth-card:hover {
+    border-color: #58A6FF;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] #tab-player .pth-score-chip.is-w {
+    background: rgba(34, 197, 94, 0.16);
+    color: #4ADE80;
+}
+
+html[data-theme="dark"] #tab-player .pth-score-chip.is-l {
+    background: rgba(244, 63, 94, 0.16);
+    color: #FB7185;
+}
+
+/* #tab-player 上部：スリム統合バー＋インクリメンタル検索 (Dark) */
+html[data-theme="dark"] body.french-casual-theme #tab-player .tp-unified-bar.player-selector-bar {
+    background: var(--dm-bg-card, #161B22);
+    border-color: #30363D;
+    border-top-color: #30363D;
+}
+
+html[data-theme="dark"] #tab-player .tp-player-search-input {
+    background: #0D1117;
+    border-color: #30363D;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] #tab-player .tp-player-search-input:focus-visible {
+    border-color: #58A6FF;
+    box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.22);
+}
+
+html[data-theme="dark"] #tab-player .tp-team-select {
+    background-color: #0D1117;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238B949E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 8 10 12 14 8'/%3E%3C/svg%3E");
+    border-color: #30363D;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] #tab-player .tp-player-search-listbox {
+    background: #161B22;
+    border-color: #30363D;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] #tab-player .tp-search-opt {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] #tab-player .tp-search-opt:hover,
+html[data-theme="dark"] #tab-player .tp-search-opt.is-active {
+    background: rgba(88, 166, 255, 0.14);
+}
+
+html[data-theme="dark"] #tab-player .tp-search-opt.is-current {
+    background: rgba(88, 166, 255, 0.08);
+}
+
+html[data-theme="dark"] #tab-player .tpso-num,
+html[data-theme="dark"] #tab-player .tpso-sub,
+html[data-theme="dark"] #tab-player .tp-search-empty {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] #tab-player .tpso-current {
+    background: rgba(56, 189, 248, 0.14);
+    color: #7DD3FC;
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+html[data-theme="dark"] #tab-player .tpso-team {
+    background: #0D1117;
+    color: #C9D1D9;
+    border-color: #30363D;
+}
+
+html[data-theme="dark"] #tab-player .pth-count-badge {
+    background: rgba(88, 166, 255, 0.14);
+    color: #79C0FF;
+    border-color: rgba(88, 166, 255, 0.35);
+}
+
+html[data-theme="dark"] #tab-player .player-gamelog-scroll thead th {
+    background: var(--dm-thead-bg);
+}

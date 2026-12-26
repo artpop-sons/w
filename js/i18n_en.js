@@ -188,10 +188,10 @@
         'App Storeで見る': 'View on App Store',
         '今後は表示しない': "Don't show again",
 
-        // 6th Player 用語統一（Sixth Man 表記の解消）
-        'Sixth Man Impact': 'Sixth Player Impact',
-        '⚡ 6thマン（ベンチ出場）活躍ランキング': '6th Player (Bench Impact) Rankings',
-        'チームの6thマン筆頭': 'Top 6th Player',
+        // 6th Player 用語統一
+        'Sixth Player Impact': 'Sixth Player Impact',
+        '⚡ 6thプレイヤー（ベンチ出場）活躍ランキング': '6th Player (Bench Impact) Rankings',
+        'チームの6thプレイヤー筆頭': 'Top 6th Player',
         'ベンチ出場': 'Bench GP',
         '平均時間': 'MPG',
         'ベンチPPG': 'Bench PPG',
@@ -259,6 +259,47 @@
         'スティール / ブロック': 'STL / BLK',
         'URLをコピー': 'Copy Link',
         'コピーしました': 'Copied',
+        'プロフィールを表示': 'Show profile',
+        'プロフィールを閉じる': 'Hide profile',
+        'Team Highlights': 'Team Highlights',
+        'チームハイライト': 'Team Highlights',
+        '最新2試合': 'Latest 2 Games',
+        '公式YouTube': 'Official YouTube',
+        '公式YouTube ↗': 'Official YouTube ↗',
+        '全チーム': 'All Teams',
+        '表示中': 'Current',
+        '該当する選手が見つかりません': 'No matching players found',
+        '点': 'pts',
+        '分': 'min',
+        '守備': 'DEF',
+        '創出': 'OFF',
+        '通算得点': 'Career PTS',
+        '通算リバウンド': 'Career REB',
+        '通算アシスト': 'Career AST',
+        '通算出場試合': 'Career GP',
+        '※ 色付き数値は所属ディビジョンのリーグ平均以上': 'Highlighted values are at or above the division average',
+        '最新試合から順に表示しています。★印はスターター（先発出場）、⚡印はNBAルールでクォーター終了間際のヒーブ試投が除外された試合です。': 'Listed from most recent game. ★ = Starter, ⚡ = Heaves excluded under NBA rule.',
+        'MATCHDAY LEADERS 受賞歴': 'MATCHDAY LEADERS Awards',
+        'カードをタップで当日を表示': 'Tap a card to view that day',
+        '暫定': 'Provisional',
+        'W+ Original Picks': 'W+ Original Picks',
+        '※ W+独自のスタッツ集計による自動選出': '※ Auto-selected via W+ custom stats',
+        'W+独自のスタッツ集計による自動選出': 'Auto-selected via W+ custom stats',
+        '得点': 'PTS',
+        '得点王': 'Top Scorer',
+        '3P王': '3PT Leader',
+        '守備王': 'Best Defender',
+        '6thプレイヤー': 'Best 6th Player',
+        'アシスト': 'Playmaker',
+        'OR王': 'Second Chance',
+        '基本プロフィール・経歴': 'Basic Profile & Career',
+        '折りたたむ': 'Show less',
+        'ポジション': 'POS',
+        'コートネーム': 'Court Name',
+        '血液型': 'Blood Type',
+        '生年月日': 'Birthdate',
+        '出身地': 'Hometown',
+        'プレイ歴': 'Career History',
         'ベンチ入り': 'On Bench',
         '途中出場': 'Off Bench',
         '先発': 'Starter',
@@ -287,6 +328,9 @@
     const ATTR_EXACT_EN = {
         // placeholder
         '選手名・コートネーム・チーム名で検索（中黒なしOK）': 'Search players by name, court name, or team...',
+        '選手名・背番号・チームで検索...': 'Search by player, #, or team...',
+        '選手検索': 'Search players',
+        '選手候補': 'Player suggestions',
         '選手名・チームで検索...': 'Search by player or team...',
         '選手名・チーム名・キーワードで検索（例：町田、ルーキー）': 'Search videos by player, team, or keyword...',
         'キーワードでルールを検索（例: トラベリング、8秒、ファウル）': 'Search rules by keyword (e.g. traveling, 8-sec, foul)...',
@@ -876,6 +920,41 @@
         if ((m = text.match(/^(\d+(?:\.\d+)?)分$/))) {
             return `${m[1]} MIN`;
         }
+        if ((m = text.match(/^すべて表示（残り(\d+)名）$/))) {
+            return `Show all (+${m[1]})`;
+        }
+        if ((m = text.match(/^リーグ(\d+)位$/))) {
+            return `League #${m[1]}`;
+        }
+        if ((m = text.match(/^あと([\d,]+)(点|本|試合)$/))) {
+            const unitEn = m[2] === '点' ? 'PTS' : (m[2] === '試合' ? 'GP' : '');
+            return `${m[1]}${unitEn ? ' ' + unitEn : ''} left`;
+        }
+        if ((m = text.match(/^([\d,]+)\s*\/\s*([\d,]+)(点|本|試合)$/))) {
+            const unitEn = m[3] === '点' ? 'PTS' : (m[3] === '試合' ? 'GP' : '');
+            return `${m[1]} / ${m[2]}${unitEn ? ' ' + unitEn : ''}`;
+        }
+        if ((m = text.match(/^全(\d+)日$/))) {
+            return `${m[1]} ${Number(m[1]) === 1 ? 'Day' : 'Days'}`;
+        }
+        if ((m = text.match(/^(\d+)日$/))) {
+            return `${m[1]} ${Number(m[1]) === 1 ? 'Day' : 'Days'}`;
+        }
+        if ((m = text.match(/^(\d+)回$/))) {
+            return `${m[1]}x`;
+        }
+        if ((m = text.match(/^(\d+)部門$/))) {
+            return `${m[1]} ${Number(m[1]) === 1 ? 'Category' : 'Categories'}`;
+        }
+        if ((m = text.match(/^OR\s*(\d+)本$/))) {
+            return `${m[1]} ORB`;
+        }
+        if ((m = text.match(/^全チーム\s*[（(](\d+)[）)]$/))) {
+            return `All Teams (${m[1]})`;
+        }
+        if ((m = text.match(/^最新(\d+)試合$/))) {
+            return `Latest ${m[1]} ${Number(m[1]) === 1 ? 'game' : 'games'}`;
+        }
 
         return null;
     }
@@ -1267,6 +1346,15 @@
             setTimeout(() => activateGoogleTranslate(), 40);
         },
         resetPlayerOverridesCache,
+        applyToSubtree: (root) => {
+            if (!root) return;
+            isApplying = true;
+            try {
+                applyDictionaryToSubtree(root);
+            } finally {
+                isApplying = false;
+            }
+        },
         formatPlayerEnName,
         lookupExactOrPattern,
         translatePatternText,

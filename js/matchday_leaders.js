@@ -154,6 +154,7 @@
     }
 
     let awardsData = null;
+    let awardsPromise = null;
     let activeMobileDiv = 'premier';
     let exportInFlight = false;
 
@@ -785,7 +786,7 @@
                         ${renderTankUniformSvgHtml(mvp.team || mvp.team_short, mvp.jersey, 66)}
                         <div class="ma-mvp-left">
                             <div class="ma-mvp-name-row">
-                                <div class="ma-mvp-name${mvpLongCls}">${renderTokenizedNameHtml(mvp.player)}</div>
+                                <div class="ma-mvp-name${mvpLongCls}" data-ma-player="${esc(mvp.player)}">${renderTokenizedNameHtml(mvp.player)}</div>
                                 <div class="ma-mvp-team">${esc(mvp.team_short)}</div>
                             </div>
                         </div>
@@ -821,7 +822,7 @@
         const renderWinnerNameHtml = (rawName) => {
             const disp = getLeaderDisplayName(rawName);
             const longCls = disp.length >= 10 ? ' is-long-name' : '';
-            return `<span class="ma-winner-name${longCls}">${renderTokenizedNameHtml(rawName)}</span>`;
+            return `<span class="ma-winner-name${longCls}" data-ma-player="${esc(rawName)}">${renderTokenizedNameHtml(rawName)}</span>`;
         };
 
         const renderWinnerItemHtml = (w) =>
@@ -2467,6 +2468,263 @@
         }
     }
 
+    const AWARD_CATEGORY_META = [
+        { key: 'mvp', label: 'MVP', listProp: null },
+        { key: 'scorer', label: '得点王', listProp: 'winners' },
+        { key: 'shooter', label: '3P王', listProp: 'winners' },
+        { key: 'defender', label: '守備王', listProp: 'winners' },
+        { key: 'sixth', label: '6thプレイヤー', listProp: 'winners' },
+        { key: 'playmaker', label: 'アシスト', listProp: 'items' },
+        { key: 'second_chance', label: 'OR王', listProp: 'winners' }
+    ];
+
+    function ensureLoaded() {
+        if (awardsData && awardsData.days) {
+            return Promise.resolve(awardsData);
+        }
+        if (awardsPromise) return awardsPromise;
+        if (typeof fetch !== 'function') return Promise.resolve(null);
+        awardsPromise = Promise.all([
+            fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' })
+                .then(res => (res && res.ok ? res.json() : null))
+                .catch(() => null),
+            loadPlayerOverrides()
+        ]).then(([data]) => {
+            if (data && data.days) {
+                awardsData = data;
+                renderLatestGameDateBadge(awardsData);
+            }
+            return awardsData;
+        }).finally(() => {
+            awardsPromise = null;
+        });
+        return awardsPromise;
+    }
+
+    function normalizeTeamKey(rawTeam) {
+        return String(rawTeam ?? '')
+            .replace(/\u3000/g, ' ')
+            .replace(/\s+/g, '')
+            .trim()
+            .toUpperCase();
+    }
+
+    function isSamePlayerAward(item, normPlayerName, normTeamName) {
+        if (!item || !item.player) return false;
+        if (normalizeNameKey(item.player) !== normPlayerName) return false;
+        if (!normTeamName) return true;
+        const tFull = normalizeTeamKey(item.team);
+        const tShort = normalizeTeamKey(item.team_short);
+        if (!tFull && !tShort) return true;
+        if (tFull && (normTeamName === tFull || normTeamName.includes(tFull) || tFull.includes(normTeamName))) {
+            return true;
+        }
+        if (tShort && (normTeamName === tShort || normTeamName.includes(tShort) || tShort.includes(normTeamName))) {
+            return true;
+        }
+        return false;
+    }
+
+    function formatAwardSummary(catKey, catObj, item) {
+        if (catKey === 'mvp') {
+            if (Number.isFinite(Number(item.wia_plus))) return `WIA+ ${Number(item.wia_plus).toFixed(1)}`;
+            if (Number.isFinite(Number(item.pts))) return `${item.pts}PTS`;
+            return '';
+        }
+        if (catKey === 'scorer' || catKey === 'sixth') {
+            if (Number.isFinite(Number(item.pts))) return `${item.pts}得点`;
+        } else if (catKey === 'shooter') {
+            if (Number.isFinite(Number(item.tpm))) return `3P ${item.tpm}本`;
+        } else if (catKey === 'defender') {
+            if (Number.isFinite(Number(item.stocks))) return `STL+BLK ${item.stocks}`;
+        } else if (catKey === 'playmaker') {
+            if (Number.isFinite(Number(item.ast))) return `${item.ast}AST`;
+        } else if (catKey === 'second_chance') {
+            if (Number.isFinite(Number(item.orb))) return `OR ${item.orb}本`;
+        }
+        return String(catObj?.value_label || '').trim();
+    }
+
+    function getPlayerAwards(playerName, teamName, divKey) {
+        if (!awardsData || !awardsData.days) return [];
+        const normName = normalizeNameKey(playerName);
+        if (!normName) return [];
+        const normTeam = normalizeTeamKey(teamName);
+
+        const divOrder = (divKey === 'premier' || divKey === 'future')
+            ? [divKey, divKey === 'premier' ? 'future' : 'premier']
+            : ['premier', 'future'];
+
+        const dates = Array.isArray(awardsData.dates_order) && awardsData.dates_order.length > 0
+            ? [...awardsData.dates_order]
+            : Object.keys(awardsData.days);
+        dates.sort((a, b) => String(b).localeCompare(String(a)));
+
+        const results = [];
+        for (const dt of dates) {
+            const dayObj = awardsData.days[dt];
+            if (!dayObj) continue;
+
+            for (const dk of divOrder) {
+                const divSec = dayObj[dk];
+                const awMap = divSec && divSec.awards;
+                if (!awMap || typeof awMap !== 'object') continue;
+
+                const matchedAwards = [];
+                for (const meta of AWARD_CATEGORY_META) {
+                    const catObj = awMap[meta.key];
+                    if (!catObj || typeof catObj !== 'object') continue;
+                    if (!meta.listProp) {
+                        if (isSamePlayerAward(catObj, normName, normTeam)) {
+                            matchedAwards.push({
+                                key: meta.key,
+                                label: meta.label,
+                                summary: formatAwardSummary(meta.key, catObj, catObj)
+                            });
+                        }
+                    } else {
+                        const arr = Array.isArray(catObj[meta.listProp]) ? catObj[meta.listProp] : [];
+                        const hit = arr.find(it => isSamePlayerAward(it, normName, normTeam));
+                        if (hit) {
+                            matchedAwards.push({
+                                key: meta.key,
+                                label: meta.label,
+                                summary: formatAwardSummary(meta.key, catObj, hit)
+                            });
+                        }
+                    }
+                }
+
+                if (matchedAwards.length > 0) {
+                    results.push({
+                        date: dt,
+                        dow: dayObj.dow || '',
+                        week: dayObj.week || '',
+                        divKey: dk,
+                        isProvisional: isDateProvisional(dt, awardsData),
+                        awards: matchedAwards
+                    });
+                    break;
+                }
+            }
+        }
+        return results;
+    }
+
+    let prevBodyOverflow = '';
+    function closeDayModal() {
+        const backdrop = document.getElementById('ma-day-modal-backdrop');
+        if (!backdrop || backdrop.hidden) return;
+        backdrop.hidden = true;
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = prevBodyOverflow;
+    }
+
+    async function openDayModal(dateStr, divKey) {
+        await ensureLoaded();
+        if (!awardsData || !awardsData.days || !awardsData.days[dateStr]) return;
+
+        const dayObj = awardsData.days[dateStr];
+        const targetDiv = (divKey === 'premier' || divKey === 'future') ? divKey : 'premier';
+        const isProv = isDateProvisional(dateStr, awardsData);
+
+        let backdrop = document.getElementById('ma-day-modal-backdrop');
+        if (!backdrop) {
+            backdrop = document.createElement('div');
+            backdrop.id = 'ma-day-modal-backdrop';
+            backdrop.className = 'ma-day-modal-backdrop';
+            backdrop.hidden = true;
+            backdrop.setAttribute('aria-hidden', 'true');
+            backdrop.setAttribute('role', 'dialog');
+            backdrop.setAttribute('aria-modal', 'true');
+            backdrop.setAttribute('aria-labelledby', 'ma-day-modal-title');
+            backdrop.innerHTML = `
+                <div class="ma-day-modal-dialog">
+                    <div class="ma-day-modal-header">
+                        <div class="ma-day-modal-title-group">
+                            <div class="ma-day-modal-title-wrap">
+                                <span id="ma-day-modal-title" class="ma-day-modal-title"></span>
+                                <span id="ma-day-modal-prov" class="ma-day-modal-prov" hidden>暫定</span>
+                            </div>
+                            <div class="ma-day-modal-sub">W+独自のスタッツ集計による自動選出</div>
+                        </div>
+                        <button type="button" class="ma-day-modal-close" aria-label="閉じる">×</button>
+                    </div>
+                    <div id="ma-day-modal-body" class="ma-day-modal-body"></div>
+                </div>
+            `;
+            document.body.appendChild(backdrop);
+
+            backdrop.querySelector('.ma-day-modal-close').addEventListener('click', closeDayModal);
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) {
+                    closeDayModal();
+                    return;
+                }
+                const saveBtn = e.target.closest('[data-ma-save-div]');
+                if (saveBtn) {
+                    exportAwardCard(saveBtn.dataset.maSaveDiv, saveBtn.dataset.maSaveDate, saveBtn);
+                    return;
+                }
+                const playerEl = e.target.closest('[data-jump], [data-ma-player]');
+                if (playerEl) {
+                    const pName = playerEl.dataset.jump || playerEl.dataset.maPlayer;
+                    if (pName) {
+                        closeDayModal();
+                        if (typeof window.jumpToPlayerAcrossDivisions === 'function') {
+                            window.jumpToPlayerAcrossDivisions(pName);
+                        }
+                    }
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeDayModal();
+            });
+        }
+
+        const titleEl = backdrop.querySelector('#ma-day-modal-title');
+        const provEl = backdrop.querySelector('#ma-day-modal-prov');
+        const bodyEl = backdrop.querySelector('#ma-day-modal-body');
+
+        if (titleEl) {
+            titleEl.textContent = `${formatDotDate(dateStr, dayObj.dow)}${dayObj.week ? ' ' + dayObj.week : ''}`;
+        }
+        if (provEl) {
+            provEl.hidden = !isProv;
+        }
+        if (bodyEl) {
+            if (isProv) {
+                bodyEl.innerHTML = `
+                    <div class="ma-pending-card" role="status" aria-live="polite">
+                        <div class="ma-pending-title">全試合のスタッツを集計中です</div>
+                        <p class="ma-pending-sub">対象日の全試合が確定次第、MATCHDAY LEADERS を公開します。</p>
+                    </div>
+                `;
+            } else {
+                bodyEl.innerHTML = buildDivisionCardHtml(targetDiv, dayObj);
+                const shell = bodyEl.querySelector('.ma-card-shell');
+                if (shell) shell.classList.add('is-mobile-active');
+            }
+        }
+
+        prevBodyOverflow = document.body.style.overflow || '';
+        document.body.style.overflow = 'hidden';
+        backdrop.hidden = false;
+        backdrop.setAttribute('aria-hidden', 'false');
+
+        if (document.documentElement.lang === 'en' && window.W_LEAGUE_EN_I18N && typeof window.W_LEAGUE_EN_I18N.applyToSubtree === 'function') {
+            window.W_LEAGUE_EN_I18N.applyToSubtree(backdrop);
+        }
+    }
+
+    if (typeof window !== 'undefined') {
+        window.MatchdayLeadersAPI = {
+            ensureLoaded,
+            getPlayerAwards,
+            openDayModal
+        };
+    }
+
     async function init() {
         const host = document.getElementById('home-awards-section');
         if (!host) return;
@@ -2489,12 +2747,8 @@
 
         let initialAwards = null;
         try {
-            const [res] = await Promise.all([
-                fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' }),
-                loadPlayerOverrides()
-            ]);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            initialAwards = await res.json();
+            initialAwards = await ensureLoaded();
+            if (!initialAwards) throw new Error('データの取得に失敗しました');
         } catch (err) {
             if (gridEl) {
                 gridEl.innerHTML = `<div class="ma-empty-card">アワードデータの読み込みに失敗しました: ${esc(err.message)}</div>`;

@@ -80,13 +80,13 @@
         rel="stylesheet">
     <!-- Plotly.js はグラフ表示時（折りたたみ展開・分析タブ切替時）に js/main.js からオンデマンド遅延読込 -->
     <!-- 外部CSS -->
-    <link rel="stylesheet" href="css/style.css?v=ced67e5e">
+    <link rel="stylesheet" href="css/style.css?v=b80b033a">
     <!-- 動画シアター専用CSS -->
     <link rel="stylesheet" href="css/video-theater.css?v=45d26449">
     <!-- 今日のバスケ1分ルール専用CSS -->
     <link rel="stylesheet" href="css/rule-quiz.css?v=f4587612">
     <!-- ダークモード専用CSS (html[data-theme="dark"] 時のみ適用) -->
-    <link rel="stylesheet" href="css/dark-mode.css?v=a05da61f">
+    <link rel="stylesheet" href="css/dark-mode.css?v=38f8eac4">
     <!-- モバイルUX・レイアウト調整CSS -->
     <link rel="stylesheet" href="css/test-ux.css?v=10bee190">
     <!-- 今日のバスケ1分ルール スッキリ整理オーバーライドCSS -->
@@ -96,7 +96,7 @@
     <!-- 試合詳細モーダル 注目選手(Player Spotlight)＆チームハイライトCSS -->
     <link rel="stylesheet" href="css/spotlight.css?v=a93efd7f">
     <!-- MATCHDAY LEADERS CSS -->
-    <link rel="stylesheet" href="css/matchday_leaders.css?v=a6310502">
+    <link rel="stylesheet" href="css/matchday_leaders.css?v=1cbe71f9">
     <!-- チーム紹介（チームDNA＆コート図）モーダル専用CSS -->
     <link rel="stylesheet" href="css/team-profile.css?v=70711c9a">
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー専用CSS -->
@@ -377,7 +377,7 @@
                     🏆 チーム順位＆個人成績
                 </button>
                 <button class="tab-btn" data-tab="tab-player">
-                    ⛹️‍♀️ チーム＆選手
+                    ⛹️‍♀️ チーム＆選手プロフィール
                 </button>
                 <button class="tab-btn" data-tab="tab-club">
                     記録達成クラブ
@@ -649,7 +649,7 @@
         <section id="tab-empress-bracket" class="tab-panel" aria-label="第93回 皇后杯 トーナメント表"></section>
 
         <!-- =========================================================
-             TAB 0.5: チーム順位＆個人成績（チーム総合・個人フルスタッツ・6thマン・クラッチ・ホットライン・ポジション別・選手層）
+             TAB 0.5: チーム順位＆個人成績（チーム総合・個人フルスタッツ・6thプレイヤー・クラッチ・ホットライン・ポジション別・選手層）
              ========================================================= -->
         <section id="tab-highlights" class="tab-panel">
             <!-- チーム別 総合スタッツ一覧 -->
@@ -772,12 +772,12 @@
                 </div>
             </div>
 
-            <!-- ④ 6thマン賞（ベンチスタート得点王） -->
+            <!-- ④ 6thプレイヤー賞（ベンチスタート得点王） -->
             <div id="stats-sixth-man-section" class="card-section">
                 <div class="section-header">
                     <div>
-                        <span class="french-kicker">Sixth Man Impact</span>
-                        <h2 class="section-title">⚡ 6thマン（ベンチ出場）活躍ランキング</h2>
+                        <span class="french-kicker">Sixth Player Impact</span>
+                        <h2 class="section-title">⚡ 6thプレイヤー（ベンチ出場）活躍ランキング</h2>
                     </div>
                 </div>
                 <div class="stats-table-container max-h-380">
@@ -959,7 +959,7 @@
                                 <th>スタメン平均PPG</th>
                                 <th>ベンチ平均PPG</th>
                                 <th>ベンチ得点シェア</th>
-                                <th>チームの6thマン筆頭</th>
+                                <th>チームの6thプレイヤー筆頭</th>
                                 <th>登録人数</th>
                             </tr>
                         </thead>
@@ -1318,52 +1318,47 @@
              TAB 2: 選手プロフィール＆成績ページ
              ========================================================= -->
         <section id="tab-player" class="tab-panel">
-            <div class="tp-hub-segment-wrap">
+            <div class="tp-unified-bar player-selector-bar">
                 <div class="tp-hub-segment" role="tablist" aria-label="チーム＆選手表示切替">
                     <button type="button" class="tp-hub-seg-btn is-active" data-tp-hub="teams" role="tab" aria-selected="true">チーム一覧</button>
                     <button type="button" class="tp-hub-seg-btn" data-tp-hub="players" role="tab" aria-selected="false">選手検索</button>
                 </div>
+                <div class="tp-search-controls">
+                    <select id="detail-team-filter" class="tp-team-select" aria-label="チーム絞り込み">
+                        <option value="all">全チーム</option>
+                    </select>
+                    <div class="tp-player-search-wrap">
+                        <svg class="tp-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7.5"></circle>
+                            <path d="m20 20-3.8-3.8"></path>
+                        </svg>
+                        <input type="search" id="tp-player-search-input" class="tp-player-search-input"
+                            placeholder="選手名・背番号・チームで検索..."
+                            aria-label="選手検索"
+                            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tp-player-search-listbox"
+                            autocomplete="off" spellcheck="false">
+                        <button type="button" id="tp-player-search-clear" class="tp-player-search-clear" aria-label="検索をクリア" hidden>×</button>
+                        <div id="tp-player-search-listbox" class="tp-player-search-listbox" role="listbox" aria-label="選手候補" hidden></div>
+                    </div>
+                    <select id="detail-player-select" hidden aria-hidden="true" tabindex="-1"></select>
+                </div>
             </div>
             <div id="tp-hub-teams-pane" class="tp-hub-pane"></div>
             <div id="tp-hub-players-pane" class="tp-hub-pane" hidden>
-            <div class="player-selector-bar">
-                <div class="player-selector-head">
-                    <span class="player-selector-badge">🔍 選手を切り替え</span>
-                    <span class="player-selector-hint">チーム・選手名を選択してプロフィールと成績を表示します</span>
-                </div>
-                <div class="player-selector-fields">
-                    <div class="selector-group">
-                        <label for="detail-team-filter">🏀 チーム</label>
-                        <select id="detail-team-filter">
-                            <option value="all">すべてのチーム</option>
-                        </select>
-                    </div>
-                    <div class="selector-group selector-group-player">
-                        <label for="detail-player-select">⛹️‍♀️ 選手</label>
-                        <select id="detail-player-select"></select>
-                    </div>
-                </div>
-            </div>
 
             <!-- 選手プロフィール＆KPIカード -->
             <div id="player-profile-card" class="profile-card"></div>
 
-            <!-- 公式戦通算 記録達成カウントダウン（横棒プログレスグラフ：得点・リバウンド・アシスト・出場試合） -->
-            <div id="player-career-milestones" class="card-section player-career-milestones" hidden></div>
-
-            <!-- 類似タイプ選手TOP3 & 同窓（高校・大学）・同期つながりカード -->
-            <div id="player-connections-card" class="connections-grid"></div>
-
-            <!-- 試合別ゲームログテーブル（グラフの上に配置） -->
+            <!-- 試合別ゲームログテーブル -->
             <div class="card-section">
                 <div class="section-header">
                     <div>
                         <span class="french-kicker">Game-by-Game Log</span>
                         <h2 class="section-title">試合別ゲームログ (全ベンチ入り試合)</h2>
-                        <p class="section-desc">★印はスターター（先発出場）、⚡印はNBAルールでクォーター終了間際のヒーブ試投が除外された試合です。</p>
+                        <p class="section-desc">最新試合から順に表示しています。★印はスターター（先発出場）、⚡印はNBAルールでクォーター終了間際のヒーブ試投が除外された試合です。</p>
                     </div>
                 </div>
-                <div class="stats-table-container">
+                <div class="stats-table-container player-gamelog-scroll">
                     <table id="player-gamelog-table">
                         <thead>
                             <tr>
@@ -1435,6 +1430,15 @@
                     </div>
                 </div>
             </div>
+
+            <!-- 公式戦通算 記録達成クラブ ＆ 記録達成カウントダウン -->
+            <div id="player-career-pair" class="player-career-pair" hidden>
+                <div id="player-career-club" class="card-section player-career-club-card" hidden></div>
+                <div id="player-career-milestones" class="card-section player-career-milestones" hidden></div>
+            </div>
+
+            <!-- 類似タイプ選手TOP3 & 同窓（高校・大学）・同期つながりカード -->
+            <div id="player-connections-card" class="connections-grid"></div>
             </div><!-- /#tp-hub-players-pane -->
         </section>
 
@@ -3611,15 +3615,15 @@
     <!-- APP_PROMO_UI_END -->
 
     <!-- ローカル file:// プロトコルでも動作するデータバンドル (PBPデータはチーム選択時にオンデマンド読込) -->
-    <script src="js/data.js?v=202612261952"></script>
+    <script src="js/data.js?v=377a0087"></script>
     <!-- Google翻訳用非表示コンテナ (EN選択時のみオンデマンド初期化) -->
     <div id="google_translate_element" class="gt-hidden-host" aria-hidden="true"></div>
     <!-- チームマスタ連携（公式SNS・欠場/不帯同X検索） -->
     <script src="js/teams-sns.js?v=a9a787d6"></script>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=2d6b322e"></script>
+    <script src="js/main.js?v=01bdb7ad"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
-    <script src="js/video-theater.js?v=345dd033"></script>
+    <script src="js/video-theater.js?v=f8e20da0"></script>
     <!-- 今日のバスケ1分ルール専用JS -->
     <script src="js/rule-quiz.js?v=5bf31a00"></script>
     <!-- ライト / ダーク テーマ切替コントローラ -->
@@ -3635,7 +3639,7 @@
     <!-- HOME 日替わり3列ウィジェット「TODAY'S W+」JS -->
     <script src="js/todays-wplus.js?v=c61e6f87"></script>
     <!-- MATCHDAY LEADERS JS -->
-    <script src="js/matchday_leaders.js?v=7cd2c4d4"></script>
+    <script src="js/matchday_leaders.js?v=054d754d"></script>
     <!-- チーム紹介（チームDNA＆コート図）モーダル専用JS -->
     <script src="js/team-profile.js?v=5c6a86f9"></script>
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー制御JS -->
