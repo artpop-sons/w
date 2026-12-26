@@ -2291,7 +2291,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = '36c19ce0';
+    const I18N_SCRIPT_VER = '877a610c';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {

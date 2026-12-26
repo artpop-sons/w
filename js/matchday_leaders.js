@@ -634,9 +634,14 @@
         const pts = Number(mvp.pts) || 0;
         const reb = Number(mvp.reb) || 0;
         const ast = Number(mvp.ast) || 0;
+        const fgm = Number(mvp.fgm) || 0;
         const fga = Number(mvp.fga) || 0;
+        const fgRatio = fga > 0 ? (fgm / fga) : null;
+        const isLowFg = fga > 0 && fgRatio !== null && fgRatio < 0.45;
         const fgPct = Number(mvp.fg_pct) || 0;
         const ptsShare = Number(mvp.pts_share) || 0;
+        const teamPts = Number(mvp.team_pts ?? (ctx ? ctx.teamScore : 0)) || 0;
+        const hasPtsShare = teamPts > 0 && ptsShare > 0;
 
         const fgDonut = () => ({
             kind: 'fg',
@@ -652,6 +657,7 @@
             lbl: 'チーム得点シェア',
             col: accentCol
         });
+        const fallbackDonut = () => (fga > 0 && (!isLowFg || !hasPtsShare) ? fgDonut() : ptsShareDonut());
 
         if (role === 'playmaker') {
             if (ctx && ctx.teamAst > 0 && ctx.astSharePct !== null && ctx.astSharePct !== undefined) {
@@ -663,7 +669,7 @@
                     col: accentCol
                 };
             }
-            return fga > 0 ? fgDonut() : ptsShareDonut();
+            return fallbackDonut();
         }
 
         if (role === 'rebounder') {
@@ -685,16 +691,16 @@
                     col: accentCol
                 };
             }
-            return fga > 0 ? fgDonut() : ptsShareDonut();
+            return fallbackDonut();
         }
 
         if (fgPct >= 60 && fga >= 6) {
             return fgDonut();
         }
-        if (ptsShare >= 30) {
+        if (ptsShare >= 30 || (isLowFg && hasPtsShare)) {
             return ptsShareDonut();
         }
-        return fga > 0 ? fgDonut() : ptsShareDonut();
+        return fallbackDonut();
     }
 
     function buildMvpReasonData(mvp, role, ctx, featuredKind) {
@@ -708,8 +714,11 @@
         const blk = Number(mvp.blk) || 0;
         const fgm = Number(mvp.fgm) || 0;
         const fga = Number(mvp.fga) || 0;
-        const fgPct = Number(mvp.fg_pct) || 0;
+        const fgPctRaw = fga > 0 ? (fgm / fga) : null;
+        const hasGoodFg = fga >= 4 && fgPctRaw !== null && fgPctRaw >= 0.45;
+        const fgPct = Number(mvp.fg_pct) || (fgPctRaw !== null ? Math.round(fgPctRaw * 100) : 0);
         const ptsShare = Number(mvp.pts_share) || 0;
+        const isLoss = Boolean(ctx && ctx.won === false);
 
         const badges = [];
         if (ctx && ctx.isStarter === false) {
@@ -745,14 +754,18 @@
                 headline = `${pts}得点・${ast}アシストを記録`;
             }
         } else {
-            if (fga >= 3 && ptsShare > 0) {
+            if (hasGoodFg && ptsShare > 0) {
                 headline = `FG ${fgm}/${fga}で${pts}得点（チーム得点の${ptsShare}%）`;
-            } else if (fga >= 3) {
+            } else if (hasGoodFg) {
                 headline = `FG ${fgm}/${fga}で${pts}得点を記録`;
+            } else if (stl >= 5) {
+                headline = `${pts}得点・${stl}スティールの攻守で躍動`;
+            } else if (stl >= 3) {
+                headline = `${pts}得点・${stl}スティールで攻守に存在感`;
             } else if (ptsShare > 0) {
                 headline = `${pts}得点（チーム得点の${ptsShare}%）`;
             } else {
-                headline = `${pts}得点を記録`;
+                headline = `${pts}得点でチームを牽引`;
             }
         }
 
@@ -781,14 +794,58 @@
                 ? '得点とゲームメイクの両面でチームオフェンスを牽引'
                 : '得点とリバウンドの両輪で攻守に安定した存在感を発揮';
         } else {
-            if (stl >= 4) {
+            if (!hasGoodFg && stl >= 3) {
+                if (ast >= 4) {
+                    subline = isLoss
+                        ? `${stl}スティールの激しい守備と${ast}ASTで試合を牽引`
+                        : `${stl}スティールの守備と${ast}ASTで勝利に貢献`;
+                } else if (reb >= 5) {
+                    subline = isLoss
+                        ? `${stl}スティールの激しい守備と${reb}REBで攻守に奮闘`
+                        : `${stl}スティールの守備と${reb}REBで勝利に貢献`;
+                } else if (blk >= 2) {
+                    subline = `${stl}スティール・${blk}BLKの堅守で存在感を発揮`;
+                } else {
+                    subline = isLoss
+                        ? `${stl}スティールの激しい守備で流れを引き寄せた`
+                        : `${stl}スティールの守備から流れを引き寄せ勝利に貢献`;
+                }
+            } else if (stl >= 4 && pts >= 20) {
                 subline = `${stl}スティールの激しい守備からリズムを作り得点を量産`;
+            } else if (stl >= 4) {
+                subline = isLoss
+                    ? `${stl}スティールの激しい守備と${ast >= 4 ? `${ast}AST` : `${pts}得点`}で試合を牽引`
+                    : `${stl}スティールの守備と${ast >= 4 ? `${ast}AST` : `${pts}得点`}で勝利に貢献`;
             } else if (blk >= 3) {
                 subline = `${blk}ブロックの守備の要としても機能し攻守で圧倒`;
-            } else if (fgPct >= 65 && fga >= 6) {
+            } else if (hasGoodFg && fgPct >= 65 && fga >= 6) {
                 subline = `高い決定力（FG ${fgPct}%）でチームオフェンスを牽引`;
+            } else if (hasGoodFg) {
+                subline = isLoss
+                    ? '勝負どころでの得点力でチームオフェンスを牽引'
+                    : '勝負どころでの確実な得点力でチームの勝利に貢献';
+            } else if (ast >= 4) {
+                subline = isLoss
+                    ? `${ast}アシストのゲームメイクでチームを牽引`
+                    : `${ast}アシストのゲームメイクでチームの勝利に貢献`;
+            } else if (reb >= 6) {
+                subline = isLoss
+                    ? `${reb}リバウンドの働きで攻守に粘り強く貢献`
+                    : `${reb}リバウンドの働きで攻守にわたり勝利に貢献`;
+            } else if (blk >= 2) {
+                subline = `${blk}ブロックの守備でも存在感を発揮し攻守で貢献`;
+            } else if (ctx && ctx.isStarter === false) {
+                subline = isLoss
+                    ? 'ベンチからの出場で積極的なプレーを見せ流れを作った'
+                    : 'ベンチからの出場で流れを変えチームの勝利に貢献';
+            } else if (ctx && ctx.to !== null && ctx.to <= 1) {
+                subline = isLoss
+                    ? 'ミスの少ない堅実なプレーでチームを支えた'
+                    : 'ミスの少ない堅実なプレーでチームの勝利に貢献';
             } else {
-                subline = '勝負どころでの確実な得点力でチームの勝利に貢献';
+                subline = isLoss
+                    ? '攻守にわたる積極的なプレーでチームを牽引'
+                    : '攻守にわたる積極的なプレーでチームの勝利に貢献';
             }
         }
 
@@ -820,19 +877,32 @@
             else if (stl >= 1) pushChip(`STL ${stl}`);
             if (fga > 0) pushChip(`FG ${fgm}/${fga}`, fga <= 5 || fgPct < 45);
         } else {
-            if (featuredKind === 'fg' && ptsShare > 0) {
-                pushChip(`チーム得点シェア ${ptsShare}%`);
-            } else if (featuredKind !== 'fg' && fga > 0) {
-                pushChip(`FG成功率 ${fgPct}%`);
-            }
-            if (minSec > 0) pushChip(`出場 ${formatMinSecJa(minSec)}`);
-            if (stl >= 1) pushChip(`STL ${stl}`);
-            if (blk >= 1) pushChip(`BLK ${blk}`);
-            if (chips.length < 4 && ctx && ctx.to !== null && ctx.to === 0 && ast >= 5) {
-                pushChip('TO 0（ミスなし）');
-            }
-            if (chips.length < 4 && ctx && ctx.orb >= 3) {
-                pushChip(`ORB ${ctx.orb}`);
+            const isLowFg = fga > 0 && fgPctRaw !== null && fgPctRaw < 0.45;
+            if (role === 'scorer' && isLowFg && featuredKind === 'pts_share') {
+                if (stl >= 1) pushChip(`STL ${stl}`);
+                if (blk >= 1) pushChip(`BLK ${blk}`);
+                if (minSec > 0) pushChip(`出場 ${formatMinSecJa(minSec)}`);
+                if (chips.length < 4 && ctx && ctx.to !== null && ctx.to === 0 && ast >= 5) {
+                    pushChip('TO 0（ミスなし）');
+                }
+                if (chips.length < 4 && ctx && ctx.orb >= 3) {
+                    pushChip(`ORB ${ctx.orb}`);
+                }
+            } else {
+                if (featuredKind === 'fg' && ptsShare > 0) {
+                    pushChip(`チーム得点シェア ${ptsShare}%`);
+                } else if (featuredKind !== 'fg' && fga > 0 && !isLowFg) {
+                    pushChip(`FG成功率 ${fgPct}%`);
+                }
+                if (minSec > 0) pushChip(`出場 ${formatMinSecJa(minSec)}`);
+                if (stl >= 1) pushChip(`STL ${stl}`);
+                if (blk >= 1) pushChip(`BLK ${blk}`);
+                if (chips.length < 4 && ctx && ctx.to !== null && ctx.to === 0 && ast >= 5) {
+                    pushChip('TO 0（ミスなし）');
+                }
+                if (chips.length < 4 && ctx && ctx.orb >= 3) {
+                    pushChip(`ORB ${ctx.orb}`);
+                }
             }
         }
 

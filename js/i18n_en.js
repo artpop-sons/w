@@ -231,6 +231,13 @@
         '得点とゲームメイクの両面でチームオフェンスを牽引': 'Led the offense as both scorer and playmaker',
         '得点とリバウンドの両輪で攻守に安定した存在感を発揮': 'Delivered two-way impact with scoring and rebounding',
         '勝負どころでの確実な得点力でチームの勝利に貢献': 'Delivered timely scoring to propel the win',
+        '勝負どころでの得点力でチームオフェンスを牽引': 'Delivered timely scoring to power the offense',
+        'ベンチからの出場で流れを変えチームの勝利に貢献': 'Provided a spark off the bench to propel the win',
+        'ベンチからの出場で積極的なプレーを見せ流れを作った': 'Brought energy and momentum off the bench',
+        'ミスの少ない堅実なプレーでチームの勝利に貢献': 'Delivered steady, low-turnover play to propel the win',
+        'ミスの少ない堅実なプレーでチームを支えた': 'Anchored the team with steady, low-turnover play',
+        '攻守にわたる積極的なプレーでチームの勝利に貢献': 'Made aggressive two-way plays to propel the win',
+        '攻守にわたる積極的なプレーでチームを牽引': 'Led the team with aggressive two-way play',
         'TO 0（ミスなし）': '0 TO (Clean)',
 
         // 表ヘッダー・基本スタッツラベル
@@ -920,6 +927,15 @@
         if ((m = text.match(/^(\d+)得点（チーム得点の(\d+)%）$/))) {
             return `${m[1]} PTS (${m[2]}% of Team PTS)`;
         }
+        if ((m = text.match(/^(\d+)得点・(\d+)スティールの攻守で躍動$/))) {
+            return `${m[1]} PTS & ${m[2]} STL on both ends`;
+        }
+        if ((m = text.match(/^(\d+)得点・(\d+)スティールで攻守に存在感$/))) {
+            return `${m[1]} PTS & ${m[2]} STL on both ends`;
+        }
+        if ((m = text.match(/^(\d+)得点でチームを牽引$/))) {
+            return `Led the team with ${m[1]} PTS`;
+        }
         if ((m = text.match(/^少ないミスと(\d+)分(強)?の出場で試合を支配$/))) {
             return `Controlled the game in ${m[1]}${m[2] ? '+' : ''} MIN with minimal turnovers`;
         }
@@ -928,6 +944,48 @@
         }
         if ((m = text.match(/^(\d+)スティールの激しい守備からリズムを作り得点を量産$/))) {
             return `Turned ${m[1]} steals into scoring momentum`;
+        }
+        if ((m = text.match(/^(\d+)スティールの激しい守備と(\d+)ASTで試合を牽引$/))) {
+            return `${m[1]} STL defense and ${m[2]} AST led the way`;
+        }
+        if ((m = text.match(/^(\d+)スティールの守備と(\d+)ASTで勝利に貢献$/))) {
+            return `${m[1]} STL and ${m[2]} AST sparked the win`;
+        }
+        if ((m = text.match(/^(\d+)スティールの激しい守備と(\d+)REBで攻守に奮闘$/))) {
+            return `${m[1]} STL defense and ${m[2]} REB on both ends`;
+        }
+        if ((m = text.match(/^(\d+)スティールの守備と(\d+)REBで勝利に貢献$/))) {
+            return `${m[1]} STL and ${m[2]} REB sparked the win`;
+        }
+        if ((m = text.match(/^(\d+)スティール・(\d+)BLKの堅守で存在感を発揮$/))) {
+            return `Anchored the defense with ${m[1]} STL and ${m[2]} BLK`;
+        }
+        if ((m = text.match(/^(\d+)スティールの激しい守備で流れを引き寄せた$/))) {
+            return `Swung momentum with ${m[1]} steals on defense`;
+        }
+        if ((m = text.match(/^(\d+)スティールの守備から流れを引き寄せ勝利に貢献$/))) {
+            return `${m[1]} steals shifted momentum to spark the win`;
+        }
+        if ((m = text.match(/^(\d+)スティールの激しい守備と(\d+)得点で試合を牽引$/))) {
+            return `${m[1]} STL defense and ${m[2]} PTS led the way`;
+        }
+        if ((m = text.match(/^(\d+)スティールの守備と(\d+)得点で勝利に貢献$/))) {
+            return `${m[1]} STL and ${m[2]} PTS sparked the win`;
+        }
+        if ((m = text.match(/^(\d+)アシストのゲームメイクでチームを牽引$/))) {
+            return `Directed the offense with ${m[1]} AST`;
+        }
+        if ((m = text.match(/^(\d+)アシストのゲームメイクでチームの勝利に貢献$/))) {
+            return `Directed the offense with ${m[1]} AST to propel the win`;
+        }
+        if ((m = text.match(/^(\d+)リバウンドの働きで攻守に粘り強く貢献$/))) {
+            return `Contributed on both ends with ${m[1]} REB`;
+        }
+        if ((m = text.match(/^(\d+)リバウンドの働きで攻守にわたり勝利に貢献$/))) {
+            return `Powered the win on both ends with ${m[1]} REB`;
+        }
+        if ((m = text.match(/^(\d+)ブロックの守備でも存在感を発揮し攻守で貢献$/))) {
+            return `Made two-way impact with ${m[1]} blocks on defense`;
         }
         if ((m = text.match(/^(\d+)ブロックの守備の要としても機能し攻守で圧倒$/))) {
             return `Dominated both ends with ${m[1]} blocks and scoring`;
