@@ -282,13 +282,14 @@
     }
 
     function buildRadarSvgHtml(dna, teamColor) {
+        const isEn = typeof document !== 'undefined' && Boolean(document.body && document.body.classList.contains('lang-en'));
         const axes = [
-            { key: 'offense', label: 'オフェンス' },
-            { key: 'three_pt', label: '3P成功率' },
-            { key: 'playmaking', label: 'アシスト' },
-            { key: 'bench', label: 'ベンチ得点' },
-            { key: 'rebound', label: 'リバウンド' },
-            { key: 'defense', label: 'ディフェンス' }
+            { key: 'offense', label: isEn ? 'Offense' : 'オフェンス' },
+            { key: 'three_pt', label: isEn ? '3P%' : '3P成功率' },
+            { key: 'playmaking', label: isEn ? 'Assists' : 'アシスト' },
+            { key: 'bench', label: isEn ? 'Bench PTS' : 'ベンチ得点' },
+            { key: 'rebound', label: isEn ? 'Rebounds' : 'リバウンド' },
+            { key: 'defense', label: isEn ? 'Defense' : 'ディフェンス' }
         ];
         const cx = 160;
         const cy = 145;
@@ -334,7 +335,7 @@
             const item = (dna && dna[ax.key]) || { raw: '-', unit: '' };
             return `
                 <div class="tp-dna-mini-item">
-                    <span class="tp-dna-mini-lbl">${esc(ax.label)}</span>
+                    <span class="tp-dna-mini-lbl${isEn ? ' notranslate' : ''}"${isEn ? ' translate="no"' : ''}>${esc(ax.label)}</span>
                     <span class="tp-dna-mini-val">${esc(item.raw)}${esc(item.unit)}</span>
                 </div>
             `;
@@ -342,7 +343,7 @@
 
         return `
             <div class="tp-radar-wrap">
-                <svg class="tp-radar-svg" viewBox="0 0 320 290" aria-label="チームDNAレーダーチャート">
+                <svg class="tp-radar-svg notranslate" translate="no" viewBox="0 0 320 290" aria-label="${isEn ? 'Team DNA radar chart' : 'チームDNAレーダーチャート'}">
                     ${rings}
                     ${spokes}
                     <polygon points="${teamPts}" fill="${esc(teamColor)}" fill-opacity="0.24" stroke="${esc(teamColor)}" stroke-width="2.4" stroke-linejoin="round" />
@@ -350,8 +351,8 @@
                     ${labels}
                 </svg>
                 <div class="tp-radar-legend">
-                    <span class="tp-legend-item"><span class="tp-legend-swatch" style="background:${esc(teamColor)}"></span>当チーム</span>
-                    <span class="tp-legend-item"><span class="tp-legend-swatch is-avg"></span>リーグ平均 (50)</span>
+                    <span class="tp-legend-item"><span class="tp-legend-swatch" style="background:${esc(teamColor)}"></span>${isEn ? '<span class="notranslate" translate="no">This Team</span>' : '当チーム'}</span>
+                    <span class="tp-legend-item"><span class="tp-legend-swatch is-avg"></span>${isEn ? '<span class="notranslate" translate="no">League Avg (50)</span>' : 'リーグ平均 (50)'}</span>
                 </div>
                 <div class="tp-dna-mini-grid">${miniItems}</div>
             </div>
@@ -1094,17 +1095,36 @@
         openTeamProfileModal(teamName, divHint);
     }, true);
 
+    function attachRadarLangObserver() {
+        if (typeof MutationObserver === 'undefined' || !document.body) return;
+        let lastLangEn = document.body.classList.contains('lang-en');
+        const obs = new MutationObserver(() => {
+            const nowEn = document.body.classList.contains('lang-en');
+            if (nowEn === lastLangEn) return;
+            lastLangEn = nowEn;
+            const backdrop = document.getElementById('tp-modal-backdrop');
+            if (!backdrop || !backdrop.classList.contains('is-open') || !CURRENT_STATE.team) return;
+            const wrap = backdrop.querySelector('.tp-radar-wrap');
+            if (wrap) {
+                wrap.outerHTML = buildRadarSvgHtml(CURRENT_STATE.team.dna, CURRENT_STATE.teamColor);
+            }
+        });
+        obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+
     // ページ初期ロード時にプリフェッチ＋ハブ初期化＋ディープリンク確認
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             loadTeamStats();
             initTeamPlayerHub();
             checkDeepLinkOnLoad();
+            attachRadarLangObserver();
         }, { once: true });
     } else {
         loadTeamStats();
         initTeamPlayerHub();
         checkDeepLinkOnLoad();
+        attachRadarLangObserver();
     }
 
     function resetTeamStatsCache() {

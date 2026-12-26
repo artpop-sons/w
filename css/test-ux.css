@@ -371,6 +371,50 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         font-size: 13.5px;
     }
 
+    /* ENモード時: Division: + Premier + Future + JP/EN が狭幅(320〜375px・L時含む)でも溢れない微調整 */
+    body.french-casual-theme.lang-en .header-div-row {
+        gap: 4px;
+    }
+
+    body.french-casual-theme.lang-en .header-div-row .league-division-toggle {
+        padding: 3px 4px;
+        gap: 1px;
+    }
+
+    body.french-casual-theme.lang-en .header-div-row .league-division-toggle .toggle-label {
+        font-size: 11.5px;
+        padding-left: 2px;
+        padding-right: 1px;
+    }
+
+    body.french-casual-theme.lang-en .header-div-row .pill-league span {
+        padding: 4px 5.5px;
+        font-size: 11.5px;
+    }
+
+    body.french-casual-theme.lang-en .header-div-row .lang-toggle {
+        padding: 3px;
+        gap: 1px;
+    }
+
+    body.french-casual-theme.lang-en .header-div-row .lang-toggle .pill-lang span {
+        min-width: 24px;
+        padding: 4px 5px;
+        font-size: 11.5px;
+    }
+
+    body.french-casual-theme.lang-en.font-size-small .header-div-row .league-division-toggle .toggle-label,
+    body.french-casual-theme.lang-en.font-size-small .header-div-row .pill-league span,
+    body.french-casual-theme.lang-en.font-size-small .header-div-row .lang-toggle .pill-lang span {
+        font-size: 10px;
+    }
+
+    body.french-casual-theme.lang-en.font-size-large .header-div-row .league-division-toggle .toggle-label,
+    body.french-casual-theme.lang-en.font-size-large .header-div-row .pill-league span,
+    body.french-casual-theme.lang-en.font-size-large .header-div-row .lang-toggle .pill-lang span {
+        font-size: 12px;
+    }
+
     /* --- スマホ全体 文字サイズ底上げ（標準M） --- */
     body.french-casual-theme {
         font-size: 17.5px;

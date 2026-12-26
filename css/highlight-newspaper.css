@@ -155,6 +155,15 @@ html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .hn-zine-she
     text-overflow: ellipsis;
 }
 
+body.lang-en #home-todays-wplus[data-fun-layout="bento"] .hn-zine-catch-copy {
+    font-size: calc(0.58rem * var(--w-font-scale, 1));
+    line-height: 1.28;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
 #home-todays-wplus[data-fun-layout="bento"] .hn-zine-dot {
     color: #CE3D62;
     margin-right: 2px;
@@ -498,6 +507,22 @@ html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .hn-cover-da
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+body.lang-en #home-todays-wplus[data-fun-layout="bento"] .hn-cover-index-sub-row {
+    align-items: flex-start;
+}
+
+body.lang-en #home-todays-wplus[data-fun-layout="bento"] .hn-cover-index-sub {
+    flex: 1 1 0%;
+    min-width: 0;
+    font-size: calc(0.56rem * var(--w-font-scale, 1));
+    line-height: 1.26;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow-wrap: anywhere;
 }
 
 html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .hn-cover-index-sub {

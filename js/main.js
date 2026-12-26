@@ -656,6 +656,60 @@ function initHomeQuickSearch() {
     _homeQuickSearchBound = true;
 
     const normText = (s) => String(s || '').toLowerCase().replace(/[\s\u3000・]+/g, '');
+    const normEn = (s) => String(s || '').toLowerCase().replace(/[\s\u3000・･-]+/g, '');
+    const QUICK_SEARCH_PLAYER_EN_OVERRIDES = {
+        'ブライディー・ケネディー ハポアーティ': 'Bride Kennedy-Hopoate',
+        '吉田 眞子': 'Mako Yoshida',
+        'サーシャ グッドレット': 'Sasha Goodlett',
+        'エミリー マデリーン カタリナ ポッター': 'Emily Madeleine Catharina Potter',
+        'オシュリン シャリー ブラウン': 'Oshlynn Sharee Brown',
+        'ニコル マーガレット フランソン': 'Nicole Margaret Fransson',
+        'プレッチェル レイン アシュテン': 'Ashten Layne Prechtel'
+    };
+    const getTeamEnSearchText = (teamName) => {
+        const t = String(teamName || '');
+        if (!t) return '';
+        if (t.includes('トヨタ紡織')) return 'Toyota Boshoku Sunshine Rabbits';
+        if (t.includes('トヨタ自動車')) return 'Toyota Antelopes';
+        if (t.includes('ENEOS') || t.includes('ＥＮＥＯＳ')) return 'ENEOS Sunflowers';
+        if (t.includes('シャンソン')) return 'Chanson V-Magic';
+        if (t.includes('富士通')) return 'Fujitsu Red Wave';
+        if (t.includes('デンソー')) return 'Denso Iris';
+        if (t.includes('日立ハイテク')) return 'Hitachi High-Tech Cougars';
+        if (t.includes('アイシン')) return 'Aisin Wings';
+        if (t.includes('SMBC')) return 'SMBC Tokyo Solua';
+        if (t.includes('東京羽田')) return 'Tokyo Haneda Vickies';
+        if (t.includes('山梨')) return 'Yamanashi Queenbees Yamanashi QB';
+        if (t.includes('アランマーレ')) return 'Aranmare Akita Prestige International';
+        if (t.includes('広島')) return 'Hiroshima Eaglets';
+        if (t.includes('三菱電機')) return 'Mitsubishi Electric Koalas';
+        if (t.includes('新潟')) return 'Niigata Albirex BB Rabbits';
+        return '';
+    };
+    const getPlayerEnSearchVariants = (p) => {
+        const jpNorm = String(p['選手名'] || '').trim().replace(/[\s\u3000]+/g, ' ');
+        const rawEn = String(p['英語名'] || '').trim().replace(/\s+/g, ' ');
+        const variants = [];
+        if (rawEn) variants.push(rawEn);
+        let firstLast = QUICK_SEARCH_PLAYER_EN_OVERRIDES[jpNorm] || '';
+        if (!firstLast && window.W_LEAGUE_EN_I18N && typeof window.W_LEAGUE_EN_I18N.formatPlayerEnName === 'function') {
+            firstLast = window.W_LEAGUE_EN_I18N.formatPlayerEnName(jpNorm, rawEn) || '';
+        }
+        if (!firstLast && rawEn) {
+            const parts = rawEn.split(' ');
+            firstLast = (parts.length >= 2 && !/[・･]/.test(jpNorm))
+                ? [...parts.slice(1), parts[0]].join(' ')
+                : rawEn;
+        }
+        if (firstLast) {
+            variants.push(firstLast);
+            const words = firstLast.split(/\s+/).filter(Boolean);
+            if (words.length > 2) {
+                variants.push(`${words[0]} ${words[words.length - 1]}`);
+            }
+        }
+        return variants.map(normEn).filter(Boolean);
+    };
     let currentMatches = [];
 
     const getAllDivisionPlayers = () => {
@@ -685,8 +739,9 @@ function initHomeQuickSearch() {
 
     const renderMatches = (rawQuery) => {
         const q = normText(rawQuery);
+        const qEn = normEn(rawQuery);
         if (clearBtn) clearBtn.hidden = rawQuery.length === 0;
-        if (!q) {
+        if (!q && !qEn) {
             currentMatches = [];
             closeDropdown();
             return;
@@ -696,18 +751,19 @@ function initHomeQuickSearch() {
         all.forEach(item => {
             const p = item.p;
             const nameN = normText(p['選手名']);
-            const enN = normText(p['英語名']);
+            const enVariants = getPlayerEnSearchVariants(p);
             const courtN = normText(p['コートネーム']);
             const dispTeam = getPlayerDisplayTeam(p);
             const teamN = normText(dispTeam) + ' ' + normText(getTeamNickname(dispTeam));
+            const teamEnN = normEn(getTeamEnSearchText(dispTeam));
             const careerN = normText(p['プレイ歴']);
             let score = 0;
-            if (nameN.startsWith(q)) score = 100;
-            else if (nameN.includes(q)) score = 85;
-            else if (courtN && courtN.includes(q)) score = 75;
-            else if (enN && enN.includes(q)) score = 70;
-            else if (teamN.includes(q)) score = 50;
-            else if (careerN.includes(q)) score = 35;
+            if (q && nameN.startsWith(q)) score = 100;
+            else if (q && nameN.includes(q)) score = 85;
+            else if (q && courtN && courtN.includes(q)) score = 75;
+            else if (qEn && enVariants.some(v => v.includes(qEn))) score = 70;
+            else if ((q && teamN.includes(q)) || (qEn && teamEnN && teamEnN.includes(qEn))) score = 50;
+            else if (q && careerN.includes(q)) score = 35;
             if (score > 0) {
                 scored.push({ ...item, score });
             }
@@ -716,7 +772,11 @@ function initHomeQuickSearch() {
         currentMatches = scored.slice(0, 10);
 
         if (currentMatches.length === 0) {
-            dropdown.innerHTML = `<div class="hqs-empty">「${escapeHtmlStr(rawQuery)}」に一致する選手が見つかりませんでした</div>`;
+            const isEn = Boolean(document.body && document.body.classList.contains('lang-en'));
+            const emptyMsg = isEn
+                ? `No players found for "${escapeHtmlStr(rawQuery)}"`
+                : `「${escapeHtmlStr(rawQuery)}」に一致する選手が見つかりませんでした`;
+            dropdown.innerHTML = `<div class="hqs-empty${isEn ? ' notranslate' : ''}"${isEn ? ' translate="no"' : ''}>${emptyMsg}</div>`;
             dropdown.hidden = false;
             return;
         }
@@ -2223,7 +2283,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = 'c9f1db0f';
+    const I18N_SCRIPT_VER = '53e00400';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {

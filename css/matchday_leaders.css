@@ -1164,8 +1164,8 @@ html[data-theme="dark"] .ma-row-cat-base {
     color: var(--dm-active-text, #F0F6FC);
 }
 
-/* 900px未満：スマホタブ切替＆1枚表示 */
-@media (max-width: 899.98px) {
+/* 744px未満（スマホ）：タブ切替＆1枚表示 */
+@media (max-width: 743.98px) {
     body.french-casual-theme #tab-home #home-awards-section.card-section {
         padding: 20px 12px 16px;
     }
@@ -1185,7 +1185,17 @@ html[data-theme="dark"] .ma-row-cat-base {
     .ma-card-shell.is-mobile-active {
         display: flex;
     }
+}
 
+/* 744px〜899.98px（iPad mini 縦）：2列表示時の余白調整 */
+@media (min-width: 744px) and (max-width: 899.98px) {
+    .ma-grid {
+        gap: 12px;
+    }
+}
+
+/* 900px未満（スマホ・iPad mini 縦）：狭幅向けカード内レイアウト調整 */
+@media (max-width: 899.98px) {
     .ma-capture-area {
         padding: 14px 13px 12px;
     }

@@ -271,13 +271,13 @@
                 <g data-role="contact-pill" transform="translate(0, -58)">
                     <rect data-role="contact-pill-shadow" x="-58" y="-19" width="116" height="44" rx="22" fill="rgba(21,31,51,0.18)" />
                     <rect data-role="contact-pill-bg" x="-58" y="-22" width="116" height="44" rx="22" fill="#1B2742" stroke="#FDFAF6" stroke-width="2.4" />
-                    <text data-role="contact-pill-text" x="0" y="8" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="22" font-weight="700" letter-spacing="0.04em" fill="#FDFAF6">ピッ！</text>
+                    <text data-role="contact-pill-text" class="notranslate" translate="no" x="0" y="8" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="22" font-weight="700" letter-spacing="0.04em" fill="#FDFAF6">ピッ！</text>
                 </g>
             </g>
 
             <g data-role="clock-badge" style="display:none;">
                 <rect data-role="clock-rect" x="292" y="198" width="84" height="24" rx="12" fill="#1B2742" />
-                <text data-role="clock-text" x="334" y="214" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11" font-weight="700" fill="#FDFAF6">6.0秒</text>
+                <text data-role="clock-text" class="notranslate" translate="no" x="334" y="214" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="11" font-weight="700" fill="#FDFAF6">6.0秒</text>
             </g>
         </svg>`;
     }
@@ -642,10 +642,97 @@
         return html;
     }
 
+    const QUIZ_CONTACT_LABEL_EN = {
+        "ピッ！": "WHISTLE!",
+        "ピッ!": "WHISTLE!",
+        "接触!": "CONTACT!",
+        "接触！": "CONTACT!",
+        "ブザー!": "BUZZER!",
+        "時間切れ!": "TIME UP!",
+        "着地!": "LANDED!",
+        "通過!": "THROUGH!",
+        "リング!": "RIM!",
+        "フチ!": "EDGE!",
+        "外へ!": "OUT!",
+        "届かず!": "SHORT!",
+        "ライン接触": "ON LINE!",
+        "キャッチ": "CATCH",
+        "敵陣再開": "FRONTCOURT",
+        "TO請求": "TIMEOUT",
+        "4秒経過": "4 SEC",
+        "5秒経過": "5 SEC",
+        "8秒経過": "8 SEC!",
+        "0.2秒!": "0.2s!",
+        "0:00.0": "0:00.0",
+        "1FT後": "AFTER 1FT",
+        "リング揺れ": "RIM SHAKE",
+        "弾き出し!": "TIPPED!",
+        "得点!": "GOOD!",
+        "本人必須": "SHOOTER ONLY",
+        "確保!": "CONTROL!",
+        "越境!": "CROSS LINE!",
+        "順序!": "FT ORDER!"
+    };
+
+    const QUIZ_CLOCK_LABEL_EN = {
+        "TO請求": "Timeout",
+        "どこから?": "Throw-in?",
+        "イン前接触": "Pre-Inbound",
+        "エアボール": "Airball",
+        "カウント中": "Counting...",
+        "キック!": "Kickball!",
+        "シュート中": "Shooting",
+        "リング届かず": "No Rim",
+        "リング接触": "Hit Rim",
+        "リング通過": "Made Shot",
+        "テクニカル!": "Tech Foul!",
+        "単独FT": "1 FT Only",
+        "無効!": "No Basket!"
+    };
+
+    function isQuizEnMode() {
+        return typeof document !== "undefined" && Boolean(document.body && document.body.classList.contains("lang-en"));
+    }
+
+    function formatQuizContactLabel(raw, isEn) {
+        const s = String(raw || "ピッ！");
+        if (!isEn) return s;
+        return QUIZ_CONTACT_LABEL_EN[s] || s;
+    }
+
+    function formatQuizClockLabel(raw, isEn) {
+        const s = String(raw || "");
+        if (!isEn || !s) return s;
+        if (QUIZ_CLOCK_LABEL_EN[s]) return QUIZ_CLOCK_LABEL_EN[s];
+        let m;
+        if ((m = s.match(/^([\d.?]+)秒([!！]?)$/))) return `${m[1]}s${m[2] ? "!" : ""}`;
+        if ((m = s.match(/^残り([\d:.]+)(秒)?$/))) return `${m[1]}${m[2] ? "s" : ""} left`;
+        if ((m = s.match(/^合計([\d.]+)秒$/))) return `Total ${m[1]}s`;
+        if ((m = s.match(/^元(\d+)秒$/))) return `From ${m[1]}s`;
+        if ((m = s.match(/^([\d.]+)秒放出$/))) return `${m[1]}s Release`;
+        if ((m = s.match(/^([\d.]+)秒捕捉$/))) return `${m[1]}s Catch`;
+        return s;
+    }
+
+    function measureSvgTextUnits(str, asciiFactor = 0.58) {
+        let units = 0;
+        const s = String(str || "");
+        for (let i = 0; i < s.length; i++) {
+            units += s.charCodeAt(i) <= 0x7F ? asciiFactor : 1;
+        }
+        return units;
+    }
+
     class Board2DRenderer {
         constructor(hostEl, uid) {
             this.host = hostEl;
             this.host.innerHTML = createBoardMarkup(uid);
+            this._lastContactText = "ピッ！";
+            this._lastContactVisible = false;
+            this._lastClockText = "6.0秒";
+            this._lastClockVisible = false;
+            this._lastClockAlert = null;
+            this._lastProgress = 0;
             const q = role => this.host.querySelector(`[data-role="${role}"]`);
             this.els = {
                 courtHalf: q("court-half"),
@@ -696,8 +783,10 @@
         }
 
         renderProgress(progress) {
+            this._lastProgress = progress;
             const c = this.currentCase;
             if (!c) return;
+            const isEn = isQuizEnMode();
             const sim = evaluate2DSim(c, progress);
             const { f, ov, ox, oy, dx, dy, bx, by, ballVisible, ballArcLift, extraOff, extraDef, dFacingDeg, dFacingVisible, kickDirRad, kickExt, wideArmsExt } = sim;
 
@@ -789,8 +878,10 @@
             if (c.contact && progress >= c.contact.t) {
                 const cx = c.contact.x;
                 const cy = c.contact.y;
-                const label = c.contact.label || "ピッ！";
-                const pillW = Math.max(112, label.length * 23 + 38);
+                const rawLabel = c.contact.label || "ピッ！";
+                const label = formatQuizContactLabel(rawLabel, isEn);
+                const textUnits = isEn ? measureSvgTextUnits(label, 0.58) : label.length;
+                const pillW = Math.max(112, textUnits * 23 + 38);
                 const halfW = pillW / 2;
 
                 const preferBelow = cy < 96;
@@ -809,24 +900,43 @@
                 this.els.contactPillShadow.setAttribute("width", pillW.toFixed(1));
                 this.els.contactPillBg.setAttribute("x", (-halfW).toFixed(1));
                 this.els.contactPillBg.setAttribute("width", pillW.toFixed(1));
-                this.els.contactPillText.textContent = label;
-                this.els.contactBurst.style.display = "block";
-            } else {
+                if (this._lastContactText !== label) {
+                    this.els.contactPillText.textContent = label;
+                    this._lastContactText = label;
+                }
+                if (!this._lastContactVisible) {
+                    this.els.contactBurst.style.display = "block";
+                    this._lastContactVisible = true;
+                }
+            } else if (this._lastContactVisible) {
                 this.els.contactBurst.style.display = "none";
+                this._lastContactVisible = false;
             }
 
             if (f.clock) {
-                this.els.clockBadge.style.display = "block";
-                this.els.clockText.textContent = f.clock;
-                const w = Math.max(72, f.clock.length * 11 + 22);
+                if (!this._lastClockVisible) {
+                    this.els.clockBadge.style.display = "block";
+                    this._lastClockVisible = true;
+                }
+                const clockLabel = formatQuizClockLabel(f.clock, isEn);
+                if (this._lastClockText !== clockLabel) {
+                    this.els.clockText.textContent = clockLabel;
+                    this._lastClockText = clockLabel;
+                }
+                const clockUnits = isEn ? measureSvgTextUnits(clockLabel, 0.62) : clockLabel.length;
+                const w = Math.max(isEn ? 64 : 72, clockUnits * 11 + 22);
                 const x = 376 - w;
                 this.els.clockRect.setAttribute("x", x.toFixed(1));
                 this.els.clockRect.setAttribute("width", w.toFixed(1));
                 this.els.clockText.setAttribute("x", (x + w / 2).toFixed(1));
                 const isAlert = f.clock.includes("!") || f.clock.includes("！");
-                this.els.clockRect.setAttribute("fill", isAlert ? "#D63649" : "#1B2742");
-            } else {
+                if (this._lastClockAlert !== isAlert) {
+                    this.els.clockRect.setAttribute("fill", isAlert ? "#D63649" : "#1B2742");
+                    this._lastClockAlert = isAlert;
+                }
+            } else if (this._lastClockVisible) {
                 this.els.clockBadge.style.display = "none";
+                this._lastClockVisible = false;
             }
         }
     }
@@ -2259,6 +2369,22 @@
             });
         };
 
+        let latestStaticBoard = null;
+        if (typeof MutationObserver !== "undefined" && document.body) {
+            let lastBodyEn = isQuizEnMode();
+            const langObs = new MutationObserver(() => {
+                const nowEn = isQuizEnMode();
+                if (nowEn === lastBodyEn) return;
+                lastBodyEn = nowEn;
+                teaserBoard.renderProgress(teaserBoard._lastProgress || 0);
+                modalBoard.renderProgress(modalBoard._lastProgress || 0);
+                if (latestStaticBoard && latestStaticBoard.host && latestStaticBoard.host.isConnected) {
+                    latestStaticBoard.renderProgress(latestStaticBoard._lastProgress || 0);
+                }
+            });
+            langObs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+        }
+
         window.WLeagueRuleQuiz = {
             renderBoard2D(hostEl, caseObj, uid = "twp-bento") {
                 if (!hostEl || !caseObj) return null;
@@ -2268,6 +2394,7 @@
                     ? Math.max(0.25, Math.min(0.95, caseObj.contact.t))
                     : 0.78;
                 board.renderProgress(t);
+                latestStaticBoard = board;
                 return board;
             },
             openCaseById(caseId) {
