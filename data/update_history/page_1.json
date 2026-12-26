@@ -3,11 +3,43 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 1,
   "per_page": 5,
-  "total_entries": 25,
-  "total_pages": 5,
+  "total_entries": 26,
+  "total_pages": 6,
   "has_next": true,
-  "generated_at": "2026-12-25T21:55:24+09:00",
+  "generated_at": "2026-12-26T14:40:07+09:00",
   "entries": [
+    {
+      "id": "20261226-144007",
+      "updated_at": "2026-12-26T14:40:07+09:00",
+      "updated_at_label": "2026/12/26(土) 14:40 JST",
+      "trigger_label": "試合日 定期自動取得 (30分間隔)",
+      "summary": "新規終了試合を1試合（フューチャー1）取り込みました。",
+      "counts": {
+        "new_games": 1,
+        "revised_games": 0,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "new",
+          "division": "future",
+          "division_label": "フューチャー",
+          "date": "2026/12/26",
+          "dow": "土",
+          "home": "SMBC",
+          "away": "広島",
+          "home_score": 56,
+          "away_score": 85,
+          "venue": "",
+          "pbp_file": "20261226_01"
+        }
+      ]
+    },
     {
       "id": "20261225-215524",
       "updated_at": "2026-12-25T21:55:24+09:00",
@@ -250,29 +282,12 @@
           "revision_note": "2P試投/成功・スティール等の公式訂正を反映（6選手）"
         }
       ]
-    },
-    {
-      "id": "20261222-071455",
-      "updated_at": "2026-12-22T07:14:55+09:00",
-      "updated_at_label": "2026/12/22(火) 07:14 JST",
-      "trigger_label": "翌朝チェック・公式訂正確認 (07:12)",
-      "summary": "今後の開催カードにおけるチケット・配信リンクを最新化しました。",
-      "counts": {
-        "new_games": 0,
-        "revised_games": 0,
-        "links_updated": true
-      },
-      "artifacts": [
-        "配信・チケットリンク"
-      ],
-      "games": [],
-      "link_note": "今後の開催カードにおけるバスケットLIVE配信URL・チケット購入リンクを最新化"
     }
   ],
-  "latest_game_date": "2026/12/25",
-  "latest_game_dow": "金",
+  "latest_game_date": "2026/12/26",
+  "latest_game_dow": "土",
   "summary_totals": {
-    "new_games": 29,
+    "new_games": 30,
     "revised_games": 34
   }
 }
