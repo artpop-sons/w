@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-26T20:58:01+09:00",
+  "updatedAt": "2026-12-26T21:39:51+09:00",
   "issues": [
     {
       "issueId": "2026-12-25-26",
@@ -9,52 +9,51 @@
       "editionLabel": "WEEKEND EDITION",
       "cards": [
         {
-          "id": "sixthman-p4de7aa55-20261226",
-          "template": "sixth_man",
+          "id": "wia-p8bbf12da-20261226",
+          "template": "wia_spotlight",
           "span": "hero",
-          "kicker": "6TH PLAYER",
-          "periodLabel": "2026.12.26 単試合 / 6thプレイヤー4位",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.12.26 単試合",
           "date": "2026.12.26",
-          "playerName": "安間 志織",
-          "team": "トヨタ自動車 アンテロープス",
-          "number": "#15",
-          "headline": "途中出場で2得点・11アシスト、流れを引き寄せたWIA+ 146.0。",
-          "gameWia": 146.0,
-          "benchAvgWia": 120.2,
-          "benchGames": 17,
-          "playedGames": 17,
-          "summaryLine": "12/26 vs アイシン（83-63） / 2P 1-3 / EFF 15",
+          "playerName": "土田 帆乃香",
+          "team": "プレステージインターナショナル アランマーレ",
+          "number": "#5",
+          "wiaScore": 149.9,
+          "seasonWia": 139.8,
+          "leagueAvgWia": 100.0,
+          "headline": "23分間で16得点・2REB・7AST、単試合WIA+ 149.9。",
+          "summaryLine": "76-84 vs 東京羽田 / FG 6-12 (50.0%) / EFF 19",
           "metrics": [
             {
-              "label": "12/26 単試合 WIA+",
-              "value": "146.0",
-              "sub": "リーグ基準 100.0 の 1.5倍",
-              "pct": 73
+              "label": "WIA+ (総合貢献度)",
+              "value": "149.9",
+              "sub": "本人平均 139.8 / リーグ基準 100.0",
+              "pct": 75
             },
             {
-              "label": "ベンチ平均 WIA+ (プレミア4位)",
-              "value": "120.2",
-              "sub": "ベンチ出場 17 / 17 試合（平均5.4得点）",
-              "pct": 60
-            },
-            {
-              "label": "12/26 TS% / EFF",
-              "value": "33.3%",
-              "sub": "EFF 15 / 2P 1-3",
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "2",
+              "sub": "OR 1本 + STL 1本 / フューチャー平均 1.86",
               "pct": 33
             },
             {
-              "label": "12/26 守備的圧力",
-              "value": "6",
-              "sub": "DR 4 + 2×STL 1 / 堅実性 17.0",
-              "pct": 43
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "5",
+              "sub": "DR 1 + 2×(STL 1+BLK 1)（平均 4.52）",
+              "pct": 36
+            },
+            {
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "12.5",
+              "sub": "25÷2TO（フューチャー平均 10.99）",
+              "pct": 62
             }
           ],
-          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年12月26日 トヨタ自動車 83-63 アイシン",
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年12月26日 東京羽田 84-76 アランマーレ秋田",
           "gameKey": {
             "date": "2026/12/26",
-            "teamA": "トヨタ自動車 アンテロープス",
-            "teamB": "アイシン ウィングス"
+            "teamA": "東京羽田ヴィッキーズ",
+            "teamB": "プレステージインターナショナル アランマーレ"
           }
         },
         {

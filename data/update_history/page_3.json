@@ -3,11 +3,43 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 3,
   "per_page": 5,
-  "total_entries": 36,
+  "total_entries": 37,
   "total_pages": 8,
   "has_next": true,
-  "generated_at": "2026-12-26T20:58:01+09:00",
+  "generated_at": "2026-12-26T21:39:52+09:00",
   "entries": [
+    {
+      "id": "20261226-145740",
+      "updated_at": "2026-12-26T14:57:40+09:00",
+      "updated_at_label": "2026/12/26(土) 14:57 JST",
+      "trigger_label": "試合日 定期自動取得 (30分間隔)",
+      "summary": "新規終了試合を1試合（プレミア1）取り込みました。",
+      "counts": {
+        "new_games": 1,
+        "revised_games": 0,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "new",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/26",
+          "dow": "土",
+          "home": "トヨタ自動車",
+          "away": "アイシン",
+          "home_score": 83,
+          "away_score": 63,
+          "venue": "",
+          "pbp_file": "20261226_02"
+        }
+      ]
+    },
     {
       "id": "20261226-144007",
       "updated_at": "2026-12-26T14:40:07+09:00",
@@ -149,137 +181,6 @@
           "venue": "",
           "pbp_file": "20261220_05",
           "revision_note": "リバウンド・スティール等の公式訂正を反映（16選手）"
-        }
-      ]
-    },
-    {
-      "id": "20261223-071816",
-      "updated_at": "2026-12-23T07:18:16+09:00",
-      "updated_at_label": "2026/12/23(水) 07:18 JST",
-      "trigger_label": "水曜チェック・30日公式訂正確認 (07:12)",
-      "summary": "公式記録の訂正を8試合に反映しました。",
-      "counts": {
-        "new_games": 0,
-        "revised_games": 8,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "revised",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/19",
-          "dow": "土",
-          "home": "トヨタ紡織",
-          "away": "トヨタ自動車",
-          "home_score": 57,
-          "away_score": 64,
-          "venue": "",
-          "pbp_file": "20261219_01",
-          "revision_note": "スティール・アシスト等の公式訂正を反映（4選手）"
-        },
-        {
-          "action": "revised",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/19",
-          "dow": "土",
-          "home": "デンソー",
-          "away": "富士通",
-          "home_score": 59,
-          "away_score": 62,
-          "venue": "",
-          "pbp_file": "20261219_02",
-          "revision_note": "ターンオーバー等の公式訂正を反映（2選手）"
-        },
-        {
-          "action": "revised",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/19",
-          "dow": "土",
-          "home": "アイシン",
-          "away": "日立ハイテク",
-          "home_score": 80,
-          "away_score": 77,
-          "venue": "",
-          "pbp_file": "20261219_05",
-          "revision_note": "リバウンド・スティール等の公式訂正を反映（2選手）"
-        },
-        {
-          "action": "revised",
-          "division": "future",
-          "division_label": "フューチャー",
-          "date": "2026/12/19",
-          "dow": "土",
-          "home": "東京羽田",
-          "away": "SMBC",
-          "home_score": 88,
-          "away_score": 81,
-          "venue": "",
-          "pbp_file": "20261219_06",
-          "revision_note": "ターンオーバー等の公式訂正を反映（6選手）"
-        },
-        {
-          "action": "revised",
-          "division": "future",
-          "division_label": "フューチャー",
-          "date": "2026/12/19",
-          "dow": "土",
-          "home": "三菱電機",
-          "away": "広島",
-          "home_score": 101,
-          "away_score": 71,
-          "venue": "",
-          "pbp_file": "20261219_07",
-          "revision_note": "アシスト等の公式訂正を反映（1選手）"
-        },
-        {
-          "action": "revised",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/20",
-          "dow": "日",
-          "home": "トヨタ紡織",
-          "away": "トヨタ自動車",
-          "home_score": 51,
-          "away_score": 62,
-          "venue": "",
-          "pbp_file": "20261220_01",
-          "revision_note": "アシスト等の公式訂正を反映（2選手）"
-        },
-        {
-          "action": "revised",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/20",
-          "dow": "日",
-          "home": "アイシン",
-          "away": "日立ハイテク",
-          "home_score": 68,
-          "away_score": 84,
-          "venue": "",
-          "pbp_file": "20261220_04",
-          "revision_note": "アシスト等の公式訂正を反映（2選手）"
-        },
-        {
-          "action": "revised",
-          "division": "future",
-          "division_label": "フューチャー",
-          "date": "2026/12/20",
-          "dow": "日",
-          "home": "東京羽田",
-          "away": "SMBC",
-          "home_score": 83,
-          "away_score": 69,
-          "venue": "",
-          "pbp_file": "20261220_07",
-          "revision_note": "2P試投/成功・スティール等の公式訂正を反映（6選手）"
         }
       ]
     }

@@ -3,11 +3,58 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 2,
   "per_page": 5,
-  "total_entries": 36,
+  "total_entries": 37,
   "total_pages": 8,
   "has_next": true,
-  "generated_at": "2026-12-26T20:58:01+09:00",
+  "generated_at": "2026-12-26T21:39:52+09:00",
   "entries": [
+    {
+      "id": "20261226-160946",
+      "updated_at": "2026-12-26T16:09:46+09:00",
+      "updated_at_label": "2026/12/26(土) 16:09 JST",
+      "trigger_label": "試合日 定期自動取得 (30分間隔)",
+      "summary": "公式記録の訂正を2試合に反映しました。",
+      "counts": {
+        "new_games": 0,
+        "revised_games": 2,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "revised",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/26",
+          "dow": "土",
+          "home": "デンソー",
+          "away": "トヨタ紡織",
+          "home_score": 66,
+          "away_score": 70,
+          "venue": "",
+          "pbp_file": "20261226_03",
+          "revision_note": "アシスト・出場時間等の公式訂正を反映（8選手）"
+        },
+        {
+          "action": "revised",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/26",
+          "dow": "土",
+          "home": "トヨタ自動車",
+          "away": "アイシン",
+          "home_score": 83,
+          "away_score": 63,
+          "venue": "",
+          "pbp_file": "20261226_02",
+          "revision_note": "リバウンド・アシスト等の公式訂正を反映（10選手）"
+        }
+      ]
+    },
     {
       "id": "20261226-154547",
       "updated_at": "2026-12-26T15:45:47+09:00",
@@ -134,38 +181,6 @@
           "away_score": 70,
           "venue": "",
           "pbp_file": "20261226_03"
-        }
-      ]
-    },
-    {
-      "id": "20261226-145740",
-      "updated_at": "2026-12-26T14:57:40+09:00",
-      "updated_at_label": "2026/12/26(土) 14:57 JST",
-      "trigger_label": "試合日 定期自動取得 (30分間隔)",
-      "summary": "新規終了試合を1試合（プレミア1）取り込みました。",
-      "counts": {
-        "new_games": 1,
-        "revised_games": 0,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/26",
-          "dow": "土",
-          "home": "トヨタ自動車",
-          "away": "アイシン",
-          "home_score": 83,
-          "away_score": 63,
-          "venue": "",
-          "pbp_file": "20261226_02"
         }
       ]
     }
