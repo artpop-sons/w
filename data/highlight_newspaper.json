@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-26T14:57:40+09:00",
+  "updatedAt": "2026-12-26T15:03:56+09:00",
   "issues": [
     {
       "issueId": "2026-12-25-26",
@@ -85,22 +85,47 @@
           "multiGame": true
         },
         {
-          "id": "hothand-pc0b0cf7a-20261226",
+          "id": "hothand-p6f3b0c89-20261226",
           "template": "hothand",
           "span": "medium",
           "kicker": "HOT HAND",
           "periodLabel": "2026.12.26 単試合",
           "date": "2026.12.26",
-          "playerName": "ニコル マーガレット フランソン",
-          "team": "広島イーグレッツ",
+          "playerName": "ラティモア ラターシャ",
+          "team": "トヨタ紡織 サンシャインラビッツ",
           "number": "#1",
-          "headline": "FG成功率77.8%、第2〜3Qに5連続成功。",
-          "heroFraction": "7/9",
-          "pctLabel": "FG 77.8%",
-          "subStatLabel": "16得点 / 最長5連続成功",
+          "headline": "FG成功率87.5%、第1〜2Qに5連続成功。",
+          "heroFraction": "7/8",
+          "pctLabel": "FG 87.5%",
+          "subStatLabel": "14得点 / 最長5連続成功",
           "shots": [
             {
               "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 1,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
+              "m": 1,
+              "t": 2
+            },
+            {
+              "q": 2,
               "m": 0,
               "t": 2
             },
@@ -110,46 +135,16 @@
               "t": 2
             },
             {
-              "q": 2,
-              "m": 1,
-              "t": 2
-            },
-            {
-              "q": 2,
-              "m": 1,
-              "t": 2
-            },
-            {
-              "q": 2,
-              "m": 1,
-              "t": 2
-            },
-            {
               "q": 3,
-              "m": 1,
-              "t": 2
-            },
-            {
-              "q": 3,
-              "m": 0,
-              "t": 2
-            },
-            {
-              "q": 4,
-              "m": 1,
-              "t": 2
-            },
-            {
-              "q": 4,
               "m": 1,
               "t": 2
             }
           ],
-          "source": "出典 W+独自集計 (match_spotlight) | 2026年12月26日 SMBC 56-85 広島",
+          "source": "出典 W+独自集計 (match_spotlight) | 2026年12月26日 デンソー 66-70 トヨタ紡織",
           "gameKey": {
             "date": "2026/12/26",
-            "teamA": "SMBC TOKYO SOLUA",
-            "teamB": "広島イーグレッツ"
+            "teamA": "デンソー アイリス",
+            "teamB": "トヨタ紡織 サンシャインラビッツ"
           }
         },
         {
@@ -164,7 +159,7 @@
           "date": "2026.12.25",
           "heroNumber": "155",
           "heroUnit": "TOTAL PTS",
-          "captionLine1": "12/25-26 全3試合で最多となる両軍合計155得点の打ち合い。",
+          "captionLine1": "12/25-26 全4試合で最多となる両軍合計155得点の打ち合い。",
           "captionLine2": "東京羽田ヴィッキーズ vs プレステージインターナショナル アランマーレ（92-63）がハイスコアゲームに。",
           "source": "出典 Wリーグ公式試合結果 | 2026年12月25日 東京羽田 92-63 アランマーレ秋田",
           "multiGame": false,
@@ -240,22 +235,22 @@
           "playerName": "渡嘉敷 来夢",
           "team": "トヨタ自動車 アンテロープス",
           "number": "#10",
-          "headline": "途中出場21分で11得点、ベンチからチームを勢いづけたWIA+ 154.6。",
-          "gameWia": 154.6,
-          "benchAvgWia": 123.0,
+          "headline": "途中出場21分で11得点、ベンチからチームを勢いづけたWIA+ 154.8。",
+          "gameWia": 154.8,
+          "benchAvgWia": 123.1,
           "benchGames": 15,
           "playedGames": 16,
           "summaryLine": "12/20 vs トヨタ紡織（62-51） / 2P 5-7・FT 1-2 / EFF 20",
           "metrics": [
             {
               "label": "12/20 単試合 WIA+",
-              "value": "154.6",
+              "value": "154.8",
               "sub": "リーグ基準 100.0 の 1.5倍",
               "pct": 77
             },
             {
               "label": "ベンチ平均 WIA+ (プレミア1位)",
-              "value": "123.0",
+              "value": "123.1",
               "sub": "ベンチ出場 15 / 16 試合（平均11.9得点）",
               "pct": 62
             },
@@ -403,7 +398,7 @@
           "team": "トヨタ自動車 アンテロープス",
           "number": "#10",
           "headline": "途中出場30分で26得点・4BLK、ベンチ発の最大衝撃。",
-          "gameWia": 180.2,
+          "gameWia": 180.5,
           "benchAvgWia": 122.1,
           "benchGames": 13,
           "playedGames": 14,
@@ -411,7 +406,7 @@
           "metrics": [
             {
               "label": "12/12 単試合 WIA+",
-              "value": "180.2",
+              "value": "180.5",
               "sub": "リーグ基準 100.0 の 1.8倍",
               "pct": 90
             },
@@ -598,23 +593,23 @@
           "team": "ENEOSサンフラワーズ",
           "number": "#11",
           "headline": "途中出場35分で13得点・5BLK、ベンチ発の最大衝撃。",
-          "gameWia": 146.0,
-          "benchAvgWia": 105.1,
+          "gameWia": 146.2,
+          "benchAvgWia": 105.0,
           "benchGames": 6,
           "playedGames": 6,
           "summaryLine": "12/6 vs トヨタ紡織（85-89） / 2P 5-6・3P 0-5・FT 3-3 / EFF 31",
           "metrics": [
             {
               "label": "12/6 単試合 WIA+",
-              "value": "146.0",
+              "value": "146.2",
               "sub": "リーグ基準 100.0 の 1.5倍",
               "pct": 73
             },
             {
               "label": "ベンチ平均 WIA+ (プレミア3位)",
-              "value": "105.1",
+              "value": "105.0",
               "sub": "ベンチ出場 6 / 6 試合（平均8.3得点）",
-              "pct": 53
+              "pct": 52
             },
             {
               "label": "12/6 TS% / EFF",
@@ -845,8 +840,8 @@
           "playerName": "花島 百香",
           "team": "ENEOSサンフラワーズ",
           "number": "#8",
-          "headline": "途中出場6分で8得点、ベンチからチームを勢いづけたWIA+ 138.3。",
-          "gameWia": 138.3,
+          "headline": "途中出場6分で8得点、ベンチからチームを勢いづけたWIA+ 138.5。",
+          "gameWia": 138.5,
           "benchAvgWia": 98.9,
           "benchGames": 10,
           "playedGames": 10,
@@ -854,7 +849,7 @@
           "metrics": [
             {
               "label": "11/29 単試合 WIA+",
-              "value": "138.3",
+              "value": "138.5",
               "sub": "リーグ基準 100.0 の 1.4倍",
               "pct": 69
             },
@@ -1030,8 +1025,8 @@
           "playerName": "渡嘉敷 来夢",
           "team": "トヨタ自動車 アンテロープス",
           "number": "#10",
-          "headline": "途中出場24分で17得点、ベンチからチームを勢いづけたWIA+ 151.4。",
-          "gameWia": 151.4,
+          "headline": "途中出場24分で17得点、ベンチからチームを勢いづけたWIA+ 151.6。",
+          "gameWia": 151.6,
           "benchAvgWia": 118.9,
           "benchGames": 8,
           "playedGames": 8,
@@ -1039,7 +1034,7 @@
           "metrics": [
             {
               "label": "11/21 単試合 WIA+",
-              "value": "151.4",
+              "value": "151.6",
               "sub": "リーグ基準 100.0 の 1.5倍",
               "pct": 76
             },
@@ -1187,22 +1182,22 @@
           "playerName": "池田 沙紀",
           "team": "ENEOSサンフラワーズ",
           "number": "#2",
-          "headline": "途中出場15分で8得点、ベンチからチームを勢いづけたWIA+ 152.3。",
-          "gameWia": 152.3,
-          "benchAvgWia": 100.1,
+          "headline": "途中出場15分で8得点、ベンチからチームを勢いづけたWIA+ 152.5。",
+          "gameWia": 152.5,
+          "benchAvgWia": 100.0,
           "benchGames": 6,
           "playedGames": 6,
           "summaryLine": "11/15 vs 日立ハイテク（78-55） / 2P 1-2・3P 2-2 / EFF 13",
           "metrics": [
             {
               "label": "11/15 単試合 WIA+",
-              "value": "152.3",
+              "value": "152.5",
               "sub": "リーグ基準 100.0 の 1.5倍",
               "pct": 76
             },
             {
               "label": "ベンチ平均 WIA+ (プレミア8位)",
-              "value": "100.1",
+              "value": "100.0",
               "sub": "ベンチ出場 6 / 6 試合（平均2.5得点）",
               "pct": 50
             },
@@ -1382,16 +1377,16 @@
           "playerName": "岡本 美優",
           "team": "トヨタ自動車 アンテロープス",
           "number": "#11",
-          "wiaScore": 185.2,
-          "seasonWia": 124.0,
+          "wiaScore": 185.5,
+          "seasonWia": 124.1,
           "leagueAvgWia": 100.0,
-          "headline": "25分間で21得点・6REB・3AST、単試合WIA+ 185.2。",
+          "headline": "25分間で21得点・6REB・3AST、単試合WIA+ 185.5。",
           "summaryLine": "96-71 vs アイシン / FG 8-10 (80.0%) / EFF 30",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "185.2",
-              "sub": "時点平均 124.0 / リーグ基準 100.0",
+              "value": "185.5",
+              "sub": "時点平均 124.1 / リーグ基準 100.0",
               "pct": 93
             },
             {
@@ -1582,16 +1577,16 @@
           "playerName": "クエイ・ミラー",
           "team": "日立ハイテク クーガーズ",
           "number": "#3",
-          "wiaScore": 208.5,
-          "seasonWia": 153.8,
+          "wiaScore": 208.9,
+          "seasonWia": 153.9,
           "leagueAvgWia": 100.0,
-          "headline": "28分間で32得点18リバウンド、WIA+ 208.5の圧倒的支配力。",
+          "headline": "28分間で32得点18リバウンド、WIA+ 208.9の圧倒的支配力。",
           "summaryLine": "95-79 vs アイシン / OR 7本 / FG 13-23 (56.5%) / EFF 42",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "208.5",
-              "sub": "時点平均 153.8 / リーグ基準 100.0",
+              "value": "208.9",
+              "sub": "時点平均 153.9 / リーグ基準 100.0",
               "pct": 100
             },
             {

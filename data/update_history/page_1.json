@@ -3,11 +3,43 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 1,
   "per_page": 5,
-  "total_entries": 27,
+  "total_entries": 28,
   "total_pages": 6,
   "has_next": true,
-  "generated_at": "2026-12-26T14:57:40+09:00",
+  "generated_at": "2026-12-26T15:03:56+09:00",
   "entries": [
+    {
+      "id": "20261226-150356",
+      "updated_at": "2026-12-26T15:03:56+09:00",
+      "updated_at_label": "2026/12/26(土) 15:03 JST",
+      "trigger_label": "試合日 定期自動取得 (30分間隔)",
+      "summary": "新規終了試合を1試合（プレミア1）取り込みました。",
+      "counts": {
+        "new_games": 1,
+        "revised_games": 0,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "new",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/26",
+          "dow": "土",
+          "home": "デンソー",
+          "away": "トヨタ紡織",
+          "home_score": 66,
+          "away_score": 70,
+          "venue": "",
+          "pbp_file": "20261226_03"
+        }
+      ]
+    },
     {
       "id": "20261226-145740",
       "updated_at": "2026-12-26T14:57:40+09:00",
@@ -136,59 +168,12 @@
           "pbp_file": "20261225_01"
         }
       ]
-    },
-    {
-      "id": "20261224-071458",
-      "updated_at": "2026-12-24T07:14:58+09:00",
-      "updated_at_label": "2026/12/24(木) 07:14 JST",
-      "trigger_label": "翌朝チェック・公式訂正確認 (07:12)",
-      "summary": "公式記録の訂正を2試合に反映しました。",
-      "counts": {
-        "new_games": 0,
-        "revised_games": 2,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "revised",
-          "division": "future",
-          "division_label": "フューチャー",
-          "date": "2026/12/19",
-          "dow": "土",
-          "home": "アランマーレ秋田",
-          "away": "山梨QB",
-          "home_score": 89,
-          "away_score": 65,
-          "venue": "",
-          "pbp_file": "20261219_03",
-          "revision_note": "アシスト・3P試投/成功等の公式訂正を反映（15選手）"
-        },
-        {
-          "action": "revised",
-          "division": "future",
-          "division_label": "フューチャー",
-          "date": "2026/12/20",
-          "dow": "日",
-          "home": "アランマーレ秋田",
-          "away": "山梨QB",
-          "home_score": 54,
-          "away_score": 56,
-          "venue": "",
-          "pbp_file": "20261220_05",
-          "revision_note": "リバウンド・スティール等の公式訂正を反映（16選手）"
-        }
-      ]
     }
   ],
   "latest_game_date": "2026/12/26",
   "latest_game_dow": "土",
   "summary_totals": {
-    "new_games": 31,
+    "new_games": 32,
     "revised_games": 34
   }
 }
