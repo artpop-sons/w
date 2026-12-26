@@ -223,6 +223,7 @@
         'チーム得点シェア': 'Team PTS Share',
         'チームREBシェア': 'Team REB Share',
         'チームASTシェア': 'Team AST Share',
+        'OR割合': 'ORB Share',
 
         // 表ヘッダー・基本スタッツラベル
         '順位': 'Rank',
@@ -889,6 +890,33 @@
         }
         if ((m = text.match(/^(2P|3P|FT|FG)\s*(\d+)本\s*\((\d+)点\)$/))) {
             return `${m[1]}: ${m[2]} (${m[3]} PTS)`;
+        }
+        if ((m = text.match(/^(\d+)アシストでチームASTの(\d+)%を記録$/))) {
+            return `${m[1]} AST (${m[2]}% of Team AST)`;
+        }
+        if ((m = text.match(/^(\d+)アシスト・(\d+)リバウンドでゲームを牽引$/))) {
+            return `${m[1]} AST & ${m[2]} REB`;
+        }
+        if ((m = text.match(/^(\d+)アシストでゲームを牽引$/))) {
+            return `${m[1]} AST`;
+        }
+        if ((m = text.match(/^(\d+)リバウンド（うちOR (\d+)本）でゴール下を支配$/))) {
+            return `${m[1]} REB (${m[2]} ORB)`;
+        }
+        if ((m = text.match(/^(\d+)リバウンド・(\d+)得点でゴール下を支配$/))) {
+            return `${m[1]} REB & ${m[2]} PTS`;
+        }
+        if ((m = text.match(/^(\d+)得点・(\d+)アシストのダブルダブルを記録$/))) {
+            return `${m[1]} PTS & ${m[2]} AST Double-Double`;
+        }
+        if ((m = text.match(/^(\d+)得点・(\d+)リバウンドのダブルダブルを記録$/))) {
+            return `${m[1]} PTS & ${m[2]} REB Double-Double`;
+        }
+        if ((m = text.match(/^(\d+)得点・(\d+)アシストを記録$/))) {
+            return `${m[1]} PTS & ${m[2]} AST`;
+        }
+        if ((m = text.match(/^(\d+)得点を記録$/))) {
+            return `${m[1]} PTS`;
         }
         if ((m = text.match(/^(\d+)\s*\/\s*(\d+)本$/))) {
             return `${m[1]}/${m[2]}`;

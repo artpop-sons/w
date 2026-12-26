@@ -450,23 +450,28 @@ html[data-theme="dark"] .is-future .ma-mvp-box::after {
     font-variant-numeric: lining-nums tabular-nums;
 }
 
-.ma-metric-num.is-m1 {
+.ma-metric-num.is-m1,
+.ma-metric-num.is-accent {
     color: var(--fc-accent, #D63649);
 }
 
-.is-future .ma-metric-num.is-m1 {
+.is-future .ma-metric-num.is-m1,
+.is-future .ma-metric-num.is-accent {
     color: var(--fc-sage, #2E5E4E);
 }
 
-html[data-theme="dark"] .is-future .ma-metric-num.is-m1 {
+html[data-theme="dark"] .is-future .ma-metric-num.is-m1,
+html[data-theme="dark"] .is-future .ma-metric-num.is-accent {
     color: #4ADEAA;
 }
 
-.ma-metric-num.is-m2 {
+.ma-metric-num.is-m2,
+.ma-metric-num.is-neutral {
     color: #1B2742;
 }
 
-.ma-metric-num.is-m3 {
+.ma-metric-num.is-m3,
+.ma-metric-num.is-sub-accent {
     color: #0E7490;
 }
 
@@ -1136,6 +1141,7 @@ html[data-theme="dark"] .ma-pending-sub {
 html[data-theme="dark"] .ma-card-headline,
 html[data-theme="dark"] .ma-mvp-name,
 html[data-theme="dark"] .ma-metric-num.is-m2,
+html[data-theme="dark"] .ma-metric-num.is-neutral,
 html[data-theme="dark"] .ma-mvp-fact,
 html[data-theme="dark"] .ma-donut-val,
 html[data-theme="dark"] .ma-winner-name {
@@ -1192,6 +1198,7 @@ html[data-theme="dark"] .ma-metric-num.is-wia {
 }
 
 html[data-theme="dark"] .ma-metric-num.is-m3,
+html[data-theme="dark"] .ma-metric-num.is-sub-accent,
 html[data-theme="dark"] .ma-row-cat-accent {
     color: #38BDF8;
 }

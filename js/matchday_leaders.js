@@ -519,7 +519,81 @@
         return `${prefix || ''}${parts.join('・')}`;
     }
 
-    function resolveMvpHeroStats(mvp) {
+    function resolveMvpContext(mvp, aw) {
+        const ctx = {
+            teamAst: null,
+            astSharePct: null,
+            teamReb: null,
+            rebSharePct: null,
+            orb: null,
+            drb: null,
+            to: null
+        };
+        if (!mvp) return ctx;
+
+        const targetKey = normalizeNameKey(mvp.player);
+        const pmItems = (aw && aw.playmaker && Array.isArray(aw.playmaker.items)) ? aw.playmaker.items : [];
+        const pmMatch = pmItems.find(it => normalizeNameKey(it && it.player) === targetKey);
+        const scWinners = (aw && aw.second_chance && Array.isArray(aw.second_chance.winners)) ? aw.second_chance.winners : [];
+        const scMatch = scWinners.find(it => normalizeNameKey(it && it.player) === targetKey);
+
+        const rawTeamAst = mvp.team_ast ?? (pmMatch ? pmMatch.team_ast : null);
+        if (Number(rawTeamAst) > 0) ctx.teamAst = Math.round(Number(rawTeamAst));
+
+        const rawAstShare = mvp.ast_share ?? (pmMatch ? pmMatch.ast_share : null);
+        if (rawAstShare !== null && rawAstShare !== undefined && Number.isFinite(Number(rawAstShare))) {
+            const val = Number(rawAstShare);
+            ctx.astSharePct = Math.max(0, Math.min(100, Math.round(val <= 1 ? val * 100 : val)));
+        } else if (ctx.teamAst > 0 && Number.isFinite(Number(mvp.ast))) {
+            ctx.astSharePct = Math.max(0, Math.min(100, Math.round((Number(mvp.ast) / ctx.teamAst) * 100)));
+        }
+
+        const rawTeamReb = mvp.team_reb ?? null;
+        if (Number(rawTeamReb) > 0) ctx.teamReb = Math.round(Number(rawTeamReb));
+
+        const rawRebShare = mvp.reb_share ?? null;
+        if (rawRebShare !== null && rawRebShare !== undefined && Number.isFinite(Number(rawRebShare))) {
+            const val = Number(rawRebShare);
+            ctx.rebSharePct = Math.max(0, Math.min(100, Math.round(val <= 1 ? val * 100 : val)));
+        } else if (ctx.teamReb > 0 && Number.isFinite(Number(mvp.reb))) {
+            ctx.rebSharePct = Math.max(0, Math.min(100, Math.round((Number(mvp.reb) / ctx.teamReb) * 100)));
+        }
+
+        const rawOrb = mvp.orb ?? (scMatch ? scMatch.orb : null);
+        if (rawOrb !== null && rawOrb !== undefined && Number.isFinite(Number(rawOrb))) {
+            ctx.orb = Math.max(0, Math.round(Number(rawOrb)));
+        }
+        const rawDrb = mvp.drb ?? (scMatch ? scMatch.drb : null);
+        if (rawDrb !== null && rawDrb !== undefined && Number.isFinite(Number(rawDrb))) {
+            ctx.drb = Math.max(0, Math.round(Number(rawDrb)));
+        }
+        const rawTo = mvp.to ?? mvp.tov ?? (pmMatch ? pmMatch.to : null);
+        if (rawTo !== null && rawTo !== undefined && Number.isFinite(Number(rawTo))) {
+            ctx.to = Math.max(0, Math.round(Number(rawTo)));
+        }
+        return ctx;
+    }
+
+    function classifyMvpRole(mvp, ctx) {
+        if (!mvp) return 'scorer';
+        const pts = Number(mvp.pts) || 0;
+        const reb = Number(mvp.reb) || 0;
+        const ast = Number(mvp.ast) || 0;
+        const astSharePct = (ctx && ctx.astSharePct !== null && ctx.astSharePct !== undefined) ? ctx.astSharePct : 0;
+
+        if ((ast >= 7 && pts <= 14) || (ast > pts && ast >= 4) || (pts <= 8 && ast >= 6) || (ast >= 7 && astSharePct >= 30 && pts < 16)) {
+            return 'playmaker';
+        }
+        if (reb >= 10 && pts < 14) {
+            return 'rebounder';
+        }
+        if ((pts >= 12 && ast >= 10) || (pts >= 12 && reb >= 10 && pts < 22) || (pts >= 14 && pts < 22 && ast >= 8)) {
+            return 'balanced';
+        }
+        return 'scorer';
+    }
+
+    function resolveMvpHeroStats(mvp, role = 'scorer') {
         if (!mvp) return [];
         const res = [];
         const toPosInt = (v) => {
@@ -542,7 +616,8 @@
         if (h3 && h3.label && toPosInt(h3.value) > 0 && res.length < 3) {
             const exists = res.some(x => x.label === h3.label);
             if (!exists) {
-                res.push({ key: 'hero3', label: String(h3.label), value: toPosInt(h3.value) });
+                const h3Key = h3.label === 'アシスト' ? 'ast' : (h3.label === 'スティール' ? 'stl' : (h3.label === 'ブロック' ? 'blk' : 'hero3'));
+                res.push({ key: h3Key, label: String(h3.label), value: toPosInt(h3.value) });
             }
         }
 
@@ -556,7 +631,144 @@
             res.push({ key: c.key, label: c.label, value: c.value });
         }
 
-        return res.slice(0, 3);
+        const sliced = res.slice(0, 3);
+        const astVal = toPosInt(mvp.ast);
+        const balancedSecondKey = astVal >= 8 ? 'ast' : (reb >= 10 ? 'reb' : '');
+
+        return sliced.map((st, idx) => {
+            let emphasis = 'neutral';
+            if (role === 'playmaker') {
+                emphasis = st.key === 'ast' ? 'accent' : 'neutral';
+            } else if (role === 'rebounder') {
+                emphasis = st.key === 'reb' ? 'accent' : 'neutral';
+            } else if (role === 'balanced') {
+                if (st.key === 'pts') emphasis = 'accent';
+                else if (balancedSecondKey && st.key === balancedSecondKey) emphasis = 'sub';
+                else emphasis = 'neutral';
+            } else {
+                emphasis = idx === 0 ? 'accent' : (idx === 2 ? 'sub' : 'neutral');
+            }
+            return { ...st, emphasis };
+        });
+    }
+
+    function formatMvpFactLine(mvp, role, ctx) {
+        if (!mvp) return '';
+        const pts = Number(mvp.pts) || 0;
+        const reb = Number(mvp.reb) || 0;
+        const ast = Number(mvp.ast) || 0;
+        const fgm = Number(mvp.fgm) || 0;
+        const fga = Number(mvp.fga) || 0;
+
+        if (role === 'playmaker') {
+            if (ctx && ctx.teamAst > 0 && ctx.astSharePct !== null && ctx.astSharePct !== undefined) {
+                return `${ast}アシストでチームASTの${ctx.astSharePct}%を記録`;
+            }
+            if (reb > 0) {
+                return `${ast}アシスト・${reb}リバウンドでゲームを牽引`;
+            }
+            return `${ast}アシストでゲームを牽引`;
+        }
+
+        if (role === 'rebounder') {
+            if (ctx && ctx.orb > 0) {
+                return `${reb}リバウンド（うちOR ${ctx.orb}本）でゴール下を支配`;
+            }
+            if (pts > 0) {
+                return `${reb}リバウンド・${pts}得点でゴール下を支配`;
+            }
+            return `${reb}リバウンドでゴール下を支配`;
+        }
+
+        if (role === 'balanced') {
+            if (ast >= 10) {
+                return `${pts}得点・${ast}アシストのダブルダブルを記録`;
+            }
+            if (reb >= 10) {
+                return `${pts}得点・${reb}リバウンドのダブルダブルを記録`;
+            }
+            return `${pts}得点・${ast}アシストを記録`;
+        }
+
+        const rawFact = String(mvp.fact_line || '').replace(/。+\s*$/, '').trim();
+        if (rawFact && !(fga === 0 && rawFact.includes('FG 0/0'))) {
+            return rawFact;
+        }
+        return fga > 0 ? `FG ${fgm}/${fga}で${pts}得点を記録` : `${pts}得点を記録`;
+    }
+
+    function resolveMvpDonuts(mvp, role, ctx, accentCol, tealCol) {
+        if (!mvp) return [];
+        const pts = Number(mvp.pts) || 0;
+        const reb = Number(mvp.reb) || 0;
+        const ast = Number(mvp.ast) || 0;
+        const fgDonut = (col) => ({
+            kind: 'fg',
+            pct: Number(mvp.fg_pct) || 0,
+            val: `${mvp.fgm ?? 0} / ${mvp.fga ?? 0}本`,
+            lbl: 'FG成功率',
+            col
+        });
+        const ptsShareDonut = (col) => ({
+            kind: 'pts_share',
+            pct: Number(mvp.pts_share) || 0,
+            val: `${pts} / ${mvp.team_pts ?? pts}点`,
+            lbl: 'チーム得点シェア',
+            col
+        });
+
+        if (role === 'playmaker') {
+            const first = (ctx && ctx.teamAst > 0 && ctx.astSharePct !== null && ctx.astSharePct !== undefined)
+                ? {
+                    kind: 'ast_share',
+                    pct: ctx.astSharePct,
+                    val: `${ast} / ${ctx.teamAst}本`,
+                    lbl: 'チームASTシェア',
+                    col: accentCol
+                }
+                : fgDonut(accentCol);
+
+            let second;
+            if (ctx && ctx.teamReb > 0 && ctx.rebSharePct !== null && ctx.rebSharePct !== undefined) {
+                second = {
+                    kind: 'reb_share',
+                    pct: ctx.rebSharePct,
+                    val: `${reb} / ${ctx.teamReb}本`,
+                    lbl: 'チームREBシェア',
+                    col: tealCol
+                };
+            } else {
+                second = first.kind === 'fg' ? ptsShareDonut(tealCol) : fgDonut(tealCol);
+            }
+            return [first, second];
+        }
+
+        if (role === 'rebounder') {
+            let first;
+            if (ctx && ctx.teamReb > 0 && ctx.rebSharePct !== null && ctx.rebSharePct !== undefined) {
+                first = {
+                    kind: 'reb_share',
+                    pct: ctx.rebSharePct,
+                    val: `${reb} / ${ctx.teamReb}本`,
+                    lbl: 'チームREBシェア',
+                    col: accentCol
+                };
+            } else if (ctx && ctx.orb > 0 && reb > 0) {
+                first = {
+                    kind: 'orb_share',
+                    pct: Math.max(0, Math.min(100, Math.round((ctx.orb / reb) * 100))),
+                    val: `${ctx.orb} / ${reb}本`,
+                    lbl: 'OR割合',
+                    col: accentCol
+                };
+            } else {
+                first = fgDonut(accentCol);
+            }
+            const second = first.kind === 'fg' ? ptsShareDonut(tealCol) : fgDonut(tealCol);
+            return [first, second];
+        }
+
+        return [fgDonut(accentCol), ptsShareDonut(tealCol)];
     }
 
     function shouldStackPair(leftItems, rightItems) {
@@ -768,15 +980,32 @@
         const accentCss = isPremier ? 'var(--fc-accent, #D63649)' : 'var(--fc-sage, #2E5E4E)';
         const tealCss = 'var(--ma-teal-accent, #0E7490)';
 
-        const heroStats = mvp ? resolveMvpHeroStats(mvp) : [];
-        const heroMetricsHtml = heroStats.map((st, idx) => `
+        const mvpCtx = mvp ? resolveMvpContext(mvp, aw) : null;
+        const mvpRole = mvp ? classifyMvpRole(mvp, mvpCtx) : 'scorer';
+        const heroStats = mvp ? resolveMvpHeroStats(mvp, mvpRole) : [];
+        const heroMetricsHtml = heroStats.map((st, idx) => {
+            const roleCls = st.emphasis === 'accent'
+                ? 'is-accent'
+                : (st.emphasis === 'sub' ? 'is-sub-accent' : 'is-neutral');
+            return `
                         <div class="ma-metric-col">
-                            <span class="ma-metric-num is-m${idx + 1}">${st.value}</span>
+                            <span class="ma-metric-num is-m${idx + 1} ${roleCls}">${st.value}</span>
                             <span class="ma-metric-lbl">${esc(st.label)}</span>
-                        </div>`).join('');
+                        </div>`;
+        }).join('');
+        const mvpFactText = mvp ? formatMvpFactLine(mvp, mvpRole, mvpCtx) : '';
+        const mvpDonuts = mvp ? resolveMvpDonuts(mvp, mvpRole, mvpCtx, accentCss, tealCss) : [];
+        const mvpDonutsHtml = mvpDonuts.map(d => `
+                    <div class="ma-donut-item">
+                        ${renderDonutSvgHtml(d.pct, d.col)}
+                        <div class="ma-donut-meta">
+                            <span class="ma-donut-val">${esc(d.val)}</span>
+                            <span class="ma-donut-lbl">${esc(d.lbl)}</span>
+                        </div>
+                    </div>`).join('');
 
         const heroHtml = mvp ? `
-            <div class="ma-mvp-box">
+            <div class="ma-mvp-box" data-mvp-role="${mvpRole}">
                 <div class="ma-mvp-head">
                     <span class="ma-mvp-tag">★ MATCHDAY MVP</span>
                     <span class="ma-mvp-wia">WIA+ ${Number(mvp.wia_plus).toFixed(1)}</span>
@@ -799,22 +1028,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="ma-mvp-fact">${esc(String(mvp.fact_line || '').replace(/。+\s*$/, ''))}</div>
+                <div class="ma-mvp-fact">${esc(mvpFactText)}</div>
                 <div class="ma-donut-row">
-                    <div class="ma-donut-item">
-                        ${renderDonutSvgHtml(mvp.fg_pct ?? 0, accentCss)}
-                        <div class="ma-donut-meta">
-                            <span class="ma-donut-val">${mvp.fgm ?? 0} / ${mvp.fga ?? 0}本</span>
-                            <span class="ma-donut-lbl">FG成功率</span>
-                        </div>
-                    </div>
-                    <div class="ma-donut-item">
-                        ${renderDonutSvgHtml(mvp.pts_share ?? 0, tealCss)}
-                        <div class="ma-donut-meta">
-                            <span class="ma-donut-val">${mvp.pts} / ${mvp.team_pts ?? mvp.pts}点</span>
-                            <span class="ma-donut-lbl">チーム得点シェア</span>
-                        </div>
-                    </div>
+                    ${mvpDonutsHtml}
                 </div>
             </div>
         ` : '';
@@ -2080,12 +2296,15 @@
             c.fillText('WIA+', wiaX + wiaSize / 2, wiaY + 52);
 
             const mRight = wiaX - 14;
-            const statColors = [pal.accent, pal.ink, pal.teal];
-            const heroStats = resolveMvpHeroStats(mvp);
-            const metrics = heroStats.map((st, idx) => ({
+            const mvpCtx = resolveMvpContext(mvp, aw);
+            const mvpRole = classifyMvpRole(mvp, mvpCtx);
+            const heroStats = resolveMvpHeroStats(mvp, mvpRole);
+            const metrics = heroStats.map(st => ({
                 val: st.value,
                 lbl: st.label,
-                color: statColors[idx] || pal.teal
+                color: st.emphasis === 'accent'
+                    ? pal.accent
+                    : (st.emphasis === 'sub' ? pal.teal : pal.ink)
             }));
             metrics.slice().reverse().forEach((m, revIdx) => {
                 const cx = mRight - revIdx * 70 - 20;
@@ -2157,16 +2376,13 @@
             c.textBaseline = 'alphabetic';
             c.fillStyle = pal.ink;
             c.font = `700 13.5px ${FONT_NUM}`;
-            c.fillText(String(mvp.fact_line || '').replace(/。+\s*$/, ''), padX + 16, y + 128 + extraMvpH);
+            c.fillText(formatMvpFactLine(mvp, mvpRole, mvpCtx), padX + 16, y + 128 + extraMvpH);
 
             // 2列ドーナツピル
             const donutY = y + mvpTopH + 2;
             const innerW = logicalW - padX * 2 - 32;
             const boxW = (innerW - 12) / 2;
-            const donuts = [
-                { pct: mvp.fg_pct ?? 0, val: `${mvp.fgm ?? 0} / ${mvp.fga ?? 0}本`, lbl: 'FG成功率', col: pal.accent },
-                { pct: mvp.pts_share ?? 0, val: `${mvp.pts} / ${mvp.team_pts ?? mvp.pts}点`, lbl: 'チーム得点シェア', col: pal.teal }
-            ];
+            const donuts = resolveMvpDonuts(mvp, mvpRole, mvpCtx, pal.accent, pal.teal);
             donuts.forEach((d, idx) => {
                 const bx = padX + 16 + idx * (boxW + 12);
                 drawRoundRect(c, bx, donutY, boxW, donutH, 9);
