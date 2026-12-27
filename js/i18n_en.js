@@ -267,6 +267,8 @@
         '観戦・配信': 'Watch / Tickets',
         '開催予定': 'Upcoming',
         '結果集計中': 'Pending',
+        'HT · 前半終了': 'HT · Halftime',
+        '前半終了': 'Halftime',
         '平均得点': 'PPG',
         '平均失点': 'OPPG',
         'スターター': 'Starter',
@@ -840,6 +842,9 @@
             return `${m[1]} Season (thru ${m[2]})`;
         }
         if ((m = text.match(/^(\d{1,2}\/\d{1,2})\s*時点$/))) {
+            return `As of ${m[1]}`;
+        }
+        if ((m = text.match(/^(\d{1,2}:\d{2})\s*時点$/))) {
             return `As of ${m[1]}`;
         }
         if ((m = text.match(/^(.+?)\s+主力5人$/))) {

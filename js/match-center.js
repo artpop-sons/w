@@ -19,10 +19,15 @@
     const MOBILE_INITIAL_COUNT = 4;
     const LIVE_DURATION_MS = 150 * 60 * 1000;      // ティップオフ〜2時間30分を「試合中」目安
     const PENDING_MAX_MS = 24 * 60 * 60 * 1000;    // 2時間30分超過〜24時間以内（結果未反映）を「結果集計中」
+    const HALFTIME_RELOAD_INTERVAL_MS = 2 * 60 * 1000;
 
     let DETAILS_CACHE = null;
     let DETAILS_PROMISE = null;
     let DETAILS_CACHE_VERSION = '';
+    let HALFTIME_MAP = new Map();
+    let HALFTIME_PROMISE = null;
+    let HALFTIME_LOADED_AT = 0;
+    let HALFTIME_SIGNATURE = '';
     let EMPRESS_GAMES = [];
     let EMPRESS_BRACKET = [];
     let EMPRESS_PROMISE = null;
@@ -107,11 +112,14 @@
         return `(${esc(dow)})`;
     }
 
-    function renderStatusBadgeHtml(status, isProvisional = false) {
+    function renderStatusBadgeHtml(status, isProvisional = false, isHalftime = false) {
         if (status === 'final') {
             return isProvisional
                 ? '<span class="mc-status-badge is-final is-provisional">試合終了<span class="mc-provisional-note">(暫定)</span></span>'
                 : '<span class="mc-status-badge is-final">試合終了</span>';
+        }
+        if (isHalftime) {
+            return '<span class="mc-status-badge is-ht">HT</span>';
         }
         if (status === 'live') {
             return '<span class="mc-status-badge is-live"><span class="mc-live-pulse" aria-hidden="true"></span>LIVE</span>';
@@ -120,6 +128,116 @@
             return '<span class="mc-status-badge is-pending">結果集計中</span>';
         }
         return '<span class="mc-status-badge is-scheduled">開催予定</span>';
+    }
+
+    function parseNonNegInt(val) {
+        if (val === null || val === undefined || val === '' || typeof val === 'boolean') return null;
+        const n = Number(val);
+        if (!Number.isInteger(n) || n < 0) return null;
+        return n;
+    }
+
+    function formatHalftimeClock(recordedAt) {
+        const s = String(recordedAt || '').trim();
+        if (!s) return '';
+        const m = s.match(/T(\d{2}:\d{2})/);
+        if (m) return m[1];
+        const ts = Date.parse(s);
+        if (Number.isNaN(ts)) return '';
+        const d = new Date(ts);
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function getHalftimeEntry(g) {
+        if (!g || g['実施済'] || g.is_empress_cup) return null;
+        if (getGameStatus(g) === 'final') return null;
+        if (!HALFTIME_MAP || HALFTIME_MAP.size === 0) return null;
+        const entry = HALFTIME_MAP.get(makeGameKey(g));
+        if (!entry) return null;
+        if (parseNonNegInt(entry.home_score) === null || parseNonNegInt(entry.away_score) === null) return null;
+        return entry;
+    }
+
+    function refreshHalftimeDependentViews() {
+        if (ACTIVE_DATE && DATE_MAP.has(ACTIVE_DATE)) {
+            renderCardsForActiveDate();
+        }
+        const backdrop = document.getElementById('mc-detail-backdrop');
+        if (ACTIVE_GAME && backdrop && !backdrop.hidden && getGameStatus(ACTIVE_GAME) !== 'final') {
+            const topBadges = document.getElementById('mc-modal-topbar-badges');
+            if (topBadges) {
+                const isEmpress = Boolean(ACTIVE_GAME.is_empress_cup);
+                const isFut = !isEmpress && ACTIVE_GAME['リーグ'] === 'フューチャー';
+                const divHtml = isEmpress
+                    ? `<span class="mc-div-badge is-empress">皇后杯${ACTIVE_GAME.empress_round ? ' ' + esc(ACTIVE_GAME.empress_round) : ''}</span>`
+                    : `<span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${isFut ? 'FUTURE' : 'PREMIER'}</span>`;
+                topBadges.innerHTML = divHtml + renderStatusBadgeHtml(
+                    getGameStatus(ACTIVE_GAME),
+                    Boolean(ACTIVE_GAME['is_provisional']),
+                    Boolean(getHalftimeEntry(ACTIVE_GAME))
+                );
+            }
+            renderDetailShell(ACTIVE_GAME, null, false);
+        }
+    }
+
+    function loadHalftimeScores(force = false) {
+        const now = Date.now();
+        if (!force && HALFTIME_LOADED_AT > 0 && (now - HALFTIME_LOADED_AT) < HALFTIME_RELOAD_INTERVAL_MS) {
+            return Promise.resolve(HALFTIME_MAP);
+        }
+        if (HALFTIME_PROMISE && !force) return HALFTIME_PROMISE;
+
+        HALFTIME_PROMISE = fetch('data/halftime_scores.json', { cache: 'no-store' })
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then(json => {
+                const nextMap = new Map();
+                const sigParts = [];
+                const gamesObj = (json && typeof json.games === 'object' && json.games !== null && !Array.isArray(json.games))
+                    ? json.games
+                    : {};
+                Object.keys(gamesObj).sort().forEach(gid => {
+                    const item = gamesObj[gid];
+                    if (!item || typeof item !== 'object') return;
+                    const mk = String(item.match_key || '').trim()
+                        || (item.date && item.home_team && item.away_team
+                            ? `${item.date}__${item.home_team}__${item.away_team}`
+                            : '');
+                    const hs = parseNonNegInt(item.home_score);
+                    const as = parseNonNegInt(item.away_score);
+                    if (!mk || hs === null || as === null) return;
+                    const normalized = {
+                        play_schedule_id: item.play_schedule_id ?? gid,
+                        date: String(item.date || ''),
+                        home_team: String(item.home_team || ''),
+                        away_team: String(item.away_team || ''),
+                        match_key: mk,
+                        home_score: hs,
+                        away_score: as,
+                        recorded_at: String(item.recorded_at || '')
+                    };
+                    nextMap.set(mk, normalized);
+                    sigParts.push(`${mk}:${hs}-${as}`);
+                });
+                const nextSig = sigParts.join('|');
+                const changed = nextSig !== HALFTIME_SIGNATURE;
+                HALFTIME_MAP = nextMap;
+                HALFTIME_SIGNATURE = nextSig;
+                HALFTIME_LOADED_AT = Date.now();
+                HALFTIME_PROMISE = null;
+                if (changed) {
+                    refreshHalftimeDependentViews();
+                }
+                return HALFTIME_MAP;
+            })
+            .catch(() => {
+                HALFTIME_PROMISE = null;
+                return HALFTIME_MAP;
+            });
+        return HALFTIME_PROMISE;
     }
 
     function esc(str) {
@@ -343,14 +461,19 @@
             // 試合詳細モーダルが開いていれば上部ステータスバッジも同期更新
             const backdrop = document.getElementById('mc-detail-backdrop');
             if (ACTIVE_GAME && backdrop && !backdrop.hidden) {
-                const topBadges = document.getElementById('mc-detail-top-badges');
+                const topBadges = document.getElementById('mc-modal-topbar-badges') || document.getElementById('mc-detail-top-badges');
                 if (topBadges) {
                     const isFut = ACTIVE_GAME['リーグ'] === 'フューチャー';
                     const divHtml = `<span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${isFut ? 'FUTURE' : 'PREMIER'}</span>`;
-                    topBadges.innerHTML = divHtml + renderStatusBadgeHtml(getGameStatus(ACTIVE_GAME), Boolean(ACTIVE_GAME && ACTIVE_GAME['is_provisional']));
+                    topBadges.innerHTML = divHtml + renderStatusBadgeHtml(
+                        getGameStatus(ACTIVE_GAME),
+                        Boolean(ACTIVE_GAME && ACTIVE_GAME['is_provisional']),
+                        Boolean(getHalftimeEntry(ACTIVE_GAME))
+                    );
                 }
             }
         }
+        loadHalftimeScores(false);
         scheduleNextStatusRefresh();
         return changed;
     }
@@ -742,11 +865,14 @@
                 ? `<span class="${cls} tp-team-trigger" data-tp-team="${esc(full)}" data-tp-div="${esc(tDiv)}" title="${esc(nick)} のチーム紹介を見る">${esc(nick)}</span>`
                 : `<span class="${cls} is-non-wleague">${esc(nick)}</span>`;
 
-            const statusBadgeHtml = renderStatusBadgeHtml(status, Boolean(g['is_provisional']));
+            const htEntry = getHalftimeEntry(g);
+            const isHalftime = Boolean(htEntry);
+            const htClock = isHalftime ? formatHalftimeClock(htEntry.recorded_at) : '';
+            const statusBadgeHtml = renderStatusBadgeHtml(status, Boolean(g['is_provisional']), isHalftime);
 
             const isFinal = status === 'final';
-            const hs = isFinal ? Number(g['HOME得点']) : NaN;
-            const as = isFinal ? Number(g['AWAY得点']) : NaN;
+            const hs = isFinal ? Number(g['HOME得点']) : (isHalftime ? htEntry.home_score : NaN);
+            const as = isFinal ? Number(g['AWAY得点']) : (isHalftime ? htEntry.away_score : NaN);
             const hWin = isFinal && !Number.isNaN(hs) && !Number.isNaN(as) && hs > as;
             const aWin = isFinal && !Number.isNaN(hs) && !Number.isNaN(as) && as > hs;
 
@@ -757,11 +883,18 @@
                         <span class="mc-team-score${aWin ? ' is-winner' : ''}">${Number.isNaN(as) ? '-' : as}</span>
                     </div>
                 `
-                : `
-                    <div class="mc-card-score-col is-vs">
-                        <span class="mc-vs-pill">VS</span>
-                    </div>
-                `;
+                : (isHalftime
+                    ? `
+                        <div class="mc-card-score-col is-ht">
+                            <span class="mc-team-score is-ht">${hs}</span>
+                            <span class="mc-team-score is-ht">${as}</span>
+                        </div>
+                    `
+                    : `
+                        <div class="mc-card-score-col is-vs">
+                            <span class="mc-vs-pill">VS</span>
+                        </div>
+                    `);
 
             const bodyHtml = `
                 <div class="mc-card-matchup">
@@ -789,6 +922,12 @@
             const dtText = `${g['試合日']}${timeStr ? ' | ' + timeStr : ''}`;
             const venueText = (g['会場名'] || '').replace(/（.*?）$/, '');
             const ctaText = status === 'final' ? '詳細・TOP3 →' : 'プレビュー →';
+            const htTopRightHtml = isHalftime
+                ? `<span class="mc-card-top-right">${htClock ? `<span class="mc-ht-time">${esc(htClock)} 時点</span>` : ''}${statusBadgeHtml}</span>`
+                : statusBadgeHtml;
+            const mobileHtTimeHtml = (isHalftime && htClock)
+                ? `<span class="mc-mb-ht-time">${esc(htClock)} 時点</span>`
+                : '';
 
             const mobileRightHtml = isFinal
                 ? `
@@ -797,17 +936,24 @@
                         <span class="mc-mb-score-num${aWin ? ' is-winner' : ''}">${Number.isNaN(as) ? '-' : as}</span>
                     </div>
                 `
-                : `<span class="mc-mb-time">${esc(timeStr || '開催予定')}</span>`;
+                : (isHalftime
+                    ? `
+                        <div class="mc-mb-scores is-ht">
+                            <span class="mc-mb-score-num is-ht">${hs}</span>
+                            <span class="mc-mb-score-num is-ht">${as}</span>
+                        </div>
+                    `
+                    : `<span class="mc-mb-time">${esc(timeStr || '開催予定')}</span>`);
 
             const extraCls = idx >= MOBILE_INITIAL_COUNT ? ' is-mobile-extra' : '';
 
             return `
-                <button type="button" class="mc-game-card${isFut ? ' is-future' : ''}${extraCls}" data-mc-idx="${idx}"
+                <button type="button" class="mc-game-card${isFut ? ' is-future' : ''}${isHalftime ? ' is-ht' : ''}${extraCls}" data-mc-idx="${idx}"
                     aria-label="${esc(homeNick)} 対 ${esc(awayNick)} の試合詳細を開く">
                     <div class="mc-card-desktop">
                         <div class="mc-card-top">
                             <span class="mc-div-badge ${badgeCls}">${esc(divLabel)}</span>
-                            ${statusBadgeHtml}
+                            ${htTopRightHtml}
                         </div>
                         ${bodyHtml}
                         <div class="mc-card-footer">
@@ -822,6 +968,7 @@
                         <div class="mc-mb-left">
                             <span class="mc-div-badge ${badgeCls}">${esc(divLabel)}</span>
                             ${statusBadgeHtml}
+                            ${mobileHtTimeHtml}
                         </div>
                         <div class="mc-mb-teams">
                             <div class="mc-mb-team-row ${hWin ? 'is-winner' : (aWin ? 'is-loser' : '')}">
@@ -1039,7 +1186,7 @@
             const divHtml = isEmpress
                 ? `<span class="mc-div-badge is-empress">皇后杯${game.empress_round ? ' ' + esc(game.empress_round) : ''}</span>`
                 : `<span class="mc-div-badge ${isFut ? 'is-future' : 'is-premier'}">${isFut ? 'FUTURE' : 'PREMIER'}</span>`;
-            topBadges.innerHTML = divHtml + renderStatusBadgeHtml(status, Boolean(game['is_provisional']));
+            topBadges.innerHTML = divHtml + renderStatusBadgeHtml(status, Boolean(game['is_provisional']), Boolean(getHalftimeEntry(game)));
         }
 
         backdrop.hidden = false;
@@ -1126,6 +1273,7 @@
         const venueStr = [game['会場名'], game['開催都市']].filter(Boolean).join(' · ');
 
         // 中央スコアまたはプレビュー表示
+        const htEntry = status !== 'final' ? getHalftimeEntry(game) : null;
         let centerHtml = '';
         if (status === 'final') {
             const hs = Number(game['HOME得点']);
@@ -1139,6 +1287,17 @@
                     <span class="mc-detail-score-num${aWin ? ' is-winner' : ''}">${Number.isNaN(as) ? '-' : as}</span>
                 </div>
                 <span class="mc-detail-team-sub">試合結果</span>
+            `;
+        } else if (htEntry) {
+            const htClock = formatHalftimeClock(htEntry.recorded_at);
+            centerHtml = `
+                <span class="mc-detail-ht-badge">HT · 前半終了</span>
+                <div class="mc-detail-score-pair is-ht">
+                    <span class="mc-detail-score-num">${htEntry.home_score}</span>
+                    <span class="mc-detail-score-sep">-</span>
+                    <span class="mc-detail-score-num">${htEntry.away_score}</span>
+                </div>
+                ${htClock ? `<span class="mc-detail-ht-time">${esc(htClock)} 時点</span>` : ''}
             `;
         } else {
             centerHtml = `
@@ -2788,6 +2947,7 @@
         window.addEventListener('wleague:favoritePlayersChanged', () => {
             if (ACTIVE_DATE) renderCardsForActiveDate();
         });
+        loadHalftimeScores(false);
         loadEmpressCupSchedule().then(list => {
             if (list.length > 0 && getSchedule().length > 0) {
                 renderMatchCenter();
@@ -2826,6 +2986,12 @@
     window.openMatchCenterMatrix = openMatrixModal;
     window.openMatchCenterDetailByMatch = openMatchDetailByMatch;
     window.invalidateMatchCenterDetailsCache = invalidateDetailsCache;
+    window.invalidateMatchCenterHalftimeCache = () => {
+        HALFTIME_LOADED_AT = 0;
+        HALFTIME_PROMISE = null;
+        return loadHalftimeScores(true);
+    };
+    window.refreshMatchCenterHalftimeScores = () => loadHalftimeScores(true);
     window.refreshMatchCenterEmpressCup = () => loadEmpressCupSchedule(true).then(() => renderMatchCenter());
 
     if (document.readyState === 'loading') {

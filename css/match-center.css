@@ -5358,3 +5358,99 @@ body.french-casual-theme.font-size-large .mc-mx-mark {
         font-size: 0.84rem;
     }
 }
+
+/* ==========================================================================
+   ハーフタイム（HT）速報スコア表示（カード・詳細モーダル）
+   ========================================================================== */
+.mc-card-top-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.mc-status-badge.is-ht {
+    background: #FBF6EC;
+    color: #7C5C24;
+    border: 1px solid #E5D2AA;
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.mc-ht-time {
+    font-size: calc(0.68rem * var(--w-font-scale, 1));
+    font-weight: 600;
+    color: #64748B;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.mc-team-score.is-ht,
+.mc-mb-score-num.is-ht {
+    color: #1E293B;
+}
+
+.mc-mb-ht-time {
+    font-size: calc(0.56rem * var(--w-font-scale, 1));
+    font-weight: 600;
+    line-height: 1.15;
+    color: #64748B;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.mc-detail-ht-badge {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: calc(0.72rem * var(--w-font-scale, 1));
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #7C5C24;
+    background: #FBF6EC;
+    border: 1px solid #E5D2AA;
+    border-radius: 999px;
+    padding: 3px 12px;
+    white-space: nowrap;
+}
+
+.mc-detail-score-pair.is-ht {
+    margin: 2px 0;
+}
+
+.mc-detail-score-pair.is-ht .mc-detail-score-num {
+    color: #1E293B;
+}
+
+.mc-detail-ht-time {
+    font-size: calc(0.72rem * var(--w-font-scale, 1));
+    font-weight: 600;
+    color: #64748B;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+html[data-theme="dark"] .mc-status-badge.is-ht,
+html[data-theme="dark"] .mc-detail-ht-badge {
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.35);
+    color: #FBBF24;
+}
+
+html[data-theme="dark"] .mc-ht-time,
+html[data-theme="dark"] .mc-mb-ht-time,
+html[data-theme="dark"] .mc-detail-ht-time {
+    color: #94A3B8;
+}
+
+html[data-theme="dark"] .mc-team-score.is-ht,
+html[data-theme="dark"] .mc-mb-score-num.is-ht,
+html[data-theme="dark"] .mc-detail-score-pair.is-ht .mc-detail-score-num {
+    color: #E6EDF3;
+}
+
+@media (max-width: 768px) {
+    #home-match-center .mc-mb-left .mc-status-badge.is-ht {
+        font-size: calc(0.6rem * var(--w-font-scale, 1));
+        padding: 1px 6px;
+    }
+}
