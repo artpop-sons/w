@@ -3551,12 +3551,22 @@ html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .twp-bento-i
     border: 1px solid var(--border-color, #e2e8f0);
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     padding: 16px;
+    --ma-bar-track: #EDE6DD;
 }
 
 html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .twp-bento-mvp-tile:not([hidden]) {
     background: var(--bg-card, #161B22);
     border-color: rgba(255, 255, 255, 0.08);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    --ma-bar-track: #262C36;
+}
+
+#home-todays-wplus[data-fun-layout="bento"] .twp-bento-mvp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
 #home-todays-wplus[data-fun-layout="bento"] .twp-bento-mvp-head .twp-col-title {
@@ -3566,6 +3576,28 @@ html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .twp-bento-m
 
 #home-todays-wplus[data-fun-layout="bento"] .twp-bento-mvp-head .twp-col-title-text {
     overflow-wrap: anywhere;
+}
+
+#home-todays-wplus[data-fun-layout="bento"] .twp-mvp-date-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    font-size: calc(0.68rem * var(--w-font-scale, 1));
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--fc-ink-muted, #56637A);
+    background: rgba(27, 39, 66, 0.055);
+    border: 1px solid rgba(27, 39, 66, 0.14);
+    white-space: nowrap;
+}
+
+html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .twp-mvp-date-tag {
+    color: #93A4B8;
+    background: rgba(148, 163, 184, 0.10);
+    border-color: rgba(148, 163, 184, 0.24);
 }
 
 #home-todays-wplus[data-fun-layout="bento"] .twp-mvp-card {
@@ -3640,28 +3672,35 @@ html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .twp-mvp-sur
     color: var(--text-primary, #E6EDF3);
 }
 
-/* 旧 HOME Top5 メダル SVG のインライン上書き */
-#home-todays-wplus[data-fun-layout="bento"] .twp-mvp-card-head .best5-mvp-medal {
-    position: static;
-    top: auto;
-    left: auto;
-    z-index: auto;
-    flex-shrink: 0;
-    display: block;
-    width: 28px;
-    height: 31px;
-    filter: drop-shadow(0 1px 2px rgba(180, 83, 9, 0.30));
-    pointer-events: none;
-}
-
-#home-todays-wplus[data-fun-layout="bento"] .twp-mvp-card-fact {
-    margin: 0;
-    font-size: calc(0.78rem * var(--w-font-scale, 1));
-    font-weight: 700;
-    line-height: 1.48;
-    color: var(--text-main, #334155);
-}
-
 html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .twp-mvp-card-fact {
     color: #C9D1D9;
+}
+
+#home-todays-wplus[data-fun-layout="bento"] .twp-mvp-card .ma-mvp-body-grid {
+    margin-top: 2px;
+    padding-top: 8px;
+    grid-template-columns: minmax(0, 1.35fr) minmax(110px, 0.75fr);
+    gap: 8px;
+}
+
+#home-todays-wplus[data-fun-layout="bento"] .twp-mvp-card .ma-mvp-donut-card {
+    padding: 8px 6px;
+}
+
+#home-todays-wplus[data-fun-layout="bento"] .twp-mvp-card .ma-donut-svg.is-featured {
+    width: 72px;
+    height: 72px;
+    max-width: 100%;
+}
+
+@media (max-width: 480px) {
+    #home-todays-wplus[data-fun-layout="bento"] .twp-mvp-card .ma-mvp-body-grid {
+        grid-template-columns: minmax(0, 1fr) 104px;
+        gap: 6px;
+    }
+
+    #home-todays-wplus[data-fun-layout="bento"] .twp-mvp-card .ma-donut-svg.is-featured {
+        width: 64px;
+        height: 64px;
+    }
 }

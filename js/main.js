@@ -964,6 +964,128 @@ function resizeActiveTabPlots() {
     });
 }
 
+function getLatestGameDayStatus() {
+    let latestDate = '';
+    let latestDow = '';
+    let totalGames = 0;
+    let finishedGames = 0;
+    let isProvisionalDay = false;
+
+    const allSchedule = (APP_STATE.bundle && Array.isArray(APP_STATE.bundle.schedule))
+        ? APP_STATE.bundle.schedule
+        : [];
+
+    // スケジュールデータ全体から完了済み試合の最新日を特定
+    allSchedule.forEach(s => {
+        if (!s || !s['実施済']) return;
+        const d = s['試合日'];
+        if (d && d >= latestDate) {
+            if (d > latestDate) {
+                latestDate = d;
+                latestDow = s['曜日'] || '';
+            } else if (!latestDow && s['曜日']) {
+                latestDow = s['曜日'];
+            }
+        }
+    });
+
+    // スケジュールから最新日が取得できなかった場合のフォールバック（選手ログ）
+    if (!latestDate) {
+        (APP_STATE.players || []).forEach(p => {
+            (p['試合ログ'] || []).forEach(g => {
+                const d = g['試合日'];
+                if (d && d >= latestDate) {
+                    if (d > latestDate) {
+                        latestDate = d;
+                        latestDow = g['曜日'] || '';
+                    } else if (!latestDow && g['曜日']) {
+                        latestDow = g['曜日'];
+                    }
+                }
+            });
+        });
+    }
+
+    if (latestDate && allSchedule.length > 0) {
+        const dayGames = allSchedule.filter(s => s && s['試合日'] === latestDate);
+        totalGames = dayGames.length;
+        finishedGames = dayGames.filter(s => Boolean(s['実施済'])).length;
+        isProvisionalDay = dayGames.some(s => Boolean(s && s['is_provisional']));
+        if (!latestDow && dayGames.length > 0 && dayGames[0]['曜日']) {
+            latestDow = dayGames[0]['曜日'];
+        }
+    }
+
+    const isInProgress = totalGames > 0 && finishedGames > 0 && finishedGames < totalGames;
+    const hasUnfinishedGames = totalGames > 0 && finishedGames < totalGames;
+    const isProvisional = isProvisionalDay || hasUnfinishedGames;
+
+    return {
+        latestDate,
+        latestDow,
+        totalGames,
+        finishedGames,
+        isInProgress,
+        hasUnfinishedGames,
+        isProvisionalDay,
+        isProvisional
+    };
+}
+
+function isLatestGameDayProvisional() {
+    if (getLatestGameDayStatus().isProvisional) return true;
+    const maBadge = typeof document !== 'undefined' ? document.getElementById('ma-latest-game-date') : null;
+    return Boolean(maBadge && maBadge.dataset && maBadge.dataset.provisionalPreview === 'true');
+}
+
+function syncHomeLeadersPendingState() {
+    const isProv = isLatestGameDayProvisional();
+    const section = typeof document !== 'undefined' ? document.querySelector('.home-leaders-section') : null;
+    if (!section) return isProv;
+
+    const divTabs = section.querySelector('.leaders-div-tabs');
+    if (divTabs) {
+        divTabs.hidden = isProv;
+        divTabs.style.display = isProv ? 'none' : '';
+    }
+
+    const bar = document.getElementById('kpi-summary-bar');
+    if (bar) {
+        if (isProv) bar.innerHTML = '';
+        bar.hidden = isProv;
+        bar.style.display = isProv ? 'none' : '';
+    }
+
+    const top5Grid = section.querySelector('.home-top5-grid');
+    if (top5Grid) {
+        top5Grid.hidden = isProv;
+        top5Grid.style.display = isProv ? 'none' : '';
+    }
+
+    let pendingEl = document.getElementById('home-leaders-pending');
+    if (!pendingEl) {
+        pendingEl = document.createElement('div');
+        pendingEl.id = 'home-leaders-pending';
+        pendingEl.className = 'ma-pending-card';
+        pendingEl.setAttribute('role', 'status');
+        pendingEl.setAttribute('aria-live', 'polite');
+        pendingEl.innerHTML =
+            '<div class="ma-pending-title">公式記録の確定を待っています</div>' +
+            '<p class="ma-pending-sub">対象日の全試合の公式記録が確定次第、部門リーダー TOP 5 を公開します。</p>';
+        const header = section.querySelector('.section-header');
+        if (header && header.parentNode === section) {
+            header.insertAdjacentElement('afterend', pendingEl);
+        } else {
+            section.prepend(pendingEl);
+        }
+    }
+    pendingEl.hidden = !isProv;
+    pendingEl.style.display = isProv ? '' : 'none';
+
+    return isProv;
+}
+window.syncHomeLeadersPendingState = syncHomeLeadersPendingState;
+
 function updateHeaderLastUpdatedBadge() {
     const el = document.getElementById('header-last-updated');
     const latestGameDateEls = Array.from(document.querySelectorAll('#leaders-latest-game-date, .js-latest-game-date'));
@@ -992,59 +1114,10 @@ function updateHeaderLastUpdatedBadge() {
         if (latestGameDateEls.length === 0 && !mcDateEl) return;
     }
 
-    let latestDate = '';
-    let latestDow = '';
-    let totalGames = 0;
-    let finishedGames = 0;
-
-    const allSchedule = (APP_STATE.bundle && Array.isArray(APP_STATE.bundle.schedule))
-        ? APP_STATE.bundle.schedule
-        : [];
-
-    // スケジュールデータ全体から完了済み試合の最新日を特定
-    allSchedule.forEach(s => {
-        if (!s || !s['実施済']) return;
-        const d = s['試合日'];
-        if (d && d >= latestDate) {
-            if (d > latestDate) {
-                latestDate = d;
-                latestDow = s['曜日'] || '';
-            } else if (!latestDow && s['曜日']) {
-                latestDow = s['曜日'];
-            }
-        }
-    });
-
-    // スケジュールから最新日が取得できなかった場合のフォールバック（選手ログ）
-    if (!latestDate) {
-        APP_STATE.players.forEach(p => {
-            (p['試合ログ'] || []).forEach(g => {
-                const d = g['試合日'];
-                if (d && d >= latestDate) {
-                    if (d > latestDate) {
-                        latestDate = d;
-                        latestDow = g['曜日'] || '';
-                    } else if (!latestDow && g['曜日']) {
-                        latestDow = g['曜日'];
-                    }
-                }
-            });
-        });
-    }
+    const status = getLatestGameDayStatus();
+    let { latestDate, latestDow, totalGames, finishedGames, isInProgress, isProvisional } = status;
 
     if (!latestDate) return;
-
-    // 最新試合日の予定試合数と完了済み試合数を集計
-    let isProvisionalDay = false;
-    if (allSchedule.length > 0) {
-        const dayGames = allSchedule.filter(s => s && s['試合日'] === latestDate);
-        totalGames = dayGames.length;
-        finishedGames = dayGames.filter(s => Boolean(s['実施済'])).length;
-        isProvisionalDay = dayGames.some(s => Boolean(s && s['is_provisional']));
-        if (!latestDow && dayGames.length > 0 && dayGames[0]['曜日']) {
-            latestDow = dayGames[0]['曜日'];
-        }
-    }
 
     const parts = latestDate.split('/');
     let mmdd = latestDate;
@@ -1061,12 +1134,10 @@ function updateHeaderLastUpdatedBadge() {
     }
 
     const dowPart = formatDowHtml(latestDow);
-    const isInProgress = totalGames > 0 && finishedGames > 0 && finishedGames < totalGames;
-    const hasUnfinishedGames = totalGames > 0 && finishedGames < totalGames;
     const suffixHtml = isInProgress
         ? `<span class="last-updated-progress">(${finishedGames}/${totalGames}試合)</span>`
         : '迄';
-    const provisionalHtml = (isProvisionalDay || hasUnfinishedGames)
+    const provisionalHtml = isProvisional
         ? '<span class="wplus-provisional" tabindex="0" role="note" aria-label="暫定データ（公式確定後に更新されます）" data-tooltip="公式確定後に更新されます">(暫定)</span>'
         : '';
 
@@ -1087,6 +1158,7 @@ function updateHeaderLastUpdatedBadge() {
         mcDateEl.classList.toggle('is-in-progress', isInProgress);
         mcDateEl.innerHTML = gameDataHtml.replace('試合データ：', 'スコアデータ：');
     }
+    syncHomeLeadersPendingState();
     if (typeof window.syncMatchdayLeadersStatus === 'function') {
         window.syncMatchdayLeadersStatus();
     }
@@ -2347,7 +2419,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = 'afba6a8c';
+    const I18N_SCRIPT_VER = '730ba84a';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {
@@ -4095,6 +4167,7 @@ function openWimpactDetailModal() {
 function renderKpiSummaryBar() {
     const bar = document.getElementById('kpi-summary-bar');
     if (!bar) return;
+    if (syncHomeLeadersPendingState()) return;
     const activePlayers = APP_STATE.players.filter(p => p['出場試合数'] > 0);
     const isNba = APP_STATE.rule === 'nba';
 
@@ -9507,42 +9580,46 @@ function renderClutchSection() {
     // HOME ダイジェスト: クラッチタイム TOP5 (常にリーグ全体から上位5名)
     const homeClutchBox = document.getElementById('home-clutch-top5');
     if (homeClutchBox) {
-        const allClutch = (APP_STATE.clutchPlayers || [])
-            .filter(cp => cp['総得点'] > 0 || cp['クラッチ秒'] >= 60)
-            .sort((a, b) => {
-                if (b['総得点'] !== a['総得点']) return b['総得点'] - a['総得点'];
-                if (b['plus_minus'] !== a['plus_minus']) return b['plus_minus'] - a['plus_minus'];
-                return b['クラッチ秒'] - a['クラッチ秒'];
-            })
-            .slice(0, 5);
-
-        if (allClutch.length === 0) {
-            homeClutchBox.innerHTML = `<div class="home-top5-empty">クラッチタイム記録がありません</div>`;
+        if (syncHomeLeadersPendingState()) {
+            homeClutchBox.innerHTML = '';
         } else {
-            homeClutchBox.innerHTML = allClutch.map((cp, idx) => {
-                const pObj = APP_STATE.players.find(p => p['選手名'] === cp['選手名'] && p['チーム名'] === cp['チーム名']) || {
-                    '選手名': cp['選手名'], 'チーム名': cp['チーム名'], '背番号': cp['背番号']
-                };
-                const rankCls = idx < 3 ? `rank-${idx + 1}` : 'rank-other';
-                const pmCls = cp['plus_minus'] > 0 ? 'diff-pos' : (cp['plus_minus'] < 0 ? 'diff-neg' : '');
-                return `
-                    <div class="home-top5-row" data-jump="${escapeHtmlStr(cp['選手名'])}">
-                        <span class="top5-rank-badge ${rankCls}">${idx + 1}</span>
-                        ${getPlayerPhotoHtml(pObj, 'table-avatar')}
-                        <div class="home-top5-meta">
-                            <div class="home-top5-name">${escapeHtmlStr(cp['選手名'])}</div>
-                            <div class="home-top5-team">${escapeHtmlStr(getTeamNickname(cp['チーム名']))}・${cp['クラッチ出場試合']}試合</div>
+            const allClutch = (APP_STATE.clutchPlayers || [])
+                .filter(cp => cp['総得点'] > 0 || cp['クラッチ秒'] >= 60)
+                .sort((a, b) => {
+                    if (b['総得点'] !== a['総得点']) return b['総得点'] - a['総得点'];
+                    if (b['plus_minus'] !== a['plus_minus']) return b['plus_minus'] - a['plus_minus'];
+                    return b['クラッチ秒'] - a['クラッチ秒'];
+                })
+                .slice(0, 5);
+
+            if (allClutch.length === 0) {
+                homeClutchBox.innerHTML = `<div class="home-top5-empty">クラッチタイム記録がありません</div>`;
+            } else {
+                homeClutchBox.innerHTML = allClutch.map((cp, idx) => {
+                    const pObj = APP_STATE.players.find(p => p['選手名'] === cp['選手名'] && p['チーム名'] === cp['チーム名']) || {
+                        '選手名': cp['選手名'], 'チーム名': cp['チーム名'], '背番号': cp['背番号']
+                    };
+                    const rankCls = idx < 3 ? `rank-${idx + 1}` : 'rank-other';
+                    const pmCls = cp['plus_minus'] > 0 ? 'diff-pos' : (cp['plus_minus'] < 0 ? 'diff-neg' : '');
+                    return `
+                        <div class="home-top5-row" data-jump="${escapeHtmlStr(cp['選手名'])}">
+                            <span class="top5-rank-badge ${rankCls}">${idx + 1}</span>
+                            ${getPlayerPhotoHtml(pObj, 'table-avatar')}
+                            <div class="home-top5-meta">
+                                <div class="home-top5-name">${escapeHtmlStr(cp['選手名'])}</div>
+                                <div class="home-top5-team">${escapeHtmlStr(getTeamNickname(cp['チーム名']))}・${cp['クラッチ出場試合']}試合</div>
+                            </div>
+                            <div class="home-top5-val">
+                                <div class="home-top5-primary">${cp['総得点']}点</div>
+                                <div class="home-top5-secondary ${pmCls}">+/- ${fmtSigned(cp['plus_minus'])}</div>
+                            </div>
                         </div>
-                        <div class="home-top5-val">
-                            <div class="home-top5-primary">${cp['総得点']}点</div>
-                            <div class="home-top5-secondary ${pmCls}">+/- ${fmtSigned(cp['plus_minus'])}</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            homeClutchBox.querySelectorAll('[data-jump]').forEach(el => {
-                el.addEventListener('click', () => jumpToPlayerDetail(el.dataset.jump));
-            });
+                    `;
+                }).join('');
+                homeClutchBox.querySelectorAll('[data-jump]').forEach(el => {
+                    el.addEventListener('click', () => jumpToPlayerDetail(el.dataset.jump));
+                });
+            }
         }
     }
 
@@ -9581,36 +9658,40 @@ function renderLeagueHotlineSection() {
     // HOME ダイジェスト: ホットライン TOP5 (常にリーグ全体から上位5組)
     const homeHotlineBox = document.getElementById('home-hotline-top5');
     if (homeHotlineBox) {
-        const allTop5 = (APP_STATE.hotlines || []).slice(0, 5);
-        if (allTop5.length === 0) {
-            homeHotlineBox.innerHTML = `<div class="home-top5-empty">ホットライン記録がありません</div>`;
+        if (syncHomeLeadersPendingState()) {
+            homeHotlineBox.innerHTML = '';
         } else {
-            homeHotlineBox.innerHTML = allTop5.map((h, idx) => {
-                const rankCls = idx < 3 ? `rank-${idx + 1}` : 'rank-other';
-                const passerShort = String(h['パサー'] || '').split(' ')[0];
-                const scorerShort = String(h['スコアラー'] || '').split(' ')[0];
-                return `
-                    <div class="home-top5-row home-top5-hotline-row">
-                        <span class="top5-rank-badge ${rankCls}">${idx + 1}</span>
-                        ${getTeamLogoHtml(h['チーム名'], 'team-logo-inline')}
-                        <div class="home-top5-meta">
-                            <div class="home-top5-name home-top5-hotline-pair">
-                                <a class="player-link" data-jump="${escapeHtmlStr(h['パサー'])}">${escapeHtmlStr(passerShort)}</a>
-                                ${hotlinePassSvg}
-                                <a class="player-link" data-jump="${escapeHtmlStr(h['スコアラー'])}">${escapeHtmlStr(scorerShort)}</a>
+            const allTop5 = (APP_STATE.hotlines || []).slice(0, 5);
+            if (allTop5.length === 0) {
+                homeHotlineBox.innerHTML = `<div class="home-top5-empty">ホットライン記録がありません</div>`;
+            } else {
+                homeHotlineBox.innerHTML = allTop5.map((h, idx) => {
+                    const rankCls = idx < 3 ? `rank-${idx + 1}` : 'rank-other';
+                    const passerShort = String(h['パサー'] || '').split(' ')[0];
+                    const scorerShort = String(h['スコアラー'] || '').split(' ')[0];
+                    return `
+                        <div class="home-top5-row home-top5-hotline-row">
+                            <span class="top5-rank-badge ${rankCls}">${idx + 1}</span>
+                            ${getTeamLogoHtml(h['チーム名'], 'team-logo-inline')}
+                            <div class="home-top5-meta">
+                                <div class="home-top5-name home-top5-hotline-pair">
+                                    <a class="player-link" data-jump="${escapeHtmlStr(h['パサー'])}">${escapeHtmlStr(passerShort)}</a>
+                                    ${hotlinePassSvg}
+                                    <a class="player-link" data-jump="${escapeHtmlStr(h['スコアラー'])}">${escapeHtmlStr(scorerShort)}</a>
+                                </div>
+                                <div class="home-top5-team">${escapeHtmlStr(getTeamNickname(h['チーム名']))}・2P×${h['2P_AST']} / 3P×${h['3P_AST']}</div>
                             </div>
-                            <div class="home-top5-team">${escapeHtmlStr(getTeamNickname(h['チーム名']))}・2P×${h['2P_AST']} / 3P×${h['3P_AST']}</div>
+                            <div class="home-top5-val">
+                                <div class="home-top5-primary" style="color:#1B2742;">${h['創出得点']}点</div>
+                                <div class="home-top5-secondary">${h['AST数']} AST</div>
+                            </div>
                         </div>
-                        <div class="home-top5-val">
-                            <div class="home-top5-primary" style="color:#1B2742;">${h['創出得点']}点</div>
-                            <div class="home-top5-secondary">${h['AST数']} AST</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            homeHotlineBox.querySelectorAll('[data-jump]').forEach(el => {
-                el.addEventListener('click', () => jumpToPlayerDetail(el.dataset.jump));
-            });
+                    `;
+                }).join('');
+                homeHotlineBox.querySelectorAll('[data-jump]').forEach(el => {
+                    el.addEventListener('click', () => jumpToPlayerDetail(el.dataset.jump));
+                });
+            }
         }
     }
 

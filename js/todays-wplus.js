@@ -1264,6 +1264,14 @@
             .trim();
     }
 
+    function formatMvpDateTag(dateStr) {
+        const m = String(dateStr || '').match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+        if (!m) return '';
+        const mm = String(Number(m[2])).padStart(2, '0');
+        const dd = String(Number(m[3])).padStart(2, '0');
+        return `${mm}/${dd} GAME`;
+    }
+
     function buildMvpCandidatePool(awardsData, scheduleList) {
         if (!awardsData || !awardsData.days || typeof awardsData.days !== 'object') return [];
         const dates = Array.isArray(awardsData.dates_order) && awardsData.dates_order.length
@@ -1275,14 +1283,17 @@
             const d = String(dates[i] || '').replace(/-/g, '/');
             const dayObj = awardsData.days[d] || awardsData.days[dates[i]];
             if (!dayObj) continue;
+            if ((awardsData.latest_date === d && awardsData.is_provisional) || dayObj.is_provisional) continue;
+            const dayGames = schedList.filter(g => g && String(g['試合日'] || '').replace(/-/g, '/') === d);
+            if (dayGames.length > 0 && (dayGames.some(g => !g['実施済']) || dayGames.some(g => Boolean(g['is_provisional'])))) {
+                continue;
+            }
             ['premier', 'future'].forEach(div => {
-                const mvp = dayObj[div] && dayObj[div].awards && dayObj[div].awards.mvp;
+                const aw = dayObj[div] && dayObj[div].awards;
+                const mvp = aw && aw.mvp;
                 if (!mvp || !mvp.player) return;
                 const teamKey = normText(mvp.team || mvp.team_short || '');
-                const game = schedList.find(g => {
-                    if (!g) return false;
-                    const gd = String(g['試合日'] || '').replace(/-/g, '/');
-                    if (gd !== d) return false;
+                const game = dayGames.find(g => {
                     const h = normText(g['HOME正式名'] || g['HOME'] || '');
                     const a = normText(g['AWAY正式名'] || g['AWAY'] || '');
                     return h === teamKey || a === teamKey || (teamKey && (h.includes(teamKey) || a.includes(teamKey)));
@@ -1292,6 +1303,7 @@
                     dateStr: d,
                     div,
                     mvp,
+                    awards: aw,
                     game
                 });
             });
@@ -1319,11 +1331,10 @@
 
     function renderMvpTileHtml(entry) {
         if (!entry || !entry.mvp) {
-            return `<section id="twp-bento-mvp-tile" class="twp-bento-mvp-tile" aria-label="ランダム・MVP" hidden></section>`;
+            return `<section id="twp-bento-mvp-tile" class="twp-bento-mvp-tile" aria-label="バックナンバー MVP" hidden></section>`;
         }
         const mvp = entry.mvp;
-        const md = formatSpotlightMonthDay(entry.dateStr || (entry.game && entry.game['試合日']) || '');
-        const headingText = md ? `ランダム・MVP(${md}のゲーム)` : 'ランダム・MVP';
+        const dateTag = formatMvpDateTag(entry.dateStr || (entry.game && entry.game['試合日']) || '');
         const displayName = formatMvpDisplayName(mvp.player);
         const teamFull = mvp.team || mvp.team_short || '';
         const fullUniformHtml = (typeof globalScope.getPlayerPhotoHtml === 'function')
@@ -1341,23 +1352,32 @@
             ? `data-twp-mc-date="${esc(mcDate)}" data-twp-mc-a="${esc(mcHome)}" data-twp-mc-b="${esc(mcAway)}"`
             : '';
 
-        const mvpMedalHtml = (typeof globalScope.buildBest5MvpMedalSvg === 'function')
-            ? globalScope.buildBest5MvpMedalSvg('twp-mvp', { ariaHidden: true })
-            : '';
+        let visualData = null;
+        try {
+            const maApi = globalScope.MatchdayLeadersAPI;
+            if (maApi && typeof maApi.buildMvpVisualData === 'function') {
+                visualData = maApi.buildMvpVisualData(mvp, entry.awards || {}, entry.div || 'premier');
+            }
+        } catch (e) {
+            visualData = null;
+        }
+        const divCls = entry.div === 'future' ? 'is-future' : 'is-premier';
+        const roleAttr = visualData && visualData.role ? ` data-mvp-role="${esc(visualData.role)}"` : '';
+        const mvpBodyHtml = visualData && visualData.bodyHtml ? visualData.bodyHtml : '';
 
         return `
-            <section id="twp-bento-mvp-tile" class="twp-bento-mvp-tile" aria-label="${esc(headingText)}">
+            <section id="twp-bento-mvp-tile" class="twp-bento-mvp-tile" aria-label="バックナンバー MVP">
                 <div class="twp-bento-mvp-head">
-                    <h3 class="twp-col-title"><span class="twp-col-title-text">${esc(headingText)}</span></h3>
+                    <h3 class="twp-col-title"><span class="twp-col-title-text">バックナンバー MVP</span></h3>
+                    ${dateTag ? `<span class="twp-mvp-date-tag">${esc(dateTag)}</span>` : ''}
                 </div>
-                <div class="twp-mvp-card" role="button" tabindex="0" ${mcAttrs}
+                <div class="twp-mvp-card ${divCls}" role="button" tabindex="0" ${mcAttrs}${roleAttr}
                     aria-label="${esc(displayName)} の試合スコアボードを開く">
                     <div class="twp-mvp-card-head">
                         ${fullUniformHtml ? `<span class="twp-mvp-tank-uni">${fullUniformHtml}</span>` : ''}
                         <span class="twp-mvp-surname">${esc(displayName)}</span>
-                        ${mvpMedalHtml}
                     </div>
-                    ${factText ? `<p class="twp-mvp-card-fact">${esc(factText)}</p>` : ''}
+                    ${mvpBodyHtml ? mvpBodyHtml : (factText ? `<p class="twp-mvp-card-fact">${esc(factText)}</p>` : '')}
                 </div>
             </section>
         `;
@@ -2146,7 +2166,7 @@
                         <span class="twp-mobile-acc-plus" aria-hidden="true">＋</span>
                     </button>
                     <button type="button" class="twp-mobile-acc-btn" data-twp-mobile-toggle="mvp" aria-expanded="false" aria-controls="twp-bento-mvp-tile"${mvpEntry ? '' : ' hidden'}>
-                        <span class="twp-mobile-acc-label">ランダム・MVP</span>
+                        <span class="twp-mobile-acc-label">バックナンバー MVP</span>
                         <span class="twp-mobile-acc-plus" aria-hidden="true">＋</span>
                     </button>
                 </div>`

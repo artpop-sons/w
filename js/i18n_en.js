@@ -118,7 +118,7 @@
         '毎日更新': 'Updated Daily',
         'もうすぐ記録達成': 'Milestone Watch',
         'W+ハイライト新聞': 'W+ PRESS',
-        'ランダム・MVP': 'Random MVP',
+        'バックナンバー MVP': 'Back Issue MVP',
         'ただいま準備中です': 'Coming Soon',
         'サイトの更新履歴': 'Data Sync Log',
         'ご利用ガイド': 'User Guide',
@@ -357,6 +357,7 @@
         '(暫定)': '(Provisional)',
         '公式記録の確定を待っています': 'Waiting for Official Results',
         '対象日の全試合の公式記録が確定次第、MATCHDAY LEADERS を公開します。': 'MATCHDAY LEADERS will be published once official results for all games that day are finalized.',
+        '対象日の全試合の公式記録が確定次第、部門リーダー TOP 5 を公開します。': 'Category Leaders TOP 5 will be published once official results for all games that day are finalized.',
     };
 
     // 属性翻訳辞書（placeholder / aria-label / title / data-tooltip）
@@ -741,9 +742,6 @@
         }
         if ((m = text.match(/^一覧\((\d+)\)$/))) {
             return `All (${m[1]})`;
-        }
-        if ((m = text.match(/^ランダム・MVP\((\d{1,2}\/\d{1,2})のゲーム\)$/))) {
-            return `Random MVP (${m[1]} Game)`;
         }
         if ((m = text.match(/^全15チーム・前2日〜後7日\s*\((\d+)名\)$/))) {
             return `All 15 Teams · -2d to +7d (${m[1]})`;

@@ -510,6 +510,9 @@
             : '';
         el.dataset.provisionalPreview = isProvisional ? 'true' : 'false';
         el.innerHTML = `<span class="last-updated-label">試合データ：</span><span class="last-updated-val">${esc(mmdd)}${formatDowSpan(dow)}迄${provisionalHtml}</span>`;
+        if (typeof window !== 'undefined' && typeof window.syncHomeLeadersPendingState === 'function') {
+            window.syncHomeLeadersPendingState();
+        }
     }
 
     function getSingleTeam(winners) {
@@ -1270,6 +1273,55 @@
         `;
     }
 
+    function buildMvpVisualData(mvp, aw, divKey, options) {
+        if (!mvp) {
+            return { role: 'scorer', bodyHtml: '', reasonData: null, featuredDonut: null };
+        }
+        const isPremier = divKey !== 'future';
+        const isDark = (options && options.isDark !== undefined)
+            ? Boolean(options.isDark)
+            : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
+        const mvpCtx = resolveMvpContext(mvp, aw || {});
+        const mvpRole = classifyMvpRole(mvp, mvpCtx);
+        const mvpRoleAccentCss = resolveMvpRoleAccent(mvpRole, isPremier, isDark);
+        const featuredDonut = resolveMvpFeaturedDonut(mvp, mvpRole, mvpCtx, mvpRoleAccentCss);
+        const reasonData = buildMvpReasonData(mvp, mvpRole, mvpCtx, featuredDonut ? featuredDonut.kind : '');
+
+        if (!reasonData || !featuredDonut) {
+            return { role: mvpRole, bodyHtml: '', reasonData, featuredDonut };
+        }
+
+        const reasonBadgesHtml = reasonData.badges.length
+            ? `<div class="ma-mvp-reason-head">${reasonData.badges.map(b => `<span class="ma-mvp-reason-badge is-${esc(b.kind)}">${esc(b.text)}</span>`).join('')}</div>`
+            : '';
+        const reasonChipsHtml = reasonData.chips.length
+            ? `<div class="ma-mvp-chips">${reasonData.chips.map(ch => `<span class="ma-mvp-chip${ch.muted ? ' is-muted' : ''}">${esc(ch.text)}</span>`).join('')}</div>`
+            : '';
+        const bodyHtml = `
+                <div class="ma-mvp-body-grid">
+                    <div class="ma-mvp-reason-card">
+                        ${reasonBadgesHtml}
+                        <div class="ma-mvp-reason-headline">${esc(reasonData.headline)}</div>
+                        <div class="ma-mvp-reason-sub">${esc(reasonData.subline)}</div>
+                        ${reasonChipsHtml}
+                    </div>
+                    <div class="ma-mvp-donut-card">
+                        ${renderDonutSvgHtml(featuredDonut.pct, featuredDonut.col, 88)}
+                        <div class="ma-mvp-donut-meta">
+                            <span class="ma-mvp-donut-val">${esc(featuredDonut.val)}</span>
+                            <span class="ma-mvp-donut-lbl">${esc(featuredDonut.lbl)}</span>
+                        </div>
+                    </div>
+                </div>`;
+
+        return {
+            role: mvpRole,
+            bodyHtml,
+            reasonData,
+            featuredDonut
+        };
+    }
+
     function buildDivisionCardHtml(divKey, dayObj) {
         const divData = dayObj[divKey];
         const isPremier = divKey === 'premier';
@@ -1299,9 +1351,8 @@
         const mvpDispName = mvp ? getLeaderDisplayName(mvp.player) : '';
         const mvpLongCls = mvpDispName.length >= 11 ? ' is-long-name' : '';
 
-        const mvpCtx = mvp ? resolveMvpContext(mvp, aw) : null;
-        const mvpRole = mvp ? classifyMvpRole(mvp, mvpCtx) : 'scorer';
-        const mvpRoleAccentCss = resolveMvpRoleAccent(mvpRole, isPremier, isDark);
+        const mvpVisual = mvp ? buildMvpVisualData(mvp, aw, divKey, { isDark }) : null;
+        const mvpRole = mvpVisual ? mvpVisual.role : 'scorer';
         const heroStats = mvp ? resolveMvpHeroStats(mvp, mvpRole) : [];
         const mvpSubStatsLine = mvp ? resolveMvpSubStatsLine(mvp, mvpRole) : '';
         const heroMetricsHtml = heroStats.map((st) => {
@@ -1314,30 +1365,7 @@
                             <span class="ma-metric-lbl">${esc(st.label)}</span>
                         </div>`;
         }).join('');
-        const featuredDonut = mvp ? resolveMvpFeaturedDonut(mvp, mvpRole, mvpCtx, mvpRoleAccentCss) : null;
-        const reasonData = mvp ? buildMvpReasonData(mvp, mvpRole, mvpCtx, featuredDonut ? featuredDonut.kind : '') : null;
-        const reasonBadgesHtml = (reasonData && reasonData.badges.length)
-            ? `<div class="ma-mvp-reason-head">${reasonData.badges.map(b => `<span class="ma-mvp-reason-badge is-${esc(b.kind)}">${esc(b.text)}</span>`).join('')}</div>`
-            : '';
-        const reasonChipsHtml = (reasonData && reasonData.chips.length)
-            ? `<div class="ma-mvp-chips">${reasonData.chips.map(ch => `<span class="ma-mvp-chip${ch.muted ? ' is-muted' : ''}">${esc(ch.text)}</span>`).join('')}</div>`
-            : '';
-        const mvpBodyHtml = (mvp && reasonData && featuredDonut) ? `
-                <div class="ma-mvp-body-grid">
-                    <div class="ma-mvp-reason-card">
-                        ${reasonBadgesHtml}
-                        <div class="ma-mvp-reason-headline">${esc(reasonData.headline)}</div>
-                        <div class="ma-mvp-reason-sub">${esc(reasonData.subline)}</div>
-                        ${reasonChipsHtml}
-                    </div>
-                    <div class="ma-mvp-donut-card">
-                        ${renderDonutSvgHtml(featuredDonut.pct, featuredDonut.col, 88)}
-                        <div class="ma-mvp-donut-meta">
-                            <span class="ma-mvp-donut-val">${esc(featuredDonut.val)}</span>
-                            <span class="ma-mvp-donut-lbl">${esc(featuredDonut.lbl)}</span>
-                        </div>
-                    </div>
-                </div>` : '';
+        const mvpBodyHtml = mvpVisual ? mvpVisual.bodyHtml : '';
 
         const heroHtml = mvp ? `
             <div class="ma-mvp-box" data-mvp-role="${mvpRole}">
@@ -3418,7 +3446,8 @@
         window.MatchdayLeadersAPI = {
             ensureLoaded,
             getPlayerAwards,
-            openDayModal
+            openDayModal,
+            buildMvpVisualData
         };
     }
 
