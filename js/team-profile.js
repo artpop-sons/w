@@ -41,6 +41,7 @@
 
     let TEAM_STATS_CACHE = null;
     let TEAM_STATS_PROMISE = null;
+    let DIRECTORY_NEEDS_BUNDLE_SYNC = false;
     let CURRENT_STATE = {
         team: null,
         leagueAvg: null,
@@ -934,7 +935,41 @@
             { key: 'future', title: 'Wリーグ フューチャー', isFuture: true }
         ];
 
-        const renderTeamTileHtml = (t, divKey) => {
+        const getStarterBenchSummary = (teamName, divKey, fallbackGames) => {
+            const divData = global.APP_STATE && global.APP_STATE.bundle ? global.APP_STATE.bundle[divKey] : null;
+            if (!divData || !Array.isArray(divData.players)) {
+                DIRECTORY_NEEDS_BUNDLE_SYNC = true;
+                return null;
+            }
+            const tKey = normalizeKey(teamName);
+            const tPlayers = divData.players.filter(p => p && normalizeKey(p['チーム名']) === tKey);
+            if (tPlayers.length === 0) return null;
+
+            let starterPts = 0;
+            let benchPts = 0;
+            tPlayers.forEach(p => {
+                (p['試合ログ'] || []).forEach(g => {
+                    if (!g || !g['出場フラグ']) return;
+                    const pts = Number(g['ポイント'] || 0);
+                    if (g['先発']) starterPts += pts;
+                    else benchPts += pts;
+                });
+            });
+            const totPts = starterPts + benchPts;
+            if (totPts <= 0) return null;
+
+            const teamObj = Array.isArray(divData.teams)
+                ? divData.teams.find(tm => tm && normalizeKey(tm['チーム名']) === tKey)
+                : null;
+            const gamesCount = Math.max(Number(teamObj?.['試合数'] || fallbackGames || 1), 1);
+            return {
+                starterPpg: starterPts / gamesCount,
+                benchPpg: benchPts / gamesCount,
+                benchShare: (benchPts / totPts) * 100
+            };
+        };
+
+        const renderTeamTileHtml = (t, divKey, offRankMap, defRankMap, benchMap, starterRankMap, benchRankMap) => {
             const color = getTeamColor(t.team_name);
             const onColor = getContrastTextColor(color);
             const nick = (typeof global.getTeamNickname === 'function')
@@ -960,53 +995,165 @@
                 const isLatest = fi === formList.length - 1;
                 return `<span class="tp-form-badge ${isW ? 'is-w' : 'is-l'}${isLatest ? ' is-latest' : ''}" title="${isW ? '勝' : '敗'}${isLatest ? '（最新）' : ''}">${isW ? 'W' : 'L'}</span>`;
             }).join('');
-            const diffVal = Number(t.diff || 0);
+            const offRawNum = (t.dna && t.dna.offense && Number.isFinite(Number(t.dna.offense.raw))) ? Number(t.dna.offense.raw) : null;
+            const defRawNum = (t.dna && t.dna.defense && Number.isFinite(Number(t.dna.defense.raw))) ? Number(t.dna.defense.raw) : null;
+            const offRaw = offRawNum !== null ? offRawNum.toFixed(1) : '-';
+            const defRaw = defRawNum !== null ? defRawNum.toFixed(1) : '-';
+            const diffVal = Number.isFinite(Number(t.diff))
+                ? Number(t.diff)
+                : ((offRawNum !== null && defRawNum !== null) ? (offRawNum - defRawNum) : 0);
             const diffTxt = `${diffVal >= 0 ? '+' : ''}${diffVal.toFixed(1)}`;
             const diffCls = diffVal >= 0 ? 'is-plus' : 'is-minus';
-            const offRaw = t.dna && t.dna.offense ? Number(t.dna.offense.raw || 0).toFixed(1) : '-';
-            const offPct = t.dna && t.dna.offense ? Math.max(8, Math.min(100, Number(t.dna.offense.score || 50))) : 50;
-            const defRaw = t.dna && t.dna.defense ? Number(t.dna.defense.raw || 0).toFixed(1) : '-';
-            const defPct = t.dna && t.dna.defense ? Math.max(8, Math.min(100, Number(t.dna.defense.score || 50))) : 50;
+            const offRank = offRankMap ? offRankMap.get(t.team_name) : null;
+            const defRank = defRankMap ? defRankMap.get(t.team_name) : null;
+
+            const logoHtml = (typeof global.getTeamLogoHtml === 'function')
+                ? global.getTeamLogoHtml(t.team_name, 'team-logo-profile')
+                : '';
+
+            const buildSplitDonutHtml = (primaryVal, secondaryVal, primaryCls, secondaryCls, centerLabel, centerVal, centerValCls) => {
+                const r = 28.5;
+                const circ = 2 * Math.PI * r;
+                const gap = 3.5;
+                const usable = circ - gap * 2;
+                const pVal = Number.isFinite(primaryVal) ? Math.max(0, primaryVal) : 0;
+                const sVal = Number.isFinite(secondaryVal) ? Math.max(0, secondaryVal) : 0;
+                const total = pVal + sVal;
+                const pRatio = total > 0 ? (pVal / total) : 0.5;
+                const sRatio = total > 0 ? (sVal / total) : 0.5;
+                const pLen = Math.max(0, usable * pRatio);
+                const sLen = Math.max(0, usable * sRatio);
+
+                return `
+                    <div class="tp-dir-balance-donut">
+                        <svg viewBox="0 0 72 72" width="62" height="62" aria-hidden="true">
+                            <circle class="${primaryCls}" cx="36" cy="36" r="${r}" fill="none" stroke-width="5.5"
+                                stroke-linecap="butt"
+                                stroke-dasharray="${pLen.toFixed(2)} ${(circ - pLen).toFixed(2)}"
+                                transform="rotate(-90 36 36)" />
+                            <circle class="${secondaryCls}" cx="36" cy="36" r="${r}" fill="none" stroke-width="5.5"
+                                stroke-linecap="butt"
+                                stroke-dasharray="${sLen.toFixed(2)} ${(circ - sLen).toFixed(2)}"
+                                stroke-dashoffset="${(-(pLen + gap)).toFixed(2)}"
+                                transform="rotate(-90 36 36)" />
+                        </svg>
+                        <div class="tp-dir-bal-center">
+                            <span class="tp-dir-bal-lbl">${esc(centerLabel)}</span>
+                            <span class="tp-dir-bal-val${centerValCls ? ' ' + centerValCls : ''}">${esc(centerVal)}</span>
+                        </div>
+                    </div>
+                `;
+            };
+
+            const buildLegendRowHtml = (cls, label, rawTxt, rankVal) => {
+                const rankPill = rankVal ? `<span class="tp-dir-stat-rank">${esc(rankVal)}位</span>` : '';
+                return `
+                    <div class="tp-dir-stat-row ${cls}">
+                        <span class="tp-dir-stat-dot" aria-hidden="true"></span>
+                        <span class="tp-dir-stat-lbl">${esc(label)}</span>
+                        <span class="tp-dir-stat-val">${esc(rawTxt)}</span>
+                        ${rankPill}
+                    </div>
+                `;
+            };
+
+            const benchInfo = benchMap ? benchMap.get(t.team_name) : null;
+            let benchBlockHtml = '';
+            if (benchInfo) {
+                const stRank = starterRankMap ? starterRankMap.get(t.team_name) : null;
+                const bnRank = benchRankMap ? benchRankMap.get(t.team_name) : null;
+                benchBlockHtml = `
+                    <div class="tp-dir-balance-wrap tp-dir-bench-wrap">
+                        ${buildSplitDonutHtml(benchInfo.starterPpg, benchInfo.benchPpg, 'tp-dir-bal-starter', 'tp-dir-bal-bench', 'ベンチ比', `${benchInfo.benchShare.toFixed(1)}%`, '')}
+                        <div class="tp-dir-stat-legend">
+                            ${buildLegendRowHtml('is-starter', 'スターター', benchInfo.starterPpg.toFixed(1), stRank)}
+                            ${buildLegendRowHtml('is-bench', 'ベンチ', benchInfo.benchPpg.toFixed(1), bnRank)}
+                        </div>
+                    </div>
+                `;
+            }
 
             return `
                 <button type="button" class="tp-dir-tile" data-tp-team="${esc(t.team_name)}" data-tp-div="${esc(divKey)}"
                     style="--tile-team-color:${esc(color)};--tile-on-color:${esc(onColor)};"
                     title="${esc(t.team_name)} のチーム情報＆選手名鑑を開く">
-                    <div class="tp-dir-tile-top">
-                        <span class="tp-dir-rank-wl">
-                            <span class="tp-dir-rank-dot" aria-hidden="true"></span>
-                            <span>${esc(t.rank)}位</span>
-                            <span class="tp-dir-wl-text">(${esc(t.wins)}-${esc(t.losses)})</span>
-                            ${zonePillHtml}
-                        </span>
-                        <span class="tp-form-dots" aria-label="直近5試合成績">${formHtml}</span>
-                    </div>
-                    <div class="tp-dir-name">${esc(nick)}</div>
-                    <div class="tp-mini-bars">
-                        <div class="tp-mini-bar-row">
-                            <span class="tp-mini-bar-lbl">OFF</span>
-                            <div class="tp-mini-bar-track"><div class="tp-mini-bar-fill" style="width:${offPct}%"></div></div>
-                            <span class="tp-mini-bar-val">${esc(offRaw)}</span>
+                    <div class="tp-dir-card-body">
+                        <div class="tp-dir-top-row">
+                            <div class="tp-dir-rank-wl">
+                                <span class="tp-dir-rank-num">${esc(t.rank)}位</span>
+                                <span class="tp-dir-rank-sep" aria-hidden="true">|</span>
+                                <span class="tp-dir-wl-text">${esc(t.wins)}-${esc(t.losses)}</span>
+                                ${zonePillHtml}
+                            </div>
+                            <div class="tp-form-dots" aria-label="直近5試合成績">${formHtml}</div>
                         </div>
-                        <div class="tp-mini-bar-row">
-                            <span class="tp-mini-bar-lbl">DEF</span>
-                            <div class="tp-mini-bar-track"><div class="tp-mini-bar-fill" style="width:${defPct}%"></div></div>
-                            <span class="tp-mini-bar-val">${esc(defRaw)}</span>
+                        <div class="tp-dir-name-row">
+                            ${logoHtml}
+                            <div class="tp-dir-name">${esc(nick)}</div>
                         </div>
-                    </div>
-                    <div class="tp-dir-footer">
-                        <span class="tp-diff-pill ${diffCls}">得失点差 ${esc(diffTxt)}</span>
-                        <span class="tp-dir-link">チーム情報を見る ↗</span>
+                        <div class="tp-dir-charts-row${benchBlockHtml ? '' : ' is-single'}">
+                            <div class="tp-dir-balance-wrap">
+                                ${buildSplitDonutHtml(offRawNum, defRawNum, 'tp-dir-bal-off', 'tp-dir-bal-def', '得失点差', diffTxt, diffCls)}
+                                <div class="tp-dir-stat-legend">
+                                    ${buildLegendRowHtml('is-off', '平均得点', offRaw, offRank)}
+                                    ${buildLegendRowHtml('is-def', '平均失点', defRaw, defRank)}
+                                </div>
+                            </div>
+                            ${benchBlockHtml}
+                        </div>
+                        <div class="tp-dir-foot-row">
+                            <span class="tp-dir-link">チーム情報を見る<span class="tp-dir-link-arrow" aria-hidden="true">→</span></span>
+                        </div>
                     </div>
                 </button>
             `;
         };
 
+        const buildStatRankMap = (list, getVal, desc) => {
+            const valid = list.filter(item => Number.isFinite(getVal(item)));
+            valid.sort((a, b) => {
+                const va = getVal(a);
+                const vb = getVal(b);
+                return desc ? (vb - va) : (va - vb);
+            });
+            const map = new Map();
+            let prev = null;
+            let curRank = 0;
+            valid.forEach((item, idx) => {
+                const v = getVal(item);
+                if (prev === null || v !== prev) {
+                    curRank = idx + 1;
+                    prev = v;
+                }
+                map.set(item.team_name, curRank);
+            });
+            return map;
+        };
+
+        const activeDiv = (global.APP_STATE && global.APP_STATE.league === 'future') ? 'future' : 'premier';
+        DIRECTORY_NEEDS_BUNDLE_SYNC = false;
         const sectionsHtml = divs.map(d => {
             const divObj = statsData && statsData.divisions ? statsData.divisions[d.key] : null;
             const teamsMap = divObj && divObj.teams ? divObj.teams : {};
             const teamsList = Object.values(teamsMap).sort((a, b) => Number(a.rank || 99) - Number(b.rank || 99));
             if (teamsList.length === 0) return '';
+
+            const offRankMap = buildStatRankMap(teamsList, item => Number(item.dna?.offense?.raw), true);
+            const defRankMap = buildStatRankMap(teamsList, item => Number(item.dna?.defense?.raw), false);
+
+            const benchMap = new Map();
+            teamsList.forEach(item => {
+                const bs = getStarterBenchSummary(item.team_name, d.key, item.games);
+                if (bs) benchMap.set(item.team_name, bs);
+            });
+            const starterRankMap = buildStatRankMap(teamsList, item => {
+                const bs = benchMap.get(item.team_name);
+                return bs ? Number(bs.starterPpg.toFixed(1)) : NaN;
+            }, true);
+            const benchRankMap = buildStatRankMap(teamsList, item => {
+                const bs = benchMap.get(item.team_name);
+                return bs ? Number(bs.benchPpg.toFixed(1)) : NaN;
+            }, true);
 
             const zoneDefs = d.key === 'premier'
                 ? [
@@ -1022,7 +1169,7 @@
             const zonesHtml = zoneDefs.map(z => {
                 const zTeams = teamsList.filter(t => z.match(Number(t.rank || 99)));
                 if (zTeams.length === 0) return '';
-                const tilesHtml = zTeams.map(t => renderTeamTileHtml(t, d.key)).join('');
+                const tilesHtml = zTeams.map(t => renderTeamTileHtml(t, d.key, offRankMap, defRankMap, benchMap, starterRankMap, benchRankMap)).join('');
                 return `
                     <div class="tp-zone-block ${z.cls}">
                         <div class="tp-zone-head">
@@ -1035,7 +1182,7 @@
             }).join('');
 
             return `
-                <section class="tp-dir-div-block${d.isFuture ? ' is-future' : ''}">
+                <section class="tp-dir-div-block${d.isFuture ? ' is-future' : ''}" data-tp-dir-div="${d.key}"${d.key !== activeDiv ? ' hidden' : ''}>
                     <div class="tp-dir-div-head">
                         <h2 class="tp-dir-div-title">${esc(d.title)}</h2>
                         <span class="tp-dir-div-count">${teamsList.length}チーム</span>
@@ -1046,6 +1193,19 @@
         }).join('');
 
         host.innerHTML = sectionsHtml || '<div style="padding:24px;text-align:center;">チームデータが見つかりませんでした。</div>';
+    }
+
+    function syncTeamDirectoryDivision(leagueKey) {
+        if (DIRECTORY_NEEDS_BUNDLE_SYNC && global.APP_STATE && global.APP_STATE.bundle) {
+            renderTeamDirectoryHub();
+            return;
+        }
+        const activeDiv = leagueKey === 'future' ? 'future' : 'premier';
+        const host = document.getElementById('tp-hub-teams-pane');
+        if (!host) return;
+        host.querySelectorAll('.tp-dir-div-block[data-tp-dir-div]').forEach(sec => {
+            sec.hidden = (sec.getAttribute('data-tp-dir-div') !== activeDiv);
+        });
     }
 
     function setTeamPlayerHubMode(mode) {
@@ -1136,12 +1296,14 @@
     global.closeTeamProfileModal = closeTeamProfileModal;
     global.buildTeamShareUrl = buildTeamShareUrl;
     global.setTeamPlayerHubMode = setTeamPlayerHubMode;
+    global.syncTeamDirectoryDivision = syncTeamDirectoryDivision;
     global.resetTeamStatsCache = resetTeamStatsCache;
     global.WLeagueTeamProfile = {
         open: openTeamProfileModal,
         close: closeTeamProfileModal,
         buildShareUrl: buildTeamShareUrl,
         setHubMode: setTeamPlayerHubMode,
+        syncDirectoryDivision: syncTeamDirectoryDivision,
         loadTeamStats,
         resetCache: resetTeamStatsCache
     };

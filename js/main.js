@@ -281,6 +281,31 @@ let APP_STATE = {
     activeTab: 'tab-home'
 };
 
+const CAREER_CLUB_STATE = {
+    cat: 'pts',
+    scope: 'premier',
+    bound: false
+};
+
+function syncCareerClubScopeButtons() {
+    const section = document.getElementById('career-club-section');
+    if (!section) return;
+    const hasSplitDivBtns = Boolean(section.querySelector('.career-club-scope-btn[data-club-scope="premier"]'));
+    const activeScope = CAREER_CLUB_STATE.scope || (APP_STATE.league || 'premier');
+    const curDivLabel = APP_STATE.league === 'future' ? 'フューチャーのみ' : 'プレミアのみ';
+
+    section.querySelectorAll('.career-club-scope-btn').forEach(btn => {
+        const sc = btn.dataset.clubScope;
+        if (sc === 'current') btn.textContent = curDivLabel;
+        const isAct = hasSplitDivBtns
+            ? (sc === activeScope)
+            : (sc === activeScope || (sc === 'current' && activeScope !== 'all'));
+        btn.classList.toggle('is-active', isAct);
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initTableScrollHints();
     initCollapsibleCharts();
@@ -876,10 +901,22 @@ function applyLeagueDivision(leagueKey) {
         schedLeagueSel.value = isFuture ? 'フューチャー' : 'プレミア';
     }
 
-    // ラジオボタンの同期
+    // ラジオボタン・セクション内ピルタブの同期
     document.querySelectorAll('input[name="league_div"]').forEach(r => {
         r.checked = (r.value === leagueKey);
     });
+    document.querySelectorAll('.leaders-div-tab[data-leaders-div]').forEach(btn => {
+        const isAct = btn.dataset.leadersDiv === leagueKey;
+        btn.classList.toggle('is-active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+    if (CAREER_CLUB_STATE.scope !== 'all') {
+        CAREER_CLUB_STATE.scope = leagueKey;
+    }
+    syncCareerClubScopeButtons();
+    if (typeof window.syncTeamDirectoryDivision === 'function') {
+        window.syncTeamDirectoryDivision(leagueKey);
+    }
 
     // 初期選択: 平均10分以上の得点上位4名
     const eligible = APP_STATE.players
@@ -900,6 +937,11 @@ function applyLeagueDivision(leagueKey) {
 
     populateSelectMenus();
     renderAll();
+
+    const tpSearchLb = document.getElementById('tp-player-search-listbox');
+    if (tpSearchLb && !tpSearchLb.hidden && typeof renderTpPlayerSearchResults === 'function') {
+        renderTpPlayerSearchResults();
+    }
 
     // 表示中タブのPlotlyリサイズ
     setTimeout(() => {
@@ -2234,12 +2276,26 @@ function bindGlobalEvents() {
     });
 
     // ディビジョン切替 (プレミア vs フューチャー)
+    const handleDivisionSwitch = (nextDiv) => {
+        if (nextDiv !== 'premier' && nextDiv !== 'future') return;
+        applyLeagueDivision(nextDiv);
+        syncUrlQuery();
+        if (typeof window.trackGaEvent === 'function') {
+            window.trackGaEvent('division_switch', { league_div: nextDiv });
+        }
+    };
+
     document.querySelectorAll('input[name="league_div"]').forEach(radio => {
         radio.addEventListener('change', (e) => {
-            applyLeagueDivision(e.target.value);
-            syncUrlQuery();
-            if (typeof window.trackGaEvent === 'function') {
-                window.trackGaEvent('division_switch', { league_div: e.target.value });
+            handleDivisionSwitch(e.target.value);
+        });
+    });
+
+    document.querySelectorAll('.leaders-div-tab[data-leaders-div]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const nextDiv = btn.dataset.leadersDiv;
+            if (nextDiv && nextDiv !== APP_STATE.league) {
+                handleDivisionSwitch(nextDiv);
             }
         });
     });
@@ -2291,7 +2347,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = '877a610c';
+    const I18N_SCRIPT_VER = 'fcd5931e';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {
@@ -3875,6 +3931,11 @@ function getTeamLogoHtml(objOrName, cssClass = 'team-logo-inline') {
                   paint-order="stroke fill" font-family="Impact, 'Arial Black', sans-serif" font-weight="900" font-size="${fs}" letter-spacing="-0.3">${code}</text>
         </svg>
     </span>`;
+}
+
+if (typeof window !== 'undefined') {
+    window.getTeamLogoHtml = getTeamLogoHtml;
+    window.getPlayerPhotoHtml = getPlayerPhotoHtml;
 }
 
 function getPlayerAgeNumber(player) {
@@ -6207,12 +6268,6 @@ function renderTab3TeamTrends() {
     renderCareerClubRoster();
 }
 
-const CAREER_CLUB_STATE = {
-    cat: 'pts',
-    scope: 'current',
-    bound: false
-};
-
 function renderCareerClubRoster() {
     const section = document.getElementById('career-club-section');
     const tabsEl = document.getElementById('career-club-tabs');
@@ -6223,21 +6278,24 @@ function renderCareerClubRoster() {
         CAREER_CLUB_STATE.bound = true;
         section.querySelectorAll('.career-club-scope-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                const nextScope = btn.dataset.clubScope || 'current';
+                const nextScope = btn.dataset.clubScope || 'premier';
                 if (CAREER_CLUB_STATE.scope === nextScope) return;
                 CAREER_CLUB_STATE.scope = nextScope;
+                if ((nextScope === 'premier' || nextScope === 'future') && nextScope !== APP_STATE.league) {
+                    applyLeagueDivision(nextScope);
+                    syncUrlQuery();
+                    if (typeof window.trackGaEvent === 'function') {
+                        window.trackGaEvent('division_switch', { league_div: nextScope });
+                    }
+                    return;
+                }
                 renderCareerClubRoster();
             });
         });
     }
 
     // スコープボタンのラベル・状態更新
-    const curDivLabel = APP_STATE.league === 'future' ? 'フューチャーのみ' : 'プレミアのみ';
-    section.querySelectorAll('.career-club-scope-btn').forEach(btn => {
-        const sc = btn.dataset.clubScope;
-        if (sc === 'current') btn.textContent = curDivLabel;
-        btn.classList.toggle('active', sc === CAREER_CLUB_STATE.scope);
-    });
+    syncCareerClubScopeButtons();
 
     // 対象選手リストの構築
     let pool = [];
@@ -6245,6 +6303,9 @@ function renderCareerClubRoster() {
         const prem = (APP_STATE.bundle.premier?.players || []).map(p => ({ player: p, div: 'P' }));
         const fut = (APP_STATE.bundle.future?.players || []).map(p => ({ player: p, div: 'F' }));
         pool = [...prem, ...fut];
+    } else if ((CAREER_CLUB_STATE.scope === 'premier' || CAREER_CLUB_STATE.scope === 'future') && APP_STATE.bundle?.[CAREER_CLUB_STATE.scope]) {
+        const tag = CAREER_CLUB_STATE.scope === 'future' ? 'F' : 'P';
+        pool = (APP_STATE.bundle[CAREER_CLUB_STATE.scope].players || []).map(p => ({ player: p, div: tag }));
     } else {
         const curTag = APP_STATE.league === 'future' ? 'F' : 'P';
         pool = (APP_STATE.players || []).map(p => ({ player: p, div: curTag }));

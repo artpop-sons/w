@@ -1556,6 +1556,21 @@ html[data-theme="dark"] body.french-casual-theme .site-breadcrumb {
 html[data-theme="dark"] body.french-casual-theme .tab-panel:not(#tab-home) .card-section {
     background: var(--dm-bg-card);
 }
+html[data-theme="dark"] body.french-casual-theme #tab-highlights .highlights-unified-card {
+    background: var(--dm-bg-card);
+    border-color: var(--dm-border-subtle);
+}
+html[data-theme="dark"] body.french-casual-theme #tab-highlights .highlights-unified-topbar {
+    border-bottom-color: var(--dm-border-subtle);
+}
+html[data-theme="dark"] body.french-casual-theme #tab-highlights .highlights-topbar-note {
+    color: #9CA3AF;
+}
+html[data-theme="dark"] body.french-casual-theme #tab-highlights .highlights-unified-card > .card-section,
+html[data-theme="dark"] body.french-casual-theme #tab-highlights .highlights-unified-card > .card-section.fc-nested-section {
+    background: transparent;
+    border-color: var(--dm-border-subtle);
+}
 html[data-theme="dark"] body.french-casual-theme .chart-card {
     background: var(--dm-bg-card);
 }
