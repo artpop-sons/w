@@ -1687,7 +1687,7 @@ html[data-theme="dark"] body.french-casual-theme .kpi-card, html[data-theme="dar
     background: var(--dm-bg-card);
 }
 html[data-theme="dark"] body.french-casual-theme .matchup-overview-box {
-    background: var(--dm-bg-card);
+    background: transparent;
 }
 html[data-theme="dark"] body.french-casual-theme .modal-content {
     background: var(--dm-bg-card);
@@ -1932,7 +1932,7 @@ html[data-theme="dark"] .wimpact-respect-note {
     border: 1px solid var(--fc-accent-border, var(--fc-border));
 }
 html[data-theme="dark"] body.french-casual-theme #matchup-overview-box.matchup-overview-box {
-    background: var(--dm-bg-card);
+    background: transparent;
 }
 html[data-theme="dark"] body.french-casual-theme #matchup-overview-box .matchup-team-block {
     background: var(--dm-bg-card);

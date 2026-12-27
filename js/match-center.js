@@ -340,10 +340,10 @@
         return '';
     }
 
-    function buildTeamMaps() {
+    function buildTeamMaps(bundleOverride) {
         const teamObjMap = {};
         const rankMap = {};
-        const bundle = getBundle();
+        const bundle = bundleOverride || getBundle();
         ['premier', 'future'].forEach(dk => {
             const list = (bundle && bundle[dk]?.teams) ? bundle[dk].teams : [];
             list.forEach(t => { teamObjMap[t['チーム名']] = t; });
@@ -1242,37 +1242,45 @@
         closeMatchDetailModal();
     }
 
-    function renderDetailShell(game, detail, isLoading) {
-        const body = document.getElementById('mc-detail-body');
-        if (!body) return;
+    function safeExtUrl(url) {
+        if (typeof window.safeHttpUrl === 'function') return window.safeHttpUrl(url);
+        const s = String(url || '').trim();
+        return /^https?:\/\//i.test(s) ? s : '';
+    }
 
-        const isEmpress = Boolean(game.is_empress_cup);
-        const isFut = !isEmpress && game['リーグ'] === 'フューチャー';
-        const divKey = isFut ? 'future' : 'premier';
-        const homeIsWL = isEmpress ? Boolean(game.home_is_w_league) : true;
-        const awayIsWL = isEmpress ? Boolean(game.away_is_w_league) : true;
-        const homeDivAttr = (isEmpress && game.home_div) ? game.home_div : divKey;
-        const awayDivAttr = (isEmpress && game.away_div) ? game.away_div : divKey;
-        const status = getGameStatus(game);
-        const homeFull = game['HOME正式名'] || game['HOME'] || '';
-        const awayFull = game['AWAY正式名'] || game['AWAY'] || '';
-        const homeNick = getTeamNick(homeFull);
-        const awayNick = getTeamNick(awayFull);
-        const { teamObjMap, rankMap } = buildTeamMaps();
-        const homeObj = homeIsWL ? teamObjMap[homeFull] : null;
-        const awayObj = awayIsWL ? teamObjMap[awayFull] : null;
-        const homeLogo = homeIsWL ? getTeamLogo(homeObj || homeFull) : '';
-        const awayLogo = awayIsWL ? getTeamLogo(awayObj || awayFull) : '';
-        const homeRank = (!isEmpress && homeIsWL) ? rankMap[homeFull] : null;
-        const awayRank = (!isEmpress && awayIsWL) ? rankMap[awayFull] : null;
+    function buildDetailHeroHtml(opts) {
+        const {
+            leftFull, rightFull,
+            leftNick, rightNick,
+            leftLogo, rightLogo,
+            leftSub, rightSub,
+            leftIsWL = true, rightIsWL = true,
+            leftDiv = 'premier', rightDiv = 'premier',
+            game = null,
+            showJumpBtn = false,
+            snsSlotPrefix = 'mc-detail'
+        } = opts;
 
-        const dtHtml = `${esc(game['試合日'])}${fmtDow(game['曜日'])}${game['開始時間'] ? ' | ' + esc(game['開始時間']) : ''}`;
-        const venueStr = [game['会場名'], game['開催都市']].filter(Boolean).join(' · ');
+        const isEmpress = Boolean(game && game.is_empress_cup);
+        const status = game ? getGameStatus(game) : 'vs';
+        const htEntry = (game && status !== 'final') ? getHalftimeEntry(game) : null;
 
-        // 中央スコアまたはプレビュー表示
-        const htEntry = status !== 'final' ? getHalftimeEntry(game) : null;
+        let metaRowHtml = '';
+        if (game) {
+            const dtHtml = `${esc(game['試合日'])}${fmtDow(game['曜日'])}${game['開始時間'] ? ' | ' + esc(game['開始時間']) : ''}`;
+            const venueStr = [game['会場名'], game['開催都市']].filter(Boolean).join(' · ');
+            metaRowHtml = `
+                <div class="mc-detail-meta-row">
+                    <span class="mc-detail-meta-date">${dtHtml}</span>
+                    ${venueStr ? `<span>${esc(venueStr)}</span>` : ''}
+                </div>
+            `;
+        }
+
         let centerHtml = '';
-        if (status === 'final') {
+        if (!game) {
+            centerHtml = `<span class="mc-detail-vs-badge">VS</span>`;
+        } else if (status === 'final') {
             const hs = Number(game['HOME得点']);
             const as = Number(game['AWAY得点']);
             const hWin = !Number.isNaN(hs) && !Number.isNaN(as) && hs > as;
@@ -1302,6 +1310,12 @@
                     ${htClock ? `<span class="mc-detail-ht-time">${esc(htClock)} 記録</span>` : ''}
                 </div>
             `;
+        } else if (status === 'live') {
+            centerHtml = `
+                <span class="mc-status-badge is-ht-live"><span class="mc-ht-live-dot" aria-hidden="true"></span>試合中</span>
+                <span class="mc-detail-tipoff">${esc(game['開始時間'] || 'TBD')}</span>
+                <span class="mc-detail-team-sub">ティップオフ</span>
+            `;
         } else {
             centerHtml = `
                 <span class="mc-detail-preview-badge">対戦プレビュー</span>
@@ -1310,26 +1324,91 @@
             `;
         }
 
-        // アクションリンク（チケット・バスケットLIVE・見逃し配信・対戦予習）
-        const ticketUrl = game['チケットURL'] || '';
-        const liveUrl = game['ライブ配信URL'] || '';
-        const vodUrl = game['見逃し配信URL'] || '';
         const extBtns = [];
-        if (status !== 'final' && ticketUrl) {
-            extBtns.push(`<a href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn">観戦チケット ↗</a>`);
+        if (game) {
+            const ticketUrl = safeExtUrl(game['チケットURL']);
+            const liveUrl = safeExtUrl(game['ライブ配信URL']);
+            const vodUrl = safeExtUrl(game['見逃し配信URL']);
+            if (status !== 'final' && ticketUrl) {
+                extBtns.push(`<a href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn">観戦チケット ↗</a>`);
+            }
+            if (status !== 'final' && liveUrl) {
+                extBtns.push(`<a href="${esc(liveUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn is-live">バスケットLIVE ↗</a>`);
+            }
+            if (status === 'final' && (vodUrl || liveUrl)) {
+                extBtns.push(`<a href="${esc(vodUrl || liveUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn is-live">見逃し配信（バスケットLIVE）↗</a>`);
+            }
+            if (isEmpress && game['公式URL']) {
+                const offUrl = safeExtUrl(game['公式URL']);
+                if (offUrl) {
+                    extBtns.push(`<a href="${esc(offUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn">JBA大会公式ページ ↗</a>`);
+                }
+            }
         }
-        if (status !== 'final' && liveUrl) {
-            extBtns.push(`<a href="${esc(liveUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn is-live">バスケットLIVE ↗</a>`);
-        }
-        if (status === 'final' && (vodUrl || liveUrl)) {
-            extBtns.push(`<a href="${esc(vodUrl || liveUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn is-live">見逃し配信（バスケットLIVE）↗</a>`);
-        }
-        if (isEmpress && game['公式URL']) {
-            extBtns.push(`<a href="${esc(game['公式URL'])}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn">JBA大会公式ページ ↗</a>`);
-        }
-        if (!isEmpress || (homeIsWL && awayIsWL)) {
+        if (showJumpBtn && (!isEmpress || (leftIsWL && rightIsWL))) {
             extBtns.push(`<button type="button" id="mc-jump-preview-btn" class="mc-detail-ext-btn is-preview-jump">対戦予習・見どころを見る →</button>`);
         }
+
+        const renderSnsSlot = (teamName, slotId, isWL) => {
+            if (!isWL) return '';
+            const inner = (window.WLeagueTeamSns && typeof window.WLeagueTeamSns.renderTeamSnsLinksHtml === 'function')
+                ? window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamName, { compact: true })
+                : '';
+            return `<div id="${slotId}" class="mc-detail-team-sns">${inner}</div>`;
+        };
+
+        const renderDetailTeamNameHtml = (full, nick, isWL, tDiv) => isWL
+            ? `<div class="mc-detail-team-name tp-team-trigger" data-tp-team="${esc(full)}" data-tp-div="${esc(tDiv)}" title="${esc(nick)} のチーム紹介を見る">${esc(nick)}</div>`
+            : `<div class="mc-detail-team-name is-non-wleague">${esc(nick)}</div>`;
+
+        return `
+            <div class="mc-detail-hero">
+                ${metaRowHtml}
+                <div class="mc-detail-scoreboard">
+                    <div class="mc-detail-team">
+                        ${leftLogo}
+                        ${renderDetailTeamNameHtml(leftFull, leftNick, leftIsWL, leftDiv)}
+                        ${leftSub ? `<div class="mc-detail-team-sub">${esc(leftSub)}</div>` : ''}
+                        ${renderSnsSlot(leftFull, `${snsSlotPrefix}-left-sns`, leftIsWL)}
+                    </div>
+                    <div class="mc-detail-center">
+                        ${centerHtml}
+                    </div>
+                    <div class="mc-detail-team">
+                        ${rightLogo}
+                        ${renderDetailTeamNameHtml(rightFull, rightNick, rightIsWL, rightDiv)}
+                        ${rightSub ? `<div class="mc-detail-team-sub">${esc(rightSub)}</div>` : ''}
+                        ${renderSnsSlot(rightFull, `${snsSlotPrefix}-right-sns`, rightIsWL)}
+                    </div>
+                </div>
+                ${extBtns.length > 0 ? `<div class="mc-detail-actions">${extBtns.join('')}</div>` : ''}
+            </div>
+        `;
+    }
+
+    function renderDetailShell(game, detail, isLoading) {
+        const body = document.getElementById('mc-detail-body');
+        if (!body) return;
+
+        const isEmpress = Boolean(game.is_empress_cup);
+        const isFut = !isEmpress && game['リーグ'] === 'フューチャー';
+        const divKey = isFut ? 'future' : 'premier';
+        const homeIsWL = isEmpress ? Boolean(game.home_is_w_league) : true;
+        const awayIsWL = isEmpress ? Boolean(game.away_is_w_league) : true;
+        const homeDivAttr = (isEmpress && game.home_div) ? game.home_div : divKey;
+        const awayDivAttr = (isEmpress && game.away_div) ? game.away_div : divKey;
+        const status = getGameStatus(game);
+        const homeFull = game['HOME正式名'] || game['HOME'] || '';
+        const awayFull = game['AWAY正式名'] || game['AWAY'] || '';
+        const homeNick = getTeamNick(homeFull);
+        const awayNick = getTeamNick(awayFull);
+        const { teamObjMap, rankMap } = buildTeamMaps();
+        const homeObj = homeIsWL ? teamObjMap[homeFull] : null;
+        const awayObj = awayIsWL ? teamObjMap[awayFull] : null;
+        const homeLogo = homeIsWL ? getTeamLogo(homeObj || homeFull) : '';
+        const awayLogo = awayIsWL ? getTeamLogo(awayObj || awayFull) : '';
+        const homeRank = (!isEmpress && homeIsWL) ? rankMap[homeFull] : null;
+        const awayRank = (!isEmpress && awayIsWL) ? rankMap[awayFull] : null;
 
         // 本体コンテンツ
         let contentSectionsHtml = '';
@@ -1356,53 +1435,31 @@
             contentSectionsHtml = (isEmpress ? empressNoteHtml : '') + h2hRes.html + renderPreviewCompareHtml(homeObj, awayObj, homeNick, awayNick);
         }
 
-        const renderSnsSlot = (teamName, slotId, isWL) => {
-            if (!isWL) return '';
-            const inner = (window.WLeagueTeamSns && typeof window.WLeagueTeamSns.renderTeamSnsLinksHtml === 'function')
-                ? window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamName, { compact: true })
-                : '';
-            return `<div id="${slotId}" class="mc-detail-team-sns">${inner}</div>`;
-        };
+        const heroHtml = buildDetailHeroHtml({
+            leftFull: homeFull,
+            rightFull: awayFull,
+            leftNick: homeNick,
+            rightNick: awayNick,
+            leftLogo: homeLogo,
+            rightLogo: awayLogo,
+            leftSub: `HOME${homeRank ? ` · ${homeRank}位` : ''}`,
+            rightSub: `AWAY${awayRank ? ` · ${awayRank}位` : ''}`,
+            leftIsWL: homeIsWL,
+            rightIsWL: awayIsWL,
+            leftDiv: homeDivAttr,
+            rightDiv: awayDivAttr,
+            game,
+            showJumpBtn: true,
+            snsSlotPrefix: 'mc-detail'
+        });
 
-        const renderDetailTeamNameHtml = (full, nick, isWL, tDiv) => isWL
-            ? `<div class="mc-detail-team-name tp-team-trigger" data-tp-team="${esc(full)}" data-tp-div="${esc(tDiv)}" title="${esc(nick)} のチーム紹介を見る">${esc(nick)}</div>`
-            : `<div class="mc-detail-team-name is-non-wleague">${esc(nick)}</div>`;
-
-        body.innerHTML = `
-            <div class="mc-detail-hero">
-                <div class="mc-detail-meta-row">
-                    <span class="mc-detail-meta-date">${dtHtml}</span>
-                    ${venueStr ? `<span>${esc(venueStr)}</span>` : ''}
-                </div>
-                <div class="mc-detail-scoreboard">
-                    <div class="mc-detail-team">
-                        ${homeLogo}
-                        ${renderDetailTeamNameHtml(homeFull, homeNick, homeIsWL, homeDivAttr)}
-                        <div class="mc-detail-team-sub">HOME${homeRank ? ` · ${homeRank}位` : ''}</div>
-                        ${renderSnsSlot(homeFull, 'mc-detail-home-sns', homeIsWL)}
-                    </div>
-                    <div class="mc-detail-center">
-                        ${centerHtml}
-                    </div>
-                    <div class="mc-detail-team">
-                        ${awayLogo}
-                        ${renderDetailTeamNameHtml(awayFull, awayNick, awayIsWL, awayDivAttr)}
-                        <div class="mc-detail-team-sub">AWAY${awayRank ? ` · ${awayRank}位` : ''}</div>
-                        ${renderSnsSlot(awayFull, 'mc-detail-away-sns', awayIsWL)}
-                    </div>
-                </div>
-                <div class="mc-detail-actions">
-                    ${extBtns.join('')}
-                </div>
-            </div>
-            ${contentSectionsHtml}
-        `;
+        body.innerHTML = heroHtml + contentSectionsHtml;
 
         // teams.json 未ロード時の遅延反映
         if (window.WLeagueTeamSns && typeof window.WLeagueTeamSns.loadTeamsMaster === 'function') {
             window.WLeagueTeamSns.loadTeamsMaster().then(() => {
-                const homeSlot = document.getElementById('mc-detail-home-sns');
-                const awaySlot = document.getElementById('mc-detail-away-sns');
+                const homeSlot = document.getElementById('mc-detail-left-sns');
+                const awaySlot = document.getElementById('mc-detail-right-sns');
                 if (homeSlot && !homeSlot.innerHTML) {
                     homeSlot.innerHTML = window.WLeagueTeamSns.renderTeamSnsLinksHtml(homeFull, { compact: true });
                 }
@@ -1552,8 +1609,8 @@
         `;
     }
 
-    function buildHeadToHeadSection(currentGame, homeFull, awayFull, homeNick, awayNick, teamObjMap) {
-        const allSched = getSchedule();
+    function buildHeadToHeadSection(currentGame, homeFull, awayFull, homeNick, awayNick, teamObjMap, options = {}) {
+        const allSched = Array.isArray(options.schedule) ? options.schedule : getSchedule();
         const pastGames = allSched
             .filter(g => {
                 if (!g || !g['実施済']) return false;
@@ -1564,6 +1621,20 @@
             .sort((a, b) => String(a['試合日'] || '').localeCompare(String(b['試合日'] || '')));
 
         if (pastGames.length === 0) {
+            if (options.emptyAsSection) {
+                return {
+                    games: [],
+                    html: `
+                        <section class="mc-section-block">
+                            <div class="mc-block-head">
+                                <h3 class="mc-block-title">今季直接対戦</h3>
+                                <span class="mc-block-sub">Head-to-Head</span>
+                            </div>
+                            <div class="mc-h2h-empty-box">今季の直接対戦はまだありません</div>
+                        </section>
+                    `
+                };
+            }
             return {
                 games: [],
                 html: `
@@ -1604,6 +1675,9 @@
 
             return `
                 <button type="button" class="mc-h2h-game-btn" data-mc-h2h-idx="${idx}"
+                    data-mc-h2h-date="${esc(pg['試合日'] || '')}"
+                    data-mc-h2h-home="${esc(pHomeFull)}"
+                    data-mc-h2h-away="${esc(pAwayFull)}"
                     title="${esc(dateTxt)} ${esc(pHomeNick)} vs ${esc(pAwayNick)} の試合詳細を見る">
                     <div class="mc-h2h-game-meta">
                         <span class="mc-h2h-game-date">${dateHtml}</span>
@@ -2982,6 +3056,160 @@
         openMatchDetailModal(game);
         return true;
     }
+
+    function buildUpcomingH2HSectionHtml(upcomingGames) {
+        if (!Array.isArray(upcomingGames) || upcomingGames.length === 0) return '';
+        const itemsHtml = upcomingGames.map(g => {
+            const gHomeFull = g['HOME正式名'] || g['HOME'] || '';
+            const gAwayFull = g['AWAY正式名'] || g['AWAY'] || '';
+            const gHomeNick = getTeamNick(gHomeFull);
+            const gAwayNick = getTeamNick(gAwayFull);
+            const dateHtml = `${esc(g['試合日'])}${fmtDow(g['曜日'])}${g['開始時間'] ? ' | ' + esc(g['開始時間']) : ''}`;
+            const venueStr = [g['会場名'], g['開催都市']].filter(Boolean).join(' · ');
+            const ticketUrl = safeExtUrl(g['チケットURL']);
+            const liveUrl = safeExtUrl(g['ライブ配信URL']);
+            const btnsHtml = (ticketUrl || liveUrl) ? `
+                <div class="mc-upcoming-actions">
+                    ${ticketUrl ? `<a href="${esc(ticketUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn">観戦チケット ↗</a>` : ''}
+                    ${liveUrl ? `<a href="${esc(liveUrl)}" target="_blank" rel="noopener noreferrer" class="mc-detail-ext-btn is-live">バスケットLIVE ↗</a>` : ''}
+                </div>
+            ` : '';
+            return `
+                <div class="mc-upcoming-item">
+                    <div class="mc-upcoming-meta">
+                        <span class="mc-upcoming-date">${dateHtml}</span>
+                        ${venueStr ? `<span class="mc-upcoming-venue">${esc(venueStr)}</span>` : ''}
+                    </div>
+                    <div class="mc-upcoming-main">
+                        <span class="mc-upcoming-match">
+                            <span class="mc-upcoming-role">HOME</span>
+                            <strong>${esc(gHomeNick)}</strong>
+                            <span class="mc-upcoming-vs">vs</span>
+                            <strong>${esc(gAwayNick)}</strong>
+                        </span>
+                        ${btnsHtml}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        return `
+            <section class="mc-section-block">
+                <div class="mc-block-head">
+                    <h3 class="mc-block-title">今後の直接対戦</h3>
+                    <span class="mc-block-sub">Upcoming · ${upcomingGames.length}試合</span>
+                </div>
+                <div class="mc-upcoming-list">
+                    ${itemsHtml}
+                </div>
+            </section>
+        `;
+    }
+
+    function renderMatchupOverviewHtml({ teamAName, teamBName, divKey = 'premier', teams = null, schedule = null }) {
+        const activeDiv = divKey === 'future' ? 'future' : 'premier';
+        const schedList = Array.isArray(schedule) ? schedule : getSchedule();
+        const bundleOverride = Array.isArray(teams)
+            ? { [activeDiv]: { teams } }
+            : null;
+        const { teamObjMap, rankMap } = buildTeamMaps(bundleOverride);
+        const teamAObj = teamObjMap[teamAName] || (Array.isArray(teams) ? teams.find(t => t['チーム名'] === teamAName) : null);
+        const teamBObj = teamObjMap[teamBName] || (Array.isArray(teams) ? teams.find(t => t['チーム名'] === teamBName) : null);
+        if (!teamAObj || !teamBObj) return '';
+
+        const teamANick = getTeamNick(teamAName);
+        const teamBNick = getTeamNick(teamBName);
+        const teamALogo = getTeamLogo(teamAObj);
+        const teamBLogo = getTeamLogo(teamBObj);
+        const teamARank = rankMap[teamAName] || null;
+        const teamBRank = rankMap[teamBName] || null;
+
+        const upcomingH2H = schedList
+            .filter(g => {
+                if (!g || g['実施済']) return false;
+                const gh = g['HOME正式名'] || g['HOME'] || '';
+                const ga = g['AWAY正式名'] || g['AWAY'] || '';
+                return (gh === teamAName && ga === teamBName) || (gh === teamBName && ga === teamAName);
+            })
+            .sort((a, b) => String(a['試合日'] || '').localeCompare(String(b['試合日'] || '')));
+
+        const nextGame = upcomingH2H.length > 0 ? upcomingH2H[0] : null;
+        let leftRole = '';
+        let rightRole = '';
+        if (nextGame) {
+            const nextHome = nextGame['HOME正式名'] || nextGame['HOME'] || '';
+            const isAHome = nextHome === teamAName;
+            leftRole = isAHome ? 'HOME' : 'AWAY';
+            rightRole = isAHome ? 'AWAY' : 'HOME';
+        }
+        const leftSub = [leftRole, teamARank ? `${teamARank}位` : ''].filter(Boolean).join(' · ');
+        const rightSub = [rightRole, teamBRank ? `${teamBRank}位` : ''].filter(Boolean).join(' · ');
+
+        const heroHtml = buildDetailHeroHtml({
+            leftFull: teamAName,
+            rightFull: teamBName,
+            leftNick: teamANick,
+            rightNick: teamBNick,
+            leftLogo: teamALogo,
+            rightLogo: teamBLogo,
+            leftSub,
+            rightSub,
+            leftIsWL: true,
+            rightIsWL: true,
+            leftDiv: activeDiv,
+            rightDiv: activeDiv,
+            game: nextGame,
+            showJumpBtn: false,
+            snsSlotPrefix: 'fz-matchup'
+        });
+
+        const h2hRes = buildHeadToHeadSection(nextGame, teamAName, teamBName, teamANick, teamBNick, teamObjMap, {
+            schedule: schedList,
+            emptyAsSection: true
+        });
+        const compareHtml = renderPreviewCompareHtml(teamAObj, teamBObj, teamANick, teamBNick);
+        const upcomingRestHtml = upcomingH2H.length > 1
+            ? buildUpcomingH2HSectionHtml(upcomingH2H.slice(1))
+            : '';
+
+        return heroHtml + h2hRes.html + compareHtml + upcomingRestHtml;
+    }
+
+    function bindMatchupOverviewEvents(container, { teamAName, teamBName } = {}) {
+        if (!container) return;
+        container.querySelectorAll('[data-mc-h2h-date]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const dateStr = btn.dataset.mcH2hDate;
+                const h = btn.dataset.mcH2hHome;
+                const a = btn.dataset.mcH2hAway;
+                if (dateStr && h && a) {
+                    openMatchDetailByMatch(dateStr, h, a);
+                }
+            });
+        });
+
+        if (teamAName && teamBName && window.WLeagueTeamSns && typeof window.WLeagueTeamSns.loadTeamsMaster === 'function') {
+            window.WLeagueTeamSns.loadTeamsMaster().then(() => {
+                const slotA = document.getElementById('fz-matchup-left-sns');
+                const slotB = document.getElementById('fz-matchup-right-sns');
+                if (slotA && !slotA.innerHTML) {
+                    slotA.innerHTML = window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamAName, { compact: true });
+                }
+                if (slotB && !slotB.innerHTML) {
+                    slotB.innerHTML = window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamBName, { compact: true });
+                }
+            });
+        }
+    }
+
+    window.WLeagueMatchCenterPreview = {
+        buildDetailHeroHtml,
+        buildHeadToHeadSection,
+        renderPreviewCompareHtml,
+        buildUpcomingH2HSectionHtml,
+        renderMatchupOverviewHtml,
+        bindMatchupOverviewEvents
+    };
 
     window.renderHomeMatchCenter = renderMatchCenter;
     window.refreshMatchCenterStatuses = refreshStatusesIfChanged;

@@ -2347,7 +2347,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = '3aec0121';
+    const I18N_SCRIPT_VER = 'ec42738d';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {
@@ -8891,48 +8891,7 @@ function renderFanZoneMatchup() {
     const teamB = APP_STATE.teams.find(t => t['チーム名'] === teamBName);
     if (!teamA || !teamB) return;
 
-    // 直接対決ログ（試合結果＋会場名・開催都市＋スコアボード詳細モーダル）
-    const h2hLogs = (teamA['試合ログ'] || []).filter(g => g['対戦相手'] === teamBName);
-    const h2hHtml = h2hLogs.length > 0
-        ? `<div class="matchup-sched-list">` + h2hLogs.map(g => {
-            const ptsA = Number(g['得点']);
-            const ptsB = Number(g['失点']);
-            const aWon = g['勝敗'] === 'W' || (Number.isFinite(ptsA) && Number.isFinite(ptsB) && ptsA > ptsB);
-            const bWon = g['勝敗'] === 'L' || (Number.isFinite(ptsA) && Number.isFinite(ptsB) && ptsB > ptsA);
-            const vInfo = g['会場名']
-                ? `<span class="h2h-venue">${escapeHtmlStr(g['会場名'])}${g['開催都市'] ? `(${escapeHtmlStr(g['開催都市'])})` : ''}</span>`
-                : '';
-            const detailBtnHtml = g['試合日'] ? `
-                <span class="matchup-sched-ext-links">
-                    <button type="button" class="sched-ext-btn is-live" data-mc-detail-date="${escapeHtmlStr(g['試合日'])}" data-mc-detail-a="${escapeHtmlStr(teamAName)}" data-mc-detail-b="${escapeHtmlStr(teamBName)}">スコアボード詳細 →</button>
-                </span>
-            ` : '';
-            return `<div class="matchup-sched-chip played h2h-result-row">
-                <div class="h2h-main-info">
-                    <span class="h2h-date">${escapeHtmlStr(String(g['試合日'] || '').slice(5))}${formatDowHtml(g['曜日'])}</span>
-                    <span class="h2h-matchup-line">
-                        <span class="h2h-team ${aWon ? 'is-winner' : 'is-loser'}">
-                            ${aWon ? '<span class="h2h-win-tag">WIN</span>' : ''}
-                            <span class="h2h-team-name">${escapeHtmlStr(getTeamNickname(teamAName))}</span>
-                        </span>
-                        <span class="h2h-score-group">
-                            <span class="h2h-score ${aWon ? 'is-winner' : 'is-loser'}">${escapeHtmlStr(String(g['得点'] ?? ''))}</span>
-                            <span class="h2h-score-sep">-</span>
-                            <span class="h2h-score ${bWon ? 'is-winner' : 'is-loser'}">${escapeHtmlStr(String(g['失点'] ?? ''))}</span>
-                        </span>
-                        <span class="h2h-team ${bWon ? 'is-winner' : 'is-loser'}">
-                            <span class="h2h-team-name">${escapeHtmlStr(getTeamNickname(teamBName))}</span>
-                            ${bWon ? '<span class="h2h-win-tag">WIN</span>' : ''}
-                        </span>
-                    </span>
-                    ${vInfo}
-                </div>
-                ${detailBtnHtml}
-            </div>`;
-        }).join('') + `</div>`
-        : `<span class="matchup-empty-note">今シーズンの直接対決結果データはまだありません</span>`;
-
-    // 今後の対戦スケジュール（開始時間・会場名・開催都市）
+    // 今後の対戦スケジュール（凱旋・地元選手ハイライト用にも使用）
     const upcomingH2H = (APP_STATE.schedule || [])
         .filter(s =>
             !s['実施済'] &&
@@ -8941,165 +8900,26 @@ function renderFanZoneMatchup() {
         )
         .sort((a, b) => String(a['試合日'] || '').localeCompare(String(b['試合日'] || '')));
 
-    const renderUpcomingChip = (s) => {
-        const upTicketUrl = safeHttpUrl(s['チケットURL']);
-        const upLiveUrl = safeHttpUrl(s['ライブ配信URL']);
-        const extLinks = (upTicketUrl || upLiveUrl) ? `
-            <span class="matchup-sched-ext-links">
-                ${upTicketUrl ? `<a href="${escapeHtmlStr(upTicketUrl)}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-ticket">観戦チケットはこちら ↗</a>` : ''}
-                ${upLiveUrl ? `<a href="${escapeHtmlStr(upLiveUrl)}" target="_blank" rel="noopener noreferrer" class="sched-ext-btn is-live">バスケットLIVEで観る ↗</a>` : ''}
-            </span>
-        ` : '';
-        const rawTipoff = String(s['開始時間'] || '').trim();
-        const isClockTime = /^\d{1,2}:\d{2}/.test(rawTipoff);
-        const tipoffHtml = rawTipoff
-            ? `<span class="upcoming-tipoff">${isClockTime ? `<span class="upcoming-tipoff-time">${escapeHtmlStr(rawTipoff)}</span><span class="upcoming-tipoff-label">TIP OFF</span>` : `<span class="upcoming-tipoff-time">${escapeHtmlStr(rawTipoff)}</span>`}</span>`
-            : '';
-        return `
-        <div class="matchup-sched-chip upcoming-sched-row">
-            <div class="upcoming-main-info">
-                <span class="matchup-sched-datetime upcoming-datetime">
-                    ${s['週'] ? `<span class="upcoming-week">${escapeHtmlStr(s['週'])}</span>` : ''}
-                    <strong class="upcoming-date">${escapeHtmlStr(String(s['試合日'] || '').slice(5))}${formatDowHtml(s['曜日'])}</strong>
-                    ${tipoffHtml}
-                </span>
-                <span class="upcoming-card-match">
-                    <span class="upcoming-home-tag">[HOME]</span>
-                    <strong class="upcoming-team-name">${escapeHtmlStr(getTeamNickname(s['HOME正式名'] || s['HOME']))}</strong>
-                    <span class="upcoming-vs">vs</span>
-                    <strong class="upcoming-team-name">${escapeHtmlStr(getTeamNickname(s['AWAY正式名'] || s['AWAY']))}</strong>
-                </span>
-                <span class="venue-tag upcoming-venue">${escapeHtmlStr(s['会場名'] || '')}${s['開催都市'] ? ` <span class="city-pill upcoming-city">${escapeHtmlStr(s['開催都市'])}</span>` : ''}</span>
-                ${s['備考'] ? `<small class="upcoming-note">(${escapeHtmlStr(s['備考'])})</small>` : ''}
-            </div>
-            ${extLinks}
-        </div>
-    `;
-    };
-
-    let upcomingHtml = `<span class="matchup-empty-note">今後の予定カードはありません</span>`;
-    let hiddenUpcomingCount = 0;
-    let visibleUpcoming = [];
+    const visibleUpcoming = [];
     if (upcomingH2H.length > 0) {
         const firstWeek = upcomingH2H[0]['週'];
-        visibleUpcoming = [upcomingH2H[0]];
+        visibleUpcoming.push(upcomingH2H[0]);
         if (upcomingH2H.length >= 2 && upcomingH2H[1]['週'] === firstWeek) {
             visibleUpcoming.push(upcomingH2H[1]);
         }
-        const hiddenUpcoming = upcomingH2H.slice(visibleUpcoming.length);
-        hiddenUpcomingCount = hiddenUpcoming.length;
-
-        upcomingHtml = `<div class="matchup-sched-list">${visibleUpcoming.map(renderUpcomingChip).join('')}</div>`;
-        if (hiddenUpcomingCount > 0) {
-            upcomingHtml += `
-                <div id="matchup-upcoming-more" class="matchup-sched-list" hidden>
-                    ${hiddenUpcoming.map(renderUpcomingChip).join('')}
-                </div>
-                <div class="matchup-more-wrap">
-                    <button type="button" id="matchup-upcoming-toggle-btn" class="matchup-more-btn" aria-expanded="false">
-                        さらに表示させる（残り${hiddenUpcomingCount}試合） ▼
-                    </button>
-                </div>
-            `;
-        }
     }
 
-    const teamAColor = TEAM_COLORS[teamA['チーム名']] || '#1B2742';
-    const teamBColor = TEAM_COLORS[teamB['チーム名']] || '#D63649';
-    const renderMatchupSnsSlot = (teamName, slotId) => {
-        const inner = (window.WLeagueTeamSns && typeof window.WLeagueTeamSns.renderTeamSnsLinksHtml === 'function')
-            ? window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamName)
-            : '';
-        return `<div id="${slotId}" class="matchup-team-sns">${inner}</div>`;
-    };
-
-    overviewBox.innerHTML = `
-        <div class="matchup-header-vs">
-            <div class="matchup-team-block" style="--team-accent:${teamAColor};">
-                <div class="matchup-team-head">
-                    ${getTeamLogoHtml(teamA, 'team-logo-matchup')}
-                    <div class="matchup-team-titles">
-                        <div class="matchup-team-nick" style="color:${teamAColor};">${escapeHtmlStr(getTeamNickname(teamA['チーム名']))}</div>
-                        <div class="matchup-team-full">${escapeHtmlStr(teamA['チーム名'])}</div>
-                    </div>
-                </div>
-                <div class="matchup-team-kpis">
-                    <span class="matchup-kpi-pill is-record"><strong>${teamA['勝利']}勝${teamA['敗戦']}敗</strong><small>${teamA['勝率']}%</small></span>
-                    <span class="matchup-kpi-pill"><small>得/失</small><strong>${teamA['得点'].toFixed(1)}</strong><span class="kpi-sep">/</span>${teamA['失点'].toFixed(1)}</span>
-                    <span class="matchup-kpi-pill"><small>eFG%</small><strong>${teamA[getRuleKey('eFG%')].toFixed(1)}%</strong></span>
-                </div>
-                ${renderMatchupSnsSlot(teamA['チーム名'], 'matchup-team-a-sns')}
-            </div>
-            <div class="matchup-vs-medallion" aria-hidden="true"><span>VS</span></div>
-            <div class="matchup-team-block" style="--team-accent:${teamBColor};">
-                <div class="matchup-team-head">
-                    ${getTeamLogoHtml(teamB, 'team-logo-matchup')}
-                    <div class="matchup-team-titles">
-                        <div class="matchup-team-nick" style="color:${teamBColor};">${escapeHtmlStr(getTeamNickname(teamB['チーム名']))}</div>
-                        <div class="matchup-team-full">${escapeHtmlStr(teamB['チーム名'])}</div>
-                    </div>
-                </div>
-                <div class="matchup-team-kpis">
-                    <span class="matchup-kpi-pill is-record"><strong>${teamB['勝利']}勝${teamB['敗戦']}敗</strong><small>${teamB['勝率']}%</small></span>
-                    <span class="matchup-kpi-pill"><small>得/失</small><strong>${teamB['得点'].toFixed(1)}</strong><span class="kpi-sep">/</span>${teamB['失点'].toFixed(1)}</span>
-                    <span class="matchup-kpi-pill"><small>eFG%</small><strong>${teamB[getRuleKey('eFG%')].toFixed(1)}%</strong></span>
-                </div>
-                ${renderMatchupSnsSlot(teamB['チーム名'], 'matchup-team-b-sns')}
-            </div>
-        </div>
-        <div class="matchup-sub-sections">
-            <div class="matchup-sub-block">
-                <div class="matchup-sub-heading">
-                    <span class="matchup-sub-kicker">Head-to-Head</span>
-                    <span class="matchup-sub-title">今季の直接対決結果</span>
-                </div>
-                <div class="matchup-sub-content">${h2hHtml}</div>
-            </div>
-            <div class="matchup-sub-block">
-                <div class="matchup-sub-heading">
-                    <span class="matchup-sub-kicker">Upcoming Games</span>
-                    <span class="matchup-sub-title">今後の直接対決スケジュール</span>
-                </div>
-                <div class="matchup-sub-content">${upcomingHtml}</div>
-            </div>
-        </div>
-    `;
-
-    if (window.WLeagueTeamSns && typeof window.WLeagueTeamSns.loadTeamsMaster === 'function') {
-        window.WLeagueTeamSns.loadTeamsMaster().then(() => {
-            const slotA = document.getElementById('matchup-team-a-sns');
-            const slotB = document.getElementById('matchup-team-b-sns');
-            if (slotA && !slotA.innerHTML) {
-                slotA.innerHTML = window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamA['チーム名']);
-            }
-            if (slotB && !slotB.innerHTML) {
-                slotB.innerHTML = window.WLeagueTeamSns.renderTeamSnsLinksHtml(teamB['チーム名']);
-            }
+    if (window.WLeagueMatchCenterPreview && typeof window.WLeagueMatchCenterPreview.renderMatchupOverviewHtml === 'function') {
+        overviewBox.innerHTML = window.WLeagueMatchCenterPreview.renderMatchupOverviewHtml({
+            teamAName,
+            teamBName,
+            divKey: APP_STATE.league || 'premier',
+            teams: APP_STATE.teams,
+            schedule: APP_STATE.schedule
         });
-    }
-
-    overviewBox.querySelectorAll('[data-mc-detail-date]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const dateStr = btn.dataset.mcDetailDate;
-            const tA = btn.dataset.mcDetailA;
-            const tB = btn.dataset.mcDetailB;
-            if (typeof window.openMatchCenterDetailByMatch === 'function') {
-                window.openMatchCenterDetailByMatch(dateStr, tA, tB);
-            }
-        });
-    });
-
-    const moreBtn = document.getElementById('matchup-upcoming-toggle-btn');
-    const moreBox = document.getElementById('matchup-upcoming-more');
-    if (moreBtn && moreBox) {
-        moreBtn.addEventListener('click', () => {
-            const isHidden = moreBox.hidden;
-            moreBox.hidden = !isHidden;
-            moreBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-            moreBtn.textContent = isHidden
-                ? '折りたたむ ▲'
-                : `さらに表示させる（残り${hiddenUpcomingCount}試合） ▼`;
-        });
+        window.WLeagueMatchCenterPreview.bindMatchupOverviewEvents(overviewBox, { teamAName, teamBName });
+    } else {
+        overviewBox.innerHTML = '';
     }
 
     // 両チーム主力TOP3マッチアップ

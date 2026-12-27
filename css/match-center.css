@@ -1222,6 +1222,7 @@
     align-items: center;
     text-align: center;
     gap: 6px;
+    min-width: 0;
 }
 
 .mc-detail-team .team-logo-inline {
@@ -1293,6 +1294,16 @@
     font-size: 1.35rem;
     font-weight: 700;
     color: #1B2742;
+}
+
+.mc-detail-vs-badge {
+    font-family: var(--fc-font-en-disp, 'Fraunces', Georgia, serif);
+    font-style: italic;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #9E7E45;
+    line-height: 1;
 }
 
 .mc-detail-actions {
@@ -2206,6 +2217,101 @@
     color: #9E7E45;
 }
 
+.mc-h2h-empty-box {
+    background: #FFFFFF;
+    border: 1px dashed #D5CCC0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #64748B;
+}
+
+/* 今後の直接対戦（2試合目以降） */
+.mc-upcoming-list {
+    background: #FFFFFF;
+    border: 1px solid #E5DED6;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mc-upcoming-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: #FAF7F2;
+    border: 1px solid #E5DED6;
+}
+
+.mc-upcoming-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 0.72rem;
+    color: #64748B;
+}
+
+.mc-upcoming-date {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-weight: 700;
+    color: #334155;
+}
+
+.mc-upcoming-venue {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mc-upcoming-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.mc-upcoming-match {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: #151F33;
+}
+
+.mc-upcoming-role {
+    font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #64748B;
+    background: #FFFFFF;
+    border: 1px solid #E5DED6;
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+
+.mc-upcoming-vs {
+    font-size: 0.76rem;
+    color: #94A3B8;
+}
+
+.mc-upcoming-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
 /* 試合前：今季平均比較テーブル */
 .mc-preview-compare {
     background: #FFFFFF;
@@ -2964,6 +3070,14 @@ body.french-casual-theme .mc-rank-badge.rank-3 {
         padding: 14px 14px 20px;
     }
 
+    .mc-detail-hero {
+        padding: 14px 12px;
+    }
+
+    .mc-detail-scoreboard {
+        gap: 8px;
+    }
+
     .mc-detail-score-pair {
         font-size: 1.7rem;
         gap: 6px;
@@ -3490,6 +3604,42 @@ html[data-theme="dark"] .mc-detail-preview-badge {
     background: var(--dm-bg-subtle, #1E242C);
     border-color: var(--dm-border-subtle, #30363D);
     color: #FBBF24;
+}
+
+html[data-theme="dark"] .mc-detail-vs-badge {
+    color: #FBBF24;
+}
+
+html[data-theme="dark"] .mc-h2h-empty-box {
+    background: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-upcoming-list {
+    background: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] .mc-upcoming-item {
+    background: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] .mc-upcoming-date,
+html[data-theme="dark"] .mc-upcoming-match {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] .mc-upcoming-venue,
+html[data-theme="dark"] .mc-upcoming-vs {
+    color: #8B949E;
+}
+
+html[data-theme="dark"] .mc-upcoming-role {
+    background: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #8B949E;
 }
 
 html[data-theme="dark"] .mc-detail-actions,

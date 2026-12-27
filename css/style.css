@@ -12811,12 +12811,11 @@ body.french-casual-theme.font-size-large .wimpact-respect-text { font-size: 15px
    対戦カード予習 オーバービュー (#matchup-overview-box) フレンチカジュアル刷新
    ========================================================================= */
 body.french-casual-theme #matchup-overview-box.matchup-overview-box {
-    background: #FDFAF6;
-    border: 1px solid var(--fc-border);
-    border-top: 3px solid var(--fc-primary);
-    border-radius: 14px;
-    padding: 20px 22px;
-    box-shadow: var(--fc-shadow-card);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
 }
 
 body.french-casual-theme #matchup-overview-box .matchup-header-vs {
@@ -13015,7 +13014,7 @@ body.french-casual-theme #matchup-overview-box .matchup-sched-chip.played {
         font-size: 12.5px;
     }
     body.french-casual-theme #matchup-overview-box.matchup-overview-box {
-        padding: 14px;
+        padding: 0;
     }
 }
 
