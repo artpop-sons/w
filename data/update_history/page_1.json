@@ -3,11 +3,43 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 1,
   "per_page": 5,
-  "total_entries": 41,
+  "total_entries": 42,
   "total_pages": 9,
   "has_next": true,
-  "generated_at": "2026-12-27T15:15:34+09:00",
+  "generated_at": "2026-12-27T15:21:31+09:00",
   "entries": [
+    {
+      "id": "20261227-152131",
+      "updated_at": "2026-12-27T15:21:31+09:00",
+      "updated_at_label": "2026/12/27(日) 15:21 JST",
+      "trigger_label": "試合日 定期自動取得 (30分間隔)",
+      "summary": "新規終了試合を1試合（プレミア1）取り込みました。",
+      "counts": {
+        "new_games": 1,
+        "revised_games": 0,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "new",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/27",
+          "dow": "日",
+          "home": "日立ハイテク",
+          "away": "シャンソン",
+          "home_score": 74,
+          "away_score": 71,
+          "venue": "",
+          "pbp_file": "20261227_04"
+        }
+      ]
+    },
     {
       "id": "20261227-151534",
       "updated_at": "2026-12-27T15:15:34+09:00",
@@ -136,45 +168,12 @@
           "revision_note": "リバウンド・ターンオーバー等の公式訂正を反映（17選手）"
         }
       ]
-    },
-    {
-      "id": "20261226-213952",
-      "updated_at": "2026-12-26T21:39:52+09:00",
-      "updated_at_label": "2026/12/26(土) 21:39 JST",
-      "trigger_label": "試合日 定期自動取得 (30分間隔)",
-      "summary": "公式記録の訂正を1試合に反映しました。",
-      "counts": {
-        "new_games": 0,
-        "revised_games": 1,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "revised",
-          "division": "future",
-          "division_label": "フューチャー",
-          "date": "2026/12/26",
-          "dow": "土",
-          "home": "東京羽田",
-          "away": "アランマーレ秋田",
-          "home_score": 84,
-          "away_score": 76,
-          "venue": "",
-          "pbp_file": "20261226_07",
-          "revision_note": "リバウンド・2P試投/成功等の公式訂正を反映（5選手）"
-        }
-      ]
     }
   ],
   "latest_game_date": "2026/12/27",
   "latest_game_dow": "日",
   "summary_totals": {
-    "new_games": 39,
+    "new_games": 40,
     "revised_games": 41
   }
 }
