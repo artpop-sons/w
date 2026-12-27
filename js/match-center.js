@@ -118,11 +118,8 @@
                 ? '<span class="mc-status-badge is-final is-provisional">試合終了<span class="mc-provisional-note">(暫定)</span></span>'
                 : '<span class="mc-status-badge is-final">試合終了</span>';
         }
-        if (isHalftime) {
+        if (isHalftime || status === 'live') {
             return '<span class="mc-status-badge is-ht-live"><span class="mc-ht-live-dot" aria-hidden="true"></span>試合中</span>';
-        }
-        if (status === 'live') {
-            return '<span class="mc-status-badge is-live"><span class="mc-live-pulse" aria-hidden="true"></span>LIVE</span>';
         }
         if (status === 'pending') {
             return '<span class="mc-status-badge is-pending">結果集計中</span>';
@@ -2588,7 +2585,7 @@
                 const isLive = g.status === 'live';
                 const stBadge = isFinal
                     ? '<span class="mc-eb-status is-final">終了</span>'
-                    : (isLive ? '<span class="mc-eb-status is-live">LIVE</span>' : '');
+                    : (isLive ? '<span class="mc-eb-status is-live">試合中</span>' : '');
 
                 const inCls = r.id === 'r1' ? '' : ' has-in';
                 let outCls = '';

@@ -52,13 +52,14 @@ html[data-theme="dark"] #tab-home #home-birthday-banner .bday-status-badge.is-to
     color: #B91C32 !important;
 }
 
-#tab-home #home-match-center .mc-status-badge.is-live {
-    color: #D63649 !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.05em;
+#tab-home #home-match-center .mc-status-badge.is-live,
+#tab-home #home-match-center .mc-status-badge.is-ht-live {
+    color: #B91C32 !important;
+    font-weight: 700 !important;
 }
 
-#tab-home #home-match-center .mc-status-badge.is-live .mc-live-pulse {
+#tab-home #home-match-center .mc-status-badge.is-live .mc-live-pulse,
+#tab-home #home-match-center .mc-status-badge.is-ht-live .mc-ht-live-dot {
     background: #D63649 !important;
 }
 
@@ -93,11 +94,13 @@ html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-schedul
     color: #FDA4AF !important;
 }
 
-html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-live {
+html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-live,
+html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-ht-live {
     color: #FB7185 !important;
 }
 
-html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-live .mc-live-pulse {
+html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-live .mc-live-pulse,
+html[data-theme="dark"] #tab-home #home-match-center .mc-status-badge.is-ht-live .mc-ht-live-dot {
     background: #FB7185 !important;
 }
 

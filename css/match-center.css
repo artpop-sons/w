@@ -439,8 +439,9 @@
 }
 
 .mc-eb-status.is-live {
-    background: #D63649;
-    color: #FFFFFF;
+    background: #FDF2F4;
+    color: #B91C32;
+    border: 1px solid #F3C6CD;
 }
 
 .mc-eb-teams {
@@ -880,10 +881,10 @@
 }
 
 .mc-status-badge.is-live {
-    background: #D63649;
-    color: #FFFFFF;
-    font-weight: 800;
-    letter-spacing: 0.05em;
+    background: #FDF2F4;
+    color: #B91C32;
+    border: 1px solid #F3C6CD;
+    font-weight: 700;
 }
 
 .mc-status-badge.is-pending {
@@ -896,8 +897,9 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #FFFFFF;
-    animation: mcPulse 1.4s ease-in-out infinite;
+    background: #D63649;
+    flex-shrink: 0;
+    animation: mcPulse 1.6s ease-in-out infinite;
 }
 
 @keyframes mcPulse {
@@ -2829,7 +2831,7 @@ body.french-casual-theme .mc-rank-badge.rank-3 {
 
     .mc-card-mobile-bar {
         display: grid;
-        grid-template-columns: 58px minmax(0, 1fr) auto;
+        grid-template-columns: minmax(58px, max-content) minmax(0, 1fr) auto;
         align-items: center;
         gap: 8px;
         width: 100%;
@@ -5199,7 +5201,7 @@ body.french-casual-theme.font-size-large .mc-mx-mark {
     }
 
     body.french-casual-theme:not(.font-size-small) #home-match-center .mc-card-mobile-bar {
-        grid-template-columns: 64px minmax(0, 1fr) auto;
+        grid-template-columns: minmax(64px, max-content) minmax(0, 1fr) auto;
     }
 
     body.french-casual-theme:not(.font-size-small) #home-match-center .mc-mb-left .mc-div-badge {
@@ -5286,7 +5288,7 @@ body.french-casual-theme.font-size-large .mc-mx-mark {
     }
 
     body.french-casual-theme.font-size-large #home-match-center .mc-card-mobile-bar {
-        grid-template-columns: 72px minmax(0, 1fr) auto;
+        grid-template-columns: minmax(72px, max-content) minmax(0, 1fr) auto;
     }
 
     body.french-casual-theme.font-size-large #home-match-center .mc-mb-left .mc-div-badge {
@@ -5493,12 +5495,14 @@ body.french-casual-theme.font-size-large .mc-mx-mark {
     white-space: nowrap;
 }
 
+html[data-theme="dark"] .mc-status-badge.is-live,
 html[data-theme="dark"] .mc-status-badge.is-ht-live {
     background: rgba(251, 113, 133, 0.14);
     border-color: rgba(251, 113, 133, 0.35);
     color: #FB7185;
 }
 
+html[data-theme="dark"] .mc-live-pulse,
 html[data-theme="dark"] .mc-ht-live-dot {
     background: #FB7185;
 }
@@ -5522,8 +5526,8 @@ html[data-theme="dark"] .mc-detail-score-pair.is-ht .mc-detail-score-num {
 }
 
 @media (max-width: 768px) {
-    #home-match-center .mc-mb-left .mc-status-badge.is-ht-live {
-        font-size: calc(0.6rem * var(--w-font-scale, 1));
+    #home-match-center .mc-mb-left .mc-status-badge.is-ht-live,
+    #home-match-center .mc-mb-left .mc-status-badge.is-live {
         padding: 1px 6px;
     }
 }
