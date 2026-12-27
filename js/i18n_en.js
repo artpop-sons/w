@@ -138,6 +138,7 @@
         '6TH PLAYER #1': 'TOP 6TH PLAYER',
 
         // HOME 主要セクション・SNS・バナー
+        '部門リーダー': 'Category Leaders',
         '今週のバースデー': 'Birthdays This Week',
         '今週のバースデー選手一覧': 'Birthdays This Week',
         '誕生日が近い選手': 'Upcoming Birthdays',

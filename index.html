@@ -80,13 +80,13 @@
         rel="stylesheet">
     <!-- Plotly.js はグラフ表示時（折りたたみ展開・分析タブ切替時）に js/main.js からオンデマンド遅延読込 -->
     <!-- 外部CSS -->
-    <link rel="stylesheet" href="css/style.css?v=78dffd70">
+    <link rel="stylesheet" href="css/style.css?v=9423e859">
     <!-- 動画シアター専用CSS -->
     <link rel="stylesheet" href="css/video-theater.css?v=45d26449">
     <!-- 今日のバスケ1分ルール専用CSS -->
     <link rel="stylesheet" href="css/rule-quiz.css?v=f4587612">
     <!-- ダークモード専用CSS (html[data-theme="dark"] 時のみ適用) -->
-    <link rel="stylesheet" href="css/dark-mode.css?v=44f3e85a">
+    <link rel="stylesheet" href="css/dark-mode.css?v=3262892c">
     <!-- モバイルUX・レイアウト調整CSS -->
     <link rel="stylesheet" href="css/test-ux.css?v=07472821">
     <!-- 今日のバスケ1分ルール スッキリ整理オーバーライドCSS -->
@@ -104,7 +104,7 @@
     <!-- サイトの更新履歴モーダル専用CSS -->
     <link rel="stylesheet" href="css/update-history.css?v=33f56689">
     <!-- サイト全体 非リンク長丸枠フラット化オーバーライドCSS -->
-    <link rel="stylesheet" href="css/home-flat-clean.css?v=fbb9e638">
+    <link rel="stylesheet" href="css/home-flat-clean.css?v=16164c1d">
     <!-- HOME 日替わり3列ウィジェット「TODAY'S W+」専用CSS -->
     <link rel="stylesheet" href="css/todays-wplus.css?v=f5b7a11c">
     <!-- W+ハイライト新聞（表紙プレビュー＋本紙モーダル）専用CSS -->
@@ -514,12 +514,12 @@
 
             <!-- Birthdays / 記録達成カウントダウンは Fun ベントー内横長タイルへ統合 -->
 
-            <!-- 各主要部門リーダー -->
+            <!-- 部門リーダー（主要部門・クラッチタイム・ホットライン統合） -->
             <div class="card-section home-leaders-section">
                 <div class="section-header">
                     <div class="home-leaders-title-row">
                         <span class="french-kicker">Season Leaders</span>
-                        <h2 class="section-title">各主要部門リーダー <span class="french-en-num">TOP 5</span></h2>
+                        <h2 class="section-title">部門リーダー <span class="french-en-num">TOP 5</span></h2>
                         <span id="leaders-latest-game-date" class="leaders-latest-game-text"></span>
                     </div>
                     <div class="leaders-head-links">
@@ -535,6 +535,51 @@
                     </div>
                 </div>
                 <div id="kpi-summary-bar" class="leaders-top5-showcase"></div>
+
+                <!-- 注目ランキング TOP5 ダイジェスト (クラッチ / ホットライン) -->
+                <div class="home-top5-grid">
+                    <div class="card-section home-top5-card leaders-top5-card has-orig-ribbon">
+                        <span class="leader-original-wrap" aria-label="ここだけのオリジナルRanking"><span
+                                class="leader-original-badge"><span class="orig-sub">ここだけの</span><span
+                                    class="orig-main">オリジナル</span><span class="orig-main">Ranking</span></span></span>
+                        <div class="home-top5-header">
+                            <span class="french-kicker">Clutch Time</span>
+                            <div class="home-top5-title-row">
+                                <h2 class="home-top5-title">クラッチタイム ランキング <span class="french-en-num">TOP 5</span></h2>
+                                <span class="leaders-latest-game-text js-latest-game-date"></span>
+                            </div>
+                            <span class="home-top5-sub">4Q/OT残り5分・5点差以内</span>
+                        </div>
+                        <div id="home-clutch-top5" class="home-top5-list"></div>
+                        <div class="home-top5-footer">
+                            <button type="button" class="home-top5-more-btn" data-jump-tab="tab-highlights"
+                                data-jump-section="stats-clutch-section">
+                                6位以降のランキングはこちら →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-section home-top5-card leaders-top5-card has-orig-ribbon">
+                        <span class="leader-original-wrap" aria-label="ここだけのオリジナルRanking"><span
+                                class="leader-original-badge"><span class="orig-sub">ここだけの</span><span
+                                    class="orig-main">オリジナル</span><span class="orig-main">Ranking</span></span></span>
+                        <div class="home-top5-header">
+                            <span class="french-kicker">Golden Hotline</span>
+                            <div class="home-top5-title-row">
+                                <h2 class="home-top5-title">ホットライン ランキング <span class="french-en-num">TOP 5</span></h2>
+                                <span class="leaders-latest-game-text js-latest-game-date"></span>
+                            </div>
+                            <span class="home-top5-sub">パサー ➔ スコアラー創出得点</span>
+                        </div>
+                        <div id="home-hotline-top5" class="home-top5-list"></div>
+                        <div class="home-top5-footer">
+                            <button type="button" class="home-top5-more-btn" data-jump-tab="tab-highlights"
+                                data-jump-section="stats-hotline-section">
+                                6位以降のランキングはこちら →
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- 試合日別 活躍選手 BEST 5（別タブ移動用にDOM保持・HOMEでは非表示） -->
@@ -579,51 +624,6 @@
                     </div>
                 </div>
                 <div id="fanzone-hot-grid" class="hot-players-grid"></div>
-            </div>
-
-            <!-- 注目ランキング TOP5 ダイジェスト (クラッチ / ホットライン) -->
-            <div class="home-top5-grid">
-                <div class="card-section home-top5-card">
-                    <span class="leader-original-wrap" aria-label="ここだけのオリジナルRanking"><span
-                            class="leader-original-badge"><span class="orig-sub">ここだけの</span><span
-                                class="orig-main">オリジナル</span><span class="orig-main">Ranking</span></span></span>
-                    <div class="home-top5-header">
-                        <span class="french-kicker">Clutch Time</span>
-                        <div class="home-top5-title-row">
-                            <h2 class="home-top5-title">クラッチタイム ランキング <span class="french-en-num">TOP 5</span></h2>
-                            <span class="leaders-latest-game-text js-latest-game-date"></span>
-                        </div>
-                        <span class="home-top5-sub">4Q/OT残り5分・5点差以内</span>
-                    </div>
-                    <div id="home-clutch-top5" class="home-top5-list"></div>
-                    <div class="home-top5-footer">
-                        <button type="button" class="home-top5-more-btn" data-jump-tab="tab-highlights"
-                            data-jump-section="stats-clutch-section">
-                            6位以降のランキングはこちら →
-                        </button>
-                    </div>
-                </div>
-
-                <div class="card-section home-top5-card">
-                    <span class="leader-original-wrap" aria-label="ここだけのオリジナルRanking"><span
-                            class="leader-original-badge"><span class="orig-sub">ここだけの</span><span
-                                class="orig-main">オリジナル</span><span class="orig-main">Ranking</span></span></span>
-                    <div class="home-top5-header">
-                        <span class="french-kicker">Golden Hotline</span>
-                        <div class="home-top5-title-row">
-                            <h2 class="home-top5-title">ホットライン ランキング <span class="french-en-num">TOP 5</span></h2>
-                            <span class="leaders-latest-game-text js-latest-game-date"></span>
-                        </div>
-                        <span class="home-top5-sub">パサー ➔ スコアラー創出得点</span>
-                    </div>
-                    <div id="home-hotline-top5" class="home-top5-list"></div>
-                    <div class="home-top5-footer">
-                        <button type="button" class="home-top5-more-btn" data-jump-tab="tab-highlights"
-                            data-jump-section="stats-hotline-section">
-                            6位以降のランキングはこちら →
-                        </button>
-                    </div>
-                </div>
             </div>
 
             <!-- 2番目のタブ（チーム順位＆個人成績）への誘導バナー -->
@@ -3653,7 +3653,7 @@
     <!-- チームマスタ連携（公式SNS・欠場/不帯同X検索） -->
     <script src="js/teams-sns.js?v=a9a787d6"></script>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=ad9e708f"></script>
+    <script src="js/main.js?v=88e72ec7"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
     <script src="js/video-theater.js?v=f8e20da0"></script>
     <!-- 今日のバスケ1分ルール専用JS -->

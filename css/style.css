@@ -7784,7 +7784,7 @@ body.french-casual-theme .matchup-more-btn:hover {
 }
 
 /* =========================================================================
-   4. 各主要部門リーダー TOP 5（12カード）
+   4. 部門リーダー TOP 5（12カード）
    ========================================================================= */
 body.french-casual-theme .inline-glossary-link.is-wimpact-link {
     background: #FDFAF6;
@@ -8190,6 +8190,68 @@ body.french-casual-theme #tab-home .home-top5-grid .home-top5-card.card-section 
 
 body.french-casual-theme #tab-home .home-top5-grid .home-top5-card.card-section::before {
     display: none;
+}
+
+/* 部門リーダー TOP 5 大枠内に統合された クラッチタイム / ホットライン（上段カードと同トーンの枠化） */
+body.french-casual-theme #tab-home .home-leaders-section > .home-top5-grid {
+    margin-top: 18px;
+    padding-top: 18px;
+    margin-bottom: 0;
+    border-top: 1px dashed var(--fc-border);
+    gap: 14px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+body.french-casual-theme #tab-home .home-leaders-section > .home-top5-grid > .home-top5-card.leaders-top5-card {
+    background: #FDFAF6;
+    border: 1px solid var(--fc-border);
+    border-top: 3px solid var(--fc-primary);
+    border-radius: var(--radius-md);
+    box-shadow: var(--fc-shadow-card);
+    padding: 13px 14px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    position: relative;
+}
+
+body.french-casual-theme #tab-home .home-leaders-section > .home-top5-grid > .home-top5-card.leaders-top5-card:hover {
+    box-shadow: var(--fc-shadow-hover);
+    border-color: var(--fc-primary-border);
+}
+
+body.french-casual-theme #tab-home .home-leaders-section > .home-top5-grid > .home-top5-card.leaders-top5-card .home-top5-list {
+    margin-bottom: 12px;
+}
+
+body.french-casual-theme #tab-home .home-leaders-section > .home-top5-grid > .home-top5-card.leaders-top5-card .home-top5-footer {
+    margin-top: auto;
+}
+
+@media (max-width: 768px) {
+    body.french-casual-theme #tab-home .home-leaders-section > .home-top5-grid {
+        margin-top: 16px;
+        padding-top: 16px;
+    }
+
+    body.french-casual-theme #tab-home .home-leaders-section > .home-top5-grid > .home-top5-card.leaders-top5-card {
+        padding: 12px 10px;
+    }
+}
+
+@media (min-width: 744px) and (max-width: 768px) {
+    body.french-casual-theme #tab-home .home-leaders-section > .home-top5-grid {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 743.98px) {
+    body.french-casual-theme #tab-home .home-leaders-section > .home-top5-grid {
+        gap: 14px;
+    }
 }
 
 body.french-casual-theme .home-stats-cta-banner {

@@ -1503,6 +1503,14 @@ html[data-theme="dark"] body.french-casual-theme #fanzone-hot-grid .hot-card {
 html[data-theme="dark"] body.french-casual-theme #tab-home .home-top5-grid .home-top5-card.card-section {
     background: var(--dm-bg-card);
 }
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-leaders-section > .home-top5-grid {
+    border-top-color: var(--dm-border-subtle);
+}
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-leaders-section > .home-top5-grid > .home-top5-card.leaders-top5-card {
+    background: var(--dm-bg-card);
+    border-color: var(--fc-border);
+    border-top: 3px solid var(--fc-primary);
+}
 html[data-theme="dark"] body.french-casual-theme .home-stats-cta-banner {
     background: var(--dm-bg-card);
 }

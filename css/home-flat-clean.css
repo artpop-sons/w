@@ -162,7 +162,7 @@ html[data-theme="dark"] #tab-home #home-news-section .news-new-badge {
     color: #FB7185 !important;
 }
 
-/* 6. 各主要部門リーダー TOP 5：独自指標ラベル */
+/* 6. 部門リーダー TOP 5：独自指標ラベル */
 #tab-home #kpi-summary-bar .leaders-top5-orig-pill {
     background: transparent !important;
     border: none !important;
