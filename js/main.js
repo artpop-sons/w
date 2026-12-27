@@ -1031,6 +1031,7 @@ function getLatestGameDayStatus() {
         isProvisional
     };
 }
+window.getLatestGameDayStatus = getLatestGameDayStatus;
 
 function isLatestGameDayProvisional() {
     if (getLatestGameDayStatus().isProvisional) return true;

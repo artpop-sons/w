@@ -472,9 +472,22 @@
         return latest;
     }
 
+    function getMainLatestGameDayStatus() {
+        if (typeof window !== 'undefined' && typeof window.getLatestGameDayStatus === 'function') {
+            try {
+                return window.getLatestGameDayStatus();
+            } catch (_) {}
+        }
+        return null;
+    }
+
     function isDateProvisional(dateStr, data) {
         const target = String(dateStr || '').trim();
         if (!target) return false;
+        const mainStatus = getMainLatestGameDayStatus();
+        if (mainStatus && mainStatus.latestDate === target) {
+            return Boolean(mainStatus.isProvisional);
+        }
         const src = data || awardsData;
         const dayObj = src && src.days ? src.days[target] : null;
         if (src && src.latest_date === target && src.is_provisional) return true;
@@ -1630,6 +1643,26 @@
         }
     }
 
+    function renderPendingCardHtml() {
+        return `
+            <div class="ma-pending-card" role="status" aria-live="polite">
+                <div class="ma-pending-title">公式記録の確定を待っています</div>
+                <p class="ma-pending-sub">対象日の全試合の公式記録が確定次第、MATCHDAY LEADERS を公開します。</p>
+            </div>
+        `;
+    }
+
+    function isHomeAwardsPendingForDate(dateStr, data) {
+        const mainStatus = getMainLatestGameDayStatus();
+        if (mainStatus && mainStatus.isProvisional) {
+            const latestAwardsDate = (data && data.latest_date) ? String(data.latest_date) : '';
+            if (!dateStr || dateStr === latestAwardsDate || (mainStatus.latestDate && dateStr >= mainStatus.latestDate)) {
+                return true;
+            }
+        }
+        return isDateProvisional(dateStr, data);
+    }
+
     function renderDay(dateStr) {
         if (!awardsData || !awardsData.days || !awardsData.days[dateStr]) return;
         const dayObj = awardsData.days[dateStr];
@@ -1637,14 +1670,9 @@
         if (!gridEl) return;
 
         const mobileTabsEl = document.querySelector('#home-awards-section .ma-mobile-tabs');
-        if (isDateProvisional(dateStr, awardsData)) {
+        if (isHomeAwardsPendingForDate(dateStr, awardsData)) {
             if (mobileTabsEl) mobileTabsEl.hidden = true;
-            gridEl.innerHTML = `
-                <div class="ma-pending-card" role="status" aria-live="polite">
-                    <div class="ma-pending-title">公式記録の確定を待っています</div>
-                    <p class="ma-pending-sub">対象日の全試合の公式記録が確定次第、MATCHDAY LEADERS を公開します。</p>
-                </div>
-            `;
+            gridEl.innerHTML = renderPendingCardHtml();
             return;
         }
 
@@ -1654,7 +1682,16 @@
     }
 
     function syncMatchdayLeadersStatus() {
-        if (!awardsData) return;
+        if (!awardsData) {
+            const mainStatus = getMainLatestGameDayStatus();
+            if (mainStatus && mainStatus.isProvisional && typeof document !== 'undefined') {
+                const mobileTabsEl = document.querySelector('#home-awards-section .ma-mobile-tabs');
+                const gridEl = document.getElementById('ma-grid');
+                if (mobileTabsEl) mobileTabsEl.hidden = true;
+                if (gridEl) gridEl.innerHTML = renderPendingCardHtml();
+            }
+            return;
+        }
         renderLatestGameDateBadge(awardsData);
         const dateSel = typeof document !== 'undefined' ? document.getElementById('ma-date-select') : null;
         if (dateSel && dateSel.value) {
@@ -3476,7 +3513,12 @@
             initialAwards = await ensureLoaded();
             if (!initialAwards) throw new Error('データの取得に失敗しました');
         } catch (err) {
-            if (gridEl) {
+            const mainStatus = getMainLatestGameDayStatus();
+            if (mainStatus && mainStatus.isProvisional) {
+                const mobileTabsEl = document.querySelector('#home-awards-section .ma-mobile-tabs');
+                if (mobileTabsEl) mobileTabsEl.hidden = true;
+                if (gridEl) gridEl.innerHTML = renderPendingCardHtml();
+            } else if (gridEl) {
                 gridEl.innerHTML = `<div class="ma-empty-card">アワードデータの読み込みに失敗しました: ${esc(err.message)}</div>`;
             }
             return;
