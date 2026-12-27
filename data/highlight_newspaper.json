@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T19:39:54+09:00",
+  "updatedAt": "2026-12-27T20:09:46+09:00",
   "issues": [
     {
       "issueId": "2026-12-25-27",
@@ -977,16 +977,16 @@
           "playerName": "カイラ・オールデーカー",
           "team": "三菱電機 コアラーズ",
           "number": "#27",
-          "wiaScore": 206.5,
-          "seasonWia": 148.3,
+          "wiaScore": 206.6,
+          "seasonWia": 148.4,
           "leagueAvgWia": 100.0,
-          "headline": "21分間で37得点15リバウンド、WIA+ 206.5の圧倒的支配力。",
+          "headline": "21分間で37得点15リバウンド、WIA+ 206.6の圧倒的支配力。",
           "summaryLine": "97-77 vs SMBC / OR 7本 / FG 17-20 (85.0%) / EFF 50",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "206.5",
-              "sub": "時点平均 148.3 / リーグ基準 100.0",
+              "value": "206.6",
+              "sub": "時点平均 148.4 / リーグ基準 100.0",
               "pct": 100
             },
             {
@@ -1427,7 +1427,7 @@
           "number": "#1",
           "headline": "途中出場18分で18得点10リバウンド、WIA+ 148.5の躍動。",
           "gameWia": 148.5,
-          "benchAvgWia": 107.5,
+          "benchAvgWia": 107.4,
           "benchGames": 4,
           "playedGames": 4,
           "summaryLine": "11/7 vs SMBC（90-87） / 2P 8-15・3P 0-1・FT 2-3 / EFF 22",
@@ -1440,7 +1440,7 @@
             },
             {
               "label": "ベンチ平均 WIA+ (フューチャー3位)",
-              "value": "107.5",
+              "value": "107.4",
               "sub": "ベンチ出場 4 / 4 試合（平均11.5得点）",
               "pct": 54
             },
