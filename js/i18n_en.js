@@ -267,8 +267,9 @@
         '観戦・配信': 'Watch / Tickets',
         '開催予定': 'Upcoming',
         '結果集計中': 'Pending',
-        'HT · 前半終了': 'HT · Halftime',
-        '前半終了': 'Halftime',
+        '試合中': 'In Progress',
+        'HT・前半終了時点': 'As of Halftime',
+        '前半終了時点のスコア・試合終了後に最終更新': 'Halftime score · Final updates after game',
         '平均得点': 'PPG',
         '平均失点': 'OPPG',
         'スターター': 'Starter',
@@ -844,8 +845,8 @@
         if ((m = text.match(/^(\d{1,2}\/\d{1,2})\s*時点$/))) {
             return `As of ${m[1]}`;
         }
-        if ((m = text.match(/^(\d{1,2}:\d{2})\s*時点$/))) {
-            return `As of ${m[1]}`;
+        if ((m = text.match(/^(\d{1,2}:\d{2})\s*記録$/))) {
+            return `Recorded ${m[1]}`;
         }
         if ((m = text.match(/^(.+?)\s+主力5人$/))) {
             return `${translateEntityName(m[1])} Top-5 Rotation`;

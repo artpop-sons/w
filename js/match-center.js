@@ -119,7 +119,7 @@
                 : '<span class="mc-status-badge is-final">試合終了</span>';
         }
         if (isHalftime) {
-            return '<span class="mc-status-badge is-ht">HT</span>';
+            return '<span class="mc-status-badge is-ht-live"><span class="mc-ht-live-dot" aria-hidden="true"></span>試合中</span>';
         }
         if (status === 'live') {
             return '<span class="mc-status-badge is-live"><span class="mc-live-pulse" aria-hidden="true"></span>LIVE</span>';
@@ -867,7 +867,6 @@
 
             const htEntry = getHalftimeEntry(g);
             const isHalftime = Boolean(htEntry);
-            const htClock = isHalftime ? formatHalftimeClock(htEntry.recorded_at) : '';
             const statusBadgeHtml = renderStatusBadgeHtml(status, Boolean(g['is_provisional']), isHalftime);
 
             const isFinal = status === 'final';
@@ -922,11 +921,8 @@
             const dtText = `${g['試合日']}${timeStr ? ' | ' + timeStr : ''}`;
             const venueText = (g['会場名'] || '').replace(/（.*?）$/, '');
             const ctaText = status === 'final' ? '詳細・TOP3 →' : 'プレビュー →';
-            const htTopRightHtml = isHalftime
-                ? `<span class="mc-card-top-right">${htClock ? `<span class="mc-ht-time">${esc(htClock)} 時点</span>` : ''}${statusBadgeHtml}</span>`
-                : statusBadgeHtml;
-            const mobileHtTimeHtml = (isHalftime && htClock)
-                ? `<span class="mc-mb-ht-time">${esc(htClock)} 時点</span>`
+            const htSubRowHtml = isHalftime
+                ? '<div class="mc-card-ht-subrow"><span class="mc-ht-pill">HT・前半終了時点</span></div>'
                 : '';
 
             const mobileRightHtml = isFinal
@@ -938,9 +934,13 @@
                 `
                 : (isHalftime
                     ? `
-                        <div class="mc-mb-scores is-ht">
-                            <span class="mc-mb-score-num is-ht">${hs}</span>
-                            <span class="mc-mb-score-num is-ht">${as}</span>
+                        <div class="mc-mb-ht-stack">
+                            <span class="mc-ht-pill is-mobile">HT・前半終了時点</span>
+                            <div class="mc-mb-ht-score-pair">
+                                <span class="mc-mb-score-num is-ht">${hs}</span>
+                                <span class="mc-mb-ht-sep">-</span>
+                                <span class="mc-mb-score-num is-ht">${as}</span>
+                            </div>
                         </div>
                     `
                     : `<span class="mc-mb-time">${esc(timeStr || '開催予定')}</span>`);
@@ -953,8 +953,9 @@
                     <div class="mc-card-desktop">
                         <div class="mc-card-top">
                             <span class="mc-div-badge ${badgeCls}">${esc(divLabel)}</span>
-                            ${htTopRightHtml}
+                            ${statusBadgeHtml}
                         </div>
+                        ${htSubRowHtml}
                         ${bodyHtml}
                         <div class="mc-card-footer">
                             <div class="mc-card-meta">
@@ -968,7 +969,6 @@
                         <div class="mc-mb-left">
                             <span class="mc-div-badge ${badgeCls}">${esc(divLabel)}</span>
                             ${statusBadgeHtml}
-                            ${mobileHtTimeHtml}
                         </div>
                         <div class="mc-mb-teams">
                             <div class="mc-mb-team-row ${hWin ? 'is-winner' : (aWin ? 'is-loser' : '')}">
@@ -1291,13 +1291,19 @@
         } else if (htEntry) {
             const htClock = formatHalftimeClock(htEntry.recorded_at);
             centerHtml = `
-                <span class="mc-detail-ht-badge">HT · 前半終了</span>
+                <div class="mc-detail-ht-badges">
+                    <span class="mc-status-badge is-ht-live"><span class="mc-ht-live-dot" aria-hidden="true"></span>試合中</span>
+                    <span class="mc-ht-pill is-detail">HT・前半終了時点</span>
+                </div>
                 <div class="mc-detail-score-pair is-ht">
                     <span class="mc-detail-score-num">${htEntry.home_score}</span>
                     <span class="mc-detail-score-sep">-</span>
                     <span class="mc-detail-score-num">${htEntry.away_score}</span>
                 </div>
-                ${htClock ? `<span class="mc-detail-ht-time">${esc(htClock)} 時点</span>` : ''}
+                <div class="mc-detail-ht-notes">
+                    <span class="mc-detail-ht-note">前半終了時点のスコア・試合終了後に最終更新</span>
+                    ${htClock ? `<span class="mc-detail-ht-time">${esc(htClock)} 記録</span>` : ''}
+                </div>
             `;
         } else {
             centerHtml = `
