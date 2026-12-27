@@ -1,4 +1,15 @@
 {
-  "updated_at": null,
-  "games": {}
+  "updated_at": "2026-12-27T13:45:05+09:00",
+  "games": {
+    "8158": {
+      "play_schedule_id": 8158,
+      "date": "2026/12/27",
+      "home_team": "SMBC TOKYO SOLUA",
+      "away_team": "広島イーグレッツ",
+      "match_key": "2026/12/27__SMBC TOKYO SOLUA__広島イーグレッツ",
+      "home_score": 20,
+      "away_score": 32,
+      "recorded_at": "2026-12-27T13:45:05+09:00"
+    }
+  }
 }
