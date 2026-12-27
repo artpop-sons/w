@@ -919,7 +919,7 @@
             const venueText = (g['会場名'] || '').replace(/（.*?）$/, '');
             const ctaText = status === 'final' ? '詳細・TOP3 →' : 'プレビュー →';
             const htSubRowHtml = isHalftime
-                ? '<div class="mc-card-ht-subrow"><span class="mc-ht-pill">HT・前半終了時点</span></div>'
+                ? '<div class="mc-card-ht-subrow"><span class="mc-ht-pill">前半終了時点スコア</span></div>'
                 : '';
 
             const mobileRightHtml = isFinal
@@ -932,7 +932,7 @@
                 : (isHalftime
                     ? `
                         <div class="mc-mb-ht-stack">
-                            <span class="mc-ht-pill is-mobile">HT・前半終了時点</span>
+                            <span class="mc-ht-pill is-mobile">前半終了時点スコア</span>
                             <div class="mc-mb-ht-score-pair">
                                 <span class="mc-mb-score-num is-ht">${hs}</span>
                                 <span class="mc-mb-ht-sep">-</span>
@@ -1298,7 +1298,7 @@
             centerHtml = `
                 <div class="mc-detail-ht-badges">
                     <span class="mc-status-badge is-ht-live"><span class="mc-ht-live-dot" aria-hidden="true"></span>試合中</span>
-                    <span class="mc-ht-pill is-detail">HT・前半終了時点</span>
+                    <span class="mc-ht-pill is-detail">前半終了時点スコア</span>
                 </div>
                 <div class="mc-detail-score-pair is-ht">
                     <span class="mc-detail-score-num">${htEntry.home_score}</span>
@@ -1306,7 +1306,7 @@
                     <span class="mc-detail-score-num">${htEntry.away_score}</span>
                 </div>
                 <div class="mc-detail-ht-notes">
-                    <span class="mc-detail-ht-note">前半終了時点のスコア・試合終了後に最終更新</span>
+                    <span class="mc-detail-ht-note">試合終了後に最終スコアへ更新</span>
                     ${htClock ? `<span class="mc-detail-ht-time">${esc(htClock)} 記録</span>` : ''}
                 </div>
             `;

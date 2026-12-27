@@ -5568,8 +5568,9 @@ body.french-casual-theme.font-size-large .mc-mx-mark {
 }
 
 .mc-ht-pill.is-mobile {
-    font-size: calc(0.56rem * var(--w-font-scale, 1));
-    padding: 1px 6px;
+    font-size: calc(0.52rem * var(--w-font-scale, 1));
+    padding: 1px 5px;
+    letter-spacing: 0.01em;
     line-height: 1.25;
 }
 
@@ -5633,8 +5634,12 @@ body.french-casual-theme.font-size-large .mc-mx-mark {
 .mc-detail-ht-note {
     font-size: calc(0.68rem * var(--w-font-scale, 1));
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.45;
     color: #64748B;
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 .mc-detail-ht-time {
@@ -5679,5 +5684,96 @@ html[data-theme="dark"] .mc-detail-score-pair.is-ht .mc-detail-score-num {
     #home-match-center .mc-mb-left .mc-status-badge.is-ht-live,
     #home-match-center .mc-mb-left .mc-status-badge.is-live {
         padding: 1px 6px;
+    }
+
+    .mc-ht-pill.is-detail {
+        font-size: calc(0.64rem * var(--w-font-scale, 1));
+        padding: 2px 8px;
+    }
+}
+
+/* スマホ幅（<=600px）: 対戦ヘッダー（モーダル・対戦カード予習共通）を2段グリッド化し崩れを防止 */
+@media (max-width: 600px) {
+    body #mc-detail-body .mc-detail-hero,
+    .mc-detail-hero {
+        padding: 12px 10px;
+    }
+
+    body #mc-detail-body .mc-detail-scoreboard,
+    .mc-detail-scoreboard {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: start;
+        gap: 12px 8px;
+    }
+
+    body #mc-detail-body .mc-detail-center,
+    .mc-detail-center {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 100%;
+        min-width: 0;
+        padding: 0 0 10px;
+        border-bottom: 1px dashed #E5DED6;
+    }
+
+    html[data-theme="dark"] body #mc-detail-body .mc-detail-center,
+    html[data-theme="dark"] .mc-detail-center {
+        border-bottom-color: var(--dm-border-subtle, #30363D);
+    }
+
+    body #mc-detail-body .mc-detail-team,
+    .mc-detail-team {
+        grid-row: 2;
+        min-width: 0;
+        max-width: 100%;
+        align-items: center;
+        justify-content: flex-start;
+        overflow-wrap: break-word;
+    }
+
+    body #mc-detail-body .mc-detail-team-name,
+    .mc-detail-team-name {
+        max-width: 100%;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
+    .mc-detail-team-sub {
+        white-space: nowrap;
+    }
+
+    body #mc-detail-body .mc-detail-team-sns,
+    .mc-detail-team-sns {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    body #mc-detail-body .mc-detail-team-sns .team-sns-actions.is-compact,
+    .mc-detail-team-sns .team-sns-actions.is-compact {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 100%;
+    }
+
+    body #mc-detail-body .mc-detail-team-sns .team-sns-pill,
+    .mc-detail-team-sns .team-sns-pill {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .mc-detail-ht-badges {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        max-width: 100%;
+    }
+
+    .mc-detail-actions {
+        margin-top: 12px;
+        padding-top: 10px;
     }
 }
