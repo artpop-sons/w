@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T16:10:06+09:00",
+  "updated_at": "2026-12-27T18:45:04+09:00",
   "games": {
     "8158": {
       "play_schedule_id": 8158,
@@ -20,6 +20,16 @@
       "home_score": 39,
       "away_score": 41,
       "recorded_at": "2026-12-27T14:51:11+09:00"
+    },
+    "8159": {
+      "play_schedule_id": 8159,
+      "date": "2026/12/27",
+      "home_team": "新潟アルビレックスBBラビッツ",
+      "away_team": "三菱電機 コアラーズ",
+      "match_key": "2026/12/27__新潟アルビレックスBBラビッツ__三菱電機 コアラーズ",
+      "home_score": 26,
+      "away_score": 34,
+      "recorded_at": "2026-12-27T18:45:04+09:00"
     }
   }
 }
