@@ -3,11 +3,44 @@
   "workflow_name": "Update W-League Game Data & Sync Public Site",
   "page": 1,
   "per_page": 5,
-  "total_entries": 45,
-  "total_pages": 9,
+  "total_entries": 46,
+  "total_pages": 10,
   "has_next": true,
-  "generated_at": "2026-12-27T16:10:05+09:00",
+  "generated_at": "2026-12-27T19:16:03+09:00",
   "entries": [
+    {
+      "id": "20261227-191603",
+      "updated_at": "2026-12-27T19:16:03+09:00",
+      "updated_at_label": "2026/12/27(日) 19:16 JST",
+      "trigger_label": "試合日 定期自動取得 (30分間隔)",
+      "summary": "公式記録の訂正を1試合に反映しました。",
+      "counts": {
+        "new_games": 0,
+        "revised_games": 1,
+        "links_updated": false
+      },
+      "artifacts": [
+        "試合スコア・PBP",
+        "順位・個人成績",
+        "試合詳細サマリー"
+      ],
+      "games": [
+        {
+          "action": "revised",
+          "division": "premier",
+          "division_label": "プレミア",
+          "date": "2026/12/27",
+          "dow": "日",
+          "home": "ENEOS",
+          "away": "富士通",
+          "home_score": 63,
+          "away_score": 66,
+          "venue": "",
+          "pbp_file": "20261227_05",
+          "revision_note": "スティール・アシスト等の公式訂正を反映（15選手）"
+        }
+      ]
+    },
     {
       "id": "20261227-161005",
       "updated_at": "2026-12-27T16:10:05+09:00",
@@ -151,44 +184,12 @@
           "pbp_file": "20261227_04"
         }
       ]
-    },
-    {
-      "id": "20261227-151534",
-      "updated_at": "2026-12-27T15:15:34+09:00",
-      "updated_at_label": "2026/12/27(日) 15:15 JST",
-      "trigger_label": "試合日 定期自動取得 (30分間隔)",
-      "summary": "新規終了試合を1試合（プレミア1）取り込みました。",
-      "counts": {
-        "new_games": 1,
-        "revised_games": 0,
-        "links_updated": false
-      },
-      "artifacts": [
-        "試合スコア・PBP",
-        "順位・個人成績",
-        "試合詳細サマリー"
-      ],
-      "games": [
-        {
-          "action": "new",
-          "division": "premier",
-          "division_label": "プレミア",
-          "date": "2026/12/27",
-          "dow": "日",
-          "home": "デンソー",
-          "away": "トヨタ紡織",
-          "home_score": 63,
-          "away_score": 64,
-          "venue": "",
-          "pbp_file": "20261227_03"
-        }
-      ]
     }
   ],
   "latest_game_date": "2026/12/27",
   "latest_game_dow": "日",
   "summary_totals": {
     "new_games": 41,
-    "revised_games": 44
+    "revised_games": 45
   }
 }

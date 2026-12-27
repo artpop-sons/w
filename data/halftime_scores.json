@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T18:45:04+09:00",
+  "updated_at": "2026-12-27T19:16:04+09:00",
   "games": {
     "8158": {
       "play_schedule_id": 8158,
@@ -10,16 +10,6 @@
       "home_score": 20,
       "away_score": 32,
       "recorded_at": "2026-12-27T13:45:05+09:00"
-    },
-    "8065": {
-      "play_schedule_id": 8065,
-      "date": "2026/12/27",
-      "home_team": "ENEOSサンフラワーズ",
-      "away_team": "富士通 レッドウェーブ",
-      "match_key": "2026/12/27__ENEOSサンフラワーズ__富士通 レッドウェーブ",
-      "home_score": 39,
-      "away_score": 41,
-      "recorded_at": "2026-12-27T14:51:11+09:00"
     },
     "8159": {
       "play_schedule_id": 8159,
