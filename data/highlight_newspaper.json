@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-26T22:18:50+09:00",
+  "updatedAt": "2026-12-27T14:39:56+09:00",
   "issues": [
     {
-      "issueId": "2026-12-25-26",
+      "issueId": "2026-12-25-27",
       "issueNumber": 9,
-      "dateLabel": "2026.12.25-26",
+      "dateLabel": "2026.12.25-27",
       "editionLabel": "WEEKEND EDITION",
       "cards": [
         {
@@ -18,34 +18,34 @@
           "playerName": "土田 帆乃香",
           "team": "プレステージインターナショナル アランマーレ",
           "number": "#5",
-          "wiaScore": 149.9,
-          "seasonWia": 139.8,
+          "wiaScore": 150.1,
+          "seasonWia": 139.9,
           "leagueAvgWia": 100.0,
-          "headline": "23分間で16得点・2REB・7AST、単試合WIA+ 149.9。",
+          "headline": "23分間で16得点・2REB・7AST、単試合WIA+ 150.1。",
           "summaryLine": "76-84 vs 東京羽田 / FG 6-12 (50.0%) / EFF 19",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "149.9",
-              "sub": "本人平均 139.8 / リーグ基準 100.0",
+              "value": "150.1",
+              "sub": "本人平均 139.9 / リーグ基準 100.0",
               "pct": 75
             },
             {
               "label": "攻撃権創出 (OR+STL)",
               "value": "2",
-              "sub": "OR 1本 + STL 1本 / フューチャー平均 1.87",
+              "sub": "OR 1本 + STL 1本 / フューチャー平均 1.86",
               "pct": 33
             },
             {
               "label": "守備的圧力 (DR+2×Stocks)",
               "value": "5",
-              "sub": "DR 1 + 2×(STL 1+BLK 1)（平均 4.52）",
+              "sub": "DR 1 + 2×(STL 1+BLK 1)（平均 4.53）",
               "pct": 36
             },
             {
               "label": "堅実性 ((P+R+A)/TO)",
               "value": "12.5",
-              "sub": "25÷2TO（フューチャー平均 10.96）",
+              "sub": "25÷2TO（フューチャー平均 10.88）",
               "pct": 62
             }
           ],
@@ -57,12 +57,12 @@
           }
         },
         {
-          "id": "hotline-p7a313289-p4c8273ea-20261226",
+          "id": "hotline-p7a313289-p4c8273ea-20261227",
           "template": "hotline",
           "span": "tall",
           "kicker": "THE DUO",
-          "periodLabel": "2026-27 シーズン累計（12/26時点）",
-          "date": "12/26 時点",
+          "periodLabel": "2026-27 シーズン累計（12/27時点）",
+          "date": "12/27 時点",
           "team": "富士通 レッドウェーブ",
           "passer": {
             "name": "町田 瑠唯",
@@ -81,7 +81,7 @@
           "astFt": 1,
           "headline": "プレミア最多の85得点を生み出すホットライン。",
           "summaryLine": "AST 33本（2P 12本・3P 20本・FT 1本）から85得点を創出",
-          "source": "出典 W+独自集計 (hotlines) | 2026-27 シーズン累計（2026年12月26日時点）",
+          "source": "出典 W+独自集計 (hotlines) | 2026-27 シーズン累計（2026年12月27日時点）",
           "multiGame": true
         },
         {
@@ -159,7 +159,7 @@
           "date": "2026.12.26",
           "heroNumber": "160",
           "heroUnit": "TOTAL PTS",
-          "captionLine1": "12/25-26 全8試合で最多となる両軍合計160得点の打ち合い。",
+          "captionLine1": "12/25-27 全9試合で最多となる両軍合計160得点の打ち合い。",
           "captionLine2": "東京羽田ヴィッキーズ vs プレステージインターナショナル アランマーレ（84-76）がハイスコアゲームに。",
           "source": "出典 Wリーグ公式試合結果 | 2026年12月26日 東京羽田 84-76 アランマーレ秋田",
           "multiGame": false,
@@ -187,16 +187,16 @@
           "playerName": "シャノン・ティアラ・フルーカー",
           "team": "東京羽田ヴィッキーズ",
           "number": "#33",
-          "wiaScore": 206.3,
-          "seasonWia": 153.0,
+          "wiaScore": 206.6,
+          "seasonWia": 153.2,
           "leagueAvgWia": 100.0,
-          "headline": "25分間で34得点24リバウンド、WIA+ 206.3の圧倒的支配力。",
+          "headline": "25分間で34得点24リバウンド、WIA+ 206.6の圧倒的支配力。",
           "summaryLine": "88-81 vs SMBC / OR 11本 / FG 14-20 (70.0%) / EFF 52",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "206.3",
-              "sub": "時点平均 153.0 / リーグ基準 100.0",
+              "value": "206.6",
+              "sub": "時点平均 153.2 / リーグ基準 100.0",
               "pct": 100
             },
             {
@@ -446,16 +446,16 @@
           "playerName": "池上 慶",
           "team": "山梨クィーンビーズ",
           "number": "#24",
-          "wiaScore": 176.7,
-          "seasonWia": 95.7,
+          "wiaScore": 176.9,
+          "seasonWia": 95.8,
           "leagueAvgWia": 100.0,
-          "headline": "26得点9REBに守備でも存在感、単試合WIA+ 176.7。",
+          "headline": "26得点9REBに守備でも存在感、単試合WIA+ 176.9。",
           "summaryLine": "92-96 vs SMBC / 3P 4-10 / FG 10-19 (52.6%) / EFF 36",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "176.7",
-              "sub": "時点平均 95.7 / リーグ基準 100.0",
+              "value": "176.9",
+              "sub": "時点平均 95.8 / リーグ基準 100.0",
               "pct": 88
             },
             {
@@ -583,9 +583,57 @@
       "editionLabel": "WEEKEND EDITION",
       "cards": [
         {
+          "id": "wia-p9be11929-20261206",
+          "template": "wia_spotlight",
+          "span": "hero",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.12.06 単試合",
+          "date": "2026.12.06",
+          "playerName": "カイラ・オールデーカー",
+          "team": "三菱電機 コアラーズ",
+          "number": "#27",
+          "wiaScore": 187.4,
+          "seasonWia": 141.6,
+          "leagueAvgWia": 100.0,
+          "headline": "24得点10REBに守備でも存在感、単試合WIA+ 187.4。",
+          "summaryLine": "88-52 vs 山梨QB / FG 9-10 (90.0%) / EFF 38",
+          "metrics": [
+            {
+              "label": "WIA+ (総合貢献度)",
+              "value": "187.4",
+              "sub": "時点平均 141.6 / リーグ基準 100.0",
+              "pct": 94
+            },
+            {
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "9",
+              "sub": "OR 4本 + STL 5本 / フューチャー平均 1.83",
+              "pct": 100
+            },
+            {
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "20",
+              "sub": "DR 6 + 2×(STL 5+BLK 2)（平均 4.42）",
+              "pct": 100
+            },
+            {
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "38.0",
+              "sub": "38÷1TO（フューチャー平均 10.81）",
+              "pct": 100
+            }
+          ],
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年12月6日 山梨QB 52-88 三菱電機",
+          "gameKey": {
+            "date": "2026/12/06",
+            "teamA": "山梨クィーンビーズ",
+            "teamB": "三菱電機 コアラーズ"
+          }
+        },
+        {
           "id": "sixthman-p7ca4bde4-20261206",
           "template": "sixth_man",
-          "span": "hero",
+          "span": "tall",
           "kicker": "6TH PLAYER",
           "periodLabel": "2026.12.06 単試合 / 6thプレイヤー3位",
           "date": "2026.12.06",
@@ -629,54 +677,6 @@
             "date": "2026/12/06",
             "teamA": "ENEOSサンフラワーズ",
             "teamB": "トヨタ紡織 サンシャインラビッツ"
-          }
-        },
-        {
-          "id": "wia-p9be11929-20261206",
-          "template": "wia_spotlight",
-          "span": "tall",
-          "kicker": "WIA+ SPOTLIGHT",
-          "periodLabel": "2026.12.06 単試合",
-          "date": "2026.12.06",
-          "playerName": "カイラ・オールデーカー",
-          "team": "三菱電機 コアラーズ",
-          "number": "#27",
-          "wiaScore": 187.2,
-          "seasonWia": 141.5,
-          "leagueAvgWia": 100.0,
-          "headline": "24得点10REBに守備でも存在感、単試合WIA+ 187.2。",
-          "summaryLine": "88-52 vs 山梨QB / FG 9-10 (90.0%) / EFF 38",
-          "metrics": [
-            {
-              "label": "WIA+ (総合貢献度)",
-              "value": "187.2",
-              "sub": "時点平均 141.5 / リーグ基準 100.0",
-              "pct": 94
-            },
-            {
-              "label": "攻撃権創出 (OR+STL)",
-              "value": "9",
-              "sub": "OR 4本 + STL 5本 / フューチャー平均 1.83",
-              "pct": 100
-            },
-            {
-              "label": "守備的圧力 (DR+2×Stocks)",
-              "value": "20",
-              "sub": "DR 6 + 2×(STL 5+BLK 2)（平均 4.42）",
-              "pct": 100
-            },
-            {
-              "label": "堅実性 ((P+R+A)/TO)",
-              "value": "38.0",
-              "sub": "38÷1TO（フューチャー平均 10.81）",
-              "pct": 100
-            }
-          ],
-          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年12月6日 山梨QB 52-88 三菱電機",
-          "gameKey": {
-            "date": "2026/12/06",
-            "teamA": "山梨クィーンビーズ",
-            "teamB": "三菱電機 コアラーズ"
           }
         },
         {
@@ -792,16 +792,16 @@
           "playerName": "シャノン・ティアラ・フルーカー",
           "team": "東京羽田ヴィッキーズ",
           "number": "#33",
-          "wiaScore": 181.4,
-          "seasonWia": 158.2,
+          "wiaScore": 181.6,
+          "seasonWia": 158.4,
           "leagueAvgWia": 100.0,
-          "headline": "26分間で32得点15リバウンド、WIA+ 181.4の圧倒的支配力。",
+          "headline": "26分間で32得点15リバウンド、WIA+ 181.6の圧倒的支配力。",
           "summaryLine": "84-63 vs 広島 / OR 6本 / FG 11-20 (55.0%) / EFF 37",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "181.4",
-              "sub": "時点平均 158.2 / リーグ基準 100.0",
+              "value": "181.6",
+              "sub": "時点平均 158.4 / リーグ基準 100.0",
               "pct": 91
             },
             {
@@ -977,16 +977,16 @@
           "playerName": "カイラ・オールデーカー",
           "team": "三菱電機 コアラーズ",
           "number": "#27",
-          "wiaScore": 205.7,
-          "seasonWia": 147.9,
+          "wiaScore": 205.9,
+          "seasonWia": 148.0,
           "leagueAvgWia": 100.0,
-          "headline": "21分間で37得点15リバウンド、WIA+ 205.7の圧倒的支配力。",
+          "headline": "21分間で37得点15リバウンド、WIA+ 205.9の圧倒的支配力。",
           "summaryLine": "97-77 vs SMBC / OR 7本 / FG 17-20 (85.0%) / EFF 50",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "205.7",
-              "sub": "時点平均 147.9 / リーグ基準 100.0",
+              "value": "205.9",
+              "sub": "時点平均 148.0 / リーグ基準 100.0",
               "pct": 100
             },
             {
@@ -1231,16 +1231,16 @@
           "playerName": "シャノン・ティアラ・フルーカー",
           "team": "東京羽田ヴィッキーズ",
           "number": "#33",
-          "wiaScore": 182.4,
-          "seasonWia": 157.7,
+          "wiaScore": 182.6,
+          "seasonWia": 157.8,
           "leagueAvgWia": 100.0,
-          "headline": "26分間で29得点21リバウンド、WIA+ 182.4の圧倒的支配力。",
+          "headline": "26分間で29得点21リバウンド、WIA+ 182.6の圧倒的支配力。",
           "summaryLine": "91-61 vs 山梨QB / OR 5本 / FG 13-19 (68.4%) / EFF 45",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "182.4",
-              "sub": "時点平均 157.7 / リーグ基準 100.0",
+              "value": "182.6",
+              "sub": "時点平均 157.8 / リーグ基準 100.0",
               "pct": 91
             },
             {
@@ -1425,22 +1425,22 @@
           "playerName": "ニコル マーガレット フランソン",
           "team": "広島イーグレッツ",
           "number": "#1",
-          "headline": "途中出場18分で18得点10リバウンド、WIA+ 148.4の躍動。",
-          "gameWia": 148.4,
-          "benchAvgWia": 107.4,
+          "headline": "途中出場18分で18得点10リバウンド、WIA+ 148.7の躍動。",
+          "gameWia": 148.7,
+          "benchAvgWia": 107.5,
           "benchGames": 4,
           "playedGames": 4,
           "summaryLine": "11/7 vs SMBC（90-87） / 2P 8-15・3P 0-1・FT 2-3 / EFF 22",
           "metrics": [
             {
               "label": "11/7 単試合 WIA+",
-              "value": "148.4",
+              "value": "148.7",
               "sub": "リーグ基準 100.0 の 1.5倍",
               "pct": 74
             },
             {
               "label": "ベンチ平均 WIA+ (フューチャー3位)",
-              "value": "107.4",
+              "value": "107.5",
               "sub": "ベンチ出場 4 / 4 試合（平均11.5得点）",
               "pct": 54
             },
@@ -1625,22 +1625,22 @@
           "playerName": "金澤 英果",
           "team": "東京羽田ヴィッキーズ",
           "number": "#77",
-          "headline": "途中出場で11得点・5アシスト、流れを引き寄せたWIA+ 141.6。",
-          "gameWia": 141.6,
-          "benchAvgWia": 107.7,
+          "headline": "途中出場で11得点・5アシスト、流れを引き寄せたWIA+ 141.7。",
+          "gameWia": 141.7,
+          "benchAvgWia": 107.8,
           "benchGames": 2,
           "playedGames": 2,
           "summaryLine": "10/31 vs SMBC（91-58） / 2P 4-5・3P 0-1・FT 3-4 / EFF 17",
           "metrics": [
             {
               "label": "10/31 単試合 WIA+",
-              "value": "141.6",
+              "value": "141.7",
               "sub": "リーグ基準 100.0 の 1.4倍",
               "pct": 71
             },
             {
               "label": "ベンチ平均 WIA+ (フューチャー3位)",
-              "value": "107.7",
+              "value": "107.8",
               "sub": "ベンチ出場 2 / 2 試合（平均6.5得点）",
               "pct": 54
             },
