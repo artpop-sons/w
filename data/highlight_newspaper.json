@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T15:27:33+09:00",
+  "updatedAt": "2026-12-27T15:57:48+09:00",
   "issues": [
     {
       "issueId": "2026-12-25-27",
@@ -9,56 +9,55 @@
       "editionLabel": "WEEKEND EDITION",
       "cards": [
         {
-          "id": "sixthman-p4de7aa55-20261227",
-          "template": "sixth_man",
+          "id": "wia-p4c8273ea-20261227",
+          "template": "wia_spotlight",
           "span": "hero",
-          "kicker": "6TH PLAYER",
-          "periodLabel": "2026.12.27 単試合 / 6thプレイヤー2位",
+          "kicker": "WIA+ SPOTLIGHT",
+          "periodLabel": "2026.12.27 単試合",
           "date": "2026.12.27",
-          "playerName": "安間 志織",
-          "team": "トヨタ自動車 アンテロープス",
-          "number": "#15",
-          "headline": "途中出場で13得点・10アシスト、流れを引き寄せたWIA+ 177.5。",
-          "gameWia": 177.5,
-          "benchAvgWia": 130.2,
-          "benchGames": 18,
-          "playedGames": 18,
-          "summaryLine": "12/27 vs アイシン（80-42） / 2P 6-6・FT 1-2 / EFF 25",
+          "playerName": "宮澤 夕貴",
+          "team": "富士通 レッドウェーブ",
+          "number": "#52",
+          "wiaScore": 193.0,
+          "seasonWia": 168.6,
+          "leagueAvgWia": 100.0,
+          "headline": "27分間で20得点・6REB・3AST、単試合WIA+ 193.0。",
+          "summaryLine": "66-63 vs ENEOS / FG 8-9 (88.9%) / EFF 29",
           "metrics": [
             {
-              "label": "12/27 単試合 WIA+",
-              "value": "177.5",
-              "sub": "リーグ基準 100.0 の 1.8倍",
-              "pct": 89
+              "label": "WIA+ (総合貢献度)",
+              "value": "193.0",
+              "sub": "本人平均 168.6 / リーグ基準 100.0",
+              "pct": 96
             },
             {
-              "label": "ベンチ平均 WIA+ (プレミア2位)",
-              "value": "130.2",
-              "sub": "ベンチ出場 18 / 18 試合（平均5.8得点）",
-              "pct": 65
+              "label": "攻撃権創出 (OR+STL)",
+              "value": "4",
+              "sub": "OR 3本 + STL 1本 / プレミア平均 1.70",
+              "pct": 67
             },
             {
-              "label": "12/27 TS% / EFF",
-              "value": "94.5%",
-              "sub": "EFF 25 / 2P 6-6・FT 1-2",
-              "pct": 94
+              "label": "守備的圧力 (DR+2×Stocks)",
+              "value": "9",
+              "sub": "DR 3 + 2×(STL 1+BLK 2)（平均 4.38）",
+              "pct": 64
             },
             {
-              "label": "12/27 守備的圧力",
-              "value": "8",
-              "sub": "DR 4 + 2×STL 2 / 堅実性 9.0",
-              "pct": 57
+              "label": "堅実性 ((P+R+A)/TO)",
+              "value": "29.0",
+              "sub": "29÷1TO（プレミア平均 10.53）",
+              "pct": 100
             }
           ],
-          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年12月27日 トヨタ自動車 80-42 アイシン",
+          "source": "出典 W+独自集計 (w_premire_full_data / WIA+) | 2026年12月27日 ENEOS 63-66 富士通",
           "gameKey": {
             "date": "2026/12/27",
-            "teamA": "トヨタ自動車 アンテロープス",
-            "teamB": "アイシン ウィングス"
+            "teamA": "ENEOSサンフラワーズ",
+            "teamB": "富士通 レッドウェーブ"
           }
         },
         {
-          "id": "hotline-p7a313289-p4c8273ea-20261227",
+          "id": "hotline-p7a313289-p62f71c9c-20261227",
           "template": "hotline",
           "span": "tall",
           "kicker": "THE DUO",
@@ -71,17 +70,17 @@
             "role": "PASSER"
           },
           "scorer": {
-            "name": "宮澤 夕貴",
-            "number": "#52",
+            "name": "フーリング サマンサ ジェーン",
+            "number": "#3",
             "role": "SCORER"
           },
-          "createdPts": 85,
-          "astCount": 33,
-          "ast2p": 12,
-          "ast3p": 20,
-          "astFt": 1,
-          "headline": "プレミア最多の85得点を生み出すホットライン。",
-          "summaryLine": "AST 33本（2P 12本・3P 20本・FT 1本）から85得点を創出",
+          "createdPts": 83,
+          "astCount": 36,
+          "ast2p": 15,
+          "ast3p": 16,
+          "astFt": 5,
+          "headline": "プレミア2位の83得点を生み出すホットライン。",
+          "summaryLine": "AST 36本（2P 15本・3P 16本・FT 5本）から83得点を創出",
           "source": "出典 W+独自集計 (hotlines) | 2026-27 シーズン累計（2026年12月27日時点）",
           "multiGame": true
         },
@@ -160,7 +159,7 @@
           "date": "2026.12.26",
           "heroNumber": "160",
           "heroUnit": "TOTAL PTS",
-          "captionLine1": "12/25-27 全12試合で最多となる両軍合計160得点の打ち合い。",
+          "captionLine1": "12/25-27 全13試合で最多となる両軍合計160得点の打ち合い。",
           "captionLine2": "東京羽田ヴィッキーズ vs プレステージインターナショナル アランマーレ（84-76）がハイスコアゲームに。",
           "source": "出典 Wリーグ公式試合結果 | 2026年12月26日 東京羽田 84-76 アランマーレ秋田",
           "multiGame": false,
@@ -236,22 +235,22 @@
           "playerName": "渡嘉敷 来夢",
           "team": "トヨタ自動車 アンテロープス",
           "number": "#10",
-          "headline": "途中出場21分で11得点、ベンチからチームを勢いづけたWIA+ 155.1。",
-          "gameWia": 155.1,
-          "benchAvgWia": 123.2,
+          "headline": "途中出場21分で11得点、ベンチからチームを勢いづけたWIA+ 154.5。",
+          "gameWia": 154.5,
+          "benchAvgWia": 123.0,
           "benchGames": 15,
           "playedGames": 16,
           "summaryLine": "12/20 vs トヨタ紡織（62-51） / 2P 5-7・FT 1-2 / EFF 20",
           "metrics": [
             {
               "label": "12/20 単試合 WIA+",
-              "value": "155.1",
-              "sub": "リーグ基準 100.0 の 1.6倍",
-              "pct": 78
+              "value": "154.5",
+              "sub": "リーグ基準 100.0 の 1.5倍",
+              "pct": 77
             },
             {
               "label": "ベンチ平均 WIA+ (プレミア1位)",
-              "value": "123.2",
+              "value": "123.0",
               "sub": "ベンチ出場 15 / 16 試合（平均11.9得点）",
               "pct": 62
             },
@@ -399,21 +398,21 @@
           "team": "トヨタ自動車 アンテロープス",
           "number": "#10",
           "headline": "途中出場30分で26得点・4BLK、ベンチ発の最大衝撃。",
-          "gameWia": 180.9,
-          "benchAvgWia": 122.3,
+          "gameWia": 180.1,
+          "benchAvgWia": 122.1,
           "benchGames": 13,
           "playedGames": 14,
           "summaryLine": "12/12 vs デンソー（65-58） / 2P 8-11・FT 10-10 / EFF 31",
           "metrics": [
             {
               "label": "12/12 単試合 WIA+",
-              "value": "180.9",
+              "value": "180.1",
               "sub": "リーグ基準 100.0 の 1.8倍",
               "pct": 90
             },
             {
               "label": "ベンチ平均 WIA+ (プレミア1位)",
-              "value": "122.3",
+              "value": "122.1",
               "sub": "ベンチ出場 13 / 14 試合（平均12.0得点）",
               "pct": 61
             },
@@ -584,58 +583,9 @@
       "editionLabel": "WEEKEND EDITION",
       "cards": [
         {
-          "id": "sixthman-p7ca4bde4-20261206",
-          "template": "sixth_man",
-          "span": "hero",
-          "kicker": "6TH PLAYER",
-          "periodLabel": "2026.12.06 単試合 / 6thプレイヤー3位",
-          "date": "2026.12.06",
-          "playerName": "プレッチェル レイン アシュテン",
-          "team": "ENEOSサンフラワーズ",
-          "number": "#11",
-          "headline": "途中出場35分で13得点・5BLK、ベンチ発の最大衝撃。",
-          "gameWia": 146.2,
-          "benchAvgWia": 105.0,
-          "benchGames": 6,
-          "playedGames": 6,
-          "summaryLine": "12/6 vs トヨタ紡織（85-89） / 2P 5-6・3P 0-5・FT 3-3 / EFF 31",
-          "metrics": [
-            {
-              "label": "12/6 単試合 WIA+",
-              "value": "146.2",
-              "sub": "リーグ基準 100.0 の 1.5倍",
-              "pct": 73
-            },
-            {
-              "label": "ベンチ平均 WIA+ (プレミア3位)",
-              "value": "105.0",
-              "sub": "ベンチ出場 6 / 6 試合（平均8.3得点）",
-              "pct": 52
-            },
-            {
-              "label": "12/6 TS% / EFF",
-              "value": "52.8%",
-              "sub": "EFF 31 / 2P 5-6・3P 0-5・FT 3-3",
-              "pct": 53
-            },
-            {
-              "label": "12/6 守備的圧力",
-              "value": "21",
-              "sub": "DR 11 + 2×BLK 5 / 堅実性 17.0",
-              "pct": 100
-            }
-          ],
-          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年12月6日 ENEOS 85-89 トヨタ紡織",
-          "gameKey": {
-            "date": "2026/12/06",
-            "teamA": "ENEOSサンフラワーズ",
-            "teamB": "トヨタ紡織 サンシャインラビッツ"
-          }
-        },
-        {
           "id": "wia-p9be11929-20261206",
           "template": "wia_spotlight",
-          "span": "tall",
+          "span": "hero",
           "kicker": "WIA+ SPOTLIGHT",
           "periodLabel": "2026.12.06 単試合",
           "date": "2026.12.06",
@@ -678,6 +628,55 @@
             "date": "2026/12/06",
             "teamA": "山梨クィーンビーズ",
             "teamB": "三菱電機 コアラーズ"
+          }
+        },
+        {
+          "id": "sixthman-p7ca4bde4-20261206",
+          "template": "sixth_man",
+          "span": "tall",
+          "kicker": "6TH PLAYER",
+          "periodLabel": "2026.12.06 単試合 / 6thプレイヤー3位",
+          "date": "2026.12.06",
+          "playerName": "プレッチェル レイン アシュテン",
+          "team": "ENEOSサンフラワーズ",
+          "number": "#11",
+          "headline": "途中出場35分で13得点・5BLK、ベンチ発の最大衝撃。",
+          "gameWia": 145.7,
+          "benchAvgWia": 104.8,
+          "benchGames": 6,
+          "playedGames": 6,
+          "summaryLine": "12/6 vs トヨタ紡織（85-89） / 2P 5-6・3P 0-5・FT 3-3 / EFF 31",
+          "metrics": [
+            {
+              "label": "12/6 単試合 WIA+",
+              "value": "145.7",
+              "sub": "リーグ基準 100.0 の 1.5倍",
+              "pct": 73
+            },
+            {
+              "label": "ベンチ平均 WIA+ (プレミア3位)",
+              "value": "104.8",
+              "sub": "ベンチ出場 6 / 6 試合（平均8.3得点）",
+              "pct": 52
+            },
+            {
+              "label": "12/6 TS% / EFF",
+              "value": "52.8%",
+              "sub": "EFF 31 / 2P 5-6・3P 0-5・FT 3-3",
+              "pct": 53
+            },
+            {
+              "label": "12/6 守備的圧力",
+              "value": "21",
+              "sub": "DR 11 + 2×BLK 5 / 堅実性 17.0",
+              "pct": 100
+            }
+          ],
+          "source": "出典 W+独自集計 (6thプレイヤー / WIA+) | 2026年12月6日 ENEOS 85-89 トヨタ紡織",
+          "gameKey": {
+            "date": "2026/12/06",
+            "teamA": "ENEOSサンフラワーズ",
+            "teamB": "トヨタ紡織 サンシャインラビッツ"
           }
         },
         {
@@ -841,22 +840,22 @@
           "playerName": "花島 百香",
           "team": "ENEOSサンフラワーズ",
           "number": "#8",
-          "headline": "途中出場6分で8得点、ベンチからチームを勢いづけたWIA+ 138.3。",
-          "gameWia": 138.3,
-          "benchAvgWia": 98.8,
+          "headline": "途中出場6分で8得点、ベンチからチームを勢いづけたWIA+ 138.1。",
+          "gameWia": 138.1,
+          "benchAvgWia": 98.7,
           "benchGames": 10,
           "playedGames": 10,
           "summaryLine": "11/29 vs デンソー（61-66） / 2P 1-2・3P 1-1・FT 3-3 / EFF 11",
           "metrics": [
             {
               "label": "11/29 単試合 WIA+",
-              "value": "138.3",
+              "value": "138.1",
               "sub": "リーグ基準 100.0 の 1.4倍",
               "pct": 69
             },
             {
               "label": "ベンチ平均 WIA+ (プレミア9位)",
-              "value": "98.8",
+              "value": "98.7",
               "sub": "ベンチ出場 10 / 10 試合（平均6.4得点）",
               "pct": 49
             },
@@ -1026,24 +1025,24 @@
           "playerName": "渡嘉敷 来夢",
           "team": "トヨタ自動車 アンテロープス",
           "number": "#10",
-          "headline": "途中出場24分で17得点、ベンチからチームを勢いづけたWIA+ 151.8。",
-          "gameWia": 151.8,
-          "benchAvgWia": 119.1,
+          "headline": "途中出場24分で17得点、ベンチからチームを勢いづけたWIA+ 151.5。",
+          "gameWia": 151.5,
+          "benchAvgWia": 118.8,
           "benchGames": 8,
           "playedGames": 8,
           "summaryLine": "11/21 vs ENEOS（75-58） / 2P 6-9・FT 5-6 / EFF 23",
           "metrics": [
             {
               "label": "11/21 単試合 WIA+",
-              "value": "151.8",
+              "value": "151.5",
               "sub": "リーグ基準 100.0 の 1.5倍",
               "pct": 76
             },
             {
               "label": "ベンチ平均 WIA+ (プレミア1位)",
-              "value": "119.1",
+              "value": "118.8",
               "sub": "ベンチ出場 8 / 8 試合（平均10.6得点）",
-              "pct": 60
+              "pct": 59
             },
             {
               "label": "11/21 TS% / EFF",
@@ -1183,22 +1182,22 @@
           "playerName": "池田 沙紀",
           "team": "ENEOSサンフラワーズ",
           "number": "#2",
-          "headline": "途中出場15分で8得点、ベンチからチームを勢いづけたWIA+ 152.4。",
-          "gameWia": 152.4,
-          "benchAvgWia": 100.0,
+          "headline": "途中出場15分で8得点、ベンチからチームを勢いづけたWIA+ 152.0。",
+          "gameWia": 152.0,
+          "benchAvgWia": 99.9,
           "benchGames": 6,
           "playedGames": 6,
           "summaryLine": "11/15 vs 日立ハイテク（78-55） / 2P 1-2・3P 2-2 / EFF 13",
           "metrics": [
             {
               "label": "11/15 単試合 WIA+",
-              "value": "152.4",
+              "value": "152.0",
               "sub": "リーグ基準 100.0 の 1.5倍",
               "pct": 76
             },
             {
               "label": "ベンチ平均 WIA+ (プレミア9位)",
-              "value": "100.0",
+              "value": "99.9",
               "sub": "ベンチ出場 6 / 6 試合（平均2.5得点）",
               "pct": 50
             },
@@ -1378,16 +1377,16 @@
           "playerName": "岡本 美優",
           "team": "トヨタ自動車 アンテロープス",
           "number": "#11",
-          "wiaScore": 185.9,
-          "seasonWia": 124.3,
+          "wiaScore": 185.1,
+          "seasonWia": 123.9,
           "leagueAvgWia": 100.0,
-          "headline": "25分間で21得点・6REB・3AST、単試合WIA+ 185.9。",
+          "headline": "25分間で21得点・6REB・3AST、単試合WIA+ 185.1。",
           "summaryLine": "96-71 vs アイシン / FG 8-10 (80.0%) / EFF 30",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "185.9",
-              "sub": "時点平均 124.3 / リーグ基準 100.0",
+              "value": "185.1",
+              "sub": "時点平均 123.9 / リーグ基準 100.0",
               "pct": 93
             },
             {
@@ -1578,16 +1577,16 @@
           "playerName": "クエイ・ミラー",
           "team": "日立ハイテク クーガーズ",
           "number": "#3",
-          "wiaScore": 209.4,
-          "seasonWia": 154.2,
+          "wiaScore": 208.4,
+          "seasonWia": 153.7,
           "leagueAvgWia": 100.0,
-          "headline": "28分間で32得点18リバウンド、WIA+ 209.4の圧倒的支配力。",
+          "headline": "28分間で32得点18リバウンド、WIA+ 208.4の圧倒的支配力。",
           "summaryLine": "95-79 vs アイシン / OR 7本 / FG 13-23 (56.5%) / EFF 42",
           "metrics": [
             {
               "label": "WIA+ (総合貢献度)",
-              "value": "209.4",
-              "sub": "時点平均 154.2 / リーグ基準 100.0",
+              "value": "208.4",
+              "sub": "時点平均 153.7 / リーグ基準 100.0",
               "pct": 100
             },
             {
