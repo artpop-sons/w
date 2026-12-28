@@ -135,6 +135,7 @@
         '堅実性 ((P+R+A)/TO)': 'Reliability ((P+R+A)/TO)',
         '創出得点': 'PTS CREATED',
         '接戦決着': 'Close Finish',
+        '注目記録': 'Featured Stat',
         '6TH PLAYER #1': 'TOP 6TH PLAYER',
 
         // HOME 主要セクション・SNS・バナー
@@ -863,6 +864,24 @@
         }
         if ((m = text.match(/^最小点差\s*(\d+)点差$/))) {
             return `Smallest Margin: ${m[1]} PTS`;
+        }
+        if ((m = text.match(/^両軍計\s*(\d+(?:\.\d+)?)得点$/))) {
+            return `Total ${m[1]} PTS`;
+        }
+        if ((m = text.match(/^延長計\s*(\d+(?:\.\d+)?)得点$/))) {
+            return `OT Total ${m[1]} PTS`;
+        }
+        if ((m = text.match(/^5点差以内\s*(\d+)試合$/))) {
+            const n = Number(m[1]);
+            return `${n} Close ${n === 1 ? 'Game' : 'Games'} (≤5)`;
+        }
+        if ((m = text.match(/^延長戦\s*(\d+)試合$/))) {
+            const n = Number(m[1]);
+            return `${n} OT ${n === 1 ? 'Game' : 'Games'}`;
+        }
+        if ((m = text.match(/^公式戦\s*(\d+)試合$/))) {
+            const n = Number(m[1]);
+            return `${n} ${n === 1 ? 'Game' : 'Games'}`;
         }
         if ((m = text.match(/^創出\s*(\d+)得点\s*\((\d+)\s*AST\)$/))) {
             return `${m[1]} PTS Created (${m[2]} AST)`;

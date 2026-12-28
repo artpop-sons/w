@@ -289,8 +289,24 @@
                     titleMain = String(c.teamName || c.team || '').split(/[\s\u3000]+/)[0] + ' 主力5人';
                     subLine = `TOP5シェア ${c.heroNumber || ''}%`;
                 } else {
-                    titleMain = c.matchup || '接戦決着';
-                    subLine = `最小点差 ${c.heroNumber || ''}点差`;
+                    const unit = String(c.heroUnit || '').trim().toUpperCase();
+                    const num = c.heroNumber ?? '';
+                    titleMain = c.matchup || (unit === 'PTS DIFF' || unit === 'CLOSE GAMES' ? '接戦決着' : '注目記録');
+                    if (unit === 'PTS DIFF') {
+                        subLine = `最小点差 ${num}点差`;
+                    } else if (unit === 'TOTAL PTS') {
+                        subLine = `両軍計 ${num}得点`;
+                    } else if (unit === 'OT TOTAL PTS') {
+                        subLine = `延長計 ${num}得点`;
+                    } else if (unit === 'CLOSE GAMES') {
+                        subLine = `5点差以内 ${num}試合`;
+                    } else if (unit === 'OT GAMES') {
+                        subLine = `延長戦 ${num}試合`;
+                    } else if (unit === 'GAMES') {
+                        subLine = `公式戦 ${num}試合`;
+                    } else {
+                        subLine = `${num}${unit ? ' ' + unit : ''}`;
+                    }
                 }
             }
             return {
