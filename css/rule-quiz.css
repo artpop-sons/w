@@ -48,7 +48,6 @@ body.french-casual-theme #home-rule-teaser .rt-head .french-kicker {
     font-style: italic;
     font-variant-numeric: lining-nums;
     font-feature-settings: "lnum" 1;
-    font-size: 16.5px;
     font-weight: 600;
     letter-spacing: 0.05em;
     color: var(--fc-accent, #D63649);
@@ -1108,16 +1107,8 @@ body.french-casual-theme #home-rule-teaser .rt-head .section-title::before {
 }
 
 /* 文字サイズ変更機能（S / M / L）との連動 */
-body.french-casual-theme:not(.font-size-small) #home-rule-teaser .rt-head .french-kicker {
-    font-size: 18.5px;
-}
-
 body.french-casual-theme:not(.font-size-small) #home-rule-teaser .rt-head .section-title {
     font-size: 17.5px;
-}
-
-body.french-casual-theme.font-size-large #home-rule-teaser .rt-head .french-kicker {
-    font-size: 20px;
 }
 
 body.french-casual-theme.font-size-large #home-rule-teaser .rt-head .section-title {
@@ -2400,10 +2391,6 @@ body.french-casual-theme.font-size-large #rq-rewards-info-backdrop .rq-rewards-p
         font-size: 10px;
     }
 
-    body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .french-kicker {
-        font-size: 17px;
-    }
-
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 #rq-rt-rewards-info-btn,
     body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .rt-master-badge-btn {
         font-size: 12.5px;
@@ -2431,14 +2418,6 @@ body.french-casual-theme.font-size-large #rq-rewards-info-backdrop .rq-rewards-p
 }
 
 @media (max-width: 390px) {
-    body.french-casual-theme #home-rule-teaser .rt-head.rt-head--v2 .french-kicker {
-        font-size: 15.5px;
-    }
-
-    body.french-casual-theme.font-size-large #home-rule-teaser .rt-head.rt-head--v2 .french-kicker {
-        font-size: 16.5px;
-    }
-
     #home-rule-teaser .rt-head.rt-head--v2 .rt-rewards-info-btn {
         font-size: 10.5px;
         padding: 3px 8px 3px 6px;

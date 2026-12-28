@@ -177,13 +177,16 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         display: none !important;
     }
 
-    /* タブレット2列グリッドでも管理人メッセージを用語集の下にフル幅で綺麗に配置 */
+    /* タブレット2列グリッドでも「W+(ダブリュー・プラス)について」を用語集の下にフル幅で綺麗に配置 */
     .nav-accordion-extras .nav-extra-admin-msg {
         grid-column: 1 / -1;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
+        white-space: normal;
+        line-height: 1.35;
+        max-width: 100%;
     }
 
     .nav-accordion-extras .nav-extra-admin-msg .admin-msg-icon {
@@ -499,10 +502,7 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         line-height: 1.65;
     }
 
-    body.french-casual-theme .french-kicker,
-    body.french-casual-theme:not(.font-size-small) .french-kicker {
-        font-size: 13px;
-    }
+    /* .french-kicker は style.css の共通サイズ (S:11.5px / M:13px / L:14.5px) を継承 */
 
     /* クイック検索・バースデー・ニュース・日程 */
     body.french-casual-theme .hqs-input {

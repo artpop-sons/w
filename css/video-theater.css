@@ -998,7 +998,6 @@ body.french-casual-theme #home-video-section .home-video-header .french-kicker {
     display: block;
     font-family: var(--fc-font-en-script);
     font-style: italic;
-    font-size: 16.5px;
     font-weight: 600;
     letter-spacing: 0.05em;
     color: var(--fc-accent);
@@ -1339,10 +1338,6 @@ body.french-casual-theme #home-video-section .home-video-header .section-title::
    - M (:not(.font-size-small)): 標準サイズ
    - L (.font-size-large): 大きめサイズ
    ------------------------------------------------------------------------- */
-body.french-casual-theme:not(.font-size-small) #home-video-section .home-video-header .french-kicker {
-    font-size: 18.5px;
-}
-
 body.french-casual-theme:not(.font-size-small) #home-video-section .home-video-header .section-title {
     font-size: 17.5px;
 }
@@ -1400,10 +1395,6 @@ body.french-casual-theme:not(.font-size-small) #tab-videos .vt-channel-link {
 }
 
 /* Lサイズ (.font-size-large) */
-body.french-casual-theme.font-size-large #home-video-section .home-video-header .french-kicker {
-    font-size: 21px;
-}
-
 body.french-casual-theme.font-size-large #home-video-section .home-video-header .section-title {
     font-size: 20px;
 }

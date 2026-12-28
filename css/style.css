@@ -6147,16 +6147,140 @@ body.french-casual-theme .admin-msg-trigger .admin-msg-new {
     }
 }
 
-/* 管理人からのメッセージモーダル */
+/* W+(ダブリュー・プラス)について / 管理人からのメッセージモーダル */
 body.french-casual-theme .admin-msg-modal-content {
-    max-width: 600px;
+    max-width: 680px;
+    max-height: 80vh;
 }
 
 body.french-casual-theme .admin-msg-body {
-    padding: 22px 26px 24px;
+    padding: 20px 24px 24px;
     color: var(--fc-ink-sub);
     font-size: 14px;
     line-height: 1.9;
+    overflow-y: auto;
+    max-height: calc(80vh - 72px);
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 上段：W+について（オフホワイト紙 #F7F5F0 × チャコールインク #1E242B エディトリアルデザイン） */
+body.french-casual-theme .wplus-about-editorial {
+    background: #F7F5F0;
+    color: #1E242B;
+    border: 1px solid #DFDDD6;
+    border-radius: 12px;
+    padding: 22px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+body.french-casual-theme .wplus-about-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+body.french-casual-theme .wplus-about-hero-title {
+    margin: 0;
+    font-size: calc(19px * var(--w-font-scale, 1));
+    font-weight: 800;
+    line-height: 1.4;
+    color: #1E242B;
+}
+
+body.french-casual-theme .admin-msg-body .wplus-about-lead {
+    margin: 0;
+    font-size: calc(13.5px * var(--w-font-scale, 1));
+    line-height: 1.7;
+    color: #3A424B;
+}
+
+body.french-casual-theme .wplus-about-free-box {
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    background: #FFFFFF;
+    border: 1px solid #DFDDD6;
+    border-left: 3px solid #1E242B;
+    border-radius: 8px;
+    font-size: calc(12.5px * var(--w-font-scale, 1));
+    font-weight: 700;
+    color: #1E242B;
+    line-height: 1.4;
+}
+
+body.french-casual-theme .wplus-about-section-title {
+    margin: 0 0 4px;
+    font-size: calc(15.5px * var(--w-font-scale, 1));
+    font-weight: 800;
+    line-height: 1.4;
+    color: #1E242B;
+}
+
+body.french-casual-theme .wplus-about-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+body.french-casual-theme .wplus-about-card {
+    background: #FFFFFF;
+    border: 1px solid #DFDDD6;
+    border-radius: 10px;
+    padding: 14px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+body.french-casual-theme .wplus-about-card-icon {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #1E242B;
+    background: #F7F5F0;
+    border: 1px solid #DFDDD6;
+    border-radius: 7px;
+}
+
+body.french-casual-theme .wplus-about-card-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+body.french-casual-theme .wplus-about-card-title {
+    margin: 0;
+    font-size: calc(13px * var(--w-font-scale, 1));
+    font-weight: 700;
+    line-height: 1.4;
+    color: #1E242B;
+}
+
+body.french-casual-theme .admin-msg-body .wplus-about-card-desc {
+    margin: 0;
+    font-size: calc(12px * var(--w-font-scale, 1));
+    line-height: 1.6;
+    color: #4A525B;
+}
+
+body.french-casual-theme .wplus-about-divider {
+    border: none;
+    border-top: 1px solid var(--fc-border, #DFDDD6);
+    margin: 22px 0 18px;
+}
+
+body.french-casual-theme .admin-msg-legacy-heading {
+    margin: 0 0 12px;
+    font-size: calc(15px * var(--w-font-scale, 1));
+    font-weight: 800;
+    color: var(--fc-primary);
+    line-height: 1.4;
 }
 
 body.french-casual-theme .admin-msg-body p {
@@ -6395,8 +6519,22 @@ body.french-casual-theme .brand-title-tail {
     }
 
     body.french-casual-theme .admin-msg-body {
-        padding: 18px 18px 20px;
+        padding: 16px 14px 20px;
         font-size: 13.5px;
+    }
+
+    body.french-casual-theme .wplus-about-editorial {
+        padding: 16px 14px;
+        gap: 18px;
+    }
+
+    body.french-casual-theme .wplus-about-hero-title {
+        font-size: calc(17px * var(--w-font-scale, 1));
+    }
+
+    body.french-casual-theme .wplus-about-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
     }
 
     body.french-casual-theme .last-updated-badge {
@@ -6694,7 +6832,7 @@ body.french-casual-theme .french-kicker {
     font-style: italic;
     font-variant-numeric: lining-nums;
     font-feature-settings: "lnum" 1;
-    font-size: 16.5px;
+    font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.05em;
     color: var(--fc-accent);
@@ -11288,7 +11426,7 @@ body.french-casual-theme:not(.font-size-small) .footer-guide-link {
 }
 
 body.french-casual-theme:not(.font-size-small) .french-kicker {
-    font-size: 11.5px;
+    font-size: 13px;
 }
 
 body.french-casual-theme:not(.font-size-small) .section-title {
@@ -11835,7 +11973,7 @@ body.french-casual-theme.font-size-large .footer-guide-link {
 }
 
 body.french-casual-theme.font-size-large .french-kicker {
-    font-size: 13px;
+    font-size: 14.5px;
 }
 
 body.french-casual-theme.font-size-large .section-title {

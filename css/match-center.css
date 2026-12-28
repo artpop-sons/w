@@ -598,14 +598,16 @@
 
 .mc-date-tabs {
     display: flex;
-    align-items: center;
-    gap: 14px;
+    align-items: flex-end;
+    gap: 4px;
     overflow-x: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    padding: 2px 2px 4px;
+    padding: 4px 4px 0;
     scroll-behavior: smooth;
     flex: 1;
+    min-width: 0;
+    box-shadow: inset 0 -1px 0 var(--border-color, #E5DED6);
 }
 
 .mc-date-tabs::-webkit-scrollbar {
@@ -618,36 +620,48 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 5px 3px 6px;
-    border-radius: 0;
-    border: none;
-    border-bottom: 2.5px solid transparent;
+    padding: 6px 10px 7px;
+    border-radius: 6px 6px 0 0;
+    border-top: 3px solid transparent;
+    border-left: 1px solid transparent;
+    border-right: 1px solid transparent;
+    border-bottom: none;
     background: transparent;
     color: var(--fc-ink-sub, #64748B);
     font-family: var(--fc-font-jp, sans-serif);
     font-size: 0.8rem;
     font-weight: 600;
+    line-height: 1.25;
     cursor: pointer;
     white-space: nowrap;
-    transition: color 0.16s ease, border-color 0.16s ease;
+    transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
-.mc-date-tab:hover {
-    border-bottom-color: rgba(27, 39, 66, 0.28);
+.mc-date-tab:not(.is-active):hover {
     color: #1B2742;
-    background: transparent;
+    background: rgba(27, 39, 66, 0.04);
 }
 
 .mc-date-tab.is-active {
-    background: transparent;
-    border-bottom-color: #D63649;
-    color: #1B2742;
+    position: relative;
+    z-index: 1;
+    background: #FFFFFF;
+    border-top-color: var(--fc-accent, #D63649);
+    border-left-color: var(--border-color, #E5DED6);
+    border-right-color: var(--border-color, #E5DED6);
+    color: #1E293B;
     font-weight: 700;
     box-shadow: none;
 }
 
+.mc-date-tab.is-active .mc-date-games-cnt {
+    color: var(--fc-ink-sub, #64748B);
+    font-weight: 600;
+    opacity: 0.85;
+}
+
 .mc-date-tab.is-active .dow-sun {
-    color: #D63649;
+    color: var(--fc-accent, #D63649);
 }
 
 .mc-date-games-cnt {
@@ -791,7 +805,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 10px;
 }
 
@@ -803,6 +817,8 @@
     padding: 2px 8px;
     border-radius: 4px;
     text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .mc-div-badge.is-premier {
@@ -878,6 +894,17 @@
     background: #FDF2F4;
     color: #B91C32;
     border: 1px solid #F3C6CD;
+}
+
+.mc-status-badge.is-scheduled-datetime {
+    font-size: 0.64rem;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .mc-status-badge.is-live {
@@ -3172,22 +3199,33 @@ html[data-theme="dark"] .mc-all-sched-btn:hover {
     color: #F0F6FC;
 }
 
+html[data-theme="dark"] .mc-date-tabs {
+    box-shadow: inset 0 -1px 0 var(--dm-border-subtle, #30363D);
+}
+
 html[data-theme="dark"] .mc-date-tab {
     background: transparent;
     border-color: transparent;
     color: var(--text-secondary, #8B949E);
 }
 
-html[data-theme="dark"] .mc-date-tab:hover {
-    border-bottom-color: rgba(147, 197, 253, 0.38);
+html[data-theme="dark"] .mc-date-tab:not(.is-active):hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: transparent;
     color: #E6EDF3;
 }
 
 html[data-theme="dark"] .mc-date-tab.is-active {
-    background: transparent;
-    border-bottom-color: #FB7185;
+    background: var(--dm-bg-subtle, #1E242C);
+    border-top-color: #FB7185;
+    border-left-color: var(--dm-border-subtle, #30363D);
+    border-right-color: var(--dm-border-subtle, #30363D);
     color: #F0F6FC;
     box-shadow: none;
+}
+
+html[data-theme="dark"] .mc-date-tab.is-active .mc-date-games-cnt {
+    color: var(--text-secondary, #8B949E);
 }
 
 html[data-theme="dark"] .mc-date-tab.is-active .dow-sun {
@@ -4027,7 +4065,6 @@ html[data-theme="dark"] .mc-top3-val {
 }
 
 .mc-mx-kicker {
-    font-size: 0.72rem;
     line-height: 1.2;
 }
 
@@ -4634,6 +4671,11 @@ body.french-casual-theme:not(.font-size-small) .mc-status-badge {
     font-size: 0.76rem;
 }
 
+body.french-casual-theme:not(.font-size-small) .mc-status-badge.is-scheduled-datetime {
+    font-size: 0.7rem;
+    letter-spacing: 0.01em;
+}
+
 body.french-casual-theme:not(.font-size-small) #home-match-center .mc-team-name {
     font-size: 0.98rem;
 }
@@ -4909,10 +4951,6 @@ body.french-casual-theme:not(.font-size-small) .mc-cal-latest-btn {
 }
 
 /* 星取表モーダル (M) */
-body.french-casual-theme:not(.font-size-small) .mc-mx-kicker {
-    font-size: 0.8rem;
-}
-
 body.french-casual-theme:not(.font-size-small) .mc-mx-title {
     font-size: 1.18rem;
 }
@@ -5006,6 +5044,11 @@ body.french-casual-theme.font-size-large .mc-div-badge {
 
 body.french-casual-theme.font-size-large .mc-status-badge {
     font-size: 0.84rem;
+}
+
+body.french-casual-theme.font-size-large .mc-status-badge.is-scheduled-datetime {
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
 }
 
 body.french-casual-theme.font-size-large #home-match-center .mc-team-name {
@@ -5283,10 +5326,6 @@ body.french-casual-theme.font-size-large .mc-cal-latest-btn {
 }
 
 /* 星取表モーダル (L) */
-body.french-casual-theme.font-size-large .mc-mx-kicker {
-    font-size: 0.88rem;
-}
-
 body.french-casual-theme.font-size-large .mc-mx-title {
     font-size: 1.3rem;
 }

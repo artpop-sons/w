@@ -127,6 +127,18 @@
         return '<span class="mc-status-badge is-scheduled">開催予定</span>';
     }
 
+    function formatScheduledTopLabel(g) {
+        const timeStr = String((g && g['開始時間']) || '').trim();
+        const timeMatch = timeStr.match(/^(\d{1,2}):(\d{2})$/);
+        if (timeMatch) {
+            const hour = parseInt(timeMatch[1], 10);
+            const min = timeMatch[2];
+            return (min === '00') ? `${hour}時開始予定` : `${hour}時${min}分開始予定`;
+        }
+        if (timeStr) return timeStr;
+        return '開催予定';
+    }
+
     function parseNonNegInt(val) {
         if (val === null || val === undefined || val === '' || typeof val === 'boolean') return null;
         const n = Number(val);
@@ -864,7 +876,11 @@
 
             const htEntry = getHalftimeEntry(g);
             const isHalftime = Boolean(htEntry);
+            const isScheduledCard = (status === 'scheduled' && !isHalftime);
             const statusBadgeHtml = renderStatusBadgeHtml(status, Boolean(g['is_provisional']), isHalftime);
+            const desktopStatusBadgeHtml = isScheduledCard
+                ? `<span class="mc-status-badge is-scheduled is-scheduled-datetime">${esc(formatScheduledTopLabel(g))}</span>`
+                : statusBadgeHtml;
 
             const isFinal = status === 'final';
             const hs = isFinal ? Number(g['HOME得点']) : (isHalftime ? htEntry.home_score : NaN);
@@ -914,8 +930,7 @@
                 </div>
             `;
 
-            const timeStr = g['開始時間'] || '';
-            const dtText = `${g['試合日']}${timeStr ? ' | ' + timeStr : ''}`;
+            const timeStr = String(g['開始時間'] || '').trim();
             const venueText = (g['会場名'] || '').replace(/（.*?）$/, '');
             const ctaText = status === 'final' ? '詳細・TOP3 →' : 'プレビュー →';
             const htSubRowHtml = isHalftime
@@ -950,13 +965,13 @@
                     <div class="mc-card-desktop">
                         <div class="mc-card-top">
                             <span class="mc-div-badge ${badgeCls}">${esc(divLabel)}</span>
-                            ${statusBadgeHtml}
+                            ${desktopStatusBadgeHtml}
                         </div>
                         ${htSubRowHtml}
                         ${bodyHtml}
                         <div class="mc-card-footer">
                             <div class="mc-card-meta">
-                                <span class="mc-meta-datetime">${esc(dtText)}</span>
+                                ${!isScheduledCard && !isFinal && timeStr ? `<span class="mc-meta-datetime">${esc(timeStr)}</span>` : ''}
                                 ${venueText ? `<span class="mc-meta-venue">${esc(venueText)}</span>` : ''}
                             </div>
                             <span class="mc-card-cta">${ctaText}</span>

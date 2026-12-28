@@ -79,6 +79,7 @@
         'ささやかなワクワクを+': "for Every Women's Basketball Game+",
         'ファンサイト': 'Fan Site',
         '管理人からのメッセージ': 'Note from Admin',
+        'W+(ダブリュー・プラス)について': 'About W+',
         '更新情報：': 'Updates: ',
         '試合データ：': 'Games: ',
         'ディビジョン:': 'Division:',
@@ -768,6 +769,18 @@
         if ((m = text.match(/^他(\d+)試合をすべて見る\s*∨$/))) {
             const n = Number(m[1]);
             return `Show all ${n} more ${n === 1 ? 'game' : 'games'} ∨`;
+        }
+        if ((m = text.match(/^(\d{4}\/\d{2}\/\d{2})\s*\|\s*(\d{1,2})時(\d{2})分開始予定$/))) {
+            return `${m[1]} | ${m[2]}:${m[3]}`;
+        }
+        if ((m = text.match(/^(\d{4}\/\d{2}\/\d{2})\s*\|\s*(\d{1,2})時開始予定$/))) {
+            return `${m[1]} | ${m[2]}:00`;
+        }
+        if ((m = text.match(/^(\d{1,2})時(\d{2})分開始予定$/))) {
+            return `${m[1]}:${m[2]}`;
+        }
+        if ((m = text.match(/^(\d{1,2})時開始予定$/))) {
+            return `${m[1]}:00`;
         }
 
         // 再生回数・経過年数
