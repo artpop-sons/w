@@ -916,7 +916,7 @@
     }
 
     async function renderTeamDirectoryHub() {
-        const host = document.getElementById('tp-hub-teams-pane');
+        const host = document.getElementById('tp-hub-teams-directory') || document.getElementById('tp-hub-teams-pane');
         if (!host) return;
 
         if (!host.innerHTML) {
@@ -931,8 +931,8 @@
         ]);
 
         const divs = [
-            { key: 'premier', title: 'Wリーグ プレミア', isFuture: false },
-            { key: 'future', title: 'Wリーグ フューチャー', isFuture: true }
+            { key: 'premier', title: 'Wリーグ プレミア', kicker: 'Premier Division', isFuture: false },
+            { key: 'future', title: 'Wリーグ フューチャー', kicker: 'Future Division', isFuture: true }
         ];
 
         const getStarterBenchSummary = (teamName, divKey, fallbackGames) => {
@@ -969,12 +969,20 @@
             };
         };
 
+        const formatTeamCardName = (teamName) => {
+            const raw = String(teamName || '').trim();
+            if (!raw) return '';
+            // 英字のみのチーム名（例: SMBC TOKYO SOLUA）は単語間のスペースを維持する
+            if (/^[A-Za-z0-9\s\-_.]+$/.test(raw)) {
+                return raw.replace(/\s+/g, ' ');
+            }
+            return raw.replace(/[\s\u3000]+/g, '');
+        };
+
         const renderTeamTileHtml = (t, divKey, offRankMap, defRankMap, benchMap, starterRankMap, benchRankMap) => {
             const color = getTeamColor(t.team_name);
             const onColor = getContrastTextColor(color);
-            const nick = (typeof global.getTeamNickname === 'function')
-                ? global.getTeamNickname(t.team_name)
-                : t.team_name;
+            const fullName = formatTeamCardName(t.team_name);
             const rankNum = Number(t.rank || 99);
             let zonePillHtml = '';
             if (divKey === 'premier') {
@@ -1089,7 +1097,7 @@
                         </div>
                         <div class="tp-dir-name-row">
                             ${logoHtml}
-                            <div class="tp-dir-name">${esc(nick)}</div>
+                            <div class="tp-dir-name">${esc(fullName)}</div>
                         </div>
                         <div class="tp-dir-charts-row${benchBlockHtml ? '' : ' is-single'}">
                             <div class="tp-dir-balance-wrap">
@@ -1182,9 +1190,12 @@
             }).join('');
 
             return `
-                <section class="tp-dir-div-block${d.isFuture ? ' is-future' : ''}" data-tp-dir-div="${d.key}"${d.key !== activeDiv ? ' hidden' : ''}>
-                    <div class="tp-dir-div-head">
-                        <h2 class="tp-dir-div-title">${esc(d.title)}</h2>
+                <section class="card-section tp-dir-div-block${d.isFuture ? ' is-future' : ''}" data-tp-dir-div="${d.key}"${d.key !== activeDiv ? ' hidden' : ''}>
+                    <div class="section-header tp-dir-div-head">
+                        <div>
+                            <span class="french-kicker">${esc(d.kicker)}</span>
+                            <h2 class="section-title tp-dir-div-title">${esc(d.title)}</h2>
+                        </div>
                         <span class="tp-dir-div-count">${teamsList.length}チーム</span>
                     </div>
                     ${zonesHtml}
@@ -1223,6 +1234,9 @@
 
         if (nextMode === 'teams') {
             renderTeamDirectoryHub();
+            if (typeof global.renderTeamPhysicalBenchTable === 'function') {
+                global.renderTeamPhysicalBenchTable();
+            }
         }
     }
 

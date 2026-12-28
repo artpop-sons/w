@@ -8678,8 +8678,6 @@ body.french-casual-theme #matchup-milestone-box .ms-banner-head {
     border-bottom: 1px solid var(--fc-border);
 }
 
-body.french-casual-theme #matchup-hometown-box .bday-banner-head::before,
-body.french-casual-theme #matchup-birthday-box .bday-banner-head::before,
 body.french-casual-theme #matchup-milestone-box .ms-banner-head::before {
     flex: 0 0 100%;
     font-family: var(--fc-font-en-script);
@@ -8689,26 +8687,13 @@ body.french-casual-theme #matchup-milestone-box .ms-banner-head::before {
     letter-spacing: 0.05em;
     color: var(--fc-accent);
     line-height: 1.2;
-}
-
-body.french-casual-theme #matchup-hometown-box .bday-banner-head::before {
-    content: "Hometown Players";
-}
-
-body.french-casual-theme #matchup-birthday-box .bday-banner-head::before {
-    content: "Birthdays";
-}
-
-body.french-casual-theme #matchup-birthday-box.has-today-celebration .bday-banner-head::before {
-    content: "Happy Birthday";
-}
-
-body.french-casual-theme #matchup-milestone-box .ms-banner-head::before {
     content: "Milestone Watch";
 }
 
-body.french-casual-theme #matchup-hometown-box .hometown-banner-title,
-body.french-casual-theme #matchup-birthday-box .bday-banner-title,
+body.french-casual-theme #matchup-highlights-row .bday-banner-head .pbp-subtitle {
+    margin: 0;
+}
+
 body.french-casual-theme #matchup-milestone-box .ms-banner-title {
     display: inline-flex;
     align-items: center;
@@ -8719,8 +8704,6 @@ body.french-casual-theme #matchup-milestone-box .ms-banner-title {
     color: var(--fc-ink);
 }
 
-body.french-casual-theme #matchup-hometown-box .hometown-banner-title::before,
-body.french-casual-theme #matchup-birthday-box .bday-banner-title::before,
 body.french-casual-theme #matchup-milestone-box .ms-banner-title::before {
     content: "";
     display: inline-block;
@@ -14130,11 +14113,7 @@ body.french-casual-theme:not(.font-size-small) .q-winrate-diff,
 body.french-casual-theme:not(.font-size-small) .q-winrate-row.is-sub { font-size: 13px; }
 
 /* 対戦カード：凱旋・地元 / 誕生日 / 記録達成カウントダウン（ID高詳細度対応） */
-body.french-casual-theme:not(.font-size-small) #matchup-hometown-box .bday-banner-head::before,
-body.french-casual-theme:not(.font-size-small) #matchup-birthday-box .bday-banner-head::before,
 body.french-casual-theme:not(.font-size-small) #matchup-milestone-box .ms-banner-head::before { font-size: 17px; }
-body.french-casual-theme:not(.font-size-small) #matchup-hometown-box .hometown-banner-title,
-body.french-casual-theme:not(.font-size-small) #matchup-birthday-box .bday-banner-title,
 body.french-casual-theme:not(.font-size-small) #matchup-milestone-box .ms-banner-title { font-size: 15.5px; }
 body.french-casual-theme:not(.font-size-small) #matchup-hometown-box .hometown-banner-sub,
 body.french-casual-theme:not(.font-size-small) #matchup-birthday-box .bday-banner-sub,
@@ -14193,11 +14172,7 @@ body.french-casual-theme.font-size-large .q-winrate-diff,
 body.french-casual-theme.font-size-large .q-winrate-row.is-sub { font-size: 14.5px; }
 
 /* 対戦カード：凱旋・地元 / 誕生日 / 記録達成カウントダウン（Lサイズ） */
-body.french-casual-theme.font-size-large #matchup-hometown-box .bday-banner-head::before,
-body.french-casual-theme.font-size-large #matchup-birthday-box .bday-banner-head::before,
 body.french-casual-theme.font-size-large #matchup-milestone-box .ms-banner-head::before { font-size: 19px; }
-body.french-casual-theme.font-size-large #matchup-hometown-box .hometown-banner-title,
-body.french-casual-theme.font-size-large #matchup-birthday-box .bday-banner-title,
 body.french-casual-theme.font-size-large #matchup-milestone-box .ms-banner-title { font-size: 17px; }
 body.french-casual-theme.font-size-large #matchup-hometown-box .hometown-banner-sub,
 body.french-casual-theme.font-size-large #matchup-birthday-box .bday-banner-sub,

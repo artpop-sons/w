@@ -2487,8 +2487,8 @@ html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .twp-bento-d
     }
 }
 
-/* PC幅（>= 1377px、または 1134px〜1376px のマウス環境）：W+ PRESS 04番まで表示 / バックナンバー MVP は選出理由の見出しのみ 1行1列 */
-@media (min-width: 1377px), (min-width: 1134px) and (hover: hover) and (pointer: fine) {
+/* PC幅（>= 1376px、または 1134px〜1375px のマウス環境）：W+ PRESS 04番まで表示 / バックナンバー MVP は選出理由の見出しのみ 1行1列 */
+@media (min-width: 1376px), (min-width: 1134px) and (hover: hover) and (pointer: fine) {
     #home-todays-wplus[data-fun-layout="bento"] .twp-bento-newspaper-tile .hn-cover-index-item {
         padding: 6px 0;
     }
@@ -2532,8 +2532,8 @@ html[data-theme="dark"] #home-todays-wplus[data-fun-layout="bento"] .twp-bento-d
     display: none;
 }
 
-/* iPad / iPad mini（744px〜1133px、および 1134px〜1376px のタッチデバイス）：2カラム構成（上段2列 / 中段: 左W+ PRESS 2行スパン＋右 名勝負・MVP 2行1列 / 下段2列） */
-@media (min-width: 744px) and (max-width: 1133px), (min-width: 1134px) and (max-width: 1376px) and (hover: none) and (pointer: coarse) {
+/* iPad / iPad mini（744px〜1133px、および 1134px〜1375px のタッチデバイス）：2カラム構成（上段2列 / 中段: 左W+ PRESS 2行スパン＋右 名勝負・MVP 2行1列 / 下段2列） */
+@media (min-width: 744px) and (max-width: 1133px), (min-width: 1134px) and (max-width: 1375px) and (hover: none) and (pointer: coarse) {
     #home-todays-wplus[data-fun-layout="bento"] .twp-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -2420,7 +2420,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = '46329c3b';
+    const I18N_SCRIPT_VER = '66246fe7';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {
@@ -3333,6 +3333,7 @@ function jumpToPlayerDetail(playerName) {
     const sel = document.getElementById('detail-player-select');
     if (sel) sel.value = playerName;
     renderTab2PlayerDetail();
+    renderTeamPhysicalBenchTable();
     _dirtyTabs.delete('tab-player');
     switchTab('tab-player');
     if (typeof window.trackGaEvent === 'function' && playerName) {
@@ -4117,6 +4118,7 @@ function renderTabIfDirty(tabId) {
     } else if (tabId === 'tab-fanzone') {
         renderFanZoneTab();
     } else if (tabId === 'tab-player') {
+        renderTeamPhysicalBenchTable();
         renderTab2PlayerDetail();
     } else if (tabId === 'tab-club') {
         renderCareerClubRoster();
@@ -5733,7 +5735,6 @@ async function renderPlayerMatchdayAwards(player) {
     container.innerHTML = `
         <div class="player-ma-head">
             <div class="player-ma-head-left">
-                <span class="french-kicker player-ma-kicker">W+ Original Picks</span>
                 <div class="player-ma-title-wrap">
                     <span class="player-ma-title">MATCHDAY LEADERS 受賞歴</span>
                     <span class="player-ma-count">${entries.length}日</span>
@@ -7365,6 +7366,7 @@ function renderPbpTeamLauncher() {
 
     container.innerHTML = `
         <div class="pbp-launcher-hero">
+            <span class="french-kicker">Play-by-Play Engine</span>
             <h2>⚡ 全チーム 6軸高度解析エンジン（Play-by-Play オンデマンド分析）</h2>
             <p>
                 <strong>全15チームのOn/Off得失点差・ラインナップ組み合わせ傾向・得点関与率・出場区間ローテーション・被ファウル獲得・TO直後の攻防・タイムアウト明け展開</strong>を1秒単位で振り返れます。
@@ -9039,7 +9041,7 @@ function renderFanZoneMatchup() {
             matchupHometownBox.hidden = false;
             matchupHometownBox.innerHTML = `
                 <div class="bday-banner-head">
-                    <span class="hometown-banner-title">📍 開催地（${escapeHtmlStr(prefLabel)}）出身の地元・凱旋選手</span>
+                    <h3 class="pbp-subtitle">📍 開催地（${escapeHtmlStr(prefLabel)}）出身の地元・凱旋選手</h3>
                     <span class="hometown-banner-sub">次回直接対決${visibleUpcoming.length}試合の開催地 (${hometownPlayers.length}名)</span>
                 </div>
                 ${chipsHtml}
@@ -9063,7 +9065,7 @@ function renderFanZoneMatchup() {
             matchupBdayBox.classList.toggle('has-today-celebration', hasToday);
             matchupBdayBox.innerHTML = `
                 <div class="bday-banner-head">
-                    <span class="bday-banner-title">${hasToday ? '本日お誕生日 ＆ この対戦カードのバースデー選手' : 'この対戦カードのバースデー選手'}</span>
+                    <h3 class="pbp-subtitle">${hasToday ? '本日お誕生日 ＆ この対戦カードのバースデー選手' : 'この対戦カードのバースデー選手'}</h3>
                     <span class="bday-banner-sub">前後7日以内 (${bdayItems.length}名)</span>
                 </div>
                 <div class="bday-chips-row">
@@ -9949,12 +9951,7 @@ function renderPositionAndSizeSection() {
     });
 }
 
-function renderTeamStarterBenchAndPhysicalSection() {
-    const chartBenchDiv = document.getElementById('team-starter-bench-chart');
-    const chartPhysDiv = document.getElementById('team-physical-age-chart');
-    const tbody = document.querySelector('#team-physical-bench-table tbody');
-    if (!chartBenchDiv || !chartPhysDiv || !tbody) return;
-
+function buildTeamStarterBenchAndPhysicalSummaries() {
     const teamSummaries = APP_STATE.teams.map(t => {
         const tName = t['チーム名'];
         const tPlayers = APP_STATE.players.filter(p => p['チーム名'] === tName);
@@ -10038,62 +10035,16 @@ function renderTeamStarterBenchAndPhysicalSection() {
         };
     });
 
-    // 1. スタメン vs ベンチ得点グラフ
     const sortedByBench = [...teamSummaries].sort((a, b) => b.benchPpg - a.benchPpg);
-    Plotly.newPlot('team-starter-bench-chart', [
-        {
-            x: sortedByBench.map(s => s.nick),
-            y: sortedByBench.map(s => Number(s.starterPpg.toFixed(1))),
-            name: 'スタメン平均得点 (PPG)',
-            type: 'bar',
-            marker: { color: FC_CHART.navy },
-            text: sortedByBench.map(s => `${s.starterPpg.toFixed(1)}点`),
-            textposition: 'inside'
-        },
-        {
-            x: sortedByBench.map(s => s.nick),
-            y: sortedByBench.map(s => Number(s.benchPpg.toFixed(1))),
-            name: 'ベンチメンバー平均得点 (PPG)',
-            type: 'bar',
-            marker: { color: FC_CHART.gold },
-            text: sortedByBench.map(s => `${s.benchPpg.toFixed(1)}点 (${s.benchShare.toFixed(1)}%)`),
-            textposition: 'inside'
-        }
-    ], fcLayout({
-        title: { text: '<b>チーム別 スタメン得点 vs ベンチ得点（選手層の厚さ比較）</b>', font: { size: 14.5 } },
-        barmode: 'stack',
-        yaxis: { title: '1試合平均得点 (PPG)', gridcolor: FC_CHART.grid },
-        legend: { orientation: 'h', y: -0.22, x: 0.5, xanchor: 'center' },
-        margin: { t: 50, l: 50, r: 20, b: 70 }
-    }), { responsive: true, displayModeBar: false });
+    return { teamSummaries, sortedByBench };
+}
 
-    // 2. 平均身長 × 平均年齢 マトリクス (バブルサイズ = ベンチ得点シェア)
-    Plotly.newPlot('team-physical-age-chart', [{
-        x: teamSummaries.map(s => Number(s.wAvgAge.toFixed(2))),
-        y: teamSummaries.map(s => Number(s.wAvgH.toFixed(2))),
-        text: teamSummaries.map(s => s.nick),
-        mode: 'markers+text',
-        textposition: 'top center',
-        textfont: { size: 11, color: FC_CHART.ink },
-        type: 'scatter',
-        marker: {
-            size: teamSummaries.map(s => Math.max(s.benchShare * 0.9, 14)),
-            color: teamSummaries.map((s, i) => TEAM_COLORS[s.teamName] || PALETTE[i % PALETTE.length]),
-            opacity: 0.88,
-            line: { width: 2, color: '#ffffff' }
-        },
-        hovertemplate: '<b>%{text}</b><br>主力加重平均年齢: %{x}歳<br>主力加重平均身長: %{y}cm<extra></extra>'
-    }], fcLayout({
-        title: {
-            text: '<b>チーム別 フィジカル＆世代マトリクス (出場時間加重 平均年齢 × 平均身長)</b>',
-            font: { size: 14.5 }
-        },
-        xaxis: { title: '主力加重 平均年齢 (歳) → 右ほどベテラン層が厚い', gridcolor: FC_CHART.grid },
-        yaxis: { title: '主力加重 平均身長 (cm) → 上ほど大型ラインナップ', gridcolor: FC_CHART.grid },
-        margin: { t: 55, l: 55, r: 30, b: 55 }
-    }), { responsive: true, displayModeBar: false });
+function renderTeamPhysicalBenchTable(precomputed) {
+    const tbody = document.querySelector('#team-physical-bench-table tbody');
+    if (!tbody) return;
+    if (!precomputed && (!Array.isArray(APP_STATE.teams) || APP_STATE.teams.length === 0)) return;
 
-    // 3. テーブル描画
+    const { sortedByBench } = precomputed || buildTeamStarterBenchAndPhysicalSummaries();
     tbody.innerHTML = '';
     sortedByBench.forEach(s => {
         const tallestHtml = s.tallestPlayer
@@ -10106,9 +10057,10 @@ function renderTeamStarterBenchAndPhysicalSection() {
                    <small style="color:#64748b;">(計${s.topSixthMan.totPts}点 / ${s.topSixthMan.avgPts.toFixed(1)}PPG)</small>
                </div>`
             : '-';
+        const teamLabel = s.nick || getTeamNickname(s.teamName);
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td style="text-align:left; font-weight:800;">${getTeamLogoHtml(s.team || s.teamName, 'team-logo-inline')}${s.teamName}</td>
+            <td style="text-align:left; font-weight:800;">${getTeamLogoHtml(s.team || s.teamName, 'team-logo-inline')}${teamLabel}</td>
             <td style="text-align:center;"><b>${s.avgAge.toFixed(1)}歳</b> <small style="color:#64748b;">(主力 ${s.wAvgAge.toFixed(1)}歳)</small></td>
             <td style="text-align:center;"><b>${s.avgH.toFixed(1)}cm</b> <small style="color:#64748b;">(主力 ${s.wAvgH.toFixed(1)}cm)</small></td>
             <td style="text-align:left;">${tallestHtml}</td>
@@ -10123,5 +10075,82 @@ function renderTeamStarterBenchAndPhysicalSection() {
         });
         tbody.appendChild(tr);
     });
+}
+
+function renderTeamStarterBenchAndPhysicalSection() {
+    const chartBenchDiv = document.getElementById('team-starter-bench-chart');
+    const chartPhysDiv = document.getElementById('team-physical-age-chart');
+    const tbody = document.querySelector('#team-physical-bench-table tbody');
+    if (!chartBenchDiv && !chartPhysDiv && !tbody) return;
+
+    const summaries = buildTeamStarterBenchAndPhysicalSummaries();
+    const { teamSummaries, sortedByBench } = summaries;
+
+    // 1. スタメン vs ベンチ得点グラフ
+    if (chartBenchDiv) {
+        Plotly.newPlot('team-starter-bench-chart', [
+            {
+                x: sortedByBench.map(s => s.nick),
+                y: sortedByBench.map(s => Number(s.starterPpg.toFixed(1))),
+                name: 'スタメン平均得点 (PPG)',
+                type: 'bar',
+                marker: { color: FC_CHART.navy },
+                text: sortedByBench.map(s => `${s.starterPpg.toFixed(1)}点`),
+                textposition: 'inside'
+            },
+            {
+                x: sortedByBench.map(s => s.nick),
+                y: sortedByBench.map(s => Number(s.benchPpg.toFixed(1))),
+                name: 'ベンチメンバー平均得点 (PPG)',
+                type: 'bar',
+                marker: { color: FC_CHART.gold },
+                text: sortedByBench.map(s => `${s.benchPpg.toFixed(1)}点 (${s.benchShare.toFixed(1)}%)`),
+                textposition: 'inside'
+            }
+        ], fcLayout({
+            title: { text: '<b>チーム別 スタメン得点 vs ベンチ得点（選手層の厚さ比較）</b>', font: { size: 14.5 } },
+            barmode: 'stack',
+            yaxis: { title: '1試合平均得点 (PPG)', gridcolor: FC_CHART.grid },
+            legend: { orientation: 'h', y: -0.22, x: 0.5, xanchor: 'center' },
+            margin: { t: 50, l: 50, r: 20, b: 70 }
+        }), { responsive: true, displayModeBar: false });
+    }
+
+    // 2. 平均身長 × 平均年齢 マトリクス (バブルサイズ = ベンチ得点シェア)
+    if (chartPhysDiv) {
+        Plotly.newPlot('team-physical-age-chart', [{
+            x: teamSummaries.map(s => Number(s.wAvgAge.toFixed(2))),
+            y: teamSummaries.map(s => Number(s.wAvgH.toFixed(2))),
+            text: teamSummaries.map(s => s.nick),
+            mode: 'markers+text',
+            textposition: 'top center',
+            textfont: { size: 11, color: FC_CHART.ink },
+            type: 'scatter',
+            marker: {
+                size: teamSummaries.map(s => Math.max(s.benchShare * 0.9, 14)),
+                color: teamSummaries.map((s, i) => TEAM_COLORS[s.teamName] || PALETTE[i % PALETTE.length]),
+                opacity: 0.88,
+                line: { width: 2, color: '#ffffff' }
+            },
+            hovertemplate: '<b>%{text}</b><br>主力加重平均年齢: %{x}歳<br>主力加重平均身長: %{y}cm<extra></extra>'
+        }], fcLayout({
+            title: {
+                text: '<b>チーム別 フィジカル＆世代マトリクス (出場時間加重 平均年齢 × 平均身長)</b>',
+                font: { size: 14.5 }
+            },
+            xaxis: { title: '主力加重 平均年齢 (歳) → 右ほどベテラン層が厚い', gridcolor: FC_CHART.grid },
+            yaxis: { title: '主力加重 平均身長 (cm) → 上ほど大型ラインナップ', gridcolor: FC_CHART.grid },
+            margin: { t: 55, l: 55, r: 30, b: 55 }
+        }), { responsive: true, displayModeBar: false });
+    }
+
+    // 3. テーブル描画（旧位置互換用。新位置では tab-player 表示時にも renderTeamPhysicalBenchTable() を呼ぶ）
+    if (tbody) {
+        renderTeamPhysicalBenchTable(summaries);
+    }
+}
+
+if (typeof window !== 'undefined') {
+    window.renderTeamPhysicalBenchTable = renderTeamPhysicalBenchTable;
 }
 
