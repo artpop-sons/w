@@ -151,6 +151,42 @@
         </span>`;
     }
 
+    function isInternalSourceToken(token) {
+        const t = String(token || '').trim();
+        if (!t) return true;
+        if (/^(?:w_premire_full_data|w_premier_full_data|match_spotlight|match_highlights|matchday_awards|team_profiles|w_game_details|hotlines|pbp_data)$/i.test(t)) {
+            return true;
+        }
+        if (/\.(?:json|csv|py|js)$/i.test(t)) {
+            return true;
+        }
+        if (/(?:^|[\s/])(?:w_premire_full_data|w_premier_full_data|pbp_data)(?:[\s/]|$)/i.test(t)) {
+            return true;
+        }
+        return false;
+    }
+
+    function sanitizeSourceText(rawSource) {
+        const str = String(rawSource || '').trim();
+        if (!str) return '';
+        const pipeIdx = str.indexOf('|');
+        const head = pipeIdx >= 0 ? str.slice(0, pipeIdx).trim() : str;
+        const tail = pipeIdx >= 0 ? str.slice(pipeIdx + 1).trim() : '';
+
+        const cleanedHead = head
+            .replace(/\(([^)]*)\)/g, (_, inner) => {
+                const kept = inner
+                    .split(/[\/・,]/)
+                    .map(s => s.trim())
+                    .filter(s => s && !isInternalSourceToken(s));
+                return kept.length > 0 ? `(${kept.join(' / ')})` : '';
+            })
+            .replace(/\s{2,}/g, ' ')
+            .trim();
+
+        return tail ? `${cleanedHead} | ${tail}` : cleanedHead;
+    }
+
     function formatInlineChunks(text) {
         const str = String(text || '');
         const parts = str.split(/([A-Za-zァ-ヶー一-龠]+(?:\s+)?\d{1,3}-\d{1,3}(?:\s+)?[A-Za-zァ-ヶー一-龠]+(?:\([^)]+\))?)/g);
@@ -294,6 +330,50 @@
         return { statText: '', text: card.headline || '' };
     }
 
+    function buildCoverIpadDetailHtml(card) {
+        if (!card) return '';
+        const metaParts = [];
+        if (card.kicker) metaParts.push(String(card.kicker).trim());
+        if (card.periodLabel) metaParts.push(String(card.periodLabel).trim());
+        const metaHtml = metaParts.length > 0
+            ? `<div class="hn-zine-ipad-meta">${escapeHtml(metaParts.join(' · '))}</div>`
+            : '';
+
+        const summaryText = card.summaryLine ? String(card.summaryLine).trim() : '';
+        const summaryHtml = summaryText
+            ? `<div class="hn-zine-ipad-summary">${formatInlineChunks(summaryText)}</div>`
+            : '';
+
+        const rawMetrics = Array.isArray(card.metrics) ? card.metrics.slice(0, 4) : [];
+        const metricCards = rawMetrics
+            .filter(m => m && (m.label || m.value))
+            .map(m => `
+                <div class="hn-zine-ipad-metric-card">
+                    <div class="hn-zine-ipad-metric-lbl">${escapeHtml(m.label || '')}</div>
+                    <div class="hn-zine-ipad-metric-val">${escapeHtml(m.value || '')}</div>
+                    ${m.sub ? `<div class="hn-zine-ipad-metric-sub">${escapeHtml(m.sub)}</div>` : ''}
+                </div>
+            `).join('');
+        const metricsHtml = metricCards
+            ? `<div class="hn-zine-ipad-metrics">${metricCards}</div>`
+            : '';
+
+        const cleanSource = sanitizeSourceText(card.source || '');
+        const sourceHtml = cleanSource
+            ? `<div class="hn-zine-ipad-source">${escapeHtml(cleanSource)}</div>`
+            : '';
+
+        if (!metaHtml && !summaryHtml && !metricsHtml && !sourceHtml) return '';
+        return `
+            <div class="hn-zine-ipad-detail">
+                ${metaHtml}
+                ${summaryHtml}
+                ${metricsHtml}
+                ${sourceHtml}
+            </div>
+        `;
+    }
+
     function renderCoverHtml(issue) {
         if (!issue) return '';
         const cards = Array.isArray(issue.cards) ? issue.cards : [];
@@ -306,6 +386,7 @@
             ? `${escapeHtml('#' + normalizeJerseyNumber(heroCard))} / ${escapeHtml(heroCard.team || '')}`
             : '';
         const hook = getHeroHookInfo(heroCard);
+        const ipadDetailHtml = buildCoverIpadDetailHtml(heroCard);
         const tocItems = buildCoverTocItems(issue);
 
         const tocListHtml = tocItems.length > 0
@@ -356,6 +437,7 @@
                             ${hook.statText ? `<span class="hn-zine-hook-stat">${escapeHtml(hook.statText)}</span>` : ''}
                             <span class="hn-zine-hook-text">${escapeHtml(hook.text)}</span>
                         </div>
+                        ${ipadDetailHtml}
                     </div>
                     <div class="hn-zine-index-col${tocItems.length === 0 ? ' is-no-toc' : ''}">
                         ${tocListHtml}
@@ -466,7 +548,7 @@
                         <p class="hn-editorial-headline">${escapeHtml(card.headline || '')}</p>
                         <p class="hn-editorial-lead">${formatInlineChunks(card.summaryLine || '')}</p>
                         <div class="hn-pane-foot">
-                            <p class="hn-source-note">${formatInlineChunks(card.source || '')}</p>
+                            <p class="hn-source-note">${formatInlineChunks(sanitizeSourceText(card.source || ''))}</p>
                             ${renderGameLinkBtn(card)}
                         </div>
                     </div>
@@ -561,7 +643,7 @@
                         </div>
                     </div>
                     <div class="hn-pane-foot">
-                        <p class="hn-source-note">${formatInlineChunks(card.source || '')}</p>
+                        <p class="hn-source-note">${formatInlineChunks(sanitizeSourceText(card.source || ''))}</p>
                         ${renderGameLinkBtn(card)}
                     </div>
                 </div>
@@ -653,7 +735,7 @@
                     <p class="hn-editorial-lead">${escapeHtml(card.headline || '')}</p>
                     ${stampHtml}
                     <div class="hn-pane-foot">
-                        <p class="hn-source-note">${formatInlineChunks(card.source || '')}</p>
+                        <p class="hn-source-note">${formatInlineChunks(sanitizeSourceText(card.source || ''))}</p>
                         ${renderGameLinkBtn(card)}
                     </div>
                 </div>
@@ -724,7 +806,7 @@
                         <p class="hn-on-cap2">${formatInlineChunks(card.captionLine2 || '')}</p>
                     </div>
                     <div class="hn-pane-foot">
-                        <p class="hn-source-note">${formatInlineChunks(card.source || '')}</p>
+                        <p class="hn-source-note">${formatInlineChunks(sanitizeSourceText(card.source || ''))}</p>
                         ${renderGameLinkBtn(card)}
                     </div>
                 </div>
@@ -1000,6 +1082,8 @@
         renderCardUniform,
         resolveUniformColors,
         renderCoverHtml,
+        buildCoverIpadDetailHtml,
+        sanitizeSourceText,
         renderIssueSpreadHtml,
         renderCardHtml,
         renderFallbackTile

@@ -685,7 +685,7 @@
         const facePool = buildPlayerFacePool(videos);
         const faceMemoMap = new Map();
         const playerFaces = selectDailyPlayerFaceVideos(ymdDash, facePool, 2, 7, faceMemoMap);
-        const timeMachines = selectDailyTimeMachineVideos(ymdDash, videos, faceMemoMap, 2, 21);
+        const timeMachines = selectDailyTimeMachineVideos(ymdDash, videos, faceMemoMap, 1, 21);
 
         return {
             ymdDash,
@@ -1621,6 +1621,7 @@
                                 <span class="twp-crt-speaker"><span></span><span></span><span></span><span></span></span>
                             </div>
                         </div>
+                        <h4 class="twp-crt-title-below">${esc(video.title || '')}</h4>
                         ${metaHtml}
                     </button>
                     ${tagsHtml}
@@ -2144,7 +2145,7 @@
         const isBentoLayout = host.getAttribute('data-fun-layout') === 'bento';
         const classicHtml = renderClassicColumnHtml(bundle.classic, fallbackHighlight, fallbackGame, isBentoLayout);
         const faceListForRender = isBentoLayout ? faceVideos.slice(0, 1) : faceVideos;
-        const tmListForRender = isBentoLayout ? tmVideos.slice(0, 2) : tmVideos;
+        const tmListForRender = tmVideos.slice(0, 1);
         const faceHtml = renderPlayerFaceColumnHtml(faceListForRender);
         const timeMachineHtml = renderTimeMachineHtml(tmListForRender, bundle.ymdDash, isBentoLayout);
         const postmarkHtml = renderPostmarkStampHtml(bundle.ymdDash);
@@ -2207,7 +2208,7 @@
                             <h3 class="twp-col-title"><span class="twp-col-title-text">すきま時間に<br>ちょっとひと息</span></h3>
                             <div class="twp-col-body">${faceHtml}</div>
                         </article>
-                        <article class="twp-col-card is-timemachine" aria-label="あの頃にタイムスリップ 懐かしの2本">
+                        <article class="twp-col-card is-timemachine" aria-label="あの頃にタイムスリップ">
                             <h3 class="twp-col-title"><span class="twp-col-title-text">あの頃に<br>タイムスリップ</span></h3>
                             <div class="twp-col-body">${timeMachineHtml}</div>
                         </article>
