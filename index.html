@@ -539,6 +539,49 @@
                     <p class="ma-pending-sub">対象日の全試合の公式記録が確定次第、部門リーダー TOP 5 を公開します。</p>
                 </div>
                 <div id="kpi-summary-bar" class="leaders-top5-showcase"></div>
+
+                <!-- 注目ランキング TOP5 ダイジェスト (クラッチ / ホットライン) -->
+                <div class="home-top5-grid">
+                    <div class="card-section home-top5-card leaders-top5-card has-orig-ribbon">
+                        <span class="leader-original-wrap" aria-label="ここだけのオリジナルRanking"><span
+                                class="leader-original-badge"><span class="orig-sub">ここだけの</span><span
+                                    class="orig-main">オリジナル</span><span class="orig-main">Ranking</span></span></span>
+                        <div class="home-top5-header">
+                            <div class="home-top5-title-row">
+                                <h2 class="home-top5-title">クラッチタイム ランキング <span class="french-en-num">TOP 5</span></h2>
+                                <span class="leaders-latest-game-text js-latest-game-date"></span>
+                            </div>
+                            <span class="home-top5-sub">4Q/OT残り5分・5点差以内</span>
+                        </div>
+                        <div id="home-clutch-top5" class="home-top5-list"></div>
+                        <div class="home-top5-footer">
+                            <button type="button" class="home-top5-more-btn" data-jump-tab="tab-highlights"
+                                data-jump-section="stats-clutch-section">
+                                6位以降のランキングはこちら →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-section home-top5-card leaders-top5-card has-orig-ribbon">
+                        <span class="leader-original-wrap" aria-label="ここだけのオリジナルRanking"><span
+                                class="leader-original-badge"><span class="orig-sub">ここだけの</span><span
+                                    class="orig-main">オリジナル</span><span class="orig-main">Ranking</span></span></span>
+                        <div class="home-top5-header">
+                            <div class="home-top5-title-row">
+                                <h2 class="home-top5-title">ホットライン ランキング <span class="french-en-num">TOP 5</span></h2>
+                                <span class="leaders-latest-game-text js-latest-game-date"></span>
+                            </div>
+                            <span class="home-top5-sub">パサー ➔ スコアラー創出得点</span>
+                        </div>
+                        <div id="home-hotline-top5" class="home-top5-list"></div>
+                        <div class="home-top5-footer">
+                            <button type="button" class="home-top5-more-btn" data-jump-tab="tab-highlights"
+                                data-jump-section="stats-hotline-section">
+                                6位以降のランキングはこちら →
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- 試合日別 活躍選手 BEST 5（別タブ移動用にDOM保持・HOMEでは非表示） -->
@@ -762,6 +805,103 @@
                         </thead>
                         <tbody></tbody>
                     </table>
+                </div>
+            </div>
+
+            <!-- ① クラッチタイム（4Q/OT残り5分・5点差以内）の女王ランキング -->
+            <div id="stats-clutch-section" class="card-section fc-nested-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">⏱️ クラッチタイム（第4Q/OT残り5分以内・5点差以内）の勝負強さランキング</h2>
+                    </div>
+                    <div class="ranking-controls">
+                        <label>チーム絞込:
+                            <select id="clutch-team-filter">
+                                <option value="all">すべてのチーム</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div class="charts-grid two-col">
+                    <div class="pbp-subcard">
+                        <h3 class="pbp-subtitle">👑 クラッチタイム個人ランキング（選手クリックで詳細へ）</h3>
+                        <div class="stats-table-container max-h-380">
+                            <table id="clutch-player-table">
+                                <thead>
+                                    <tr>
+                                        <th>順位</th>
+                                        <th>選手名</th>
+                                        <th>チーム</th>
+                                        <th>試合</th>
+                                        <th>時間</th>
+                                        <th>総得点</th>
+                                        <th>FG (M-A / %)</th>
+                                        <th>3P (M-A)</th>
+                                        <th>FT (M-A)</th>
+                                        <th>REB</th>
+                                        <th>AST</th>
+                                        <th>+/-</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="pbp-subcard">
+                        <h3 class="pbp-subtitle">🏀 チーム別 クラッチゲーム（接戦）勝率・得失点差</h3>
+                        <div class="stats-table-container">
+                            <table id="clutch-team-table">
+                                <thead>
+                                    <tr>
+                                        <th>順位</th>
+                                        <th>チーム名</th>
+                                        <th>接戦試合数</th>
+                                        <th>勝敗 (勝率)</th>
+                                        <th>クラッチ時間</th>
+                                        <th>得点 - 失点</th>
+                                        <th>得失点差</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ② リーグ全体「ゴールデン・ホットライン（パサー → スコアラー）」ランキング -->
+            <div id="stats-hotline-section" class="card-section fc-nested-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">🤝 ゴールデン・ホットライン（パサー → スコアラー アシスト連携）ランキング</h2>
+                    </div>
+                    <div class="ranking-controls">
+                        <label>チーム絞込:
+                            <select id="hotline-team-filter">
+                                <option value="all">すべてのチーム</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div class="charts-grid two-col">
+                    <div class="stats-table-container max-h-380">
+                        <table id="league-hotline-table">
+                            <thead>
+                                <tr>
+                                    <th>順位</th>
+                                    <th>パサー ➔ スコアラー</th>
+                                    <th>チーム</th>
+                                    <th>AST数</th>
+                                    <th>創出総得点</th>
+                                    <th>内訳 (2P / 3P)</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="chart-card">
+                        <div id="league-hotline-chart" class="chart-box"></div>
+                    </div>
                 </div>
             </div>
 
