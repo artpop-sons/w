@@ -259,6 +259,8 @@ let APP_STATE = {
     bundle: null,
     league: 'premier',    // 'premier' | 'future'
     players: [],
+    earlyEntryRaw: [],
+    earlyEntryPlayers: [],
     teams: [],
     heaveEvents: [],
     selectedPlayers: [],
@@ -466,6 +468,8 @@ function hydrateBundle(bundle, sourceLabel) {
     if (badge) badge.textContent = sourceLabel;
 
     applyLeagueDivision(APP_STATE.league || 'premier');
+    syncEarlyEntryPlayersWithBundle();
+    renderEarlyEntryQuickBanners();
     if (typeof window.invalidateMatchCenterDetailsCache === 'function') {
         window.invalidateMatchCenterDetailsCache();
     }
@@ -474,6 +478,7 @@ function hydrateBundle(bundle, sourceLabel) {
     }
     initHomeQuickSearch();
     applyInitialUrlParams();
+    loadEarlyEntryProfiles();
 }
 
 let _initialUrlApplied = false;
@@ -492,7 +497,8 @@ function applyInitialUrlParams() {
             const targetNorm = norm(reqPlayer);
             const allPools = [
                 ...(APP_STATE.bundle.premier?.players || []),
-                ...(APP_STATE.bundle.future?.players || [])
+                ...(APP_STATE.bundle.future?.players || []),
+                ...(APP_STATE.earlyEntryPlayers || [])
             ];
             const hit = allPools.find(p => p['選手名'] === reqPlayer || norm(p['選手名']) === targetNorm);
             if (hit) {
@@ -563,17 +569,23 @@ function updateSeoMetadata() {
     let canonical = SEO_SITE_ORIGIN;
 
     if (tab === 'tab-player' && APP_STATE.detailPlayerName) {
-        const p = APP_STATE.players.find(x => x['選手名'] === APP_STATE.detailPlayerName);
+        const p = findPlayerForDetail(APP_STATE.detailPlayerName);
         const pName = APP_STATE.detailPlayerName;
         const teamName = p ? p['チーム名'] : '';
         const pos = p && p['ポジション'] && p['ポジション'] !== '-' ? p['ポジション'] : '';
-        const pts = p ? Number(p['ポイント'] || 0).toFixed(1) : '';
-        const reb = p ? Number(p['トータルリバウンド数'] || 0).toFixed(1) : '';
-        const ast = p ? Number(p['アシスト数'] || 0).toFixed(1) : '';
-        title = `${pName}｜スタッツ・分析｜${SEO_BASE_TITLE}`;
-        desc = p
-            ? `${pName}（${teamName}${pos ? `・${pos}` : ''}）の2026-27シーズン成績（平均${pts}得点・${reb}リバウンド・${ast}アシスト）、公式戦通算 記録達成クラブ、試合別ログ、類似タイプ選手を掲載。`
-            : `${pName}のWリーグ 2026-27シーズン個人成績・プロフィール・通算記録。`;
+        if (isEarlyEntryPlayer(p)) {
+            const safeNum = getSafePlayerNum(p);
+            title = `${pName}｜2026-27 アーリーエントリー特別プロフィール｜${SEO_BASE_TITLE}`;
+            desc = `${pName}（${teamName}${safeNum ? ` #${safeNum}` : ''}${pos ? `・${pos}` : ''}）の2026-27 アーリーエントリー特別プロフィール、高校・世代別国際大会スタッツ、加入先在籍選手との比較データを掲載。`;
+        } else {
+            const pts = p ? Number(p['ポイント'] || 0).toFixed(1) : '';
+            const reb = p ? Number(p['トータルリバウンド数'] || 0).toFixed(1) : '';
+            const ast = p ? Number(p['アシスト数'] || 0).toFixed(1) : '';
+            title = `${pName}｜スタッツ・分析｜${SEO_BASE_TITLE}`;
+            desc = p
+                ? `${pName}（${teamName}${pos ? `・${pos}` : ''}）の2026-27シーズン成績（平均${pts}得点・${reb}リバウンド・${ast}アシスト）、公式戦通算 記録達成クラブ、試合別ログ、類似タイプ選手を掲載。`
+                : `${pName}のWリーグ 2026-27シーズン個人成績・プロフィール・通算記録。`;
+        }
         const q = new URLSearchParams();
         q.set('player', pName);
         canonical = `${SEO_SITE_ORIGIN}?${q.toString()}`;
@@ -741,7 +753,12 @@ function initHomeQuickSearch() {
         if (!APP_STATE.bundle) return [];
         const prem = (APP_STATE.bundle.premier?.players || []).map(p => ({ p, div: 'P', divLabel: 'プレミア' }));
         const fut = (APP_STATE.bundle.future?.players || []).map(p => ({ p, div: 'F', divLabel: 'フューチャー' }));
-        return [...prem, ...fut];
+        const ee = (APP_STATE.earlyEntryPlayers || []).map(p => ({
+            p,
+            div: p.division === 'future' ? 'F' : 'P',
+            divLabel: p.division === 'future' ? 'フューチャー' : 'プレミア'
+        }));
+        return [...prem, ...fut, ...ee];
     };
 
     const closeDropdown = () => {
@@ -776,16 +793,17 @@ function initHomeQuickSearch() {
         all.forEach(item => {
             const p = item.p;
             const nameN = normText(p['選手名']);
+            const kanaN = normText(p['ふりがな'] || '');
             const enVariants = getPlayerEnSearchVariants(p);
             const courtN = normText(p['コートネーム']);
             const dispTeam = getPlayerDisplayTeam(p);
             const teamN = normText(dispTeam) + ' ' + normText(getTeamNickname(dispTeam));
             const teamEnN = normEn(getTeamEnSearchText(dispTeam));
-            const careerN = normText(p['プレイ歴']);
+            const careerN = normText(p['プレイ歴']) + ' ' + normText(p['出身高校'] || '');
             let score = 0;
-            if (q && nameN.startsWith(q)) score = 100;
-            else if (q && nameN.includes(q)) score = 85;
-            else if (q && courtN && courtN.includes(q)) score = 75;
+            if (q && (nameN.startsWith(q) || (kanaN && kanaN.startsWith(q)))) score = 100;
+            else if (q && (nameN.includes(q) || (kanaN && kanaN.includes(q)))) score = 85;
+            else if (q && courtN && courtN !== '-' && courtN.includes(q)) score = 75;
             else if (qEn && enVariants.some(v => v.includes(qEn))) score = 70;
             else if ((q && teamN.includes(q)) || (qEn && teamEnN && teamEnN.includes(qEn))) score = 50;
             else if (q && careerN.includes(q)) score = 35;
@@ -810,14 +828,20 @@ function initHomeQuickSearch() {
             const teamNick = getTeamNickname(getPlayerDisplayTeam(p));
             const pos = p['ポジション'] && p['ポジション'] !== '-' ? p['ポジション'] : '';
             const court = p['コートネーム'] && p['コートネーム'] !== '-' ? `(${p['コートネーム']})` : '';
-            const ppg = Number(p['ポイント'] || 0).toFixed(1);
+            const isEe = isEarlyEntryPlayer(p);
+            const ppg = isEe ? '' : Number(p['ポイント'] || 0).toFixed(1);
             const statusBadge = getPlayerStatusBadgeHtml(p, true);
+            const eePill = getEarlyEntryPillHtml(p, true);
+            const rightStatHtml = isEe
+                ? `<div class="hqs-item-stat is-ee">${escapeHtmlStr(pos || 'EE')}<small>${p.height_cm ? `${escapeHtmlStr(p.height_cm)}cm` : '26-27'}</small></div>`
+                : `<div class="hqs-item-stat">${ppg}<small>PPG</small></div>`;
             return `
                 <button type="button" class="hqs-item" role="option" data-hqs-player="${escapeHtmlStr(p['選手名'])}">
                     ${getPlayerPhotoHtml(p, 'table-avatar')}
                     <div class="hqs-item-main">
                         <div class="hqs-item-name">
                             <span>${formatPlayerNumPrefix(p)}${escapeHtmlStr(p['選手名'])}</span>
+                            ${eePill}
                             ${statusBadge}
                             ${court ? `<span class="hqs-item-court">${escapeHtmlStr(court)}</span>` : ''}
                             ${pos ? `<span class="hqs-item-court">${escapeHtmlStr(pos)}</span>` : ''}
@@ -827,7 +851,7 @@ function initHomeQuickSearch() {
                             <span>${escapeHtmlStr(teamNick)}</span>
                         </div>
                     </div>
-                    <div class="hqs-item-stat">${ppg}<small>PPG</small></div>
+                    ${rightStatHtml}
                 </button>
             `;
         }).join('');
@@ -839,6 +863,11 @@ function initHomeQuickSearch() {
     };
 
     input.addEventListener('input', () => renderMatches(input.value));
+    window.__refreshHomeQuickSearchIfOpen = () => {
+        if (!dropdown.hidden && input.value.trim()) {
+            renderMatches(input.value);
+        }
+    };
     input.addEventListener('focus', () => {
         if (input.value.trim()) renderMatches(input.value);
     });
@@ -1258,7 +1287,7 @@ function renderBirthdayChipsHtml(items, extraSet, opts = {}) {
             <button type="button" class="bday-chip ${item.isToday ? 'is-today' : ''}${extraCls}" data-bday-player="${escapeHtmlStr(p['選手名'])}" title="${escapeHtmlStr(p['選手名'])} (${escapeHtmlStr(p['チーム名'])}) の個人詳細を見る">
                 ${miniRibbon}
                 ${getPlayerPhotoHtml(p, 'birthday-avatar')}
-                <span class="bday-chip-name">${escapeHtmlStr(p['選手名'])}</span>
+                <span class="bday-chip-name">${escapeHtmlStr(p['選手名'])}${getEarlyEntryPillHtml(p, true)}</span>
                 <span class="bday-chip-team">${escapeHtmlStr(nick)}</span>
                 <span class="${badgeCls}">${statusText}</span>
             </button>
@@ -1331,7 +1360,7 @@ function openBirthdayListModal(items) {
                 <button type="button" class="bday-modal-card${item.isToday ? ' is-today' : ''}" data-bday-player="${escapeHtmlStr(p['選手名'])}">
                     ${getPlayerPhotoHtml(p, 'birthday-avatar')}
                     <span class="bday-modal-card-info">
-                        <span class="bday-modal-card-name">${escapeHtmlStr(p['選手名'])}</span>
+                        <span class="bday-modal-card-name">${escapeHtmlStr(p['選手名'])}${getEarlyEntryPillHtml(p, true)}</span>
                         <span class="bday-modal-card-team">${escapeHtmlStr(nick)}</span>
                     </span>
                     <span class="${badgeCls}">${statusText}</span>
@@ -1384,7 +1413,8 @@ function renderHomeBirthdayBanner() {
     const allPlayers = [
         ...(APP_STATE.bundle?.premier?.players || []),
         ...(APP_STATE.bundle?.future?.players || []),
-        ...APP_STATE.players
+        ...APP_STATE.players,
+        ...(APP_STATE.earlyEntryPlayers || [])
     ];
     const items = getNearbyBirthdayPlayers(allPlayers, -2, 7);
     BIRTHDAY_ALL_ITEMS = items;
@@ -2097,6 +2127,17 @@ function loadWLeagueNewsData() {
 }
 
 function jumpToPlayerAcrossDivisions(playerName) {
+    const eeHit = findEarlyEntryPlayer(playerName);
+    if (eeHit) {
+        const targetDiv = eeHit.division === 'future' ? 'future' : 'premier';
+        if (APP_STATE.league !== targetDiv && APP_STATE.bundle) {
+            const radio = document.querySelector(`input[name="league_div"][value="${targetDiv}"]`);
+            if (radio) radio.checked = true;
+            applyLeagueDivision(targetDiv);
+        }
+        jumpToPlayerDetail(eeHit['選手名']);
+        return;
+    }
     const inCurrent = APP_STATE.players.some(p => p['選手名'] === playerName);
     if (!inCurrent && APP_STATE.bundle) {
         const otherDiv = APP_STATE.league === 'premier' ? 'future' : 'premier';
@@ -2420,7 +2461,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = '72120e1e';
+    const I18N_SCRIPT_VER = 'd9e412e4';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {
@@ -3201,12 +3242,12 @@ function updateBreadcrumb() {
     ];
 
     if (tabId === 'tab-player' && APP_STATE.detailPlayerName) {
-        const p = APP_STATE.players.find(pl => pl['選手名'] === APP_STATE.detailPlayerName);
-        const pLabel = p ? `#${p['背番号']} ${p['選手名']}` : APP_STATE.detailPlayerName;
+        const p = findPlayerForDetail(APP_STATE.detailPlayerName);
+        const pLabel = p ? `${formatPlayerNumPrefix(p)}${p['選手名']}` : APP_STATE.detailPlayerName;
         items.push(`<li class="breadcrumb-sep" aria-hidden="true">›</li>`);
         items.push(`<li class="breadcrumb-item"><button type="button" class="breadcrumb-link" data-bc-action="player-top">${escapeHtmlStr(tabLabel)}</button></li>`);
         items.push(`<li class="breadcrumb-sep" aria-hidden="true">›</li>`);
-        items.push(`<li class="breadcrumb-item breadcrumb-current" aria-current="page">${escapeHtmlStr(pLabel)}</li>`);
+        items.push(`<li class="breadcrumb-item breadcrumb-current" aria-current="page">${escapeHtmlStr(pLabel)}${getEarlyEntryPillHtml(p, true)}</li>`);
     } else if (tabId === 'tab-pbp' && PBP_STATE.activeSlug) {
         const meta = getPbpTeamMeta(PBP_STATE.activeSlug);
         const tLabel = meta ? meta.name : PBP_STATE.activeSlug;
@@ -3337,11 +3378,12 @@ function jumpToPlayerDetail(playerName) {
     _dirtyTabs.delete('tab-player');
     switchTab('tab-player');
     if (typeof window.trackGaEvent === 'function' && playerName) {
-        const pObj = APP_STATE.players.find(p => p['選手名'] === playerName);
+        const pObj = findPlayerForDetail(playerName);
         window.trackGaEvent('player_view', {
             player_name: playerName,
             team_name: pObj ? getTeamNickname(pObj['チーム名']) : '',
-            league_div: APP_STATE.league
+            league_div: APP_STATE.league,
+            is_early_entry: isEarlyEntryPlayer(pObj) ? '1' : '0'
         });
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3487,11 +3529,16 @@ function getTeamNickname(teamName) {
 window.getTeamNickname = getTeamNickname;
 
 function populateDetailPlayerSelect() {
-    const teamVal = document.getElementById('detail-team-filter').value;
+    const teamFilterEl = document.getElementById('detail-team-filter');
+    const teamVal = teamFilterEl ? teamFilterEl.value : 'all';
     const select = document.getElementById('detail-player-select');
-    const filtered = APP_STATE.players
+    if (!select) return;
+    const activePlayers = APP_STATE.players
         .filter(p => teamVal === 'all' || getPlayerDisplayTeam(p) === teamVal)
-        .sort((a, b) => b['ポイント'] - a['ポイント']);
+        .sort((a, b) => (b['ポイント'] || 0) - (a['ポイント'] || 0));
+    const eePlayers = getDivisionEarlyEntryPlayers()
+        .filter(p => teamVal === 'all' || getPlayerDisplayTeam(p) === teamVal);
+    const filtered = [...activePlayers, ...eePlayers];
 
     select.innerHTML = '';
     filtered.forEach(p => {
@@ -3499,16 +3546,18 @@ function populateDetailPlayerSelect() {
         opt.value = p['選手名'];
         const teamNick = getTeamNickname(getPlayerDisplayTeam(p));
         const status = getPlayerStatus(p);
+        const numPrefix = formatPlayerNumPrefix(p);
+        const eeSuffix = isEarlyEntryPlayer(p) ? ' [EE]' : '';
         opt.textContent = isFreeAgentPlayer(p)
             ? `[${teamNick}・${status}] ${p['選手名']}`
-            : `[${teamNick}]#${p['背番号']} ${p['選手名']}`;
+            : `[${teamNick}]${numPrefix}${p['選手名']}${eeSuffix}`;
         select.appendChild(opt);
     });
 
     if (APP_STATE.detailPlayerName && filtered.some(p => p['選手名'] === APP_STATE.detailPlayerName)) {
         select.value = APP_STATE.detailPlayerName;
     } else if (filtered.length > 0) {
-        if (!APP_STATE.detailPlayerName) {
+        if (!APP_STATE.detailPlayerName || !findPlayerForDetail(APP_STATE.detailPlayerName)) {
             APP_STATE.detailPlayerName = filtered[0]['選手名'];
         }
         select.value = APP_STATE.detailPlayerName;
@@ -3550,7 +3599,12 @@ function filterPlayersForSelector(players, query, teamFilterVal) {
         return false;
     });
 
-    return [...matched].sort((a, b) => (b['ポイント'] || 0) - (a['ポイント'] || 0));
+    return [...matched].sort((a, b) => {
+        const aEe = isEarlyEntryPlayer(a) ? 1 : 0;
+        const bEe = isEarlyEntryPlayer(b) ? 1 : 0;
+        if (aEe !== bEe) return aEe - bEe;
+        return (b['ポイント'] || 0) - (a['ポイント'] || 0);
+    });
 }
 
 let _tpSearchActiveIdx = -1;
@@ -3562,7 +3616,7 @@ function renderTpPlayerSearchResults() {
     if (!input || !listbox) return;
 
     const teamVal = teamSel ? teamSel.value : 'all';
-    const hits = filterPlayersForSelector(APP_STATE.players, input.value, teamVal);
+    const hits = filterPlayersForSelector(getSelectableDivisionPlayers(), input.value, teamVal);
     _tpSearchActiveIdx = -1;
 
     if (hits.length === 0) {
@@ -3577,14 +3631,17 @@ function renderTpPlayerSearchResults() {
         const isCur = p['選手名'] === APP_STATE.detailPlayerName;
         const dispTeam = getPlayerDisplayTeam(p);
         const teamNick = getTeamNickname(dispTeam);
-        const numLabel = isFreeAgentPlayer(p) ? getPlayerStatus(p) : `#${p['背番号']}`;
+        const safeNum = getSafePlayerNum(p);
+        const numLabel = isFreeAgentPlayer(p)
+            ? getPlayerStatus(p)
+            : (safeNum ? `#${safeNum}` : (isEarlyEntryPlayer(p) ? 'EE' : '-'));
         const subMeta = [p['ポジション'] && p['ポジション'] !== '-' ? p['ポジション'] : '', p['英語名'] || ''].filter(Boolean).join(' · ');
 
         return `
             <button type="button" class="tp-search-opt${isCur ? ' is-current' : ''}" role="option" data-idx="${idx}" data-player-name="${escapeHtmlStr(p['選手名'])}" aria-selected="${isCur ? 'true' : 'false'}">
                 <span class="tpso-num">${escapeHtmlStr(numLabel)}</span>
                 <span class="tpso-main">
-                    <span class="tpso-name">${escapeHtmlStr(p['選手名'])}</span>
+                    <span class="tpso-name">${escapeHtmlStr(p['選手名'])}${getEarlyEntryPillHtml(p, true)}</span>
                     ${subMeta ? `<span class="tpso-sub">${escapeHtmlStr(subMeta)}</span>` : ''}
                 </span>
                 <span class="tpso-right">
@@ -3612,7 +3669,7 @@ function selectPlayerFromTpSearch(playerName) {
     const input = document.getElementById('tp-player-search-input');
     const clearBtn = document.getElementById('tp-player-search-clear');
     const teamSel = document.getElementById('detail-team-filter');
-    const pObj = APP_STATE.players.find(p => p['選手名'] === playerName);
+    const pObj = findPlayerForDetail(playerName);
 
     if (teamSel && teamSel.value !== 'all' && pObj && getPlayerDisplayTeam(pObj) !== teamSel.value) {
         teamSel.value = 'all';
@@ -3887,10 +3944,27 @@ function getPlayerStatusBadgeHtml(player, compact = false) {
     return `<span class="player-status-badge${compact ? ' is-compact' : ''}">${escapeHtmlStr(status)}</span>`;
 }
 
+function isEarlyEntryPlayer(player) {
+    return Boolean(player && player.is_early_entry);
+}
+
+function getSafePlayerNum(player) {
+    if (!player || isFreeAgentPlayer(player)) return '';
+    const raw = player['背番号'];
+    if (raw === null || raw === undefined) return '';
+    const num = String(raw).trim();
+    if (!num || num === '-' || num.toLowerCase() === 'null' || num.toLowerCase() === 'undefined') return '';
+    return num;
+}
+
+function getEarlyEntryPillHtml(player, compact = false) {
+    if (!isEarlyEntryPlayer(player)) return '';
+    return `<span class="ee-pill${compact ? ' is-compact' : ''} notranslate" translate="no" title="2026-27 アーリーエントリー">EE</span>`;
+}
+
 function formatPlayerNumPrefix(player) {
-    if (isFreeAgentPlayer(player)) return '';
-    const num = String(player?.['背番号'] ?? '').trim();
-    return num && num !== '-' ? `#${num} ` : '';
+    const num = getSafePlayerNum(player);
+    return num ? `#${num} ` : '';
 }
 
 function getPlayerPhotoHtml(player, cssClass = 'table-avatar') {
@@ -3898,11 +3972,13 @@ function getPlayerPhotoHtml(player, cssClass = 'table-avatar') {
     const c = isFA
         ? { main: '#FFFFFF', sub: '#000000', text: '#000000' }
         : getTeamUniformColors(player['チーム名']);
-    const num = isFA ? '' : String(player['背番号'] ?? '');
+    const num = isFA ? '' : getSafePlayerNum(player);
     const dispTeam = getPlayerDisplayTeam(player);
+    const numTitlePart = num ? ` #${num}` : '';
+    const eeTitlePart = isEarlyEntryPlayer(player) ? ' [EE]' : '';
     const titleText = isFA
         ? `${getPlayerStatus(player)} ${player['選手名']} (${dispTeam})`
-        : `${dispTeam} #${num} ${player['選手名']}`;
+        : `${dispTeam}${numTitlePart} ${player['選手名']}${eeTitlePart}`;
     const isTank = ['profile-photo', 'best5-avatar', 'hot-avatar', 'kpi-leader-avatar', 'leaders-hero-avatar'].includes(cssClass);
 
     let size = 28;
@@ -5147,10 +5223,18 @@ function renderHighlightsPlayerRankingTable() {
 // 7. TAB 2: 選手個人 詳細分析ページ
 // -------------------------------------------------------------------------
 function renderTab2PlayerDetail() {
-    const player = APP_STATE.players.find(p => p['選手名'] === APP_STATE.detailPlayerName);
+    const player = findPlayerForDetail(APP_STATE.detailPlayerName);
     if (!player) return;
 
     updateBreadcrumb();
+    if (isEarlyEntryPlayer(player)) {
+        toggleStandardPlayerDetailSections(false);
+        renderEarlyEntryPlayerDetail(player);
+        renderPlayerConnectionsCard(player);
+        return;
+    }
+
+    toggleStandardPlayerDetailSections(true);
     renderPlayerProfileCard(player);
     renderPlayerCareerClubCard(player);
     renderPlayerCareerMilestones(player);
@@ -8459,19 +8543,22 @@ function renderPlayerConnectionsCard(player) {
     const container = document.getElementById('player-connections-card');
     if (!container) return;
 
-    // 1. 似ている選手 TOP3
-    const similars = getSimilarPlayers(player, 3);
+    const isEeTarget = isEarlyEntryPlayer(player);
+    const connectionPool = [...APP_STATE.players, ...getDivisionEarlyEntryPlayers()];
+
+    // 1. 似ている選手 TOP3（Wリーグ公式戦出場スタッツがある通常選手のみ）
+    const similars = isEeTarget ? [] : getSimilarPlayers(player, 3);
     const similarHtml = similars.length > 0
         ? similars.map(item => {
             const sp = item.player;
             return `
-                <div class="similar-item" data-jump="${sp['選手名']}">
+                <div class="similar-item" data-jump="${escapeHtmlStr(sp['選手名'])}">
                     <div class="table-player-cell">
                         ${getPlayerPhotoHtml(sp, 'table-avatar')}
                         <div>
-                            <div class="similar-player-name">${sp['選手名']}${getPlayerStatusBadgeHtml(sp, true)}</div>
+                            <div class="similar-player-name">${escapeHtmlStr(sp['選手名'])}${getPlayerStatusBadgeHtml(sp, true)}</div>
                             <div class="similar-player-meta">
-                                ${getTeamLogoHtml(sp, 'team-logo-inline')}${getTeamNickname(getPlayerDisplayTeam(sp))} |
+                                ${getTeamLogoHtml(sp, 'team-logo-inline')}${escapeHtmlStr(getTeamNickname(getPlayerDisplayTeam(sp)))} |
                                 ${sp['ポイント'].toFixed(1)}P / ${sp['トータルリバウンド数'].toFixed(1)}R / ${sp['アシスト数'].toFixed(1)}A
                             </div>
                         </div>
@@ -8482,22 +8569,27 @@ function renderPlayerConnectionsCard(player) {
         }).join('')
         : `<div class="conn-empty-note">出場データが蓄積されると類似タイプが表示されます</div>`;
 
-    // 2. 同じ高校・大学出身の同窓選手
+    // 2. 同じ高校・大学出身の同窓選手（アーリーエントリー選手も合流）
     const hs = player['出身高校'];
     const univ = player['出身大学'];
     const sameHs = (hs && hs !== '-')
-        ? APP_STATE.players.filter(p => p['選手名'] !== player['選手名'] && p['出身高校'] === hs)
+        ? connectionPool.filter(p => p['選手名'] !== player['選手名'] && p['出身高校'] === hs)
         : [];
     const sameUniv = (univ && univ !== '-')
-        ? APP_STATE.players.filter(p => p['選手名'] !== player['選手名'] && p['出身大学'] === univ)
+        ? connectionPool.filter(p => p['選手名'] !== player['選手名'] && p['出身大学'] === univ)
         : [];
 
-    const makeChip = (p, isExtra = false) => `
-        <span class="alumni-chip${isExtra ? ' is-alumni-extra' : ''}" data-jump="${p['選手名']}" title="${p['チーム名']} (#${p['背番号']})">
+    const makeChip = (p, isExtra = false) => {
+        const safeNum = getSafePlayerNum(p);
+        const eeTitle = isEarlyEntryPlayer(p) ? ' [EE]' : '';
+        const chipTitle = `${p['チーム名']}${safeNum ? ` (#${safeNum})` : ''}${eeTitle}`;
+        return `
+        <span class="alumni-chip${isExtra ? ' is-alumni-extra' : ''}" data-jump="${escapeHtmlStr(p['選手名'])}" title="${escapeHtmlStr(chipTitle)}">
             ${getPlayerPhotoHtml(p, '')}
-            <span>${p['選手名']} <small style="color:#64748b;">(${getTeamNickname(p['チーム名'])})</small></span>
+            <span>${escapeHtmlStr(p['選手名'])}${getEarlyEntryPillHtml(p, true)} <small style="color:#64748b;">(${escapeHtmlStr(getTeamNickname(p['チーム名']))})</small></span>
         </span>
     `;
+    };
 
     const ALUMNI_PREVIEW_LIMIT = 5;
     const buildAlumniChipsBlock = (list) => {
@@ -8515,11 +8607,11 @@ function renderPlayerConnectionsCard(player) {
 
     let schoolHtml = '';
     if (hs && hs !== '-') {
-        schoolHtml += `<div class="chip-group-label">🏫 ${hs} 出身の同窓 (${sameHs.length}名)</div>`;
+        schoolHtml += `<div class="chip-group-label">🏫 ${escapeHtmlStr(hs)} 出身の同窓 (${sameHs.length}名)</div>`;
         schoolHtml += buildAlumniChipsBlock(sameHs);
     }
     if (univ && univ !== '-') {
-        schoolHtml += `<div class="chip-group-label">🎓 ${univ} 出身の同窓 (${sameUniv.length}名)</div>`;
+        schoolHtml += `<div class="chip-group-label">🎓 ${escapeHtmlStr(univ)} 出身の同窓 (${sameUniv.length}名)</div>`;
         schoolHtml += buildAlumniChipsBlock(sameUniv);
     }
     if (!schoolHtml) {
@@ -8529,7 +8621,7 @@ function renderPlayerConnectionsCard(player) {
     // 3. 同じ学年の同期 & 古巣チームメイト
     const cohortYr = getPlayerCohortYear(player);
     const sameCohort = cohortYr
-        ? APP_STATE.players.filter(p => p['選手名'] !== player['選手名'] && getPlayerCohortYear(p) === cohortYr)
+        ? connectionPool.filter(p => p['選手名'] !== player['選手名'] && getPlayerCohortYear(p) === cohortYr)
         : [];
     const formerTeams = player['古巣チーム'] || [];
 
@@ -8537,19 +8629,21 @@ function renderPlayerConnectionsCard(player) {
     if (cohortYr) {
         cohortHtml += `<div class="chip-group-label">🌸 ${cohortYr}年度世代の同期 (${sameCohort.length}名)</div>`;
         cohortHtml += sameCohort.length > 0
-            ? `<div class="alumni-chips">${sameCohort.map(makeChip).join('')}</div>`
+            ? `<div class="alumni-chips">${sameCohort.map(p => makeChip(p, false)).join('')}</div>`
             : `<div class="conn-empty-note">プレミア他に該当なし</div>`;
     }
     if (formerTeams.length > 0) {
         cohortHtml += `<div class="chip-group-label" style="margin-top:10px;">🔄 過去に所属した古巣チーム</div>`;
-        cohortHtml += `<div class="conn-former-teams">${formerTeams.join(' → ')}</div>`;
+        cohortHtml += `<div class="conn-former-teams">${formerTeams.map(escapeHtmlStr).join(' → ')}</div>`;
     }
 
+    container.classList.toggle('is-ee-connections', isEeTarget);
     container.innerHTML = `
+        ${isEeTarget ? '' : `
         <div class="conn-card">
             <h3>🤝 プレースタイルが似ている選手 TOP3</h3>
             <div class="similar-list">${similarHtml}</div>
-        </div>
+        </div>`}
         <div class="conn-card">
             <h3>🎓 同じ出身校（高校・大学）の同窓選手</h3>
             ${schoolHtml}
@@ -9008,10 +9102,13 @@ function renderFanZoneMatchup() {
         overviewBox.innerHTML = '';
     }
 
-    // 両チーム主力TOP3マッチアップ
+    // 両チーム主力TOP3マッチアップ（主力TOP3 Scorer・Hot Players には EE を混ぜない）
     const playersA = APP_STATE.players.filter(p => p['チーム名'] === teamAName).sort((a, b) => b['ポイント'] - a['ポイント']);
     const playersB = APP_STATE.players.filter(p => p['チーム名'] === teamBName).sort((a, b) => b['ポイント'] - a['ポイント']);
-    const combinedPlayers = teamAName === teamBName ? playersA : [...playersA, ...playersB];
+    const eeListDiv = getDivisionEarlyEntryPlayers();
+    const storyPlayersA = [...playersA, ...eeListDiv.filter(p => p['チーム名'] === teamAName)];
+    const storyPlayersB = [...playersB, ...eeListDiv.filter(p => p['チーム名'] === teamBName)];
+    const storyCombinedPlayers = teamAName === teamBName ? storyPlayersA : [...storyPlayersA, ...storyPlayersB];
 
     // 今後の直接対決（デフォルト表示の最大2試合）会場都道府県出身の地元・凱旋選手
     const matchupHometownBox = document.getElementById('matchup-hometown-box');
@@ -9027,12 +9124,15 @@ function renderFanZoneMatchup() {
         });
 
         if (venuePrefs.length > 0) {
-            const hometownPlayers = combinedPlayers
+            const hometownPlayers = storyCombinedPlayers
                 .filter(p => venuePrefs.includes(String(p['出身地'] || '').trim()))
                 .sort((a, b) => {
                     const teamOrdA = a['チーム名'] === teamAName ? 0 : 1;
                     const teamOrdB = b['チーム名'] === teamAName ? 0 : 1;
                     if (teamOrdA !== teamOrdB) return teamOrdA - teamOrdB;
+                    const eeA = isEarlyEntryPlayer(a) ? 1 : 0;
+                    const eeB = isEarlyEntryPlayer(b) ? 1 : 0;
+                    if (eeA !== eeB) return eeA - eeB;
                     return Number(b['ポイント'] || 0) - Number(a['ポイント'] || 0);
                 });
 
@@ -9041,7 +9141,7 @@ function renderFanZoneMatchup() {
                 ? `<div class="bday-chips-row">${hometownPlayers.map(p => `
                     <button type="button" class="hometown-chip" data-hometown-player="${escapeHtmlStr(p['選手名'])}" title="${escapeHtmlStr(p['選手名'])} 選手のプロフィール＆成績を開く">
                         ${getPlayerPhotoHtml(p, 'table-avatar')}
-                        <span class="bday-chip-name">#${escapeHtmlStr(p['背番号'])} ${escapeHtmlStr(p['選手名'])}</span>
+                        <span class="bday-chip-name">${escapeHtmlStr(formatPlayerNumPrefix(p) + p['選手名'])}${getEarlyEntryPillHtml(p, true)}</span>
                         <span class="bday-chip-team">${getTeamLogoHtml(p, 'team-logo-inline')}${escapeHtmlStr(getTeamNickname(p['チーム名']))}</span>
                         <span class="hometown-pref-badge">${escapeHtmlStr(p['出身地'])}出身</span>
                     </button>
@@ -9057,7 +9157,7 @@ function renderFanZoneMatchup() {
                 ${chipsHtml}
             `;
             matchupHometownBox.querySelectorAll('[data-hometown-player]').forEach(btn => {
-                btn.addEventListener('click', () => jumpToPlayerDetail(btn.dataset.hometownPlayer));
+                btn.addEventListener('click', () => jumpToPlayerAcrossDivisions(btn.dataset.hometownPlayer));
             });
         } else {
             matchupHometownBox.hidden = true;
@@ -9068,7 +9168,7 @@ function renderFanZoneMatchup() {
     // 誕生日が近い両チーム選手 (アクセス日の前後7日)
     const matchupBdayBox = document.getElementById('matchup-birthday-box');
     if (matchupBdayBox) {
-        const bdayItems = getNearbyBirthdayPlayers(combinedPlayers, -7, 7);
+        const bdayItems = getNearbyBirthdayPlayers(storyCombinedPlayers, -7, 7);
         if (bdayItems.length > 0) {
             const hasToday = bdayItems.some(x => x.isToday);
             matchupBdayBox.hidden = false;
@@ -9242,14 +9342,15 @@ function renderFanZoneMatchup() {
             }
         });
 
-        // 2. 同じ高校出身の同窓対決
+        // 2. 同じ高校出身の同窓対決（アーリーエントリー選手も合流）
+        const formatStoryPlayerHtml = (p) => `${escapeHtmlStr(p['選手名'])}${getEarlyEntryPillHtml(p, true)}`;
         const hsMapA = {};
-        playersA.forEach(p => { if (p['出身高校'] && p['出身高校'] !== '-') (hsMapA[p['出身高校']] = hsMapA[p['出身高校']] || []).push(p['選手名']); });
+        storyPlayersA.forEach(p => { if (p['出身高校'] && p['出身高校'] !== '-') (hsMapA[p['出身高校']] = hsMapA[p['出身高校']] || []).push(formatStoryPlayerHtml(p)); });
         const hsMapB = {};
-        playersB.forEach(p => { if (p['出身高校'] && p['出身高校'] !== '-') (hsMapB[p['出身高校']] = hsMapB[p['出身高校']] || []).push(p['選手名']); });
+        storyPlayersB.forEach(p => { if (p['出身高校'] && p['出身高校'] !== '-') (hsMapB[p['出身高校']] = hsMapB[p['出身高校']] || []).push(formatStoryPlayerHtml(p)); });
         Object.keys(hsMapA).forEach(hs => {
             if (hsMapB[hs]) {
-                stories.push(`<div class="story-item">🏫 <b>${hs} 同窓対決</b>: [${getTeamNickname(teamAName)}] ${hsMapA[hs].join('・')} 🆚 [${getTeamNickname(teamBName)}] ${hsMapB[hs].join('・')}</div>`);
+                stories.push(`<div class="story-item">🏫 <b>${escapeHtmlStr(hs)} 同窓対決</b>: [${escapeHtmlStr(getTeamNickname(teamAName))}] ${hsMapA[hs].join('・')} 🆚 [${escapeHtmlStr(getTeamNickname(teamBName))}] ${hsMapB[hs].join('・')}</div>`);
             }
         });
 
@@ -10163,4 +10264,1739 @@ function renderTeamStarterBenchAndPhysicalSection() {
 if (typeof window !== 'undefined') {
     window.renderTeamPhysicalBenchTable = renderTeamPhysicalBenchTable;
 }
+
+// =========================================================================
+// 14. 2026-27 アーリーエントリー 高卒加入選手 特別プロフィール＆グラフィカル比較 (案A)
+// - APP_STATE.players / bundle.premier.players には一切混ぜず独立保持
+// - 公式データに同一選手が入った場合は自動スキップ
+// =========================================================================
+let _earlyEntryLoadPromise = null;
+const _eeActiveTournamentByPlayer = new Map();
+
+function normalizeEeIdentityKey(str) {
+    return String(str || '')
+        .normalize('NFKC')
+        .replace(/[\s\u3000・･\-_.]/g, '')
+        .toLowerCase();
+}
+
+function hydrateEarlyEntryPlayer(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const nameJa = String(raw.name_ja || raw['選手名'] || '').trim();
+    const teamName = String(raw.team_name || raw['チーム名'] || '').trim();
+    if (!nameJa || !teamName) return null;
+    const rawNum = raw['背番号'];
+    const numStr = (rawNum === null || rawNum === undefined) ? '' : String(rawNum).trim();
+    const heightCm = Number.isFinite(Number(raw.height_cm)) && Number(raw.height_cm) > 0
+        ? Number(raw.height_cm)
+        : null;
+    const careerParts = [
+        raw.junior_high,
+        raw.high_school,
+        normalizeTeamDisplayText(teamName)
+    ].filter(Boolean);
+
+    return {
+        ...raw,
+        is_early_entry: true,
+        division: raw.division === 'future' ? 'future' : 'premier',
+        name_ja: nameJa,
+        team_name: teamName,
+        height_cm: heightCm,
+        '選手名': nameJa,
+        '英語名': String(raw.name_en || raw['英語名'] || '').trim(),
+        'ふりがな': String(raw.kana || raw['ふりがな'] || '').trim(),
+        'コートネーム': raw.court_name ? String(raw.court_name).trim() : '-',
+        'チーム名': teamName,
+        '背番号': numStr,
+        'ポジション': raw.pos ? String(raw.pos).trim() : '-',
+        '身長': heightCm ? `${heightCm}cm` : '-',
+        '血液型': raw.blood_type ? String(raw.blood_type).trim() : '-',
+        '生年月日': raw.birth_date ? String(raw.birth_date).trim() : '-',
+        '出身地': raw.from_pref ? String(raw.from_pref).trim() : '-',
+        '出身高校': raw.high_school ? String(raw.high_school).trim() : '-',
+        '出身大学': '-',
+        'プレイ歴': careerParts.length > 0 ? careerParts.join(' → ') : '-',
+        '古巣チーム': []
+    };
+}
+
+function filterActiveEarlyEntryPlayers(rawList, bundle) {
+    const list = Array.isArray(rawList) ? rawList : [];
+    const officialPlayers = [
+        ...(bundle?.premier?.players || []),
+        ...(bundle?.future?.players || [])
+    ];
+    const officialTeamKeys = new Set();
+    const officialBirthKeys = new Set();
+
+    officialPlayers.forEach(op => {
+        if (!op) return;
+        const pKey = normalizeEeIdentityKey(op['選手名']);
+        if (!pKey) return;
+        const tKey = normalizeEeIdentityKey(op['チーム名'] || op['現所属'] || '');
+        if (tKey) officialTeamKeys.add(`${pKey}||${tKey}`);
+        const bday = String(op['生年月日'] || '').trim();
+        if (bday && bday !== '-') officialBirthKeys.add(`${pKey}||${bday}`);
+    });
+
+    const result = [];
+    list.forEach(item => {
+        const hydrated = item && item['選手名'] && item.is_early_entry
+            ? item
+            : hydrateEarlyEntryPlayer(item);
+        if (!hydrated) return;
+        const pKey = normalizeEeIdentityKey(hydrated['選手名']);
+        const tKey = normalizeEeIdentityKey(hydrated['チーム名']);
+        const bday = String(hydrated['生年月日'] || '').trim();
+        if (tKey && officialTeamKeys.has(`${pKey}||${tKey}`)) return;
+        if (bday && bday !== '-' && officialBirthKeys.has(`${pKey}||${bday}`)) return;
+        result.push(hydrated);
+    });
+    return result;
+}
+
+function syncEarlyEntryPlayersWithBundle() {
+    APP_STATE.earlyEntryPlayers = filterActiveEarlyEntryPlayers(APP_STATE.earlyEntryRaw, APP_STATE.bundle);
+    return APP_STATE.earlyEntryPlayers;
+}
+
+function getDivisionEarlyEntryPlayers(divKey = APP_STATE.league) {
+    const targetDiv = divKey === 'future' ? 'future' : 'premier';
+    return (APP_STATE.earlyEntryPlayers || []).filter(p => (p.division || 'premier') === targetDiv);
+}
+
+function getSelectableDivisionPlayers() {
+    return [...(APP_STATE.players || []), ...getDivisionEarlyEntryPlayers()];
+}
+
+function findEarlyEntryPlayer(playerName) {
+    if (!playerName) return null;
+    const list = APP_STATE.earlyEntryPlayers || [];
+    const exact = list.find(p => p['選手名'] === playerName);
+    if (exact) return exact;
+    const targetNorm = normalizeEeIdentityKey(playerName);
+    if (!targetNorm) return null;
+    return list.find(p => normalizeEeIdentityKey(p['選手名']) === targetNorm || normalizeEeIdentityKey(p['英語名']) === targetNorm) || null;
+}
+
+function findPlayerForDetail(playerName) {
+    if (!playerName) return null;
+    const activeHit = (APP_STATE.players || []).find(p => p['選手名'] === playerName);
+    if (activeHit) return activeHit;
+    return findEarlyEntryPlayer(playerName);
+}
+
+function loadEarlyEntryProfiles() {
+    if (_earlyEntryLoadPromise) return _earlyEntryLoadPromise;
+    if (typeof fetch !== 'function') return Promise.resolve([]);
+
+    _earlyEntryLoadPromise = fetch('data/early_entry_profiles.json', { cache: 'no-cache' })
+        .then(res => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+        })
+        .then(payload => {
+            const rawArr = Array.isArray(payload)
+                ? payload
+                : (Array.isArray(payload?.players) ? payload.players : []);
+            APP_STATE.earlyEntryRaw = rawArr;
+            syncEarlyEntryPlayersWithBundle();
+
+            if (window.W_LEAGUE_EN_I18N && typeof window.W_LEAGUE_EN_I18N.rebuildPlayerMaps === 'function') {
+                window.W_LEAGUE_EN_I18N.rebuildPlayerMaps();
+            }
+
+            renderEarlyEntryQuickBanners();
+            populateDetailPlayerSelect();
+
+            const tpListbox = document.getElementById('tp-player-search-listbox');
+            if (tpListbox && !tpListbox.hidden) {
+                renderTpPlayerSearchResults();
+            }
+            if (typeof window.__refreshHomeQuickSearchIfOpen === 'function') {
+                window.__refreshHomeQuickSearchIfOpen();
+            }
+
+            renderHomeBirthdayBanner();
+            if (APP_STATE.activeTab === 'tab-fanzone') {
+                renderFanZoneMatchup();
+            } else {
+                _dirtyTabs.add('tab-fanzone');
+            }
+
+            if (window.WLeagueTeamProfile && typeof window.WLeagueTeamProfile.refreshRosterIfOpen === 'function') {
+                window.WLeagueTeamProfile.refreshRosterIfOpen();
+            }
+
+            // URL直リンク ?player= の再チェック（非同期読込完了後に該当EE選手を自動展開）
+            try {
+                const params = new URLSearchParams(location.search);
+                const reqPlayer = (params.get('player') || '').trim();
+                if (reqPlayer) {
+                    const eeHit = findEarlyEntryPlayer(reqPlayer);
+                    if (eeHit) {
+                        jumpToPlayerAcrossDivisions(eeHit['選手名']);
+                        return APP_STATE.earlyEntryPlayers;
+                    }
+                }
+            } catch (_) { }
+
+            if (APP_STATE.detailPlayerName && findEarlyEntryPlayer(APP_STATE.detailPlayerName)) {
+                renderTab2PlayerDetail();
+            }
+
+            return APP_STATE.earlyEntryPlayers;
+        })
+        .catch(() => {
+            _earlyEntryLoadPromise = null;
+            return [];
+        });
+
+    return _earlyEntryLoadPromise;
+}
+
+function getEarlyEntryTeamAccent(teamName) {
+    return TEAM_COLORS[teamName] || '#1B2742';
+}
+
+function renderEarlyEntryQuickBanners() {
+    const list = APP_STATE.earlyEntryPlayers || [];
+    const targets = [
+        { id: 'home-early-entry-banner', compact: false },
+        { id: 'tp-early-entry-banner', compact: true }
+    ];
+
+    targets.forEach(({ id, compact }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (list.length === 0) {
+            el.hidden = true;
+            el.innerHTML = '';
+            return;
+        }
+
+        const cardsHtml = list.map(p => {
+            const accent = getEarlyEntryTeamAccent(p.team_name);
+            const safeNum = getSafePlayerNum(p);
+            const numBadge = safeNum ? `<span class="ee-qc-num notranslate" translate="no">#${escapeHtmlStr(safeNum)}</span>` : '';
+            const teamNick = getTeamNickname(p.team_name);
+            const posHeight = [p.pos, p.height_cm ? `${p.height_cm}cm` : ''].filter(Boolean).join(' / ');
+            const isLimited = p.stats_tier === 'limited';
+            const limitedBadge = isLimited ? `<span class="ee-limited-pill">参考データ</span>` : '';
+            const isActive = APP_STATE.activeTab === 'tab-player' && APP_STATE.detailPlayerName === p['選手名'];
+
+            return `
+                <button type="button" class="ee-quick-card${isActive ? ' is-current' : ''}" data-ee-jump="${escapeHtmlStr(p['選手名'])}" style="--ee-accent:${escapeHtmlStr(accent)};" title="${escapeHtmlStr(p['選手名'])} (${escapeHtmlStr(normalizeTeamDisplayText(p.team_name))}) の特別プロフィールを見る">
+                    <div class="ee-qc-top">
+                        <div class="ee-qc-badges">
+                            ${numBadge}
+                            ${getEarlyEntryPillHtml(p, true)}
+                            <span class="ee-qc-team">${getTeamLogoHtml(p, 'team-logo-inline')}<span>${escapeHtmlStr(teamNick)}</span></span>
+                        </div>
+                        <span class="ee-qc-meta notranslate" translate="no">${escapeHtmlStr(posHeight)}</span>
+                    </div>
+                    <div class="ee-qc-mid">
+                        <span class="ee-qc-name">${escapeHtmlStr(p['選手名'])}</span>
+                        <span class="ee-qc-school">${escapeHtmlStr(p.high_school || '')}</span>
+                        ${limitedBadge}
+                    </div>
+                    <div class="ee-qc-bottom">
+                        <span class="ee-qc-tagline">${escapeHtmlStr(p.tagline_ja || '')}</span>
+                        <span class="ee-qc-arrow notranslate" translate="no" aria-hidden="true">→</span>
+                    </div>
+                </button>
+            `;
+        }).join('');
+
+        el.hidden = false;
+        el.innerHTML = `
+            <div class="ee-qb-head">
+                <div class="ee-qb-title-wrap">
+                    <span class="ee-kicker-badge notranslate" translate="no">EARLY ENTRY 2026-27</span>
+                    <h2 class="ee-qb-title">${compact ? '高卒アーリーエントリー3選手 特別プロフィール' : '2026-27 アーリーエントリー 高卒3選手 特別プロフィール'}</h2>
+                </div>
+                <span class="ee-qb-sub">高校・世代別代表スタッツ＆在籍選手比較を先行公開</span>
+            </div>
+            <div class="ee-quick-grid">${cardsHtml}</div>
+        `;
+
+        el.querySelectorAll('[data-ee-jump]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetName = btn.getAttribute('data-ee-jump');
+                if (targetName) jumpToPlayerAcrossDivisions(targetName);
+            });
+        });
+
+        if (window.W_LEAGUE_EN_I18N && document.body && document.body.classList.contains('lang-en') && typeof window.W_LEAGUE_EN_I18N.applyToSubtree === 'function') {
+            window.W_LEAGUE_EN_I18N.applyToSubtree(el);
+        }
+    });
+}
+
+function toggleStandardPlayerDetailSections(showStandard) {
+    const profileCard = document.getElementById('player-profile-card');
+    const eeHost = document.getElementById('ee-special-detail-host');
+    const gamelogTable = document.getElementById('player-gamelog-table');
+    const gamelogSection = gamelogTable ? gamelogTable.closest('.card-section') : null;
+    const chartsWrap = document.querySelector('#tp-hub-players-pane .charts-collapsible-wrap');
+    const chartsBody = document.getElementById('player-charts-collapsible');
+    const careerPair = document.getElementById('player-career-pair');
+
+    if (profileCard) {
+        profileCard.classList.toggle('is-early-entry-card', !showStandard);
+    }
+    if (eeHost) {
+        eeHost.hidden = showStandard;
+        if (showStandard) eeHost.innerHTML = '';
+    }
+    if (gamelogSection) gamelogSection.hidden = !showStandard;
+    if (chartsWrap) chartsWrap.hidden = !showStandard;
+    if (!showStandard && chartsBody) chartsBody.hidden = true;
+    if (!showStandard && careerPair) careerPair.hidden = true;
+}
+
+function computeEeScoringShares(p2m, p3m, ftm) {
+    const m2 = Number(p2m || 0);
+    const m3 = Number(p3m || 0);
+    const m1 = Number(ftm || 0);
+    const pts2 = m2 * 2;
+    const pts3 = m3 * 3;
+    const pts1 = m1 * 1;
+    const denom = pts2 + pts3 + pts1;
+    if (!Number.isFinite(denom) || denom <= 0) {
+        return { denom: 0, pts2: 0, pts3: 0, pts1: 0, p2Share: 0, p3Share: 0, ftShare: 0 };
+    }
+    const p2Share = Number(((pts2 / denom) * 100).toFixed(1));
+    const p3Share = Number(((pts3 / denom) * 100).toFixed(1));
+    const ftShare = Math.max(0, Number((100 - p2Share - p3Share).toFixed(1)));
+    return { denom, pts2, pts3, pts1, p2Share, p3Share, ftShare };
+}
+
+function getEePositionGroupSpec(pos) {
+    if (pos === 'PG') {
+        return { positions: ['PG', 'SG'], labelJa: '同ポジション帯平均 (PG・SG)' };
+    }
+    if (pos === 'SG') {
+        return { positions: ['SG', 'SF'], labelJa: '同ポジション帯平均 (SG・SF)' };
+    }
+    if (pos === 'SF') {
+        return { positions: ['SG', 'SF', 'PF'], labelJa: '同ポジション帯平均 (SG・SF・PF)' };
+    }
+    if (pos === 'PF') {
+        return { positions: ['SF', 'PF', 'C'], labelJa: '同ポジション帯平均 (SF・PF・C)' };
+    }
+    return { positions: ['PF', 'C'], labelJa: '同ポジション帯平均 (PF・C)' };
+}
+
+function parseRosterHeightCm(p) {
+    const raw = String(p?.['身長'] || '').replace(/[^\d.]/g, '');
+    const n = Number(raw);
+    return Number.isFinite(n) && n >= 130 && n <= 230 ? n : null;
+}
+
+function aggregateWLeagueGroupStats(playersList) {
+    const active = (playersList || []).filter(p => Number(p['出場試合数'] || 0) > 0);
+    let p2m = 0, p2a = 0, p3m = 0, p3a = 0, ftm = 0, fta = 0, fgm = 0, fga = 0;
+    let ast = 0, tov = 0, sumTrAvg = 0, sumOrbAvg = 0;
+
+    active.forEach(p => {
+        const tot = p['通算'] || {};
+        p2m += Number(tot['2P_成功'] || 0);
+        p2a += Number(tot['2P_試投'] || 0);
+        p3m += Number(tot['3P_成功'] || 0);
+        p3a += Number(tot['3P_試投'] || 0);
+        ftm += Number(tot['FT_成功'] || 0);
+        fta += Number(tot['FT_試投'] || 0);
+        fgm += Number(tot['FGM'] || 0);
+        fga += Number(tot['FGA'] || 0);
+        ast += Number(tot['アシスト数'] || 0);
+        tov += Number(tot['ターンオーバー数'] || 0);
+        sumTrAvg += Number(p['トータルリバウンド数'] || 0);
+        sumOrbAvg += Number(p['オフェンスリバウンド数'] || 0);
+    });
+
+    const cnt = active.length;
+    return {
+        count: cnt,
+        shares: computeEeScoringShares(p2m, p3m, ftm),
+        p3Rate: fga > 0 ? (p3a / fga) * 100 : 0,
+        p3Pct: p3a > 0 ? (p3m / p3a) * 100 : 0,
+        p2Pct: p2a > 0 ? (p2m / p2a) * 100 : 0,
+        ftPct: fta > 0 ? (ftm / fta) * 100 : 0,
+        astTo: tov > 0 ? (ast / tov) : 0,
+        trAvg: cnt > 0 ? (sumTrAvg / cnt) : 0,
+        orbAvg: cnt > 0 ? (sumOrbAvg / cnt) : 0
+    };
+}
+
+function estimateEeSvgTextWidth(str, fontSize) {
+    const s = String(str || '');
+    let w = 0;
+    for (let i = 0; i < s.length; i++) {
+        const code = s.charCodeAt(i);
+        if (code <= 0x7F) {
+            w += fontSize * 0.62;
+        } else if (code >= 0xFF61 && code <= 0xFF9F) {
+            w += fontSize * 0.65;
+        } else {
+            w += fontSize * 1.08;
+        }
+    }
+    return w + 5;
+}
+
+function makeEeSvgLabelRect(tx, baselineY, textW, fontSize, anchor) {
+    const x1 = anchor === 'start' ? tx : (anchor === 'end' ? tx - textW : tx - textW / 2);
+    const x2 = x1 + textW;
+    const y1 = baselineY - fontSize * 0.88 - 1.2;
+    const y2 = baselineY + fontSize * 0.22 + 1.2;
+    return { x1, y1, x2, y2 };
+}
+
+function eeRectsOverlap(a, b, pad = 1.5) {
+    return !(a.x2 + pad < b.x1 || a.x1 - pad > b.x2 || a.y2 + pad < b.y1 || a.y1 - pad > b.y2);
+}
+
+function eeRectOverlapsCircle(rect, cx, cy, r, pad = 1.2) {
+    const nearX = Math.max(rect.x1, Math.min(cx, rect.x2));
+    const nearY = Math.max(rect.y1, Math.min(cy, rect.y2));
+    const dx = cx - nearX;
+    const dy = cy - nearY;
+    const rr = r + pad;
+    return (dx * dx + dy * dy) < (rr * rr);
+}
+
+function computeEeLeaderSegment(cx, cy, dotR, rect) {
+    const nearX = Math.max(rect.x1 + 2, Math.min(cx, rect.x2 - 2));
+    const nearY = Math.max(rect.y1 + 1, Math.min(cy, rect.y2 - 1));
+    const dx = nearX - cx;
+    const dy = nearY - cy;
+    const dist = Math.hypot(dx, dy);
+    if (!Number.isFinite(dist) || dist <= dotR + 5.5) return null;
+    const ux = dx / dist;
+    const uy = dy / dist;
+    return {
+        x1: cx + ux * (dotR + 1.2),
+        y1: cy + uy * (dotR + 1.2),
+        x2: nearX - ux * 1.2,
+        y2: nearY - uy * 1.2
+    };
+}
+
+function computeEeHeightPlotLayout(player, teamRoster) {
+    const posOrder = ['PG', 'SG', 'SF', 'PF', 'C'];
+    const rosterPoints = [];
+    (teamRoster || []).forEach((rp, origIdx) => {
+        const h = parseRosterHeightCm(rp);
+        const pos = posOrder.includes(rp['ポジション']) ? rp['ポジション'] : 'SF';
+        if (h !== null) {
+            const surname = String(rp['選手名'] || '').trim().split(/[\s\u3000]+/)[0] || rp['選手名'];
+            rosterPoints.push({
+                name: rp['選手名'],
+                surname,
+                num: getSafePlayerNum(rp),
+                pos,
+                height: h,
+                origIdx
+            });
+        }
+    });
+
+    const eeHeight = Number(player.height_cm || 170);
+    const rangeArr = Array.isArray(player.height_range_cm) && player.height_range_cm.length === 2
+        ? [Number(player.height_range_cm[0]), Number(player.height_range_cm[1])]
+        : [eeHeight, eeHeight];
+    const minRange = Math.min(rangeArr[0], rangeArr[1], eeHeight);
+    const maxRange = Math.max(rangeArr[0], rangeArr[1], eeHeight);
+
+    const allHeights = [...rosterPoints.map(x => x.height), minRange, maxRange];
+    const minH = Math.min(155, Math.floor((Math.min(...allHeights) - 3) / 5) * 5);
+    const maxH = Math.max(195, Math.ceil((Math.max(...allHeights) + 3) / 5) * 5);
+    const teamAvgH = rosterPoints.length > 0
+        ? rosterPoints.reduce((s, x) => s + x.height, 0) / rosterPoints.length
+        : eeHeight;
+
+    const W = 680;
+    const padL = 54;
+    const padR = 32;
+    const padT = 34;
+    const padB = 36;
+    const rowH = 62;
+    const plotW = W - padL - padR;
+    const plotH = rowH * posOrder.length;
+    const H = padT + plotH + padB;
+
+    const minBoundX = padL + 4;
+    const maxBoundX = W - padR - 4;
+    const minBoundY = padT - 4;
+    const maxBoundY = H - padB - 4;
+
+    const xOf = (cm) => padL + ((cm - minH) / Math.max(1, maxH - minH)) * plotW;
+    const yOfPos = (pos) => {
+        const idx = Math.max(0, posOrder.indexOf(pos));
+        return padT + (idx + 0.5) * rowH;
+    };
+
+    const targetBaseY = yOfPos(player.pos);
+    const hasCloseSamePosPeer = rosterPoints.some(pt => pt.pos === player.pos && Math.abs(pt.height - eeHeight) <= 3);
+    const eeCx = xOf(eeHeight);
+    const eeCy = hasCloseSamePosPeer ? (targetBaseY - 7.5) : (targetBaseY - 2.5);
+
+    // ポジションごとの近接クラスタ検出とドット垂直/微小水平オフセット
+    const byPos = {};
+    rosterPoints.forEach(pt => {
+        (byPos[pt.pos] = byPos[pt.pos] || []).push(pt);
+    });
+
+    const positionedRoster = [];
+    posOrder.forEach(pos => {
+        const rowPts = (byPos[pos] || []).slice().sort((a, b) => (a.height - b.height) || String(a.name).localeCompare(String(b.name), 'ja'));
+        if (rowPts.length === 0) return;
+        const baseY = yOfPos(pos);
+
+        // 隣接身長差 <= 3cm でクラスタ分割
+        const clusters = [];
+        rowPts.forEach(pt => {
+            const lastCluster = clusters[clusters.length - 1];
+            if (!lastCluster || (pt.height - lastCluster[lastCluster.length - 1].height) > 3) {
+                clusters.push([pt]);
+            } else {
+                lastCluster.push(pt);
+            }
+        });
+
+        clusters.forEach(cluster => {
+            const touchesEe = (pos === player.pos) && cluster.some(pt => Math.abs(pt.height - eeHeight) <= 3);
+            if (touchesEe) {
+                // EE本人が上レーンのため、近接する同行在籍選手は必ず下レーンへオフセット
+                cluster.forEach((pt, idx) => {
+                    const isCloseToEe = Math.abs(pt.height - eeHeight) <= 3;
+                    const dy = isCloseToEe ? (8 + idx * 5.5) : (idx % 2 === 0 ? 5 : -5);
+                    const sameHCount = cluster.filter(x => x.height === pt.height).length;
+                    const sameHIdx = cluster.filter((x, k) => k < idx && x.height === pt.height).length;
+                    const dx = sameHCount > 1 ? ((sameHIdx - (sameHCount - 1) / 2) * 6.5) : 0;
+                    positionedRoster.push({
+                        ...pt,
+                        cx: Math.max(padL + 6, Math.min(W - padR - 6, xOf(pt.height) + dx)),
+                        cy: baseY + dy,
+                        preferSide: isCloseToEe ? 'below' : (dy >= 0 ? 'below' : 'above'),
+                        isCloseToEe,
+                        clusterSize: cluster.length
+                    });
+                });
+            } else if (cluster.length === 1) {
+                const pt = cluster[0];
+                positionedRoster.push({
+                    ...pt,
+                    cx: xOf(pt.height),
+                    cy: baseY,
+                    preferSide: 'above',
+                    isCloseToEe: false,
+                    clusterSize: 1
+                });
+            } else {
+                const dyPattern = cluster.length === 2
+                    ? [-7, 7]
+                    : (cluster.length === 3 ? [-9.5, 0, 9.5] : [-11, -3.8, 3.8, 11]);
+                const sidePattern = cluster.length === 2
+                    ? ['above', 'below']
+                    : (cluster.length === 3 ? ['above', 'side', 'below'] : ['above', 'side', 'side', 'below']);
+
+                cluster.forEach((pt, idx) => {
+                    const dy = dyPattern[Math.min(idx, dyPattern.length - 1)];
+                    const sameHGroup = cluster.filter(x => x.height === pt.height);
+                    const sameHIdx = cluster.slice(0, idx).filter(x => x.height === pt.height).length;
+                    const dx = sameHGroup.length > 1
+                        ? ((sameHIdx - (sameHGroup.length - 1) / 2) * 6.5)
+                        : 0;
+                    positionedRoster.push({
+                        ...pt,
+                        cx: Math.max(padL + 6, Math.min(W - padR - 6, xOf(pt.height) + dx)),
+                        cy: baseY + dy,
+                        preferSide: sidePattern[Math.min(idx, sidePattern.length - 1)],
+                        isCloseToEe: false,
+                        clusterSize: cluster.length
+                    });
+                });
+            }
+        });
+    });
+
+    const dotCircles = [
+        { cx: eeCx, cy: eeCy, r: 9.8, id: '__SELF__' },
+        ...positionedRoster.map(pt => ({ cx: pt.cx, cy: pt.cy, r: 5.8, id: pt.name }))
+    ];
+
+    const placedRects = [];
+    const avgX = xOf(teamAvgH);
+    const avgText = `${teamAvgH.toFixed(1)}cm`;
+    const avgW = estimateEeSvgTextWidth(avgText, 10.5);
+    const avgRect = makeEeSvgLabelRect(avgX, padT - 10, avgW, 10.5, 'middle');
+    placedRects.push({ ...avgRect, kind: 'avg', label: avgText });
+
+    const clampAnchorTx = (rawTx, textW, anchor) => {
+        if (anchor === 'start') {
+            return Math.max(minBoundX, Math.min(maxBoundX - textW, rawTx));
+        }
+        if (anchor === 'end') {
+            return Math.max(minBoundX + textW, Math.min(maxBoundX, rawTx));
+        }
+        return Math.max(minBoundX + textW / 2, Math.min(maxBoundX - textW / 2, rawTx));
+    };
+
+    // 1) EE本人ラベルを常に上レーン（上側テキスト）で最優先配置
+    const safeNum = getSafePlayerNum(player);
+    const eeSurname = String(player['選手名'] || '').split(/[\s\u3000]+/)[0] || player['選手名'];
+    const eeMarkerLabel = `${safeNum ? `#${safeNum} ` : ''}${eeSurname} ${eeHeight}cm`;
+    const eeFontSize = 11;
+    const eeTextW = estimateEeSvgTextWidth(eeMarkerLabel, eeFontSize);
+
+    const selfCandidates = [
+        { dx: 0, dy: -13.5, anchor: 'middle' },
+        { dx: -4, dy: -13.5, anchor: 'start' },
+        { dx: 4, dy: -13.5, anchor: 'end' },
+        { dx: 0, dy: -19, anchor: 'middle' },
+        { dx: 11, dy: -11, anchor: 'start' },
+        { dx: -11, dy: -11, anchor: 'end' },
+        { dx: 0, dy: -24, anchor: 'middle' }
+    ];
+
+    let chosenSelf = null;
+    for (let i = 0; i < selfCandidates.length; i++) {
+        const c = selfCandidates[i];
+        const tx = clampAnchorTx(eeCx + c.dx, eeTextW, c.anchor);
+        const ty = Math.max(minBoundY + eeFontSize, eeCy + c.dy);
+        const rect = makeEeSvgLabelRect(tx, ty, eeTextW, eeFontSize, c.anchor);
+        const hitRect = placedRects.some(r => eeRectsOverlap(rect, r, 1.5));
+        const hitDot = dotCircles.some(d => eeRectOverlapsCircle(rect, d.cx, d.cy, d.r, 1.0));
+        if (!hitRect && !hitDot) {
+            chosenSelf = { tx, ty, anchor: c.anchor, rect };
+            break;
+        }
+    }
+    if (!chosenSelf) {
+        const tx = clampAnchorTx(eeCx, eeTextW, 'middle');
+        const ty = Math.max(minBoundY + eeFontSize, eeCy - 14);
+        chosenSelf = { tx, ty, anchor: 'middle', rect: makeEeSvgLabelRect(tx, ty, eeTextW, eeFontSize, 'middle') };
+    }
+    placedRects.push({ ...chosenSelf.rect, kind: 'self', label: eeMarkerLabel });
+    const selfLeader = computeEeLeaderSegment(eeCx, eeCy, 9.6, chosenSelf.rect);
+
+    // 2) 在籍選手ラベルの衝突自動回避配置（混雑ノード優先）
+    const orderForLabels = positionedRoster.slice().sort((a, b) => {
+        if (a.isCloseToEe !== b.isCloseToEe) return a.isCloseToEe ? -1 : 1;
+        if (b.clusterSize !== a.clusterSize) return b.clusterSize - a.clusterSize;
+        return a.height - b.height;
+    });
+
+    const buildCandidatesForNode = (pt) => {
+        const above = [
+            { dx: 0, dy: -9.5, anchor: 'middle' },
+            { dx: 6, dy: -9.5, anchor: 'start' },
+            { dx: -6, dy: -9.5, anchor: 'end' },
+            { dx: 0, dy: -18.5, anchor: 'middle' },
+            { dx: 8, dy: -17.5, anchor: 'start' },
+            { dx: -8, dy: -17.5, anchor: 'end' }
+        ];
+        const below = [
+            { dx: 0, dy: 16.5, anchor: 'middle' },
+            { dx: 6, dy: 16.5, anchor: 'start' },
+            { dx: -6, dy: 16.5, anchor: 'end' },
+            { dx: 0, dy: 25.5, anchor: 'middle' },
+            { dx: 8, dy: 24.5, anchor: 'start' },
+            { dx: -8, dy: 24.5, anchor: 'end' }
+        ];
+        const side = [
+            { dx: 9.5, dy: 3.5, anchor: 'start' },
+            { dx: -9.5, dy: 3.5, anchor: 'end' },
+            { dx: 11, dy: -5.5, anchor: 'start' },
+            { dx: -11, dy: -5.5, anchor: 'end' },
+            { dx: 11, dy: 12.5, anchor: 'start' },
+            { dx: -11, dy: 12.5, anchor: 'end' }
+        ];
+        const far = [
+            { dx: 16, dy: 3.5, anchor: 'start' },
+            { dx: -16, dy: 3.5, anchor: 'end' },
+            { dx: 0, dy: -27, anchor: 'middle' },
+            { dx: 0, dy: 33, anchor: 'middle' },
+            { dx: 14, dy: -20, anchor: 'start' },
+            { dx: -14, dy: -20, anchor: 'end' },
+            { dx: 14, dy: 26, anchor: 'start' },
+            { dx: -14, dy: 26, anchor: 'end' }
+        ];
+
+        if (pt.isCloseToEe) {
+            // EE本人と同行近接の在籍選手は必ず下レーン優先
+            return [...below, ...side.filter(s => s.dy >= 0), ...far.filter(f => f.dy >= 0), ...above];
+        }
+        if (pt.preferSide === 'below') {
+            return [...below, ...side, ...above, ...far];
+        }
+        if (pt.preferSide === 'side') {
+            return [...side, ...above, ...below, ...far];
+        }
+        return [...above, ...below, ...side, ...far];
+    };
+
+    const labelByRosterName = new Map();
+    const rosterFontSize = 10;
+
+    orderForLabels.forEach(pt => {
+        const textW = estimateEeSvgTextWidth(pt.surname, rosterFontSize);
+        const candidates = buildCandidatesForNode(pt);
+        let picked = null;
+        let bestFallback = null;
+        let bestPenalty = Infinity;
+
+        for (let i = 0; i < candidates.length; i++) {
+            const c = candidates[i];
+            const tx = clampAnchorTx(pt.cx + c.dx, textW, c.anchor);
+            const ty = Math.max(minBoundY + rosterFontSize, Math.min(maxBoundY, pt.cy + c.dy));
+            const rect = makeEeSvgLabelRect(tx, ty, textW, rosterFontSize, c.anchor);
+
+            let overlapCount = 0;
+            for (let rIdx = 0; rIdx < placedRects.length; rIdx++) {
+                if (eeRectsOverlap(rect, placedRects[rIdx], 1.5)) overlapCount += 10;
+            }
+            for (let dIdx = 0; dIdx < dotCircles.length; dIdx++) {
+                if (eeRectOverlapsCircle(rect, dotCircles[dIdx].cx, dotCircles[dIdx].cy, dotCircles[dIdx].r, 1.0)) {
+                    overlapCount += 6;
+                }
+            }
+
+            if (overlapCount === 0) {
+                picked = { tx, ty, anchor: c.anchor, rect };
+                break;
+            }
+            const distPen = Math.hypot((rect.x1 + rect.x2) / 2 - pt.cx, (rect.y1 + rect.y2) / 2 - pt.cy) * 0.05;
+            if (overlapCount + distPen < bestPenalty) {
+                bestPenalty = overlapCount + distPen;
+                bestFallback = { tx, ty, anchor: c.anchor, rect };
+            }
+        }
+
+        const finalPlacement = picked || bestFallback;
+        placedRects.push({ ...finalPlacement.rect, kind: 'roster', label: pt.surname, playerName: pt.name });
+        const leader = computeEeLeaderSegment(pt.cx, pt.cy, 5.4, finalPlacement.rect);
+        labelByRosterName.set(pt.name, { ...finalPlacement, leader });
+    });
+
+    const ticks = [];
+    for (let cm = minH; cm <= maxH; cm += 5) {
+        ticks.push(cm);
+    }
+
+    const rMinX = xOf(minRange);
+    const rMaxX = xOf(maxRange);
+    const rangeBarW = Math.max(10, rMaxX - rMinX + 8);
+    const rangeBarX = ((rMinX + rMaxX) / 2) - (rangeBarW / 2);
+
+    return {
+        W, H, padL, padR, padT, padB, rowH, plotW, plotH,
+        posOrder, minH, maxH, ticks, teamAvgH, avgX, avgText,
+        eeHeight, minRange, maxRange, eeCx, eeCy,
+        rangeBar: maxRange > minRange ? { x: rangeBarX, y: eeCy - 5, width: rangeBarW, height: 10, rx: 5 } : null,
+        eeMarkerLabel,
+        selfLabel: { ...chosenSelf, leader: selfLeader, text: eeMarkerLabel },
+        rosterNodes: positionedRoster.map(pt => ({
+            ...pt,
+            label: labelByRosterName.get(pt.name)
+        })),
+        placedLabelRects: placedRects.filter(r => r.kind === 'self' || r.kind === 'roster'),
+        xOf,
+        yOfPos
+    };
+}
+
+function buildEeHeightDotPlotSvgHtml(player, teamRoster) {
+    const L = computeEeHeightPlotLayout(player, teamRoster);
+
+    const gridLinesSvg = L.ticks.map(cm => {
+        const x = L.xOf(cm).toFixed(1);
+        return `
+            <line x1="${x}" y1="${L.padT}" x2="${x}" y2="${L.H - L.padB}" class="ee-svg-grid-v" />
+            <text x="${x}" y="${L.H - 12}" text-anchor="middle" class="ee-svg-tick">${cm}cm</text>
+        `;
+    }).join('');
+
+    const posRowsSvg = L.posOrder.map(pos => {
+        const y = L.yOfPos(pos);
+        const isTargetRow = pos === player.pos;
+        const bandH = L.rowH - 8;
+        return `
+            ${isTargetRow ? `<rect x="${L.padL}" y="${(y - bandH / 2).toFixed(1)}" width="${L.plotW}" height="${bandH.toFixed(1)}" rx="7" class="ee-svg-active-band" />` : ''}
+            <line x1="${L.padL}" y1="${y.toFixed(1)}" x2="${L.W - L.padR}" y2="${y.toFixed(1)}" class="ee-svg-grid-h" />
+            <text x="${L.padL - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="ee-svg-pos-label${isTargetRow ? ' is-target' : ''}">${pos}</text>
+        `;
+    }).join('');
+
+    const avgLineSvg = `
+        <line x1="${L.avgX.toFixed(1)}" y1="${L.padT - 6}" x2="${L.avgX.toFixed(1)}" y2="${L.H - L.padB}" class="ee-svg-avg-line" />
+        <text x="${L.avgX.toFixed(1)}" y="${L.padT - 10}" text-anchor="middle" class="ee-svg-avg-label">${escapeHtmlStr(L.avgText)}</text>
+    `;
+
+    // 最背面：高校・代表表記幅レンジバー（在籍選手ドットを絶対に隠さない）
+    const rangeBarBackSvg = L.rangeBar
+        ? `<rect x="${L.rangeBar.x.toFixed(1)}" y="${L.rangeBar.y.toFixed(1)}" width="${L.rangeBar.width.toFixed(1)}" height="${L.rangeBar.height}" rx="${L.rangeBar.rx}" class="ee-svg-range-bar" />`
+        : '';
+
+    const leaderLinesParts = [];
+    if (L.selfLabel.leader) {
+        const sl = L.selfLabel.leader;
+        leaderLinesParts.push(`<line x1="${sl.x1.toFixed(1)}" y1="${sl.y1.toFixed(1)}" x2="${sl.x2.toFixed(1)}" y2="${sl.y2.toFixed(1)}" class="ee-svg-leader-line is-self" />`);
+    }
+
+    // 中間レイヤー：在籍選手ドット＆ラベル
+    const dotsSvgParts = L.rosterNodes.map(pt => {
+        const lb = pt.label;
+        if (lb && lb.leader) {
+            leaderLinesParts.push(`<line x1="${lb.leader.x1.toFixed(1)}" y1="${lb.leader.y1.toFixed(1)}" x2="${lb.leader.x2.toFixed(1)}" y2="${lb.leader.y2.toFixed(1)}" class="ee-svg-leader-line" />`);
+        }
+        const titleStr = `${pt.num ? `#${pt.num} ` : ''}${pt.name} (${pt.pos} / ${pt.height}cm)`;
+        return `
+            <g class="ee-svg-roster-node" data-ee-svg-jump="${escapeHtmlStr(pt.name)}">
+                <title>${escapeHtmlStr(titleStr)}</title>
+                <circle cx="${pt.cx.toFixed(1)}" cy="${pt.cy.toFixed(1)}" r="5.2" class="ee-svg-roster-dot" />
+                <text x="${lb.tx.toFixed(1)}" y="${lb.ty.toFixed(1)}" text-anchor="${lb.anchor}" class="ee-svg-roster-name">${escapeHtmlStr(pt.surname)}</text>
+            </g>
+        `;
+    });
+
+    // 最前面レイヤー：EE本人ドット＆ラベル
+    const eeMarkerSvg = `
+        <g class="ee-svg-self-group">
+            <title>${escapeHtmlStr(`${player['選手名']} (${player.pos} / ${L.eeHeight}cm | ${player.height_note_ja || ''})`)}</title>
+            <circle cx="${L.eeCx.toFixed(1)}" cy="${L.eeCy.toFixed(1)}" r="9.5" class="ee-svg-self-halo" />
+            <circle cx="${L.eeCx.toFixed(1)}" cy="${L.eeCy.toFixed(1)}" r="6.2" class="ee-svg-self-dot" />
+            <text x="${L.selfLabel.tx.toFixed(1)}" y="${L.selfLabel.ty.toFixed(1)}" text-anchor="${L.selfLabel.anchor}" class="ee-svg-self-label">${escapeHtmlStr(L.eeMarkerLabel)}</text>
+        </g>
+    `;
+
+    return `
+        <div class="ee-height-plot-wrap">
+            <div class="ee-chart-legend">
+                <span class="ee-leg-item"><span class="ee-leg-dot is-self"></span><span>Wリーグ登録身長 (${L.eeHeight}cm)</span></span>
+                ${L.rangeBar ? `<span class="ee-leg-item"><span class="ee-leg-range"></span><span>高校・代表表記幅 (${L.minRange}〜${L.maxRange}cm)</span></span>` : ''}
+                <span class="ee-leg-item"><span class="ee-leg-dot is-roster"></span><span>加入先在籍選手 (${L.rosterNodes.length}名・平均${L.teamAvgH.toFixed(1)}cm)</span></span>
+            </div>
+            <div class="ee-height-svg-scroll">
+                <svg viewBox="0 0 ${L.W} ${L.H}" class="ee-height-svg" role="img" aria-label="身長・ポジション帯分布プロット">
+                    ${gridLinesSvg}
+                    ${posRowsSvg}
+                    ${avgLineSvg}
+                    ${rangeBarBackSvg}
+                    ${leaderLinesParts.join('')}
+                    ${dotsSvgParts.join('')}
+                    ${eeMarkerSvg}
+                </svg>
+            </div>
+        </div>
+    `;
+}
+
+function splitEeGameAxisLabel(rawLabel) {
+    const s = String(rawLabel || '').trim();
+    const m = s.match(/^(\d{1,2}\/\d{1,2})\s+(.+)$/);
+    const datePart = m ? m[1] : '';
+    let opp = m ? m[2].trim() : s;
+    opp = opp.replace(/[（(]未確認[）)]/g, '').trim();
+    opp = opp
+        .replace(/^チャイニーズタイペイ$/, 'タイペイ')
+        .replace(/^四日市メリノール(?:学院)?(※?)$/, 'メリノール$1')
+        .replace(/^宇都宮文星女子$/, '宇都宮文星')
+        .replace(/^大阪薫英女学院$/, '大阪薫英')
+        .replace(/^京都精華学園$/, '京都精華')
+        .replace(/^福井工大附福井$/, '福井工大福井')
+        .replace(/^東海大付福岡$/, '東海大福岡')
+        .replace(/^準々決勝\s+福井工大(?:附)?福井$/, '準々 福井工大')
+        .replace(/^準々決勝\s+東海大(?:付)?福岡(※?)$/, '準々 東海大福$1')
+        .replace(/^準々決勝\s+桜花学園$/, '準々 桜花学園')
+        .replace(/^準々決勝\s+/, '準々 ')
+        .replace(/^3回戦\s+八雲学園$/, '3回戦 八雲');
+    return { datePart, oppPart: opp };
+}
+
+function buildEePtsBoxLogHtml(curTour) {
+    const glog = curTour && curTour.game_log;
+    if (!glog || !Array.isArray(glog.games) || glog.games.length === 0) return '';
+
+    const games = glog.games;
+    const numericPts = games.map(g => (g && g.pts !== null && g.pts !== undefined && Number.isFinite(Number(g.pts))) ? Number(g.pts) : null);
+    const validPts = numericPts.filter(v => v !== null);
+    const maxPts = validPts.length > 0 ? Math.max(...validPts) : 0;
+    const yMax = Math.max(30, Math.ceil(maxPts / 5) * 5);
+
+    // 初期選択：大会の最高得点試合（ハイライト試合）、すべて未確認なら先頭
+    let defaultIdx = 0;
+    let bestPts = -1;
+    numericPts.forEach((v, idx) => {
+        if (v !== null && v > bestPts) {
+            bestPts = v;
+            defaultIdx = idx;
+        }
+    });
+
+    const W = 640;
+    const H = 228;
+    const padL = 38;
+    const padR = 14;
+    const padT = 24;
+    const padB = 48;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const baseY = padT + plotH;
+
+    const yTicks = [];
+    for (let v = 0; v <= yMax; v += 10) {
+        yTicks.push(v);
+    }
+    if (yTicks[yTicks.length - 1] !== yMax) {
+        yTicks.push(yMax);
+    }
+
+    const yGridSvg = yTicks.map(v => {
+        const y = (baseY - (v / yMax) * plotH).toFixed(1);
+        const cls = v === 0 ? 'ee-pts-axis-line' : 'ee-pts-grid-line';
+        return `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="${cls}" />
+            <text x="${padL - 7}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" class="ee-pts-y-tick notranslate" translate="no">${v}</text>
+        `;
+    }).join('');
+
+    const colW = plotW / games.length;
+    const barW = Math.min(44, Math.max(22, colW * 0.46));
+
+    const colsSvg = games.map((g, idx) => {
+        const pts = numericPts[idx];
+        const colX = padL + idx * colW;
+        const cx = colX + colW / 2;
+        const isSel = idx === defaultIdx;
+        const { datePart, oppPart } = splitEeGameAxisLabel(g.label);
+        const ptsDisp = pts !== null ? `得点: ${pts} PTS` : '得点: 未確認';
+        const titleStr = `${g.label} | ${ptsDisp}${g.extra_ja ? ` | ${g.extra_ja}` : ''}`;
+
+        let barVisualSvg = '';
+        if (pts !== null) {
+            const rawH = (pts / yMax) * plotH;
+            const barH = pts === 0 ? 3 : Math.max(5, rawH);
+            const barY = baseY - barH;
+            barVisualSvg = `
+                <rect x="${(cx - barW / 2).toFixed(1)}" y="${barY.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="${pts === 0 ? 1.5 : 5}" class="ee-pts-bar" />
+                <text x="${cx.toFixed(1)}" y="${(barY - 6).toFixed(1)}" text-anchor="middle" class="ee-pts-val notranslate" translate="no">${pts}</text>
+            `;
+        } else {
+            const phH = 38;
+            const phY = baseY - phH;
+            barVisualSvg = `
+                <rect x="${(cx - barW / 2).toFixed(1)}" y="${phY.toFixed(1)}" width="${barW.toFixed(1)}" height="${phH}" rx="5" class="ee-pts-unverified-box" />
+                <text x="${cx.toFixed(1)}" y="${(phY + phH / 2 + 3.5).toFixed(1)}" text-anchor="middle" class="ee-pts-unverified-label">未確認</text>
+            `;
+        }
+
+        return `
+            <g class="ee-pts-col${isSel ? ' is-selected' : ''}" tabindex="0" role="button" data-ee-gidx="${idx}" data-ee-label="${escapeHtmlStr(g.label)}" data-ee-pts="${pts !== null ? String(pts) : ''}" data-ee-extra="${escapeHtmlStr(g.extra_ja || '')}" aria-label="${escapeHtmlStr(titleStr)}">
+                <title>${escapeHtmlStr(titleStr)}</title>
+                <rect x="${(colX + 2).toFixed(1)}" y="${padT - 8}" width="${Math.max(12, colW - 4).toFixed(1)}" height="${plotH + padB + 4}" rx="6" class="ee-pts-col-bg" />
+                ${barVisualSvg}
+                ${datePart ? `<text x="${cx.toFixed(1)}" y="${(baseY + 16).toFixed(1)}" text-anchor="middle" class="ee-pts-x-date notranslate" translate="no">${escapeHtmlStr(datePart)}</text>` : ''}
+                <text x="${cx.toFixed(1)}" y="${(baseY + (datePart ? 31 : 18)).toFixed(1)}" text-anchor="middle" class="ee-pts-x-opp">${escapeHtmlStr(oppPart)}</text>
+            </g>
+        `;
+    }).join('');
+
+    const initGame = games[defaultIdx] || games[0];
+    const initPts = numericPts[defaultIdx];
+    const initPtsText = initPts !== null ? `得点: ${initPts} PTS` : '得点: 未確認';
+    const badgesHtml = Array.isArray(glog.badges_ja) && glog.badges_ja.length > 0
+        ? `<div class="ee-ptslog-badges">${glog.badges_ja.map(b => `<span class="ee-ptslog-badge">${escapeHtmlStr(b)}</span>`).join('')}</div>`
+        : '';
+
+    return `
+        <div class="ee-ptslog-box">
+            <div class="ee-ptslog-head">
+                <div class="ee-ptslog-title-wrap">
+                    <span class="ee-subcard-kicker notranslate" translate="no">GAME-BY-GAME PTS LOG</span>
+                    <h4 class="ee-subcard-title">インタラクティブ 試合別得点（PTS）ボックスログ</h4>
+                </div>
+                <span class="ee-ptslog-hint">バーをタップ／ホバーで各試合の詳細メモを表示</span>
+            </div>
+            ${glog.note_ja ? `<p class="ee-ptslog-note">${escapeHtmlStr(glog.note_ja)}</p>` : ''}
+            <div class="ee-ptslog-svg-scroll">
+                <svg viewBox="0 0 ${W} ${H}" class="ee-ptslog-svg" role="img" aria-label="試合別得点ボックスログ">
+                    ${yGridSvg}
+                    ${colsSvg}
+                </svg>
+            </div>
+            <div class="ee-ptslog-detail" aria-live="polite">
+                <span class="ee-ptslog-d-game">${escapeHtmlStr(initGame.label || '')}</span>
+                <span class="ee-ptslog-d-pts${initPts === null ? ' is-null' : ''}">${escapeHtmlStr(initPtsText)}</span>
+                <span class="ee-ptslog-d-extra">${escapeHtmlStr(initGame.extra_ja || '')}</span>
+            </div>
+            ${badgesHtml}
+        </div>
+    `;
+}
+
+function bindEePtsBoxLogEvents(rootEl) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll('.ee-ptslog-box').forEach(box => {
+        const cols = Array.from(box.querySelectorAll('.ee-pts-col'));
+        const detailEl = box.querySelector('.ee-ptslog-detail');
+        if (!cols.length || !detailEl) return;
+
+        const selectCol = (col) => {
+            cols.forEach(c => c.classList.toggle('is-selected', c === col));
+            const label = col.getAttribute('data-ee-label') || '';
+            const rawPts = col.getAttribute('data-ee-pts');
+            const extra = col.getAttribute('data-ee-extra') || '';
+            const hasPts = rawPts !== null && rawPts !== '';
+            const ptsText = hasPts ? `得点: ${rawPts} PTS` : '得点: 未確認';
+
+            detailEl.innerHTML = `
+                <span class="ee-ptslog-d-game">${escapeHtmlStr(label)}</span>
+                <span class="ee-ptslog-d-pts${hasPts ? '' : ' is-null'}">${escapeHtmlStr(ptsText)}</span>
+                <span class="ee-ptslog-d-extra">${escapeHtmlStr(extra)}</span>
+            `;
+            if (window.W_LEAGUE_EN_I18N && document.body && document.body.classList.contains('lang-en') && typeof window.W_LEAGUE_EN_I18N.applyToSubtree === 'function') {
+                window.W_LEAGUE_EN_I18N.applyToSubtree(detailEl);
+            }
+        };
+
+        cols.forEach(col => {
+            col.addEventListener('mouseenter', () => selectCol(col));
+            col.addEventListener('click', () => selectCol(col));
+            col.addEventListener('focus', () => selectCol(col));
+            col.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter' || ev.key === ' ') {
+                    ev.preventDefault();
+                    selectCol(col);
+                }
+            });
+        });
+    });
+}
+
+function formatEeScoutingPointHtml(rawStr) {
+    const str = String(rawStr || '');
+    const highlightNums = (escapedText) => escapedText.replace(
+        /(\+?\d+(?:\.\d+)?(?:%|pt|cm|得点(?:\d+(?:アシスト|AST|REB))?|REB|AST|アシスト|本)|(?:FG|2P|3P|FT)\s*\d+\/\d+|A\/TO比\d+(?:\.\d+)?|TOゼロ|\d{1,2}:\d{2})/g,
+        '<strong class="ee-num-hl">$1</strong>'
+    );
+    const colonIdx = str.indexOf('：');
+    if (colonIdx > 0 && colonIdx <= 22) {
+        const lead = escapeHtmlStr(str.slice(0, colonIdx + 1));
+        const body = highlightNums(escapeHtmlStr(str.slice(colonIdx + 1)));
+        return `<span class="ee-scouting-lead">${lead}</span>${body}`;
+    }
+    return highlightNums(escapeHtmlStr(str));
+}
+
+function buildEeScoutingCardHtml(opts) {
+    const { isWatch, labelJa, headlineJa, pointsJa, footerJa, quoteContextJa, quoteUrl, sourceJa, fallbackTextJa } = opts;
+    const hasStructured = headlineJa || (Array.isArray(pointsJa) && pointsJa.length > 0);
+    const sourceHtml = sourceJa
+        ? `<div class="ee-scouting-source">${escapeHtmlStr(sourceJa)}</div>`
+        : '';
+    if (!hasStructured) {
+        return `
+            <div class="ee-scouting-card${isWatch ? ' is-watch' : ''}">
+                <div class="ee-scouting-label">${escapeHtmlStr(labelJa)}</div>
+                <p class="ee-scouting-text">${escapeHtmlStr(fallbackTextJa || '')}</p>
+                ${sourceHtml}
+            </div>
+        `;
+    }
+
+    const listHtml = Array.isArray(pointsJa) && pointsJa.length > 0
+        ? `<ul class="ee-scouting-list">${pointsJa.map(pt => `<li class="ee-scouting-item ee-i18n-rich">${formatEeScoutingPointHtml(pt)}</li>`).join('')}</ul>`
+        : '';
+
+    let footerInnerHtml = '';
+    if (footerJa) {
+        if (isWatch) {
+            footerInnerHtml = `<span class="ee-scouting-kpi-tag">${escapeHtmlStr(footerJa)}</span>`;
+        } else {
+            const safeUrl = quoteUrl ? String(quoteUrl).trim() : '';
+            const isValidUrl = /^https?:\/\//i.test(safeUrl);
+            const contextHtml = quoteContextJa || isValidUrl
+                ? `<div class="ee-quote-context">${quoteContextJa ? `<span class="ee-quote-context-text">${escapeHtmlStr(quoteContextJa)}</span>` : ''}${isValidUrl ? `<a class="ee-quote-source-link" href="${escapeHtmlStr(safeUrl)}" target="_blank" rel="noopener"><span>出典</span><span class="notranslate" translate="no" aria-hidden="true">→</span></a>` : ''}</div>`
+                : '';
+            footerInnerHtml = `${contextHtml}<blockquote class="ee-scouting-quote">${escapeHtmlStr(footerJa)}</blockquote>`;
+        }
+    }
+
+    const footerHtml = footerInnerHtml
+        ? `<div class="ee-scouting-footer">${footerInnerHtml}</div>`
+        : '';
+
+    return `
+        <div class="ee-scouting-card${isWatch ? ' is-watch' : ''}">
+            <div class="ee-scouting-label">${escapeHtmlStr(labelJa)}</div>
+            ${headlineJa ? `<h3 class="ee-scouting-headline">${escapeHtmlStr(headlineJa)}</h3>` : ''}
+            ${listHtml}
+            ${footerHtml}
+            ${sourceHtml}
+        </div>
+    `;
+}
+
+function buildEeTournamentPanelHtml(player, activeTourId) {
+    const tours = player.tournaments || {};
+    const tourKeys = Object.keys(tours);
+    if (tourKeys.length === 0) return '';
+    const curId = tours[activeTourId] ? activeTourId : (tours[player.default_tournament_id] ? player.default_tournament_id : tourKeys[0]);
+    const cur = tours[curId];
+    const gamesCount = Number(cur.games_count || cur.summary?.games || 0);
+
+    const tabsHtml = tourKeys.map(tid => {
+        const tObj = tours[tid];
+        const isAct = tid === curId;
+        const isPrimary = tid === player.default_tournament_id;
+        return `
+            <button type="button" class="ee-tour-tab${isAct ? ' is-active' : ''}" role="tab" aria-selected="${isAct ? 'true' : 'false'}" data-ee-tour="${escapeHtmlStr(tid)}">
+                <span>${escapeHtmlStr(tObj.label_ja || tid)}</span>
+                ${isPrimary ? `<span class="ee-tour-primary-dot" title="比較基準大会">主軸</span>` : ''}
+            </button>
+        `;
+    }).join('');
+
+    let bodyHtml = '';
+    if (cur.totals) {
+        const t = cur.totals;
+        const fmtPct = (m, a) => (Number.isFinite(Number(m)) && Number.isFinite(Number(a)) && Number(a) > 0)
+            ? `${((Number(m) / Number(a)) * 100).toFixed(1)}%`
+            : '-';
+        const fmtMadeAtt = (m, a) => (m !== null && m !== undefined && a !== null && a !== undefined)
+            ? `${m}/${a}`
+            : '';
+        const calcPerGame = (totVal, avgVal) => {
+            if (avgVal !== null && avgVal !== undefined) return Number(avgVal).toFixed(1);
+            if (totVal !== null && totVal !== undefined && gamesCount > 0) return (Number(totVal) / gamesCount).toFixed(1);
+            return '-';
+        };
+
+        const trAvg = calcPerGame(t.trb, t.trb_avg);
+        const trSub = (t.orb !== null && t.orb !== undefined && t.drb !== null && t.drb !== undefined)
+            ? `計${t.trb}本 (OR ${t.orb} / DR ${t.drb})`
+            : (t.trb !== null && t.trb !== undefined ? `計${t.trb}本` : '1試合平均');
+        const astAvg = calcPerGame(t.ast, t.ast_avg);
+        const astSub = (t.ast !== null && t.ast !== undefined && t.tov !== null && t.tov !== undefined && Number(t.tov) > 0)
+            ? `計${t.ast} / TO ${t.tov} (A/TO ${(Number(t.ast) / Number(t.tov)).toFixed(2)})`
+            : (t.ast !== null && t.ast !== undefined ? `計${t.ast}本` : '1試合平均');
+        const stlAvg = calcPerGame(t.stl, t.stl_avg);
+        const blkAvg = calcPerGame(t.blk, t.blk_avg);
+        const stlBlkDisp = (stlAvg === '-' && blkAvg === '-') ? '-' : `${stlAvg} / ${blkAvg}`;
+        const stlBlkSub = (t.stl !== null && t.stl !== undefined && t.blk !== null && t.blk !== undefined)
+            ? `計 STL ${t.stl} / BLK ${t.blk}`
+            : '1試合平均 (STL / BLK)';
+
+        bodyHtml += `
+            <div class="ee-kpi-grid">
+                <div class="ee-kpi-card">
+                    <div class="ee-kpi-label">出場試合 / 平均MIN</div>
+                    <div class="ee-kpi-val">${gamesCount}<span class="ee-kpi-unit">試合</span> <span class="ee-kpi-sep">/</span> <span class="notranslate" translate="no">${escapeHtmlStr(t.min_avg || '-')}</span></div>
+                    <div class="ee-kpi-sub">${t.min ? `合計 ${escapeHtmlStr(t.min)}` : '大会平均出場時間'}</div>
+                </div>
+                <div class="ee-kpi-card is-accent">
+                    <div class="ee-kpi-label">平均得点 (PPG)</div>
+                    <div class="ee-kpi-val">${Number(t.pts_avg || 0).toFixed(1)}<span class="ee-kpi-unit">点</span></div>
+                    <div class="ee-kpi-sub">大会通算 ${t.pts}得点</div>
+                </div>
+                <div class="ee-kpi-card">
+                    <div class="ee-kpi-label">2P成功率</div>
+                    <div class="ee-kpi-val notranslate" translate="no">${fmtPct(t.p2m, t.p2a)}</div>
+                    <div class="ee-kpi-sub notranslate" translate="no">2P ${fmtMadeAtt(t.p2m, t.p2a)}</div>
+                </div>
+                <div class="ee-kpi-card">
+                    <div class="ee-kpi-label">3P成功率</div>
+                    <div class="ee-kpi-val notranslate" translate="no">${fmtPct(t.p3m, t.p3a)}</div>
+                    <div class="ee-kpi-sub notranslate" translate="no">3P ${fmtMadeAtt(t.p3m, t.p3a)}</div>
+                </div>
+                <div class="ee-kpi-card">
+                    <div class="ee-kpi-label">FG% / FT%</div>
+                    <div class="ee-kpi-val notranslate" translate="no">${fmtPct(t.fgm, t.fga)} <span class="ee-kpi-sep">/</span> ${fmtPct(t.ftm, t.fta)}</div>
+                    <div class="ee-kpi-sub notranslate" translate="no">FG ${fmtMadeAtt(t.fgm, t.fga)} · FT ${fmtMadeAtt(t.ftm, t.fta)}</div>
+                </div>
+                <div class="ee-kpi-card">
+                    <div class="ee-kpi-label">リバウンド (RPG)</div>
+                    <div class="ee-kpi-val notranslate" translate="no">${trAvg}</div>
+                    <div class="ee-kpi-sub">${escapeHtmlStr(trSub)}</div>
+                </div>
+                <div class="ee-kpi-card">
+                    <div class="ee-kpi-label">アシスト (APG)</div>
+                    <div class="ee-kpi-val notranslate" translate="no">${astAvg}</div>
+                    <div class="ee-kpi-sub">${escapeHtmlStr(astSub)}</div>
+                </div>
+                <div class="ee-kpi-card">
+                    <div class="ee-kpi-label">STL / BLK (平均)</div>
+                    <div class="ee-kpi-val notranslate" translate="no">${stlBlkDisp}</div>
+                    <div class="ee-kpi-sub">${escapeHtmlStr(stlBlkSub)}</div>
+                </div>
+            </div>
+            ${t.note_ja ? `<p class="ee-inline-note">${escapeHtmlStr(t.note_ja)}</p>` : ''}
+        `;
+    } else if (cur.summary) {
+        const s = cur.summary;
+        const summaryChips = [];
+        if (s.games != null) summaryChips.push({ label: '出場試合', val: `${s.games}試合` });
+        if (s.min_avg != null) summaryChips.push({ label: '大会平均出場時間', val: `${s.min_avg}` });
+        if (s.pts_avg != null) summaryChips.push({ label: '平均得点', val: `${Number(s.pts_avg).toFixed(1)}点` });
+        else summaryChips.push({ label: '平均得点', val: '未確認' });
+        if (s.pts != null) summaryChips.push({ label: '大会総得点', val: `${s.pts}点` });
+        if (s.fg_pct != null) summaryChips.push({ label: 'FG成功率', val: `${Number(s.fg_pct).toFixed(1)}%` });
+        if (s.p3_pct != null) {
+            const p3Sub = (s.p3m != null && s.p3a != null) ? ` (${s.p3m}/${s.p3a})` : '';
+            summaryChips.push({ label: '3P成功率', val: `${Number(s.p3_pct).toFixed(1)}%${p3Sub}` });
+        }
+        if (s.ft_pct != null) summaryChips.push({ label: 'FT成功率', val: `${Number(s.ft_pct).toFixed(1)}%` });
+        if (s.trb_avg != null) summaryChips.push({ label: 'リバウンド (RPG)', val: `${Number(s.trb_avg).toFixed(1)}` });
+        if (s.ast_avg != null) summaryChips.push({ label: '平均アシスト', val: `${Number(s.ast_avg).toFixed(1)}` });
+        if (s.stl_avg != null) summaryChips.push({ label: '平均スティール', val: `${Number(s.stl_avg).toFixed(1)}` });
+
+        bodyHtml += `
+            <div class="ee-summary-box">
+                <div class="ee-summary-chips">
+                    ${summaryChips.map(c => `
+                        <div class="ee-summary-chip">
+                            <span class="ee-sc-label">${escapeHtmlStr(c.label)}</span>
+                            <span class="ee-sc-val">${escapeHtmlStr(c.val)}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                ${s.note_ja ? `<p class="ee-summary-note">${escapeHtmlStr(s.note_ja)}</p>` : ''}
+            </div>
+        `;
+    }
+
+    // 試合別得点（PTS）ボックスログ（試合日ごとのTableの直上に配置）
+    bodyHtml += buildEePtsBoxLogHtml(cur);
+
+    if (Array.isArray(cur.games) && cur.games.length > 0) {
+        const rowsHtml = cur.games.map(g => {
+            const isWin = g.result === 'W';
+            return `
+                <tr>
+                    <td class="notranslate" translate="no">${escapeHtmlStr(g.date)}</td>
+                    <td style="text-align:left;font-weight:700;">${escapeHtmlStr(g.opponent)}</td>
+                    <td class="notranslate" translate="no"><span class="wl-badge ${isWin ? 'wl-w' : 'wl-l'}">${escapeHtmlStr(g.result)} ${escapeHtmlStr(g.score)}</span></td>
+                    <td class="notranslate" translate="no">${escapeHtmlStr(g.min)}</td>
+                    <td class="notranslate" translate="no" style="font-weight:800;color:#246A8A;">${g.pts}</td>
+                    <td class="notranslate" translate="no">${g.p2m}/${g.p2a}</td>
+                    <td class="notranslate" translate="no">${g.p3m}/${g.p3a}</td>
+                    <td class="notranslate" translate="no">${g.ftm}/${g.fta}</td>
+                    <td class="notranslate" translate="no">${g.orb}</td>
+                    <td class="notranslate" translate="no">${g.drb}</td>
+                    <td class="notranslate" translate="no" style="font-weight:700;">${g.trb}</td>
+                    <td class="notranslate" translate="no">${g.ast}</td>
+                    <td class="notranslate" translate="no">${g.stl}</td>
+                    <td class="notranslate" translate="no">${g.blk}</td>
+                    <td class="notranslate" translate="no">${g.tov}</td>
+                </tr>
+            `;
+        }).join('');
+
+        const tot = cur.totals;
+        const totalRowHtml = tot ? `
+            <tr class="ee-gamelog-total-row">
+                <td colspan="3" style="text-align:left;font-weight:800;">大会合計 (${cur.games.length}試合)</td>
+                <td class="notranslate" translate="no">${escapeHtmlStr(tot.min || '-')}</td>
+                <td class="notranslate" translate="no" style="font-weight:800;color:#1B5570;">${tot.pts}</td>
+                <td class="notranslate" translate="no">${tot.p2m}/${tot.p2a}</td>
+                <td class="notranslate" translate="no">${tot.p3m}/${tot.p3a}</td>
+                <td class="notranslate" translate="no">${tot.ftm}/${tot.fta}</td>
+                <td class="notranslate" translate="no">${tot.orb}</td>
+                <td class="notranslate" translate="no">${tot.drb}</td>
+                <td class="notranslate" translate="no" style="font-weight:800;">${tot.trb}</td>
+                <td class="notranslate" translate="no">${tot.ast}</td>
+                <td class="notranslate" translate="no">${tot.stl}</td>
+                <td class="notranslate" translate="no">${tot.blk}</td>
+                <td class="notranslate" translate="no">${tot.tov}</td>
+            </tr>
+        ` : '';
+
+        bodyHtml += `
+            <div class="ee-gamelog-wrap">
+                <div class="stats-table-container">
+                    <table class="ee-gamelog-table">
+                        <thead>
+                            <tr>
+                                <th>試合日</th>
+                                <th>対戦校</th>
+                                <th>結果</th>
+                                <th>MIN</th>
+                                <th>PTS</th>
+                                <th>2P</th>
+                                <th>3P</th>
+                                <th>FT</th>
+                                <th>OR</th>
+                                <th>DR</th>
+                                <th>TR</th>
+                                <th>AST</th>
+                                <th>STL</th>
+                                <th>BLK</th>
+                                <th>TO</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHtml}${totalRowHtml}</tbody>
+                    </table>
+                </div>
+                ${cur.opponent_note_ja ? `<p class="ee-inline-note">${escapeHtmlStr(cur.opponent_note_ja)}</p>` : ''}
+            </div>
+        `;
+    }
+
+    const p3EvoHtml = Array.isArray(player.p3_evolution) && player.p3_evolution.length > 0 ? `
+        <div class="ee-p3-evo-box">
+            <div class="ee-subcard-head">
+                <span class="ee-subcard-kicker notranslate" translate="no">3PT EVOLUTION 2026</span>
+                <h4 class="ee-subcard-title">2026シーズン 3P成功率の急伸推移（夏→冬）</h4>
+            </div>
+            <div class="ee-p3-evo-grid">
+                ${player.p3_evolution.map((st, idx) => `
+                    <div class="ee-p3-step">
+                        <div class="ee-p3-step-top">
+                            <span class="ee-p3-step-label notranslate" translate="no">${escapeHtmlStr(st.label)}</span>
+                            <span class="ee-p3-step-pct notranslate" translate="no">${Number(st.pct).toFixed(1)}%</span>
+                        </div>
+                        <div class="ee-p3-bar-track">
+                            <div class="ee-p3-bar-fill" style="width:${Math.min(100, (Number(st.pct) / 55) * 100).toFixed(1)}%;"></div>
+                        </div>
+                        <div class="ee-p3-step-sub notranslate" translate="no">${st.made}/${st.att}${idx < player.p3_evolution.length - 1 ? ' →' : ''}</div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    ` : '';
+
+    const intlArchiveHtml = Array.isArray(player.intl_archive) && player.intl_archive.length > 0 ? `
+        <div class="ee-intl-archive-box">
+            <div class="ee-subcard-head">
+                <span class="ee-subcard-kicker notranslate" translate="no">FIBA YOUTH ARCHIVE</span>
+                <h4 class="ee-subcard-title">U17 / U16 国際大会 補足アーカイブ</h4>
+            </div>
+            <div class="ee-intl-grid">
+                ${player.intl_archive.map(item => `
+                    <div class="ee-intl-item">
+                        <div class="ee-intl-title">${escapeHtmlStr(item.title_ja)}</div>
+                        <div class="ee-intl-stats">${escapeHtmlStr(item.stats_ja)}</div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    ` : '';
+
+    return `
+        <div class="ee-tour-tabs" role="tablist" aria-label="大会スタッツ切替">${tabsHtml}</div>
+        <div class="ee-tour-meta-bar">
+            <span class="ee-tour-meta-title">${escapeHtmlStr(cur.label_ja || '')}</span>
+            <span class="ee-tour-meta-sub">${escapeHtmlStr(cur.meta_ja || '')}</span>
+        </div>
+        ${bodyHtml}
+        ${p3EvoHtml}
+        ${intlArchiveHtml}
+    `;
+}
+
+function buildEeGraphicalComparisonHtml(player) {
+    const teamRoster = (APP_STATE.bundle?.premier?.players || []).filter(p => p['チーム名'] === player.team_name);
+    const posGroupSpec = getEePositionGroupSpec(player.pos);
+    const posPeers = teamRoster.filter(p => posGroupSpec.positions.includes(p['ポジション']));
+    const peerAgg = aggregateWLeagueGroupStats(posPeers.length > 0 ? posPeers : teamRoster);
+    const teamAgg = aggregateWLeagueGroupStats(teamRoster);
+
+    const baseTour = (player.tournaments || {})[player.default_tournament_id] || {};
+    const t = baseTour.totals || {};
+    const gCnt = Math.max(1, Number(baseTour.games_count || player.sample_games || 1));
+    const selfShares = computeEeScoringShares(t.p2m, t.p3m, t.ftm);
+
+    const selfP3Rate = Number(t.fga) > 0 ? (Number(t.p3a) / Number(t.fga)) * 100 : 0;
+    const selfP3Pct = Number(t.p3a) > 0 ? (Number(t.p3m) / Number(t.p3a)) * 100 : 0;
+    const selfP2Pct = Number(t.p2a) > 0 ? (Number(t.p2m) / Number(t.p2a)) * 100 : 0;
+    const selfFtPct = Number(t.fta) > 0 ? (Number(t.ftm) / Number(t.fta)) * 100 : 0;
+    const selfAstTo = Number(t.tov) > 0 ? (Number(t.ast) / Number(t.tov)) : 0;
+    const selfTrAvg = Number(t.trb || 0) / gCnt;
+    const selfOrbAvg = Number(t.orb || 0) / gCnt;
+
+    const isLimited = player.stats_tier === 'limited';
+    const baseTourShort = baseTour.short_label_ja || baseTour.label_ja || '';
+    const selfRowLabel = `${player['選手名']} (${baseTourShort}${isLimited ? '・参考' : ''})`;
+    const teamNick = getTeamNickname(player.team_name);
+
+    const shareRows = [
+        { label: selfRowLabel, isSelf: true, shares: selfShares },
+        { label: `${teamNick} ${posGroupSpec.labelJa}`, isSelf: false, shares: peerAgg.shares },
+        { label: `${teamNick} チーム平均`, isSelf: false, shares: teamAgg.shares }
+    ];
+
+    const shareBarsHtml = shareRows.map(r => {
+        const s = r.shares;
+        return `
+            <div class="ee-stack-row${r.isSelf ? ' is-self' : ''}">
+                <div class="ee-stack-head">
+                    <span class="ee-stack-label">${escapeHtmlStr(r.label)}</span>
+                    <span class="ee-stack-vals notranslate" translate="no">2P ${s.p2Share.toFixed(1)}% · 3P ${s.p3Share.toFixed(1)}% · FT ${s.ftShare.toFixed(1)}%</span>
+                </div>
+                <div class="ee-stack-track" role="img" aria-label="2P ${s.p2Share.toFixed(1)}%, 3P ${s.p3Share.toFixed(1)}%, FT ${s.ftShare.toFixed(1)}%">
+                    <div class="ee-stack-seg is-2p" style="width:${s.p2Share.toFixed(1)}%;" title="2P得点シェア: ${s.p2Share.toFixed(1)}% (${s.pts2}/${s.denom}点)">${s.p2Share >= 12 ? `<span class="notranslate" translate="no">${s.p2Share.toFixed(0)}%</span>` : ''}</div>
+                    <div class="ee-stack-seg is-3p" style="width:${s.p3Share.toFixed(1)}%;" title="3P得点シェア: ${s.p3Share.toFixed(1)}% (${s.pts3}/${s.denom}点)">${s.p3Share >= 12 ? `<span class="notranslate" translate="no">${s.p3Share.toFixed(0)}%</span>` : ''}</div>
+                    <div class="ee-stack-seg is-ft" style="width:${s.ftShare.toFixed(1)}%;" title="FT得点シェア: ${s.ftShare.toFixed(1)}% (${s.pts1}/${s.denom}点)">${s.ftShare >= 12 ? `<span class="notranslate" translate="no">${s.ftShare.toFixed(0)}%</span>` : ''}</div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    const styleMetrics = [
+        { label: '3P試投比率 (3PA/FGA)', self: selfP3Rate, peer: peerAgg.p3Rate, team: teamAgg.p3Rate, max: 100, fmt: v => `${v.toFixed(1)}%` },
+        { label: player.id === 'katsube_riko' ? '3P成功率 (3P%) [注目]' : '3P成功率 (3P%)', self: selfP3Pct, peer: peerAgg.p3Pct, team: teamAgg.p3Pct, max: 65, fmt: v => `${v.toFixed(1)}%`, highlight: player.id === 'katsube_riko' },
+        { label: 'FT成功率 (FT%)', self: selfFtPct, peer: peerAgg.ftPct, team: teamAgg.ftPct, max: 100, fmt: v => `${v.toFixed(1)}%` }
+    ];
+
+    if (player.id === 'takeuchi_miya') {
+        styleMetrics.push({
+            label: 'AST / TO 比',
+            self: selfAstTo,
+            peer: peerAgg.astTo,
+            team: teamAgg.astTo,
+            max: Math.max(4.0, selfAstTo, peerAgg.astTo, teamAgg.astTo) * 1.12,
+            fmt: v => v.toFixed(2),
+            highlight: true
+        });
+    } else if (player.id === 'katsube_riko') {
+        styleMetrics.push({
+            label: '平均リバウンド (TR平均)',
+            self: selfTrAvg,
+            peer: peerAgg.trAvg,
+            team: teamAgg.trAvg,
+            max: Math.max(8.0, selfTrAvg, peerAgg.trAvg, teamAgg.trAvg) * 1.15,
+            fmt: v => `${v.toFixed(1)}`,
+            highlight: true
+        });
+    } else if (player.id === 'himeji_rio') {
+        styleMetrics.push(
+            {
+                label: '2P成功率 (2P%・参考)',
+                self: selfP2Pct,
+                peer: peerAgg.p2Pct,
+                team: teamAgg.p2Pct,
+                max: 75,
+                fmt: v => `${v.toFixed(1)}%`,
+                highlight: true
+            },
+            {
+                label: '平均オフェンスREB (ORB平均・参考)',
+                self: selfOrbAvg,
+                peer: peerAgg.orbAvg,
+                team: teamAgg.orbAvg,
+                max: Math.max(3.5, selfOrbAvg, peerAgg.orbAvg, teamAgg.orbAvg) * 1.15,
+                fmt: v => `${v.toFixed(1)}`,
+                highlight: true
+            }
+        );
+    }
+
+    const styleCardsHtml = styleMetrics.map(m => {
+        const pct = (v) => Math.max(2, Math.min(100, (Number(v || 0) / Math.max(1, m.max)) * 100)).toFixed(1);
+        return `
+            <div class="ee-metric-card${m.highlight ? ' is-highlight' : ''}">
+                <div class="ee-metric-title">${escapeHtmlStr(m.label)}</div>
+                <div class="ee-metric-bars">
+                    <div class="ee-mbar-row is-self">
+                        <span class="ee-mbar-name">${escapeHtmlStr(player['選手名'])}</span>
+                        <div class="ee-mbar-track"><div class="ee-mbar-fill is-self" style="width:${pct(m.self)}%;"></div></div>
+                        <span class="ee-mbar-val notranslate" translate="no">${m.fmt(m.self)}</span>
+                    </div>
+                    <div class="ee-mbar-row">
+                        <span class="ee-mbar-name">${escapeHtmlStr(posGroupSpec.labelJa.replace('同ポジション帯平均 ', '同ポジ帯 '))}</span>
+                        <div class="ee-mbar-track"><div class="ee-mbar-fill is-peer" style="width:${pct(m.peer)}%;"></div></div>
+                        <span class="ee-mbar-val notranslate" translate="no">${m.fmt(m.peer)}</span>
+                    </div>
+                    <div class="ee-mbar-row">
+                        <span class="ee-mbar-name">チーム平均</span>
+                        <div class="ee-mbar-track"><div class="ee-mbar-fill is-team" style="width:${pct(m.team)}%;"></div></div>
+                        <span class="ee-mbar-val notranslate" translate="no">${m.fmt(m.team)}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    return `
+        <section class="card-section ee-comp-section">
+            <div class="section-header">
+                <div>
+                    <span class="french-kicker notranslate" translate="no">Roster Context &amp; Style Comparison</span>
+                    <h2 class="section-title">${escapeHtmlStr(normalizeTeamDisplayText(player.team_name))} 在籍選手とのグラフィカル比較</h2>
+                    <p class="section-desc">2026-27 在籍ロスター（${teamRoster.length}名）のサイズ分布およびポジション帯・チーム平均との得点構造・傾向比較です。</p>
+                </div>
+            </div>
+
+            <div class="ee-comp-block">
+                <h3 class="ee-comp-subtitle">① 身長＆ポジション帯プロット（加入先ロスター分布）</h3>
+                ${buildEeHeightDotPlotSvgHtml(player, teamRoster)}
+            </div>
+
+            <div class="ee-comp-two-col">
+                <div class="ee-comp-block">
+                    <h3 class="ee-comp-subtitle">② 得点構成比（2P / 3P / FT シェア）</h3>
+                    <div class="ee-chart-legend">
+                        <span class="ee-leg-item"><span class="ee-leg-swatch is-2p"></span><span class="notranslate" translate="no">2P</span></span>
+                        <span class="ee-leg-item"><span class="ee-leg-swatch is-3p"></span><span class="notranslate" translate="no">3P</span></span>
+                        <span class="ee-leg-item"><span class="ee-leg-swatch is-ft"></span><span class="notranslate" translate="no">FT</span></span>
+                    </div>
+                    <div class="ee-stack-list">${shareBarsHtml}</div>
+                </div>
+
+                <div class="ee-comp-block">
+                    <h3 class="ee-comp-subtitle">③ プレースタイル傾向バー</h3>
+                    <div class="ee-metric-grid">${styleCardsHtml}</div>
+                </div>
+            </div>
+
+            <div class="ee-env-disclaimer">
+                ※高校・世代別国際大会とWリーグ公式戦では競技レベル・ルール・出場時間・サンプル試合数が異なるため、加入前のプレースタイル傾向を掴むための参考比較としてご覧ください。
+            </div>
+        </section>
+    `;
+}
+
+function renderEarlyEntryPlayerDetail(player) {
+    const profileCard = document.getElementById('player-profile-card');
+    const eeHost = document.getElementById('ee-special-detail-host');
+    if (!profileCard || !eeHost) return;
+
+    const safeNum = getSafePlayerNum(player);
+    const numPrefix = safeNum ? `#${safeNum}` : '';
+    const teamDisp = normalizeTeamDisplayText(player.team_name);
+    const bday = player.birth_date || '-';
+    const ageStr = calcAgeFromBirthday(bday);
+    const cohortYr = getPlayerCohortYear(player);
+    const cohortLabel = cohortYr ? ` / ${cohortYr}年度学年` : '';
+    const bloodDisp = player.blood_type ? `${player.blood_type}型` : '未公表';
+    const courtDisp = player.court_name ? player.court_name : '未発表';
+    const isLimited = player.stats_tier === 'limited';
+    const accent = getEarlyEntryTeamAccent(player.team_name);
+
+    const awardsHtml = Array.isArray(player.awards_ja) && player.awards_ja.length > 0
+        ? `<div class="ee-awards-row">${player.awards_ja.map(a => `<span class="ee-award-chip">${escapeHtmlStr(a)}</span>`).join('')}</div>`
+        : '';
+
+    const scoutingHtml = `
+        <div class="ee-scouting-grid">
+            ${buildEeScoutingCardHtml({
+                isWatch: false,
+                labelJa: 'プレースタイル・強み',
+                headlineJa: player.style_headline_ja,
+                pointsJa: player.style_points_ja,
+                footerJa: player.style_quote_ja,
+                quoteContextJa: player.style_quote_context_ja,
+                quoteUrl: player.style_quote_url,
+                sourceJa: player.scouting_source_ja,
+                fallbackTextJa: player.style_summary_ja
+            })}
+            ${buildEeScoutingCardHtml({
+                isWatch: true,
+                labelJa: 'Wリーグでの注目ポイント',
+                headlineJa: player.watch_headline_ja,
+                pointsJa: player.watch_points_ja,
+                footerJa: player.watch_kpi_ja,
+                sourceJa: player.scouting_source_ja,
+                fallbackTextJa: player.watchpoint_ja
+            })}
+        </div>
+    `;
+
+    profileCard.style.setProperty('--ee-team-accent', accent);
+    profileCard.innerHTML = `
+        <div class="ee-hero-banner">
+            <div class="ee-hero-banner-left">
+                <span class="ee-kicker-badge is-teal notranslate" translate="no">EARLY ENTRY 2026-27</span>
+            </div>
+            ${isLimited ? `<span class="ee-limited-pill is-header">参考データ（公式ボックス確認：${player.sample_games}試合）</span>` : `<span class="ee-hero-season-tag notranslate" translate="no">HIGH SCHOOL → W LEAGUE</span>`}
+        </div>
+
+        <div class="profile-top ee-profile-top">
+            <div class="profile-identity">
+                <div class="profile-avatar-wrap">
+                    ${getPlayerPhotoHtml(player, 'profile-photo')}
+                </div>
+                <div class="profile-info-col">
+                    <div class="profile-head-info">
+                        <div class="profile-name-row">
+                            <div class="profile-name-primary">
+                                ${numPrefix ? `<span class="ee-profile-num notranslate" translate="no">${escapeHtmlStr(numPrefix)}</span>` : ''}
+                                <h2 class="profile-name">${escapeHtmlStr(player['選手名'])}</h2>
+                                ${getEarlyEntryPillHtml(player, false)}
+                                ${player.pos ? `<span class="profile-pos-badge notranslate" translate="no">${escapeHtmlStr(player.pos)}</span>` : ''}
+                                ${player['英語名'] ? `<span class="profile-name-en notranslate" translate="no">${escapeHtmlStr(player['英語名'])}</span>` : ''}
+                            </div>
+                            <div class="profile-name-actions">
+                                <button type="button" class="btn-copy-player-url" data-copy-player="${escapeHtmlStr(player['選手名'])}" title="この選手のプロフィールURLをコピー">
+                                    <svg viewBox="0 0 24 24" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                                    <span>URLをコピー</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="profile-team ee-profile-team-row">
+                            ${getTeamLogoHtml(player, 'team-logo-profile')}
+                            <span class="tp-team-trigger" data-tp-team="${escapeHtmlStr(player.team_name)}" data-tp-div="${escapeHtmlStr(player.division || 'premier')}" title="${escapeHtmlStr(teamDisp)} のチーム紹介を見る">${escapeHtmlStr(teamDisp)}</span>
+                            <span class="ee-join-note">${escapeHtmlStr(player.join_note_ja || '')}</span>
+                        </div>
+                        ${awardsHtml}
+                    </div>
+
+                    <div class="ee-bio-and-diff-grid">
+                        <div class="profile-bio-grid ee-bio-grid">
+                            <div class="profile-bio-item">
+                                <span class="profile-bio-label">背番号 / ポジション</span>
+                                <span class="notranslate" translate="no">${escapeHtmlStr(numPrefix || '未定')} / ${escapeHtmlStr(player.pos || '-')}</span>
+                            </div>
+                            <div class="profile-bio-item">
+                                <span class="profile-bio-label">身長</span>
+                                <span class="notranslate" translate="no">${player.height_cm ? `${player.height_cm}cm` : '-'}</span>
+                            </div>
+                            <div class="profile-bio-item">
+                                <span class="profile-bio-label">コートネーム</span>
+                                <span>${escapeHtmlStr(courtDisp)}</span>
+                            </div>
+                            <div class="profile-bio-item">
+                                <span class="profile-bio-label">血液型</span>
+                                <span>${escapeHtmlStr(bloodDisp)}</span>
+                            </div>
+                            <div class="profile-bio-item">
+                                <span class="profile-bio-label">生年月日</span>
+                                <span>${escapeHtmlStr(bday)}${escapeHtmlStr(ageStr)}${escapeHtmlStr(cohortLabel)}</span>
+                            </div>
+                            <div class="profile-bio-item">
+                                <span class="profile-bio-label">出身地</span>
+                                <span>${escapeHtmlStr(player.from_pref || '-')}</span>
+                            </div>
+                            <div class="profile-bio-item" style="flex-basis:100%;">
+                                <span class="profile-bio-label">経歴</span>
+                                <span>${escapeHtmlStr(player['プレイ歴'])}</span>
+                            </div>
+                        </div>
+
+                        <div class="ee-reg-diff-box">
+                            <div class="ee-reg-diff-title">登録情報の推移・表記差分（高校 / 年代別代表 / Wリーグ）</div>
+                            <dl class="ee-reg-diff-list">
+                                <div class="ee-reg-diff-row">
+                                    <dt>身長表記</dt>
+                                    <dd>${escapeHtmlStr(player.height_note_ja || '-')}</dd>
+                                </div>
+                                <div class="ee-reg-diff-row">
+                                    <dt>ポジション変遷</dt>
+                                    <dd>${escapeHtmlStr(player.pos_history_ja || '-')}</dd>
+                                </div>
+                                ${player.birth_date_note_ja ? `
+                                <div class="ee-reg-diff-row is-subtle">
+                                    <dt>生年月日注記</dt>
+                                    <dd>${escapeHtmlStr(player.birth_date_note_ja)}</dd>
+                                </div>` : ''}
+                            </dl>
+                        </div>
+                    </div>
+
+                    ${scoutingHtml}
+                </div>
+            </div>
+        </div>
+    `;
+
+    const copyBtn = profileCard.querySelector('.btn-copy-player-url');
+    if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+            const pName = copyBtn.dataset.copyPlayer || player['選手名'];
+            const url = buildPlayerShareUrl(pName);
+            const labelEl = copyBtn.querySelector('span');
+            copyTextToClipboard(url).then(() => {
+                copyBtn.classList.add('is-copied');
+                if (labelEl) labelEl.textContent = 'コピーしました';
+                if (typeof window.trackGaEvent === 'function') {
+                    window.trackGaEvent('player_url_copy', { player_name: pName });
+                }
+                setTimeout(() => {
+                    copyBtn.classList.remove('is-copied');
+                    if (labelEl) labelEl.textContent = 'URLをコピー';
+                }, 2000);
+            }).catch(() => {
+                window.prompt('こちらのURLをコピーしてください:', url);
+            });
+        });
+    }
+
+    const activeTourId = _eeActiveTournamentByPlayer.get(player.id) || player.default_tournament_id;
+    const limitedBannerHtml = isLimited && player.stats_disclaimer_ja ? `
+        <div class="ee-limited-disclaimer-box">
+            <span class="ee-limited-pill">参考データ</span>
+            <p>${escapeHtmlStr(player.stats_disclaimer_ja)}</p>
+        </div>
+    ` : '';
+
+    eeHost.hidden = false;
+    eeHost.innerHTML = `
+        <section class="card-section ee-stats-section">
+            <div class="section-header">
+                <div>
+                    <span class="french-kicker notranslate" translate="no">High School &amp; Youth National Team Stats</span>
+                    <h2 class="section-title">高校・世代別国際大会 スタッツアーカイブ</h2>
+                    <p class="section-desc">公式ボックススコア・公式集計が確認された実データのみを大会別に掲載しています（大会間の合算・推測値は含みません）。</p>
+                </div>
+            </div>
+            ${limitedBannerHtml}
+            <div id="ee-tournament-panel-host">${buildEeTournamentPanelHtml(player, activeTourId)}</div>
+        </section>
+        ${buildEeGraphicalComparisonHtml(player)}
+    `;
+
+    const bindTourTabs = () => {
+        const panelHost = document.getElementById('ee-tournament-panel-host');
+        if (!panelHost) return;
+        bindEePtsBoxLogEvents(panelHost);
+        panelHost.querySelectorAll('[data-ee-tour]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const nextId = btn.getAttribute('data-ee-tour');
+                if (!nextId) return;
+                _eeActiveTournamentByPlayer.set(player.id, nextId);
+                panelHost.innerHTML = buildEeTournamentPanelHtml(player, nextId);
+                bindTourTabs();
+                scheduleTableScrollHintsUpdate();
+                if (window.W_LEAGUE_EN_I18N && document.body && document.body.classList.contains('lang-en') && typeof window.W_LEAGUE_EN_I18N.applyToSubtree === 'function') {
+                    window.W_LEAGUE_EN_I18N.applyToSubtree(panelHost);
+                }
+            });
+        });
+    };
+    bindTourTabs();
+
+    eeHost.querySelectorAll('[data-ee-svg-jump]').forEach(node => {
+        node.addEventListener('click', () => {
+            const pName = node.getAttribute('data-ee-svg-jump');
+            if (pName) jumpToPlayerAcrossDivisions(pName);
+        });
+    });
+
+    renderEarlyEntryQuickBanners();
+    scheduleTableScrollHintsUpdate();
+
+    if (window.W_LEAGUE_EN_I18N && document.body && document.body.classList.contains('lang-en') && typeof window.W_LEAGUE_EN_I18N.applyToSubtree === 'function') {
+        window.W_LEAGUE_EN_I18N.applyToSubtree(profileCard);
+        window.W_LEAGUE_EN_I18N.applyToSubtree(eeHost);
+    }
+}
+
+if (typeof window !== 'undefined') {
+    window.isEarlyEntryPlayer = isEarlyEntryPlayer;
+    window.getSafePlayerNum = getSafePlayerNum;
+    window.getEarlyEntryPillHtml = getEarlyEntryPillHtml;
+    window.filterActiveEarlyEntryPlayers = filterActiveEarlyEntryPlayers;
+    window.computeEeScoringShares = computeEeScoringShares;
+    window.computeEeHeightPlotLayout = computeEeHeightPlotLayout;
+    window.buildEeHeightDotPlotSvgHtml = buildEeHeightDotPlotSvgHtml;
+    window.buildEePtsBoxLogHtml = buildEePtsBoxLogHtml;
+    window.buildEeTournamentPanelHtml = buildEeTournamentPanelHtml;
+    window.findEarlyEntryPlayer = findEarlyEntryPlayer;
+    window.renderEarlyEntryQuickBanners = renderEarlyEntryQuickBanners;
+}
+
 

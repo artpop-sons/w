@@ -1,0 +1,718 @@
+{
+  "season": "2026-27",
+  "updated_at": "2026-12-29",
+  "players": [
+    {
+      "id": "takeuchi_miya",
+      "name_ja": "竹内 みや",
+      "name_en": "TAKEUCHI MIYA",
+      "kana": "タケウチ ミヤ",
+      "court_name": "ミヤ",
+      "team_name": "富士通 レッドウェーブ",
+      "division": "premier",
+      "背番号": "15",
+      "is_early_entry": true,
+      "pos": "PG",
+      "height_cm": 161,
+      "height_range_cm": [161, 163],
+      "height_note_ja": "高校・富士通161cm / FIBA 2026は163cm",
+      "pos_history_ja": "高校:PG / U16:G / U17・U18:PG → Wリーグ:PG",
+      "birth_date": "2009/01/22",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": "神奈川県",
+      "junior_high": "相模女子大学中",
+      "high_school": "桜花学園高",
+      "stats_tier": "full",
+      "sample_games": 7,
+      "default_tournament_id": "u18_tl_2026",
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "join_note_ja": "2027年2月上旬チーム合流予定（要件整備次第、1/29〜UCファイナル以降の公式戦出場可能）",
+      "tagline_ja": "世代別代表MVP多数・創造的配球と勝負強さが光る司令塔",
+      "awards_ja": [
+        "WC2026 ベスト5",
+        "FIBA U18アジア杯2026 MVP・ベスト5",
+        "2026 Women's BWB Next Up MVP",
+        "FIBA U17 W杯2026 ベスト5",
+        "第31回アルベルト・シュヴァイツァー2026 MVP",
+        "FIBA U16アジア杯2025 MVP・得点王・アシスト王"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "161cmを感じさせないドライブ・フローター・創造的な配球とクラッチ得点力を持つ司令塔。桜花学園では勝部らを活かすゲームメークに徹しつつ、国際大会ではFT成功率93.9〜95.0%の高効率でエース役も担った。",
+      "style_headline_ja": "世界5大会連続MVP・ベスト5──161cmの壁を破るクラッチ司令塔",
+      "style_points_ja": [
+        "国際舞台での圧倒的決定力：U17 W杯準々決勝・豪州戦で32得点（FG 14/25・大会歴代単試合TOP10）、U18アジア杯決勝・豪州戦は第4Qだけで18得点・逆転3Pを含む25得点6アシスト",
+        "高効率スコアラーと配球の両立：国際大会ではFT 93.9%（U17）／95.0%（U18・19/20）、高校ではIH2026 A/TO比3.75・TL2026 A/TO比2.75・WC準決勝TOゼロ（5AST）",
+        "鋭いドライブ・フローター・予測のスティール（U18アジア杯平均2.8本・マレーシア戦8本）で流れを引き寄せる"
+      ],
+      "style_quote_context_ja": "ウインターカップ2026前の発言（出典：BASKET COUNT 大会前対談記事）",
+      "style_quote_url": "https://basket-count.com/article/detail/282422",
+      "style_quote_ja": "「自分はゲームメークです。ガードが最高のゲームメークをすれば、絶対勝てると思っていて、すごく良いメンバーが揃っていてたくさんの選択肢があるので、良いゲームメークをして勝利に導けるように頑張りたい」",
+      "watchpoint_ja": "国内強豪の徹底マーク下での3P効率（トップリーグ24.2% vs U18アジア杯45.5%）、ファウル管理、富士通の組織バスケとガード陣の中での早期順応。",
+      "watch_headline_ja": "町田瑠唯ら完成されたガード陣との共存と競争",
+      "watch_points_ja": [
+        "徹底マーク下のハーフコート効率：国際大会（U18アジア杯 FG 51.0% / 3P 45.5%）と国内TL（FG 31.8% / 3P 24.2%）のギャップをプロの組織守備の中でどう埋めるか",
+        "ファウル管理と劣勢時の制御：本人もTL最終戦後に課題に挙げた序盤ファウル、WC準決勝第3Qで痛感した流れの立て直し",
+        "2027年2月上旬のチーム合流後、富士通の完成された組織バスケへどこまで早期順応できるか"
+      ],
+      "watch_kpi_ja": "注目KPI：A/TO比 / FT% / ハーフコート3P%",
+      "scouting_source_ja": "出典：FIBA公式 / JBA公式 / BaskePlus / 各種専門メディア報道",
+      "tournaments": {
+        "u18_tl_2026": {
+          "id": "u18_tl_2026",
+          "label_ja": "U18トップリーグ2026",
+          "short_label_ja": "U18 TL 2026",
+          "meta_ja": "7試合・4勝3敗・5位（出典：JBA公式HTML）",
+          "games_count": 7,
+          "opponent_note_ja": "※9/19・9/20の相手校名はJBA公式日程および連番キー順に基づく対応",
+          "totals": {
+            "min": "198:45",
+            "min_avg": "28:24",
+            "pts": 72,
+            "pts_avg": 10.3,
+            "p2m": 20,
+            "p2a": 55,
+            "p3m": 8,
+            "p3a": 33,
+            "fgm": 28,
+            "fga": 88,
+            "ftm": 8,
+            "fta": 12,
+            "orb": 9,
+            "drb": 15,
+            "trb": 24,
+            "ast": 33,
+            "stl": 10,
+            "blk": 1,
+            "tov": 12
+          },
+          "game_log": {
+            "note_ja": "全7試合出場（4勝3敗・5位）／通算72得点（平均10.3点）・33AST（A/TO 2.75）。※9/19・9/20相手校名はJBA公式日程順対応",
+            "badges_ja": [
+              "平均PTS: 10.3",
+              "平均AST: 4.7",
+              "A/TO: 2.75",
+              "FG%: 31.8%",
+              "3P%: 24.2%"
+            ],
+            "games": [
+              { "label": "8/23 岐阜女子", "pts": 8, "extra_ja": "MIN 19:44 / AST 3 / 3P 2/4" },
+              { "label": "9/19 精華女子※", "pts": 2, "extra_ja": "MIN 27:59 / AST 7 / STL 2" },
+              { "label": "9/20 四日市メリノール※", "pts": 2, "extra_ja": "MIN 23:09 / AST 9 / TR 6" },
+              { "label": "9/26 京都精華学園", "pts": 23, "extra_ja": "MIN 35:58 / 3P 2/2 / FT 5/5" },
+              { "label": "11/07 福井工大附福井", "pts": 19, "extra_ja": "MIN 25:45 / TR 5 / AST 5" },
+              { "label": "11/08 東海大付福岡", "pts": 6, "extra_ja": "MIN 34:53 / 3P 0/7 / AST 4" },
+              { "label": "11/14 大阪薫英女学院", "pts": 12, "extra_ja": "MIN 31:17 / TO 0 / FG 5/13" }
+            ]
+          },
+          "games": [
+            { "date": "2026/08/23", "opponent": "岐阜女子", "score": "78-33", "result": "W", "min": "19:44", "pts": 8, "p2m": 1, "p2a": 3, "p3m": 2, "p3a": 4, "ftm": 0, "fta": 0, "orb": 2, "drb": 1, "trb": 3, "ast": 3, "stl": 1, "blk": 0, "tov": 1 },
+            { "date": "2026/09/19", "opponent": "精華女子※", "score": "68-65", "result": "W", "min": "27:59", "pts": 2, "p2m": 1, "p2a": 5, "p3m": 0, "p3a": 4, "ftm": 0, "fta": 0, "orb": 0, "drb": 2, "trb": 2, "ast": 7, "stl": 2, "blk": 0, "tov": 1 },
+            { "date": "2026/09/20", "opponent": "四日市メリノール学院※", "score": "70-60", "result": "W", "min": "23:09", "pts": 2, "p2m": 1, "p2a": 8, "p3m": 0, "p3a": 2, "ftm": 0, "fta": 0, "orb": 4, "drb": 2, "trb": 6, "ast": 9, "stl": 2, "blk": 1, "tov": 3 },
+            { "date": "2026/09/26", "opponent": "京都精華学園", "score": "78-67", "result": "W", "min": "35:58", "pts": 23, "p2m": 6, "p2a": 13, "p3m": 2, "p3a": 2, "ftm": 5, "fta": 5, "orb": 1, "drb": 3, "trb": 4, "ast": 4, "stl": 3, "blk": 0, "tov": 3 },
+            { "date": "2026/11/07", "opponent": "福井工大附福井", "score": "83-84", "result": "L", "min": "25:45", "pts": 19, "p2m": 4, "p2a": 14, "p3m": 3, "p3a": 9, "ftm": 2, "fta": 3, "orb": 1, "drb": 4, "trb": 5, "ast": 5, "stl": 1, "blk": 0, "tov": 1 },
+            { "date": "2026/11/08", "opponent": "東海大付福岡", "score": "50-72", "result": "L", "min": "34:53", "pts": 6, "p2m": 3, "p2a": 4, "p3m": 0, "p3a": 7, "ftm": 0, "fta": 2, "orb": 0, "drb": 1, "trb": 1, "ast": 4, "stl": 1, "blk": 0, "tov": 3 },
+            { "date": "2026/11/14", "opponent": "大阪薫英女学院", "score": "51-60", "result": "L", "min": "31:17", "pts": 12, "p2m": 4, "p2a": 8, "p3m": 1, "p3a": 5, "ftm": 1, "fta": 2, "orb": 1, "drb": 2, "trb": 3, "ast": 1, "stl": 0, "blk": 0, "tov": 0 }
+          ]
+        },
+        "ih_2026": {
+          "id": "ih_2026",
+          "label_ja": "インターハイ2026",
+          "short_label_ja": "IH 2026",
+          "meta_ja": "4試合・3勝1敗・3位（出典：BaskePlus）",
+          "games_count": 4,
+          "totals": {
+            "min": "100:34",
+            "min_avg": "25:09",
+            "pts": 39,
+            "pts_avg": 9.8,
+            "p2m": 14,
+            "p2a": 30,
+            "p3m": 1,
+            "p3a": 9,
+            "fgm": 15,
+            "fga": 39,
+            "ftm": 8,
+            "fta": 10,
+            "orb": 0,
+            "drb": 3,
+            "trb": 3,
+            "ast": 15,
+            "stl": 2,
+            "blk": 3,
+            "tov": 4
+          },
+          "game_log": {
+            "note_ja": "全4試合出場（3勝1敗・3位）／通算39得点（平均9.8点）・15AST・4TO（A/TO 3.75）。準々決勝・福井工大福井戦で21得点6AST",
+            "badges_ja": [
+              "平均PTS: 9.8",
+              "平均AST: 3.8",
+              "A/TO: 3.75",
+              "FT%: 80.0%",
+              "3P%: 11.1%"
+            ],
+            "games": [
+              { "label": "7/29 松江商業", "pts": 6, "extra_ja": "MIN 10:07 / FG 3/4 / TO 0" },
+              { "label": "7/30 作新学院", "pts": 10, "extra_ja": "MIN 25:05 / FT 4/6 / AST 4" },
+              { "label": "7/31 福井工大福井", "pts": 21, "extra_ja": "MIN 29:31 / FT 4/4 / AST 6" },
+              { "label": "8/01 東海大福岡", "pts": 2, "extra_ja": "MIN 35:51 / FG 1/8 / BLK 3" }
+            ]
+          },
+          "games": null
+        },
+        "wc_2026": {
+          "id": "wc_2026",
+          "label_ja": "ウインターカップ2026",
+          "short_label_ja": "WC 2026",
+          "meta_ja": "5試合・4勝1敗・準優勝（公式集計報道・詳細ボックス未確認）",
+          "games_count": 5,
+          "totals": null,
+          "summary": {
+            "games": 5,
+            "pts": 43,
+            "pts_avg": 8.6,
+            "ast_avg": 3.0,
+            "stl_avg": 1.4,
+            "note_ja": "全5試合得点：若葉3 / 宇都宮文星6 / 岐阜女16 / 京都精華10(TO0) / 東海大福岡8(FT5/5)"
+          },
+          "game_log": {
+            "note_ja": "全5試合出場（4勝1敗・準優勝・大会ベスト5）／通算43得点（平均8.6点）。準決勝TOゼロ（5AST）、決勝FT 5/5",
+            "badges_ja": [
+              "平均PTS: 8.6",
+              "平均AST: 3.0",
+              "平均STL: 1.4",
+              "準決勝TO: 0",
+              "決勝FT: 5/5"
+            ],
+            "games": [
+              { "label": "12/24 福大若葉", "pts": 3, "extra_ja": "約17分 / AST 6 / STL 3" },
+              { "label": "12/25 宇都宮文星女子", "pts": 6, "extra_ja": "得点のみ報道確認" },
+              { "label": "12/26 岐阜女子", "pts": 16, "extra_ja": "TR 7（非公式EFF 7）" },
+              { "label": "12/27 京都精華学園", "pts": 10, "extra_ja": "AST 5 / TO 0 / TR 3" },
+              { "label": "12/28 東海大福岡", "pts": 8, "extra_ja": "FT 5/5 / TR 3 / AST 2" }
+            ]
+          },
+          "games": null
+        },
+        "fiba_u18_2026": {
+          "id": "fiba_u18_2026",
+          "label_ja": "FIBA U18アジア杯2026",
+          "short_label_ja": "FIBA U18",
+          "meta_ja": "5試合・準優勝・大会MVP（出典：FIBA公式）",
+          "games_count": 5,
+          "totals": {
+            "min": null,
+            "min_avg": "23.5",
+            "pts": 74,
+            "pts_avg": 14.8,
+            "p2m": 20,
+            "p2a": 38,
+            "p3m": 5,
+            "p3a": 11,
+            "fgm": 25,
+            "fga": 49,
+            "ftm": 19,
+            "fta": 20,
+            "orb": null,
+            "drb": null,
+            "trb": null,
+            "trb_avg": 2.8,
+            "ast": null,
+            "ast_avg": 4.0,
+            "stl": null,
+            "stl_avg": 2.8,
+            "blk": null,
+            "blk_avg": 0.0,
+            "tov": null
+          },
+          "game_log": {
+            "note_ja": "全5試合出場（準優勝・大会MVP＆ベスト5）／通算74得点（平均14.8点）・FT 19/20（95.0%）。決勝・豪州戦は第4Q 18得点を含む25得点6AST",
+            "badges_ja": [
+              "平均PTS: 14.8",
+              "FG%: 51.0%",
+              "3P%: 45.5%",
+              "FT%: 95.0%",
+              "平均STL: 2.8"
+            ],
+            "games": [
+              { "label": "10/04 チャイニーズタイペイ", "pts": 14, "extra_ja": "MIN 17:55 / FG 5/6 / FT 4/4" },
+              { "label": "10/05 マレーシア", "pts": 17, "extra_ja": "MIN 17分 / STL 8 / EFF 26" },
+              { "label": "10/06 中国", "pts": 16, "extra_ja": "MIN 28分 / TR 5 / AST 5 / STL 5" },
+              { "label": "10/09 準決勝 韓国", "pts": 2, "extra_ja": "MIN 23分 / EFF -1" },
+              { "label": "10/10 決勝 豪州", "pts": 25, "extra_ja": "MIN 31:29 / 3P 3/5 / FT 6/6 / AST 6" }
+            ]
+          },
+          "games": null
+        },
+        "fiba_u17_2026": {
+          "id": "fiba_u17_2026",
+          "label_ja": "FIBA U17 W杯2026",
+          "short_label_ja": "FIBA U17",
+          "meta_ja": "7試合・7位・大会ベスト5（出典：FIBA公式・順位決定2試合の個人PTS未確認）",
+          "games_count": 7,
+          "totals": null,
+          "summary": {
+            "games": 7,
+            "min_avg": "26.4",
+            "pts": 127,
+            "pts_avg": 18.1,
+            "fg_pct": 47.3,
+            "p3_pct": 33.3,
+            "ft_pct": 93.9,
+            "trb_avg": 2.4,
+            "ast_avg": 4.9,
+            "note_ja": "大会7試合通算127得点（平均18.1点）・FT成功率93.9%・準々決勝豪州戦で大会歴代単試合TOP10の32得点（※7/18 NZ戦・7/19 スロベニア戦は試合別PTS未確認）"
+          },
+          "game_log": {
+            "note_ja": "全7試合出場（7位・大会ベスト5）／通算127得点（平均18.1点）・FT 93.9%。準々決勝・豪州戦で32得点（※7/18 NZ・7/19 スロベニアは試合別PTS未確認）",
+            "badges_ja": [
+              "7試合平均PTS: 18.1",
+              "平均AST: 4.9",
+              "FT%: 93.9%",
+              "FG%: 47.3%",
+              "豪州戦: 32得点"
+            ],
+            "games": [
+              { "label": "7/11 コロンビア", "pts": 16, "extra_ja": "MIN 28:56 / AST 7 / FG 50%" },
+              { "label": "7/12 スロベニア", "pts": 17, "extra_ja": "MIN 23:20 / FT 11/11 / AST 5" },
+              { "label": "7/14 チェコ", "pts": 13, "extra_ja": "MIN 17分 / +/- +13" },
+              { "label": "7/15 エジプト", "pts": 18, "extra_ja": "MIN 17分 / EFF 23" },
+              { "label": "7/17 準々決勝 豪州", "pts": 32, "extra_ja": "MIN 33:14 / FG 14/25 / 3P 2/5" },
+              { "label": "7/18 NZ（未確認）", "pts": null, "extra_ja": "試合別PTS未確認（EFF 16）" },
+              { "label": "7/19 スロベニア（未確認）", "pts": null, "extra_ja": "試合別PTS未確認（7位確定）" }
+            ]
+          },
+          "games": null
+        }
+      },
+      "intl_archive": [
+        {
+          "title_ja": "FIBA U17 W杯2026 (7試合・7位・ベスト5)",
+          "stats_ja": "MIN平均26.4 / PTS 127 (18.1) / 3P 33.3% / FG 47.3% / FT 93.9% / TR 2.4 / AST 4.9 / 準々決勝豪州戦32得点"
+        },
+        {
+          "title_ja": "FIBA U16アジア杯2025 (5試合・3位・MVP)",
+          "stats_ja": "MIN平均30.5 / PTS 97 (19.4) / 2P 29/45 (64.4%) / 3P 5/17 (29.4%) / FT 24/33 (72.7%) / TR 3.8 / AST 6.6"
+        }
+      ]
+    },
+    {
+      "id": "katsube_riko",
+      "name_ja": "勝部 璃子",
+      "name_en": "KATSUBE RIKO",
+      "kana": "カツベ リコ",
+      "court_name": null,
+      "team_name": "トヨタ自動車 アンテロープス",
+      "division": "premier",
+      "背番号": "17",
+      "is_early_entry": true,
+      "pos": "SG",
+      "height_cm": 179,
+      "height_range_cm": [177, 182],
+      "height_note_ja": "高校177cm / トヨタ公式179cm / JBA合宿180〜182cm / FIBA 182cm",
+      "pos_history_ja": "高校:PF / U18代表:C → Wリーグ:SG",
+      "birth_date": "2008/08/01",
+      "birth_date_note_ja": "※一部公式選手頁は2008/07/31表記（加入記事・JBA・FIBA等を正本採用）",
+      "blood_type": "AB",
+      "from_pref": "島根県",
+      "junior_high": "松江二中",
+      "high_school": "桜花学園高",
+      "stats_tier": "full",
+      "sample_games": 7,
+      "default_tournament_id": "u18_tl_2026",
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "join_note_ja": "要件整備次第、1/29〜UCファイナル以降の公式戦出場可能",
+      "tagline_ja": "179cmのサイズと高確率3Pを兼ね備える万能大型SG",
+      "awards_ja": [
+        "WC2026 ベスト5",
+        "U18日清食品トップリーグ2026 BEST5・3P成功率1位(43.6%)",
+        "FIBA U18アジア杯2026 準優勝"
+      ],
+      "p3_evolution": [
+        { "label": "IH 2026", "pct": 23.5, "made": 4, "att": 17 },
+        { "label": "FIBA U18", "pct": 42.9, "made": 9, "att": 21 },
+        { "label": "U18 TL", "pct": 43.6, "made": 17, "att": 39 },
+        { "label": "WC 2026", "pct": 48.1, "made": 13, "att": 27 }
+      ],
+      "style_summary_ja": "179cm（FIBA182cm）のサイズと高い身体能力を活かし、内外角から得点を量産する万能スコアラー。2026年秋から冬にかけて3P成功率が42%超〜48.1%へ急伸し、リバウンド貢献も高い大型SG。",
+      "style_headline_ja": "半年で3P成功率+24.6pt急伸──179cm×高確率3Pの希少な大型SG",
+      "style_points_ja": [
+        "直近3大会連続42%超の外角覚醒：IH2026 23.5%（4/17）→ FIBA U18 42.9%（9/21）→ U18 TL 43.6%（17/39・大会1位）→ WC2026 48.1%（13/27・準決勝は3P 7/11の27得点）",
+        "サイズとリバウンド献身性：Wリーグ登録179cm（FIBA公式182cm）でTL大阪薫英戦13REB・WC決勝9REBとインサイドでも体を張る",
+        "安定したFT精度（U18アジア杯90.0%・TL 83.3%）と桜花学園主将としてチームを束ねた精神的成熟"
+      ],
+      "style_quote_context_ja": "3P成功率上昇の背景についての振り返り（出典：BASKET COUNT / Jbasket）",
+      "style_quote_url": "",
+      "style_quote_ja": "「外しても打ち続けるという気持ちを持てるようになりました」",
+      "watchpoint_ja": "高校PF・代表CからSGへのコンバートに伴うペリメーター守備とオンボール保持力、序盤のファウルコントロール。",
+      "watch_headline_ja": "PF/CからSGへの大胆コンバート適応が最大の焦点",
+      "watch_points_ja": [
+        "対ペリメーター守備：高校PF・代表Cから一転、Wリーグのクイックネスに富んだガード陣に外でついていけるか",
+        "プレッシャー下のボール保持力：WC決勝残り20秒でのスティール喪失の教訓と、TL福井戦で課題とした第1Qファウル管理",
+        "桜花学園OG・大神雄子HCのもと、大型3&D／オフボールスコアラーとしてどこまで早期起用されるか"
+      ],
+      "watch_kpi_ja": "注目KPI：C&S 3P% / DR獲得率 / オンボールTO率",
+      "scouting_source_ja": "出典：FIBA公式 / JBA公式 / BaskePlus / 各種専門メディア報道",
+      "tournaments": {
+        "u18_tl_2026": {
+          "id": "u18_tl_2026",
+          "label_ja": "U18トップリーグ2026",
+          "short_label_ja": "U18 TL 2026",
+          "meta_ja": "7試合・4勝3敗・5位（出典：JBA公式HTML）",
+          "games_count": 7,
+          "opponent_note_ja": "※9/19・9/20の相手校名はJBA公式日程および連番キー順に基づく対応",
+          "totals": {
+            "min": "221:54",
+            "min_avg": "31:42",
+            "pts": 118,
+            "pts_avg": 16.9,
+            "p2m": 26,
+            "p2a": 52,
+            "p3m": 17,
+            "p3a": 39,
+            "fgm": 43,
+            "fga": 91,
+            "ftm": 15,
+            "fta": 18,
+            "orb": 7,
+            "drb": 29,
+            "trb": 36,
+            "ast": 16,
+            "stl": 11,
+            "blk": 4,
+            "tov": 12
+          },
+          "game_log": {
+            "note_ja": "全7試合出場（4勝3敗・5位・大会BEST5）／通算118得点（平均16.9点）・3P 17/39（43.6%・大会1位）。※9/19・9/20相手校名はJBA公式日程順対応",
+            "badges_ja": [
+              "平均PTS: 16.9",
+              "3P%: 43.6% (1位)",
+              "平均TR: 5.1",
+              "FT%: 83.3%",
+              "FG%: 47.3%"
+            ],
+            "games": [
+              { "label": "8/23 岐阜女子", "pts": 13, "extra_ja": "MIN 25:59 / AST 6 / STL 3 / BLK 2" },
+              { "label": "9/19 精華女子※", "pts": 22, "extra_ja": "MIN 30:46 / FT 8/8 / TR 6" },
+              { "label": "9/20 四日市メリノール※", "pts": 21, "extra_ja": "MIN 30:17 / 3P 5/7 (71.4%)" },
+              { "label": "9/26 京都精華学園", "pts": 16, "extra_ja": "MIN 30:39 / FG 7/14 / TO 0" },
+              { "label": "11/07 福井工大附福井", "pts": 16, "extra_ja": "MIN 28:30 / STL 3 / 3P 2/5" },
+              { "label": "11/08 東海大付福岡", "pts": 22, "extra_ja": "MIN 36:49 / FG 9/17 / TR 6" },
+              { "label": "11/14 大阪薫英女学院", "pts": 8, "extra_ja": "MIN 38:54 / TR 13 / FG 3/16" }
+            ]
+          },
+          "games": [
+            { "date": "2026/08/23", "opponent": "岐阜女子", "score": "78-33", "result": "W", "min": "25:59", "pts": 13, "p2m": 2, "p2a": 5, "p3m": 2, "p3a": 3, "ftm": 3, "fta": 4, "orb": 1, "drb": 2, "trb": 3, "ast": 6, "stl": 3, "blk": 2, "tov": 1 },
+            { "date": "2026/09/19", "opponent": "精華女子※", "score": "68-65", "result": "W", "min": "30:46", "pts": 22, "p2m": 4, "p2a": 6, "p3m": 2, "p3a": 5, "ftm": 8, "fta": 8, "orb": 4, "drb": 2, "trb": 6, "ast": 2, "stl": 2, "blk": 1, "tov": 2 },
+            { "date": "2026/09/20", "opponent": "四日市メリノール学院※", "score": "70-60", "result": "W", "min": "30:17", "pts": 21, "p2m": 3, "p2a": 5, "p3m": 5, "p3a": 7, "ftm": 0, "fta": 0, "orb": 0, "drb": 3, "trb": 3, "ast": 1, "stl": 1, "blk": 1, "tov": 1 },
+            { "date": "2026/09/26", "opponent": "京都精華学園", "score": "78-67", "result": "W", "min": "30:39", "pts": 16, "p2m": 5, "p2a": 8, "p3m": 2, "p3a": 6, "ftm": 0, "fta": 0, "orb": 0, "drb": 2, "trb": 2, "ast": 3, "stl": 0, "blk": 0, "tov": 0 },
+            { "date": "2026/11/07", "opponent": "福井工大附福井", "score": "83-84", "result": "L", "min": "28:30", "pts": 16, "p2m": 4, "p2a": 8, "p3m": 2, "p3a": 5, "ftm": 2, "fta": 2, "orb": 0, "drb": 3, "trb": 3, "ast": 2, "stl": 3, "blk": 0, "tov": 2 },
+            { "date": "2026/11/08", "opponent": "東海大付福岡", "score": "50-72", "result": "L", "min": "36:49", "pts": 22, "p2m": 6, "p2a": 9, "p3m": 3, "p3a": 8, "ftm": 1, "fta": 2, "orb": 0, "drb": 6, "trb": 6, "ast": 0, "stl": 0, "blk": 0, "tov": 2 },
+            { "date": "2026/11/14", "opponent": "大阪薫英女学院", "score": "51-60", "result": "L", "min": "38:54", "pts": 8, "p2m": 2, "p2a": 11, "p3m": 1, "p3a": 5, "ftm": 1, "fta": 2, "orb": 2, "drb": 11, "trb": 13, "ast": 2, "stl": 2, "blk": 0, "tov": 4 }
+          ]
+        },
+        "ih_2026": {
+          "id": "ih_2026",
+          "label_ja": "インターハイ2026",
+          "short_label_ja": "IH 2026",
+          "meta_ja": "4試合・3勝1敗・3位（出典：BaskePlus）",
+          "games_count": 4,
+          "totals": {
+            "min": "116:26",
+            "min_avg": "29:07",
+            "pts": 63,
+            "pts_avg": 15.8,
+            "p2m": 22,
+            "p2a": 47,
+            "p3m": 4,
+            "p3a": 17,
+            "fgm": 26,
+            "fga": 64,
+            "ftm": 6,
+            "fta": 9,
+            "orb": 8,
+            "drb": 16,
+            "trb": 24,
+            "ast": 2,
+            "stl": 3,
+            "blk": 3,
+            "tov": 5,
+            "note_ja": "※準決勝東海大福岡戦のみ公表PTS(10)とシュート内訳和(9)に1点の差異あり"
+          },
+          "game_log": {
+            "note_ja": "全4試合出場（3勝1敗・3位）／通算63得点（平均15.8点※）・24REB。準々決勝・福井工大福井戦で29得点7REB（※準決勝は公表10点と内訳和9点に1点差）",
+            "badges_ja": [
+              "平均PTS: 15.8※",
+              "平均TR: 6.0",
+              "3P%: 23.5%",
+              "2P%: 46.8%",
+              "FT%: 66.7%"
+            ],
+            "games": [
+              { "label": "7/29 松江商業", "pts": 11, "extra_ja": "MIN 13:34 / FG 5/7 / TR 3" },
+              { "label": "7/30 作新学院", "pts": 13, "extra_ja": "MIN 25:45 / 2P 6/9 / STL 2" },
+              { "label": "7/31 準々決勝 福井工大福井", "pts": 29, "extra_ja": "MIN 38:34 / FG 11/27 / TR 7" },
+              { "label": "8/01 準決勝 東海大福岡", "pts": 10, "extra_ja": "MIN 38:33 / TR 10（※内訳和9点）" }
+            ]
+          },
+          "games": null
+        },
+        "wc_2026": {
+          "id": "wc_2026",
+          "label_ja": "ウインターカップ2026",
+          "short_label_ja": "WC 2026",
+          "meta_ja": "5試合・4勝1敗・準優勝（公式集計報道）",
+          "games_count": 5,
+          "totals": null,
+          "summary": {
+            "games": 5,
+            "pts": 73,
+            "pts_avg": 14.6,
+            "p3m": 13,
+            "p3a": 27,
+            "p3_pct": 48.1,
+            "note_ja": "全5試合得点：若葉12 / 宇都宮文星8 / 岐阜女11 / 京都精華27(3P 7/11) / 東海大福岡15(3P 3/9・FT4/4・9R)"
+          },
+          "game_log": {
+            "note_ja": "全5試合出場（4勝1敗・準優勝・大会ベスト5）／通算73得点（平均14.6点）・3P 13/27（48.1%）。準決勝・京都精華戦で3P 7/11の27得点",
+            "badges_ja": [
+              "平均PTS: 14.6",
+              "3P: 13/27 (48.1%)",
+              "準決勝: 27得点",
+              "決勝TR: 9",
+              "大会ベスト5"
+            ],
+            "games": [
+              { "label": "12/24 福大若葉", "pts": 12, "extra_ja": "先発（22分以下）" },
+              { "label": "12/25 宇都宮文星女子", "pts": 8, "extra_ja": "得点のみ報道確認" },
+              { "label": "12/26 岐阜女子", "pts": 11, "extra_ja": "TR 8（非公式EFF 13）" },
+              { "label": "12/27 京都精華学園", "pts": 27, "extra_ja": "3P 7/11 (63.6%) / TR 6 / AST 2" },
+              { "label": "12/28 東海大福岡", "pts": 15, "extra_ja": "3P 3/9 / FT 4/4 / TR 9" }
+            ]
+          },
+          "games": null
+        },
+        "fiba_u18_2026": {
+          "id": "fiba_u18_2026",
+          "label_ja": "FIBA U18アジア杯2026",
+          "short_label_ja": "FIBA U18",
+          "meta_ja": "5試合・準優勝・C登録（出典：FIBA公式）",
+          "games_count": 5,
+          "totals": {
+            "min": null,
+            "min_avg": "21.9",
+            "pts": 67,
+            "pts_avg": 13.4,
+            "p2m": 11,
+            "p2a": 18,
+            "p3m": 9,
+            "p3a": 21,
+            "fgm": 20,
+            "fga": 39,
+            "ftm": 18,
+            "fta": 20,
+            "orb": null,
+            "drb": null,
+            "trb": null,
+            "trb_avg": 4.0,
+            "ast": null,
+            "ast_avg": 0.8,
+            "stl": null,
+            "blk": null,
+            "blk_avg": 0.0,
+            "tov": null
+          },
+          "game_log": {
+            "note_ja": "全5試合出場（準優勝・C登録）／通算67得点（平均13.4点）・3P 9/21（42.9%）・FT 18/20（90.0%）。決勝・豪州戦で3P 4/8の21得点",
+            "badges_ja": [
+              "平均PTS: 13.4",
+              "FG%: 51.3%",
+              "3P%: 42.9%",
+              "FT%: 90.0%",
+              "決勝豪州戦: 21点"
+            ],
+            "games": [
+              { "label": "10/04 チャイニーズタイペイ", "pts": 10, "extra_ja": "MIN 18:48 / TR 6 / FT 5/6" },
+              { "label": "10/05 マレーシア", "pts": 9, "extra_ja": "MIN 14分 / EFF 16" },
+              { "label": "10/06 中国", "pts": 14, "extra_ja": "MIN 27分 / 重要勝戦" },
+              { "label": "10/09 準決勝 韓国", "pts": 13, "extra_ja": "MIN 19分 / EFF 14" },
+              { "label": "10/10 決勝 豪州", "pts": 21, "extra_ja": "MIN 30:07 / 3P 4/8 / FT 5/5" }
+            ]
+          },
+          "games": null
+        }
+      },
+      "intl_archive": null
+    },
+    {
+      "id": "himeji_rio",
+      "name_ja": "姫路 莉緒",
+      "name_en": "HIMEJI RIO",
+      "kana": "ヒメジ リオ",
+      "court_name": null,
+      "team_name": "シャンソン化粧品 シャンソンVマジック",
+      "division": "premier",
+      "背番号": "21",
+      "is_early_entry": true,
+      "pos": "SF",
+      "height_cm": 169,
+      "height_range_cm": [169, 172],
+      "height_note_ja": "高校・シャンソン169cm / 2026年6月JBA合宿172cm",
+      "pos_history_ja": "高校配信:PF / U18候補:F → Wリーグ:SF",
+      "birth_date": "2008/05/16",
+      "birth_date_note_ja": "",
+      "blood_type": "O",
+      "from_pref": "北海道",
+      "junior_high": "札幌東月寒中",
+      "high_school": "福井工大附福井高",
+      "stats_tier": "limited",
+      "sample_games": 3,
+      "default_tournament_id": "ih_2026",
+      "stats_note_ja": "参考データ（公式公開ボックススコア確認：3試合）",
+      "stats_disclaimer_ja": "高校大会で公式に公開確認できた完全ボックススコアが限られているため、インターハイ2026（全3試合）を参考データとして掲載しています。U18トップリーグ2026は全7試合の得点（計31点・平均4.4点）のみ確定合算しています。",
+      "join_note_ja": "要件整備次第、1/29以降の公式戦出場可能（シャンソンはUCファイナル対象外のためRS以降）",
+      "tagline_ja": "強靭なフィジカルとペイントアタックで流れを変える攻守の起点",
+      "awards_ja": [
+        "2026 女子U18日本代表強化合宿選出（4月・6月）",
+        "WC2026・IH2026 ベスト8"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "フィジカルの強さとフットワークを活かした守備・ルーズボールへの執着心、ペイントへの力強いドライブが武器。高校ではシックスマンとして流れを変える攻守のエネルギー源を担った。",
+      "style_headline_ja": "創部1期生で全国8強──流れを一変させる守備＆エナジー源",
+      "style_points_ja": [
+        "全試合シックスマン起用で圧巻の数字：IH2026は平均24:57で14.0得点・2P 52.9%（18/34）・OR 2.3本。準々決勝・桜花学園戦は34:38出場で2P 9/16の19得点6REB",
+        "「超速バスケ」を支える強固なフィジカル守備・フットワーク・ルーズボールへの執着心（林監督：「北信越だと大学生相手でも平気でプレーできます」）",
+        "創部1期生として福井工大附福井を北信越優勝・IH/WCベスト8へ導いた声出しと献身性"
+      ],
+      "style_quote_context_ja": "福井工大附福井高での自身の役割についてのコメント（出典：FNNプライムオンライン）",
+      "style_quote_url": "https://www.fnn.jp/articles/-/1083708",
+      "style_quote_ja": "「ディフェンスやルーズボールなど影でチームを支えるようなプレー…期待されてると思う」",
+      "watchpoint_ja": "WリーグSF登録（169cm）に向けた3P試投・成功率の拡大、FT精度（IH 42.9%）とターンオーバー管理。",
+      "watch_headline_ja": "169cmのSFとして輝く鍵は“3Pレンジの確立”",
+      "watch_points_ja": [
+        "2P偏重からの外角拡大：IH2026 3P 1/4（25.0%）・TL確認4G 1/7（14.3%）。林監督・本人ともに課題に挙げる3P試投・成功率の底上げが得意のドライブをさらに活かす",
+        "FT精度とボール管理：IH2026 FT 42.9%（3/7）・平均TO 3.3本、TL確認4G FT 57.1%をプロ基準へ引き上げられるか",
+        "守備強度・ルーズボールという即還元ロールからプレータイムを掴めるか"
+      ],
+      "watch_kpi_ja": "注目KPI：出場時間あたりOR / 2P決定力 / 守備貢献",
+      "scouting_source_ja": "出典：JBA公式 / BaskePlus / 各種専門メディア報道",
+      "tournaments": {
+        "ih_2026": {
+          "id": "ih_2026",
+          "label_ja": "インターハイ2026",
+          "short_label_ja": "IH 2026",
+          "meta_ja": "全3試合完全記録・2勝1敗・ベスト8（出典：BaskePlus）",
+          "games_count": 3,
+          "totals": {
+            "min": "74:51",
+            "min_avg": "24:57",
+            "pts": 42,
+            "pts_avg": 14.0,
+            "p2m": 18,
+            "p2a": 34,
+            "p3m": 1,
+            "p3a": 4,
+            "fgm": 19,
+            "fga": 38,
+            "ftm": 3,
+            "fta": 7,
+            "orb": 7,
+            "drb": 8,
+            "trb": 15,
+            "ast": 4,
+            "stl": 4,
+            "blk": 0,
+            "tov": 10
+          },
+          "game_log": {
+            "note_ja": "全3試合シックスマン出場（2勝1敗・ベスト8）／通算42得点（平均14.0点）・2P 18/34（52.9%）。準々決勝・桜花学園戦で19得点6REB",
+            "badges_ja": [
+              "平均PTS: 14.0",
+              "2P%: 52.9%",
+              "平均OR: 2.3",
+              "平均TR: 5.0",
+              "桜花戦: 19得点"
+            ],
+            "games": [
+              { "label": "7/29 大阪桐蔭", "pts": 13, "extra_ja": "控 / MIN 26:48 / TR 7 / STL 4 / TO 5" },
+              { "label": "7/30 富岡東", "pts": 10, "extra_ja": "控 / MIN 13:25 / 2P 5/8 / TO 4" },
+              { "label": "7/31 準々決勝 桜花学園", "pts": 19, "extra_ja": "控 / MIN 34:38 / 2P 9/16 / TR 6 / TO 1" }
+            ]
+          },
+          "games": [
+            { "date": "2026/07/29", "opponent": "大阪桐蔭", "score": "83-64", "result": "W", "min": "26:48", "pts": 13, "p2m": 4, "p2a": 10, "p3m": 1, "p3a": 2, "ftm": 2, "fta": 2, "orb": 3, "drb": 4, "trb": 7, "ast": 1, "stl": 4, "blk": 0, "tov": 5 },
+            { "date": "2026/07/30", "opponent": "富岡東", "score": "98-63", "result": "W", "min": "13:25", "pts": 10, "p2m": 5, "p2a": 8, "p3m": 0, "p3a": 2, "ftm": 0, "fta": 0, "orb": 1, "drb": 1, "trb": 2, "ast": 1, "stl": 0, "blk": 0, "tov": 4 },
+            { "date": "2026/07/31", "opponent": "桜花学園", "score": "73-80", "result": "L", "min": "34:38", "pts": 19, "p2m": 9, "p2a": 16, "p3m": 0, "p3a": 0, "ftm": 1, "fta": 5, "orb": 3, "drb": 3, "trb": 6, "ast": 2, "stl": 0, "blk": 0, "tov": 1 }
+          ]
+        },
+        "u18_tl_2026": {
+          "id": "u18_tl_2026",
+          "label_ja": "U18トップリーグ2026",
+          "short_label_ja": "U18 TL 2026",
+          "meta_ja": "7試合得点のみ確定（詳細完全記録は3試合のみ）",
+          "games_count": 7,
+          "totals": null,
+          "summary": {
+            "games": 7,
+            "pts": 31,
+            "pts_avg": 4.4,
+            "note_ja": "JBA公式PDF段ずれにより詳細全項目が揃うのは3試合のみ（大阪薫英3点 / 岐阜女4点 / 東海大福岡10点 / 京都精華8点 / 桜花学園0点 / 精華女子4点 / メリノール2点）"
+          },
+          "game_log": {
+            "note_ja": "全7試合出場（6位）／通算31得点（平均4.4点）。※JBA公式PDF段ずれにより全項目完全記録は3試合のみ",
+            "badges_ja": [
+              "7試合計: 31点",
+              "平均PTS: 4.4",
+              "チーム順位: 6位",
+              "詳細完全: 3試合",
+              "確認4G 3P: 1/7"
+            ],
+            "games": [
+              { "label": "8/29 大阪薫英女学院", "pts": 3, "extra_ja": "控 / MIN 13:19 / TR 2 / TO 2" },
+              { "label": "9/27 岐阜女子", "pts": 4, "extra_ja": "PDF得点のみ確認" },
+              { "label": "10/10 東海大付福岡", "pts": 10, "extra_ja": "FG 3/11 / FT 4/6 / TR 3" },
+              { "label": "10/11 京都精華学園", "pts": 8, "extra_ja": "控 / MIN 28:16 / TR 5 / AST 3 / TO 5" },
+              { "label": "11/07 桜花学園", "pts": 0, "extra_ja": "控 / PBP前半DR1・AST1経過確認" },
+              { "label": "11/08 精華女子", "pts": 4, "extra_ja": "控 / MIN 17:13 / TR 4 / FT 2/2" },
+              { "label": "11/14 四日市メリノール", "pts": 2, "extra_ja": "控 / PDF得点のみ確認" }
+            ]
+          },
+          "games": null
+        },
+        "wc_2026": {
+          "id": "wc_2026",
+          "label_ja": "ウインターカップ2026",
+          "short_label_ja": "WC 2026",
+          "meta_ja": "4試合・ベスト8（1回戦個人得点未確認）",
+          "games_count": 4,
+          "totals": null,
+          "summary": {
+            "games": 4,
+            "pts": null,
+            "pts_avg": null,
+            "note_ja": "確認済：2回戦慶誠11点(3P 1/1・5R・3A) / 3回戦八雲学園6点 / 準々決勝東海大福岡2点※非公式（1回戦倉吉北は全選手得点報道も個人数値未確認）"
+          },
+          "game_log": {
+            "note_ja": "全4試合（ベスト8）／1回戦・倉吉北戦の個人得点未確認、準々決勝・東海大福岡戦の2点は※非公式ブログ値のため大会平均算出保留",
+            "badges_ja": [
+              "1回戦個人値: 未確認",
+              "2回戦慶誠: 11点",
+              "3回戦八雲: 6点",
+              "大会平均: 算出保留"
+            ],
+            "games": [
+              { "label": "12/23 1回戦 倉吉北（未確認）", "pts": null, "extra_ja": "全選手得点報道・個人数値未確認" },
+              { "label": "12/24 2回戦 慶誠", "pts": 11, "extra_ja": "控 / 3P 1/1 / TR 5 / AST 3" },
+              { "label": "12/25 3回戦 八雲学園", "pts": 6, "extra_ja": "得点のみメディア報道確認" },
+              { "label": "12/26 準々決勝 東海大福岡※", "pts": 2, "extra_ja": "※非公式ブログ値（TR 5 / AST 2）" }
+            ]
+          },
+          "games": null
+        }
+      },
+      "intl_archive": null
+    }
+  ]
+}

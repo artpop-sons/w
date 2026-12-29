@@ -933,7 +933,8 @@
         const allPlayers = [
             ...((b && b.premier && Array.isArray(b.premier.players)) ? b.premier.players : []),
             ...((b && b.future && Array.isArray(b.future.players)) ? b.future.players : []),
-            ...((st && Array.isArray(st.players)) ? st.players : [])
+            ...((st && Array.isArray(st.players)) ? st.players : []),
+            ...((st && Array.isArray(st.earlyEntryPlayers)) ? st.earlyEntryPlayers : [])
         ];
         if (!allPlayers.length) return [];
 

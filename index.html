@@ -80,7 +80,7 @@
         rel="stylesheet">
     <!-- Plotly.js はグラフ表示時（折りたたみ展開・分析タブ切替時）に js/main.js からオンデマンド遅延読込 -->
     <!-- 外部CSS -->
-    <link rel="stylesheet" href="css/style.css?v=c5b1caf8">
+    <link rel="stylesheet" href="css/style.css?v=07effca0">
     <!-- 動画シアター専用CSS -->
     <link rel="stylesheet" href="css/video-theater.css?v=b25fd4d9">
     <!-- 今日のバスケ1分ルール専用CSS -->
@@ -429,6 +429,9 @@
                 <!-- HOME 日替わりウィジェット：Fun（旧 TODAY'S W+） -->
                 <section id="home-todays-wplus" class="card-section home-original-section home-todays-wplus" aria-label="Fun" data-fun-frame="none" data-fun-layout="bento" hidden></section>
             </div>
+
+            <!-- HOME 2026-27 アーリーエントリー 高卒3選手 クイック導線 -->
+            <section id="home-early-entry-banner" class="card-section ee-quick-banner" aria-label="EARLY ENTRY 2026-27" hidden></section>
 
             <!-- HOME マッチデーリーダーズ（PREMIER / FUTURE） -->
             <section id="home-awards-section" class="card-section home-original-section home-awards-section" aria-label="マッチデーリーダーズ">
@@ -1364,8 +1367,14 @@
             </div>
             <div id="tp-hub-players-pane" class="tp-hub-pane" hidden>
 
+            <!-- 選手タブ上部 2026-27 アーリーエントリー 高卒3選手 クイック導線 -->
+            <div id="tp-early-entry-banner" class="ee-quick-banner ee-quick-banner--compact" aria-label="EARLY ENTRY 2026-27" hidden></div>
+
             <!-- 選手プロフィール＆KPIカード -->
             <div id="player-profile-card" class="profile-card"></div>
+
+            <!-- アーリーエントリー特別スタッツ＆在籍選手グラフィカル比較ホスト（EE選手選択時のみ表示） -->
+            <div id="ee-special-detail-host" class="ee-special-detail-host" hidden></div>
 
             <!-- 試合別ゲームログテーブル -->
             <div class="card-section">
@@ -3761,7 +3770,7 @@
     <!-- チームマスタ連携（公式SNS・欠場/不帯同X検索） -->
     <script src="js/teams-sns.js?v=e02c716f"></script>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=d1f3b613"></script>
+    <script src="js/main.js?v=3c34f95f"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
     <script src="js/video-theater.js?v=b0924127"></script>
     <!-- 今日のバスケ1分ルール専用JS -->
@@ -3777,11 +3786,11 @@
     <!-- W+ハイライト新聞（表紙プレビュー＋本紙モーダル）JS -->
     <script src="js/highlight-newspaper.js?v=2f77662c"></script>
     <!-- HOME 日替わり3列ウィジェット「TODAY'S W+」JS -->
-    <script src="js/todays-wplus.js?v=517483db"></script>
+    <script src="js/todays-wplus.js?v=b3e1b168"></script>
     <!-- MATCHDAY LEADERS JS -->
     <script src="js/matchday_leaders.js?v=40494849"></script>
     <!-- チーム紹介（チームDNA＆コート図）モーダル専用JS -->
-    <script src="js/team-profile.js?v=cf95ddeb"></script>
+    <script src="js/team-profile.js?v=12586e94"></script>
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー制御JS -->
     <script src="js/app-promo.js?v=fcaed05c"></script>
     <!-- サイトの更新履歴モーダル制御JS -->

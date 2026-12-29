@@ -648,11 +648,45 @@
         return `<div class="tp-leaders-grid">${cardsHtml}${clutchCardHtml}${hotlineCardHtml}</div><p class="tp-leaders-note">※ * は規定試合数・試投数未満の参考記録（補充枠）</p>`;
     }
 
+    function getEarlyEntryRosterItemsForTeam(teamName, existingRoster) {
+        const list = (global.APP_STATE && Array.isArray(global.APP_STATE.earlyEntryPlayers))
+            ? global.APP_STATE.earlyEntryPlayers
+            : [];
+        if (!list.length || !teamName) return [];
+        const targetTeamKey = normalizeKey(teamName);
+        const existingNames = new Set((existingRoster || []).map(r => normalizeKey(r && r.name)));
+        const items = [];
+        list.forEach(ee => {
+            if (!ee || normalizeKey(ee.team_name || ee['チーム名']) !== targetTeamKey) return;
+            const pName = String(ee['選手名'] || ee.name_ja || '').trim();
+            if (!pName || existingNames.has(normalizeKey(pName))) return;
+            const rawNum = ee['背番号'];
+            const cleanNum = (rawNum !== null && rawNum !== undefined && String(rawNum).trim() !== '' && String(rawNum).trim() !== '-' && String(rawNum).trim().toLowerCase() !== 'null')
+                ? String(rawNum).trim()
+                : '';
+            items.push({
+                num: cleanNum,
+                name: pName,
+                pos: ee.pos || ee['ポジション'] || '-',
+                height: ee.height_cm != null ? ee.height_cm : null,
+                wia: null,
+                pts: null,
+                fg3_pct: null,
+                min: null,
+                is_starter: false,
+                is_early_entry: true
+            });
+        });
+        return items;
+    }
+
     function renderRosterSection() {
         const host = document.getElementById('tp-roster-host');
         if (!host || !CURRENT_STATE.team) return;
 
-        const roster = CURRENT_STATE.team.roster || [];
+        const baseRoster = CURRENT_STATE.team.roster || [];
+        const eeRoster = getEarlyEntryRosterItemsForTeam(CURRENT_STATE.team.team_name, baseRoster);
+        const roster = [...baseRoster, ...eeRoster];
         const posFilter = CURRENT_STATE.posFilter;
         const sortKey = CURRENT_STATE.sortKey;
         const asc = CURRENT_STATE.sortAsc;
@@ -672,8 +706,16 @@
                     ? String(a[sortKey] || '').localeCompare(String(b[sortKey] || ''), 'ja')
                     : String(b[sortKey] || '').localeCompare(String(a[sortKey] || ''), 'ja');
             }
-            const va = a[sortKey] != null ? Number(a[sortKey]) : -999;
-            const vb = b[sortKey] != null ? Number(b[sortKey]) : -999;
+            const aNull = a[sortKey] == null;
+            const bNull = b[sortKey] == null;
+            if (aNull !== bNull) return aNull ? 1 : -1;
+            if (aNull && bNull) {
+                const na = /^\d+$/.test(a.num) ? Number(a.num) : 999;
+                const nb = /^\d+$/.test(b.num) ? Number(b.num) : 999;
+                return na - nb;
+            }
+            const va = Number(a[sortKey]);
+            const vb = Number(b[sortKey]);
             return asc ? va - vb : vb - va;
         });
 
@@ -700,18 +742,18 @@
 
         const tbodyHtml = filtered.length > 0
             ? filtered.map(r => `
-                <tr>
+                <tr${r.is_early_entry ? ' class="tp-roster-row-ee"' : ''}>
                     <td>${esc(r.num || '-')}</td>
                     <td>
                         ${r.is_starter ? '<span class="tp-starter-dot" title="直近スターター"></span>' : ''}
-                        <button type="button" class="tp-roster-player-btn" data-tp-player="${esc(r.name)}">${esc(r.name)}</button>
+                        <button type="button" class="tp-roster-player-btn" data-tp-player="${esc(r.name)}">${esc(r.name)}</button>${r.is_early_entry ? '<span class="ee-pill is-compact notranslate" translate="no" title="2026-27 アーリーエントリー">EE</span>' : ''}
                     </td>
-                    <td>${esc(r.pos)}</td>
+                    <td>${esc(r.pos || '-')}</td>
                     <td>${r.height != null ? `${esc(r.height)}cm` : '-'}</td>
-                    <td><strong>${r.wia != null ? r.wia.toFixed(1) : '-'}</strong></td>
-                    <td>${r.pts.toFixed(1)}</td>
-                    <td>${r.fg3_pct.toFixed(1)}%</td>
-                    <td>${r.min.toFixed(1)}</td>
+                    <td><strong>${r.wia != null ? Number(r.wia).toFixed(1) : '-'}</strong></td>
+                    <td>${r.pts != null ? Number(r.pts).toFixed(1) : '-'}</td>
+                    <td>${r.fg3_pct != null ? `${Number(r.fg3_pct).toFixed(1)}%` : '-'}</td>
+                    <td>${r.min != null ? Number(r.min).toFixed(1) : '-'}</td>
                 </tr>
             `).join('')
             : `<tr><td colspan="8" style="text-align:center;padding:14px;">該当ポジションの選手がいません</td></tr>`;
@@ -1317,6 +1359,16 @@
         TEAM_STATS_PROMISE = null;
     }
 
+    function refreshRosterIfOpen() {
+        const backdrop = document.getElementById('tp-modal-backdrop');
+        if (!backdrop || !backdrop.classList.contains('is-open') || !CURRENT_STATE.team) return;
+        renderRosterSection();
+        const host = document.getElementById('tp-roster-host');
+        if (host && global.W_LEAGUE_EN_I18N && document.body && document.body.classList.contains('lang-en') && typeof global.W_LEAGUE_EN_I18N.applyToSubtree === 'function') {
+            global.W_LEAGUE_EN_I18N.applyToSubtree(host);
+        }
+    }
+
     global.openTeamProfileModal = openTeamProfileModal;
     global.closeTeamProfileModal = closeTeamProfileModal;
     global.buildTeamShareUrl = buildTeamShareUrl;
@@ -1330,6 +1382,7 @@
         setHubMode: setTeamPlayerHubMode,
         syncDirectoryDivision: syncTeamDirectoryDivision,
         loadTeamStats,
-        resetCache: resetTeamStatsCache
+        resetCache: resetTeamStatsCache,
+        refreshRosterIfOpen
     };
 })(window);

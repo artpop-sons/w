@@ -377,6 +377,154 @@
         '公式記録の確定を待っています': 'Waiting for Official Results',
         '対象日の全試合の公式記録が確定次第、MATCHDAY LEADERS を公開します。': 'MATCHDAY LEADERS will be published once official results for all games that day are finalized.',
         '対象日の全試合の公式記録が確定次第、部門リーダー TOP 5 を公開します。': 'Category Leaders TOP 5 will be published once official results for all games that day are finalized.',
+
+        // 2026-27 アーリーエントリー 特別プロフィール＆グラフィカル比較
+        'EARLY ENTRY 2026-27': 'EARLY ENTRY 2026-27',
+        '2026-27 アーリーエントリー 高卒3選手 特別プロフィール': '2026-27 Early Entry: Special Profiles (3 High School Signees)',
+        '高卒アーリーエントリー3選手 特別プロフィール': '2026-27 Early Entry: 3 High School Signees',
+        '高校・世代別代表スタッツ＆在籍選手比較を先行公開': 'High School / Youth NT Stats & Roster Context Preview',
+        '参考データ': 'Reference Data',
+        '参考データ（公式公開ボックススコア確認：3試合）': 'Reference Data (3 verified official box scores)',
+        '主軸': 'Primary',
+        '未公表': 'Unlisted',
+        '未発表': 'TBA',
+        '未定': 'TBD',
+        '未確認': 'Unverified',
+        '桜花学園高': 'Oka Gakuen HS',
+        '福井工大附福井高': 'Fukui Tech Fukui HS',
+        '背番号 / ポジション': '# / POS',
+        '経歴': 'Career Path',
+        '登録情報の推移・表記差分（高校 / 年代別代表 / Wリーグ）': 'Registration & Measurement Notes (HS / Youth NT / W-League)',
+        '身長表記': 'Listed Height',
+        'ポジション変遷': 'Position History',
+        '生年月日注記': 'Birthdate Note',
+        'プレースタイル・強み': 'Playing Style & Strengths',
+        'Wリーグでの注目ポイント': 'W-League Watchpoints',
+        '高校・世代別国際大会 スタッツアーカイブ': 'High School & Youth National Team Stats Archive',
+        '公式ボックススコア・公式集計が確認された実データのみを大会別に掲載しています（大会間の合算・推測値は含みません）。': 'Verified official box scores and tournament totals only, separated by competition (no cross-event totals or estimates).',
+        '高校大会で公式に公開確認できた完全ボックススコアが限られているため、インターハイ2026（全3試合）を参考データとして掲載しています。U18トップリーグ2026は全7試合の得点（計31点・平均4.4点）のみ確定合算しています。': 'Because full official high school box scores publicly available are limited, Inter-High 2026 (all 3 games) is shown as reference data. For U18 Top League 2026, only verified scoring across all 7 games (31 PTS, 4.4 PPG) is totaled.',
+        'U18トップリーグ2026': 'U18 Top League 2026',
+        'インターハイ2026': 'Inter-High 2026',
+        'ウインターカップ2026': 'Winter Cup 2026',
+        'FIBA U18アジア杯2026': 'FIBA U18 Women\'s Asia Cup 2026',
+        'FIBA U17 W杯2026': 'FIBA U17 Women\'s World Cup 2026',
+        'インタラクティブ 試合別得点（PTS）ボックスログ': 'Interactive Game-by-Game Scoring (PTS) Log',
+        'バーをタップ／ホバーで各試合の詳細メモを表示': 'Tap or hover a bar to view game details',
+        '得点: 未確認': 'PTS: Unverified',
+        '大会ベスト5': 'All-Tournament Team',
+        '出場試合': 'GP',
+        '平均得点': 'PPG',
+        'FG成功率': 'FG%',
+        'FT成功率': 'FT%',
+        '3P成功率': '3P%',
+        '出場試合 / 平均MIN': 'GP / AVG MIN',
+        '大会平均出場時間': 'Tournament MPG',
+        '平均得点 (PPG)': 'PPG',
+        'リバウンド (RPG)': 'RPG',
+        'アシスト (APG)': 'APG',
+        '2P成功率': '2P%',
+        'FG% / FT%': 'FG% / FT%',
+        'STL / BLK (平均)': 'STL / BLK (AVG)',
+        '1試合平均': 'Per game',
+        '1試合平均 (STL / BLK)': 'Per game (STL / BLK)',
+        '大会総得点': 'Total PTS',
+        '平均アシスト': 'APG',
+        '平均スティール': 'SPG',
+        '試合日': 'Date',
+        '対戦校': 'Opponent',
+        '結果': 'Result',
+        '2026シーズン 3P成功率の急伸推移（夏→冬）': '2026 3-Point Accuracy Surge (Summer → Winter)',
+        'U17 / U16 国際大会 補足アーカイブ': 'FIBA U17 / U16 International Archive',
+        '① 身長＆ポジション帯プロット（加入先ロスター分布）': '1. Height & Position Distribution vs. Current Roster',
+        '② 得点構成比（2P / 3P / FT シェア）': '2. Scoring Breakdown (2P / 3P / FT Point Share)',
+        '③ プレースタイル傾向バー': '3. Style & Efficiency Tendencies',
+        '3P試投比率 (3PA/FGA)': '3PA Rate (3PA/FGA)',
+        '3P成功率 (3P%)': '3-Point % (3P%)',
+        '3P成功率 (3P%) [注目]': '3-Point % (3P%) [Key]',
+        'FT成功率 (FT%)': 'Free Throw % (FT%)',
+        'AST / TO 比': 'AST / TO Ratio',
+        '平均リバウンド (TR平均)': 'Rebounds Per Game (RPG)',
+        '2P成功率 (2P%・参考)': '2-Point % (2P%, Ref.)',
+        '平均オフェンスREB (ORB平均・参考)': 'Offensive Rebounds (ORPG, Ref.)',
+        'チーム平均': 'Team Avg',
+        '※高校・世代別国際大会とWリーグ公式戦では競技レベル・ルール・出場時間・サンプル試合数が異なるため、加入前のプレースタイル傾向を掴むための参考比較としてご覧ください。': '* Competition level, rules, minutes, and sample sizes differ between high school / youth tournaments and official W-League games; shown as a pre-debut style reference.',
+        '世代別代表MVP多数・創造的配球と勝負強さが光る司令塔': 'Multi-time Youth NT MVP floor general with creative passing & clutch scoring',
+        '179cmのサイズと高確率3Pを兼ね備える万能大型SG': '179cm versatile wing scorer combining size with elite 3-point shooting',
+        '強靭なフィジカルとペイントアタックで流れを変える攻守の起点': 'Physical two-way wing energizing games with paint attacks & defense',
+        '高校・富士通161cm / FIBA 2026は163cm': 'HS & Fujitsu: 161cm / FIBA 2026: 163cm',
+        '高校177cm / トヨタ公式179cm / JBA合宿180〜182cm / FIBA 182cm': 'HS: 177cm / Toyota: 179cm / JBA Camp: 180–182cm / FIBA: 182cm',
+        '高校・シャンソン169cm / 2026年6月JBA合宿172cm': 'HS & Chanson: 169cm / JBA Camp (Jun 2026): 172cm',
+        '高校:PG / U16:G / U17・U18:PG → Wリーグ:PG': 'HS: PG / U16: G / U17 & U18: PG → W-League: PG',
+        '高校:PF / U18代表:C → Wリーグ:SG': 'HS: PF / U18 NT: C → W-League: SG',
+        '高校配信:PF / U18候補:F → Wリーグ:SF': 'HS Broadcast: PF / U18 Pool: F → W-League: SF',
+        '※一部公式選手頁は2008/07/31表記（加入記事・JBA・FIBA等を正本採用）': '* Listed as 2008/07/31 on some pages (2008/08/01 adopted per signing release, JBA & FIBA)',
+        '2027年2月上旬チーム合流予定（要件整備次第、1/29〜UCファイナル以降の公式戦出場可能）': 'Joining team early Feb 2027 (eligible from Jan 29 / UC Finals onward once registered)',
+        '要件整備次第、1/29〜UCファイナル以降の公式戦出場可能': 'Eligible for official games from Jan 29 / UC Finals onward once registered',
+        '要件整備次第、1/29以降の公式戦出場可能（シャンソンはUCファイナル対象外のためRS以降）': 'Eligible from Jan 29 onward once registered (from Regular Season resume for Chanson)',
+
+        // スカウティングレポート強化（3選手のキャッチ見出し・箇条書き・引用・注目KPI・受賞）
+        '世界5大会連続MVP・ベスト5──161cmの壁を破るクラッチ司令塔': '5 Straight Global MVP / All-Star Honors — 161cm Clutch Floor General',
+        '国際舞台での圧倒的決定力：U17 W杯準々決勝・豪州戦で32得点（FG 14/25・大会歴代単試合TOP10）、U18アジア杯決勝・豪州戦は第4Qだけで18得点・逆転3Pを含む25得点6アシスト': 'Elite International Scoring: 32 PTS (14/25 FG, all-time U17 WC top-10 single game) in U17 WC QF vs. Australia; 25 PTS & 6 AST (18 PTS & go-ahead 3PT in Q4) in U18 Asia Cup Final vs. Australia',
+        '高効率スコアラーと配球の両立：国際大会ではFT 93.9%（U17）／95.0%（U18・19/20）、高校ではIH2026 A/TO比3.75・TL2026 A/TO比2.75・WC準決勝TOゼロ（5AST）': 'High-Efficiency Scoring & Playmaking: 93.9% FT (U17) & 95.0% FT (U18, 19/20) internationally; 3.75 A/TO at IH 2026, 2.75 A/TO in U18 TL 2026, and 5 AST / 0 TO in WC Semifinal',
+        '鋭いドライブ・フローター・予測のスティール（U18アジア杯平均2.8本・マレーシア戦8本）で流れを引き寄せる': 'Momentum-Shifting Drives, Floaters & Anticipation Steals (2.8 SPG at U18 Asia Cup, 8 STL vs. Malaysia)',
+        '「自分はゲームメークです。ガードが最高のゲームメークをすれば、絶対勝てると思っていて、すごく良いメンバーが揃っていてたくさんの選択肢があるので、良いゲームメークをして勝利に導けるように頑張りたい」': '"My identity is playmaking. I believe that if a guard delivers the best game management, we can always win. We have such a great roster with so many options, so I want to do my best to lead the team to victory with great playmaking."',
+        'ウインターカップ2026前の発言（出典：BASKET COUNT 大会前対談記事）': 'Pre-Winter Cup 2026 comment (Source: BASKET COUNT interview)',
+        '町田瑠唯ら完成されたガード陣との共存と競争': 'Coexistence & Competition Within Fujitsu\'s Elite Guard Rotation Alongside Rui Machida',
+        '徹底マーク下のハーフコート効率：国際大会（U18アジア杯 FG 51.0% / 3P 45.5%）と国内TL（FG 31.8% / 3P 24.2%）のギャップをプロの組織守備の中でどう埋めるか': 'Half-Court Efficiency Under Heavy Pressure: Bridging the gap between international play (U18 Asia Cup 51.0% FG / 45.5% 3P) and domestic Top League (31.8% FG / 24.2% 3P) against pro defenses',
+        'ファウル管理と劣勢時の制御：本人もTL最終戦後に課題に挙げた序盤ファウル、WC準決勝第3Qで痛感した流れの立て直し': 'Foul Trouble & Momentum Control: Managing early fouls (self-noted after TL finale) and stabilizing runs when trailing (as felt in WC Semifinal Q3)',
+        '2027年2月上旬のチーム合流後、富士通の完成された組織バスケへどこまで早期順応できるか': 'How quickly she adapts to Fujitsu\'s structured system after joining the team in early February 2027',
+        '注目KPI：A/TO比 / FT% / ハーフコート3P%': 'Key KPIs: AST/TO Ratio / FT% / Half-Court 3P%',
+
+        '半年で3P成功率+24.6pt急伸──179cm×高確率3Pの希少な大型SG': '+24.6pt 3P% Surge in 6 Months — Rare 179cm Sharpshooting Wing',
+        '直近3大会連続42%超の外角覚醒：IH2026 23.5%（4/17）→ FIBA U18 42.9%（9/21）→ U18 TL 43.6%（17/39・大会1位）→ WC2026 48.1%（13/27・準決勝は3P 7/11の27得点）': '42%+ Perimeter Breakout Across 3 Straight Events: IH 2026 23.5% (4/17) → FIBA U18 42.9% (9/21) → U18 TL 43.6% (17/39, #1 in league) → WC 2026 48.1% (13/27; 27 PTS on 7/11 3P in Semifinal)',
+        'サイズとリバウンド献身性：Wリーグ登録179cm（FIBA公式182cm）でTL大阪薫英戦13REB・WC決勝9REBとインサイドでも体を張る': 'Size & Interior Rebounding Grit: Listed 179cm in W-League (182cm FIBA), battling inside for 13 REB vs. Osaka Kun\'ei (TL) and 9 REB in WC Final',
+        '安定したFT精度（U18アジア杯90.0%・TL 83.3%）と桜花学園主将としてチームを束ねた精神的成熟': 'Reliable Free-Throw Touch (90.0% at U18 Asia Cup, 83.3% in TL) paired with leadership poise as Oka Gakuen captain',
+        '「外しても打ち続けるという気持ちを持てるようになりました」': '"I\'ve developed the mindset to keep shooting with confidence even after a miss."',
+        '3P成功率上昇の背景についての振り返り（出典：BASKET COUNT / Jbasket）': 'Reflecting on her 3P% surge (Source: BASKET COUNT / Jbasket)',
+        'PF/CからSGへの大胆コンバート適応が最大の焦点': 'Adapting to a Bold Full-Time Conversion from High School PF / Youth NT C to Pro SG',
+        '対ペリメーター守備：高校PF・代表Cから一転、Wリーグのクイックネスに富んだガード陣に外でついていけるか': 'Perimeter Defense: Staying in front of quick W-League guards on the perimeter after playing PF in high school and C internationally',
+        'プレッシャー下のボール保持力：WC決勝残り20秒でのスティール喪失の教訓と、TL福井戦で課題とした第1Qファウル管理': 'Ball Security & Early Foul Discipline: Applying lessons from the late-game turnover in the WC Final (0:20 left) and Q1 foul management vs. Fukui (TL)',
+        '桜花学園OG・大神雄子HCのもと、大型3&D／オフボールスコアラーとしてどこまで早期起用されるか': 'Early rotation potential as a jumbo 3&D / off-ball scorer under Head Coach Yuko Oga (fellow Oka Gakuen alumna)',
+        '注目KPI：C&S 3P% / DR獲得率 / オンボールTO率': 'Key KPIs: Catch & Shoot 3P% / DRB% / On-Ball TO%',
+
+        '創部1期生で全国8強──流れを一変させる守備＆エナジー源': 'Founding Class to National Top-8 — Defensive & Energy Spark Plug',
+        '全試合シックスマン起用で圧巻の数字：IH2026は平均24:57で14.0得点・2P 52.9%（18/34）・OR 2.3本。準々決勝・桜花学園戦は34:38出場で2P 9/16の19得点6REB': 'Standout Sixth-Player Production: Averaged 14.0 PTS, 52.9% 2P (18/34), and 2.3 ORB in 24:57 MPG at IH 2026 — posting 19 PTS (9/16 2P) & 6 REB in 34:38 vs. Oka Gakuen in QF',
+        '「超速バスケ」を支える強固なフィジカル守備・フットワーク・ルーズボールへの執着心（林監督：「北信越だと大学生相手でも平気でプレーできます」）': 'Physical Defense, Footwork & Relentless Loose-Ball Hustle driving Fukui\'s up-tempo style (Coach Hayashi: "In Hokushin\'etsu, she already holds her own against college players")',
+        '創部1期生として福井工大附福井を北信越優勝・IH/WCベスト8へ導いた声出しと献身性': 'Vocal Leadership & Selflessness that guided first-generation Fukui Tech Fukui to the Hokushin\'etsu title and back-to-back IH / WC Quarterfinals',
+        '「ディフェンスやルーズボールなど影でチームを支えるようなプレー…期待されてると思う」': '"Plays that support the team behind the scenes — defense and loose balls — that\'s what I think is expected of me."',
+        '福井工大附福井高での自身の役割についてのコメント（出典：FNNプライムオンライン）': 'On her role at Fukui Tech Fukui HS (Source: FNN Prime Online)',
+        '出典': 'Source',
+        '出典：FIBA公式 / JBA公式 / BaskePlus / 各種専門メディア報道': 'Source: FIBA / JBA / BaskePlus / Press Reports',
+        '出典：JBA公式 / BaskePlus / 各種専門メディア報道': 'Source: JBA / BaskePlus / Press Reports',
+        '169cmのSFとして輝く鍵は“3Pレンジの確立”': 'Establishing Reliable 3-Point Range Is the Key as a 169cm Pro SF',
+        '2P偏重からの外角拡大：IH2026 3P 1/4（25.0%）・TL確認4G 1/7（14.3%）。林監督・本人ともに課題に挙げる3P試投・成功率の底上げが得意のドライブをさらに活かす': 'Expanding Beyond 2P Attacks: 1/4 3P (25.0%) at IH 2026 and 1/7 (14.3%) across 4 verified TL games; raising 3P volume & accuracy — noted by both Coach Hayashi and Himeji — will unlock her drives',
+        'FT精度とボール管理：IH2026 FT 42.9%（3/7）・平均TO 3.3本、TL確認4G FT 57.1%をプロ基準へ引き上げられるか': 'FT Touch & Ball Security: Elevating FT% (42.9% at IH 2026, 57.1% across 4 TL games) and curbing turnovers (3.3 TOPG at IH) to W-League standards',
+        '守備強度・ルーズボールという即還元ロールからプレータイムを掴めるか': 'Earning early minutes through her immediately translatable defensive pressure and loose-ball hustle',
+        '注目KPI：出場時間あたりOR / 2P決定力 / 守備貢献': 'Key KPIs: ORB per Minute / 2P Finishing / Defensive Impact',
+
+        // 受賞・大会ノート行
+        'WC2026 ベスト5': 'WC 2026 All-Tournament Team',
+        'FIBA U18アジア杯2026 MVP・ベスト5': 'FIBA U18 Asia Cup 2026 MVP & All-Star Five',
+        '2026 Women\'s BWB Next Up MVP': '2026 Women\'s BWB Next Up MVP',
+        'FIBA U17 W杯2026 ベスト5': 'FIBA U17 World Cup 2026 All-Star Five',
+        '第31回アルベルト・シュヴァイツァー2026 MVP': '31st Albert Schweitzer Tournament 2026 MVP',
+        'FIBA U16アジア杯2025 MVP・得点王・アシスト王': 'FIBA U16 Asia Cup 2025 MVP, Scoring & Assists Leader',
+        'U18日清食品トップリーグ2026 BEST5・3P成功率1位(43.6%)': 'U18 Top League 2026 Best 5 & #1 in 3P% (43.6%)',
+        'FIBA U18アジア杯2026 準優勝': 'FIBA U18 Asia Cup 2026 Silver Medalist',
+        '2026 女子U18日本代表強化合宿選出（4月・6月）': '2026 Japan Women\'s U18 NT Training Camp Selectee (Apr & Jun)',
+        'WC2026・IH2026 ベスト8': 'WC 2026 & IH 2026 Quarterfinalist (Top 8)',
+        '全7試合出場（4勝3敗・5位）／通算72得点（平均10.3点）・33AST（A/TO 2.75）。※9/19・9/20相手校名はJBA公式日程順対応': '7 GP (4-3, 5th) / 72 PTS (10.3 PPG) & 33 AST (2.75 A/TO). *9/19 & 9/20 opponents matched via official JBA schedule order.',
+        '全4試合出場（3勝1敗・3位）／通算39得点（平均9.8点）・15AST・4TO（A/TO 3.75）。準々決勝・福井工大福井戦で21得点6AST': '4 GP (3-1, 3rd) / 39 PTS (9.8 PPG), 15 AST, 4 TO (3.75 A/TO). Scored 21 PTS & 6 AST in QF vs. Fukui Tech Fukui.',
+        '全5試合出場（4勝1敗・準優勝・大会ベスト5）／通算43得点（平均8.6点）。準決勝TOゼロ（5AST）、決勝FT 5/5': '5 GP (4-1, Runner-up, All-Tournament Team) / 43 PTS (8.6 PPG). 5 AST / 0 TO in Semifinal, 5/5 FT in Final.',
+        '全5試合出場（準優勝・大会MVP＆ベスト5）／通算74得点（平均14.8点）・FT 19/20（95.0%）。決勝・豪州戦は第4Q 18得点を含む25得点6AST': '5 GP (Silver, MVP & All-Star Five) / 74 PTS (14.8 PPG), 19/20 FT (95.0%). 25 PTS & 6 AST (18 PTS in Q4) in Final vs. Australia.',
+        '全7試合出場（7位・大会ベスト5）／通算127得点（平均18.1点）・FT 93.9%。準々決勝・豪州戦で32得点（※7/18 NZ・7/19 スロベニアは試合別PTS未確認）': '7 GP (7th, All-Star Five) / 127 PTS (18.1 PPG), 93.9% FT. 32 PTS in QF vs. Australia (*7/18 NZ & 7/19 Slovenia individual game PTS unverified).',
+        '全7試合出場（4勝3敗・5位・大会BEST5）／通算118得点（平均16.9点）・3P 17/39（43.6%・大会1位）。※9/19・9/20相手校名はJBA公式日程順対応': '7 GP (4-3, 5th, Best 5) / 118 PTS (16.9 PPG), 17/39 3P (43.6%, #1 in league). *9/19 & 9/20 opponents matched via official JBA schedule order.',
+        '全4試合出場（3勝1敗・3位）／通算63得点（平均15.8点※）・24REB。準々決勝・福井工大福井戦で29得点7REB（※準決勝は公表10点と内訳和9点に1点差）': '4 GP (3-1, 3rd) / 63 PTS (15.8 PPG*) & 24 REB. 29 PTS & 7 REB in QF vs. Fukui Tech Fukui (*1-pt discrepancy in SF published PTS vs. shot sum).',
+        '全5試合出場（4勝1敗・準優勝・大会ベスト5）／通算73得点（平均14.6点）・3P 13/27（48.1%）。準決勝・京都精華戦で3P 7/11の27得点': '5 GP (4-1, Runner-up, All-Tournament Team) / 73 PTS (14.6 PPG), 13/27 3P (48.1%). 27 PTS on 7/11 3P in Semifinal vs. Kyoto Seika.',
+        '全5試合出場（準優勝・C登録）／通算67得点（平均13.4点）・3P 9/21（42.9%）・FT 18/20（90.0%）。決勝・豪州戦で3P 4/8の21得点': '5 GP (Silver, listed at C) / 67 PTS (13.4 PPG), 9/21 3P (42.9%), 18/20 FT (90.0%). 21 PTS (4/8 3P) in Final vs. Australia.',
+        '全3試合シックスマン出場（2勝1敗・ベスト8）／通算42得点（平均14.0点）・2P 18/34（52.9%）。準々決勝・桜花学園戦で19得点6REB': '3 GP off the bench (2-1, Top 8) / 42 PTS (14.0 PPG), 18/34 2P (52.9%). 19 PTS & 6 REB in QF vs. Oka Gakuen.',
+        '全7試合出場（6位）／通算31得点（平均4.4点）。※JBA公式PDF段ずれにより全項目完全記録は3試合のみ': '7 GP (6th) / 31 PTS (4.4 PPG). *Full box score columns verified for 3 games due to official JBA PDF row-alignment issues.',
+        '全4試合（ベスト8）／1回戦・倉吉北戦の個人得点未確認、準々決勝・東海大福岡戦の2点は※非公式ブログ値のため大会平均算出保留': '4 GP (Top 8) / R1 vs. Kurayoshi Kita individual PTS unverified; QF vs. Tokai Univ. Fukuoka (2 PTS*) is from an unofficial blog tally (PPG omitted).',
     };
 
     // 属性翻訳辞書（placeholder / aria-label / title / data-tooltip）
@@ -414,6 +562,11 @@
         '検索候補': 'Search suggestions',
         'パンくずリスト': 'Breadcrumb',
         '試合スコアボード': 'Game Scoreboard',
+        '2026-27 アーリーエントリー': '2026-27 Early Entry',
+        '比較基準大会': 'Primary reference tournament',
+        '大会スタッツ切替': 'Switch tournament stats',
+        '身長・ポジション帯分布プロット': 'Height & position distribution plot',
+        '試合別得点ボックスログ': 'Game-by-game scoring log',
         'マッチデーリーダーズ': 'Matchday Leaders',
         'ディビジョン切替': 'Switch division',
         'ディビジョン切り替え': 'Switch division',
@@ -506,7 +659,11 @@
         '守備的圧力 (DR + 2×(STL+BLK))': 'Defensive Stops (DR + 2×(STL+BLK))',
         '堅実性 ((PTS+TR+AST)/TO)': 'Reliability ((PTS+TR+AST)/TO)',
         'W-League Impact Analytics（BPM 2.0 × PBP 融合スコア）': 'W-League Impact Analytics (BPM 2.0 × PBP Hybrid Score)',
-        'ベンチ出場試合の合算スタッツから算出した WIA+（シーズン総合と同基準）': 'Bench WIA+ calculated from games played off the bench'
+        'ベンチ出場試合の合算スタッツから算出した WIA+（シーズン総合と同基準）': 'Bench WIA+ calculated from games played off the bench',
+        '2026-27 アーリーエントリー': '2026-27 Early Entry',
+        '比較基準大会': 'Primary baseline tournament',
+        '大会スタッツ切替': 'Switch tournament stats',
+        '身長・ポジション帯分布プロット': 'Height & position distribution plot'
     };
 
     // 英語名欠損・語順例外選手の補完（初期フォールバック＋data/player_overrides.json から動的読込）
@@ -615,28 +772,36 @@
             }
         };
 
+        const registerPlayerEntry = (p) => {
+            if (!p) return;
+            const jp = String(p['選手名'] || p.name_ja || '').trim();
+            const en = formatPlayerEnName(jp, p['英語名'] || p.name_en);
+            if (jp && en) {
+                registerNameVariants(map, jp, en);
+                const enWords = en.split(/\s+/);
+                const enLast = enWords[enWords.length - 1] || '';
+                if (/[・･]/.test(jp)) {
+                    const dotTail = jp.split(/[・･]/).pop();
+                    addSurname(dotTail, enLast);
+                } else {
+                    const firstTok = normalizeJpSpaces(jp).split(' ')[0];
+                    addSurname(firstTok, enLast);
+                }
+            }
+        };
+
         const bundle = (window.APP_STATE && window.APP_STATE.bundle) || window.W_LEAGUE_BUNDLE;
         if (bundle) {
             ['premier', 'future'].forEach(div => {
                 const list = (bundle[div] && bundle[div].players) || [];
-                list.forEach(p => {
-                    const jp = String(p['選手名'] || '').trim();
-                    const en = formatPlayerEnName(jp, p['英語名']);
-                    if (jp && en) {
-                        registerNameVariants(map, jp, en);
-                        const enWords = en.split(/\s+/);
-                        const enLast = enWords[enWords.length - 1] || '';
-                        if (/[・･]/.test(jp)) {
-                            const dotTail = jp.split(/[・･]/).pop();
-                            addSurname(dotTail, enLast);
-                        } else {
-                            const firstTok = normalizeJpSpaces(jp).split(' ')[0];
-                            addSurname(firstTok, enLast);
-                        }
-                    }
-                });
+                list.forEach(registerPlayerEntry);
             });
         }
+
+        const eePlayers = (window.APP_STATE && Array.isArray(window.APP_STATE.earlyEntryPlayers))
+            ? window.APP_STATE.earlyEntryPlayers
+            : [];
+        eePlayers.forEach(registerPlayerEntry);
 
         Object.assign(map, EXTRA_PLAYER_EN);
 
@@ -1190,6 +1355,194 @@
         if ((m = text.match(/^最新(\d+)試合$/))) {
             return `Latest ${m[1]} ${Number(m[1]) === 1 ? 'game' : 'games'}`;
         }
+        if ((m = text.match(/^参考データ（公式(?:公開)?ボックス(?:スコア)?確認：(\d+)試合）$/))) {
+            return `Reference Data (${m[1]} verified box scores)`;
+        }
+        if ((m = text.match(/^(.+?) 在籍選手とのグラフィカル比較$/))) {
+            return `${translateEntityName(m[1])}: Visual Roster Comparison`;
+        }
+        if ((m = text.match(/^2026-27 在籍ロスター（(\d+)名）のサイズ分布およびポジション帯・チーム平均との得点構造・傾向比較です。$/))) {
+            return `Height distribution and scoring/style tendencies vs. the 2026-27 active roster (${m[1]} players).`;
+        }
+        if ((m = text.match(/^Wリーグ登録身長 \((\d+)cm\)$/))) {
+            return `W-League Listed (${m[1]}cm)`;
+        }
+        if ((m = text.match(/^高校・代表表記幅 \((\d+)〜(\d+)cm\)$/))) {
+            return `HS / FIBA Range (${m[1]}–${m[2]}cm)`;
+        }
+        if ((m = text.match(/^加入先在籍選手 \((\d+)名・平均([\d.]+)cm\)$/))) {
+            return `Current Roster (${m[1]} players, avg ${m[2]}cm)`;
+        }
+        if ((m = text.match(/^大会合計 \((\d+)試合\)$/))) {
+            return `Total (${m[1]} GP)`;
+        }
+        if ((m = text.match(/^大会通算 (\d+)得点$/))) {
+            return `Total ${m[1]} PTS`;
+        }
+        if ((m = text.match(/^合計 (\d+:\d+)$/))) {
+            return `Total ${m[1]}`;
+        }
+        if ((m = text.match(/^計(\d+)本 \(OR (\d+) \/ DR (\d+)\)$/))) {
+            return `Total ${m[1]} (OR ${m[2]} / DR ${m[3]})`;
+        }
+        if ((m = text.match(/^計(\d+) \/ TO (\d+) \(A\/TO ([\d.]+)\)$/))) {
+            return `Total ${m[1]} / TO ${m[2]} (A/TO ${m[3]})`;
+        }
+        if ((m = text.match(/^計 STL (\d+) \/ BLK (\d+)$/))) {
+            return `Total STL ${m[1]} / BLK ${m[2]}`;
+        }
+        if ((m = text.match(/^同ポジ帯 \((.+?)\)$/))) {
+            return `Pos Group (${m[1].replace(/・/g, '/')})`;
+        }
+        if ((m = text.match(/^(.+?) 同ポジション帯平均 \((.+?)\)$/))) {
+            return `${translateEntityName(m[1])} Pos Group (${m[2].replace(/・/g, '/')})`;
+        }
+        if ((m = text.match(/^(.+?) チーム平均$/))) {
+            return `${translateEntityName(m[1])} Team Avg`;
+        }
+        if ((m = text.match(/^(.+?) \((U18 TL 2026|IH 2026)(・参考)?\)$/))) {
+            return `${translateEntityName(m[1], true)} (${m[2]}${m[3] ? ', Ref.' : ''})`;
+        }
+        if ((m = text.match(/^#(\d+)\s+(.+?)\s+(\d+)cm$/))) {
+            return `#${m[1]} ${translateEntityName(m[2], true)} ${m[3]}cm`;
+        }
+        if ((m = text.match(/^得点:\s*(\d+)\s*PTS$/))) {
+            return `PTS: ${m[1]}`;
+        }
+        if ((m = text.match(/^注目KPI[:：]\s*(.+)$/))) {
+            return `Key KPIs: ${m[1]}`;
+        }
+
+        // EE PTSボックスログ ハイライトチップ (badges_ja) ＆ 試合名・補足メモの単位誤訳防止
+        if ((m = text.match(/^平均PTS:\s*([\d.]+)(※?)$/))) {
+            return `PPG: ${m[1]}${m[2] ? '*' : ''}`;
+        }
+        if ((m = text.match(/^(\d+)試合平均PTS:\s*([\d.]+)$/))) {
+            return `${m[1]}G PPG: ${m[2]}`;
+        }
+        if ((m = text.match(/^(\d+)試合計:\s*(\d+)点$/))) {
+            return `${m[1]}G Total: ${m[2]} PTS`;
+        }
+        if ((m = text.match(/^平均(AST|STL|TR|OR):\s*([\d.]+)$/))) {
+            const kMap = { AST: 'APG', STL: 'SPG', TR: 'RPG', OR: 'ORPG' };
+            return `${kMap[m[1]] || m[1]}: ${m[2]}`;
+        }
+        if ((m = text.match(/^A\/TO:\s*([\d.]+)$/))) {
+            return `A/TO: ${m[1]}`;
+        }
+        if ((m = text.match(/^(FG%|3P%|2P%|FT%):\s*([\d.]+%)(?:\s*\((\d+)位\))?$/))) {
+            return `${m[1]}: ${m[2]}${m[3] ? ` (#${m[3]})` : ''}`;
+        }
+        if ((m = text.match(/^3P:\s*(\d+\/\d+\s*\([\d.]+%\))$/))) {
+            return `3P: ${m[1]}`;
+        }
+        if ((m = text.match(/^準決勝TO:\s*(\d+)$/))) {
+            return `SF TO: ${m[1]}`;
+        }
+        if ((m = text.match(/^決勝(FT|TR):\s*(.+)$/))) {
+            return `Final ${m[1]}: ${m[2]}`;
+        }
+        if ((m = text.match(/^準決勝:\s*(\d+)(?:得点|点)$/))) {
+            return `SF: ${m[1]} PTS`;
+        }
+        if ((m = text.match(/^(決勝)?豪州戦:\s*(\d+)(?:得点|点)$/))) {
+            return `${m[1] ? 'Final ' : ''}vs AUS: ${m[2]} PTS`;
+        }
+        if ((m = text.match(/^桜花戦:\s*(\d+)(?:得点|点)$/))) {
+            return `vs Oka: ${m[1]} PTS`;
+        }
+        if ((m = text.match(/^チーム順位:\s*(\d+)位$/))) {
+            return `Team Finish: #${m[1]}`;
+        }
+        if ((m = text.match(/^詳細完全:\s*(\d+)試合$/))) {
+            return `Full Box: ${m[1]}G`;
+        }
+        if ((m = text.match(/^確認(\d+)G\s+3P:\s*(\d+\/\d+)$/))) {
+            return `Verified ${m[1]}G 3P: ${m[2]}`;
+        }
+        if (text === '1回戦個人値: 未確認') return 'R1 Box: Unverified';
+        if ((m = text.match(/^2回戦慶誠:\s*(\d+)点$/))) return `R2 vs Keisei: ${m[1]} PTS`;
+        if ((m = text.match(/^3回戦八雲:\s*(\d+)点$/))) return `R3 vs Yakumo: ${m[1]} PTS`;
+        if (text === '大会平均: 算出保留') return 'PPG: N/A';
+
+        // EE 試合ラベル・X軸対戦校・補足メモ
+        const eeOppMap = {
+            '岐阜女子': 'Gifu Joshi',
+            '精華女子': 'Seika Joshi',
+            '四日市メリノール': 'Yokkaichi Maryknoll',
+            '四日市メリノール学院': 'Yokkaichi Maryknoll',
+            'メリノール': 'Maryknoll',
+            '京都精華学園': 'Kyoto Seika',
+            '京都精華': 'Kyoto Seika',
+            '福井工大附福井': 'Fukui Tech Fukui',
+            '福井工大福井': 'Fukui Tech Fukui',
+            '福井工大': 'Fukui Tech',
+            '東海大付福岡': 'Tokai Univ. Fukuoka',
+            '東海大福岡': 'Tokai Univ. Fukuoka',
+            '東海大福': 'Tokai Fukuoka',
+            '大阪薫英女学院': 'Osaka Kun\'ei',
+            '大阪薫英': 'Osaka Kun\'ei',
+            '松江商業': 'Matsue Shogyo',
+            '作新学院': 'Sakushin Gakuin',
+            '福大若葉': 'Fukudai Wakaba',
+            '宇都宮文星女子': 'Utsunomiya Bunsei',
+            '宇都宮文星': 'Utsunomiya Bunsei',
+            'チャイニーズタイペイ': 'Chinese Taipei',
+            'タイペイ': 'TPE',
+            'マレーシア': 'Malaysia',
+            '中国': 'China',
+            '韓国': 'Korea',
+            '豪州': 'Australia',
+            'コロンビア': 'Colombia',
+            'スロベニア': 'Slovenia',
+            'チェコ': 'Czechia',
+            'エジプト': 'Egypt',
+            'NZ': 'NZ',
+            '大阪桐蔭': 'Osaka Toin',
+            '富岡東': 'Tomioka Higashi',
+            '桜花学園': 'Oka Gakuen',
+            '倉吉北': 'Kurayoshi Kita',
+            '慶誠': 'Keisei',
+            '八雲学園': 'Yakumo Gakuen',
+            '八雲': 'Yakumo'
+        };
+        const eeRoundMap = {
+            '1回戦': 'R1',
+            '2回戦': 'R2',
+            '3回戦': 'R3',
+            '準々決勝': 'QF',
+            '準々': 'QF',
+            '準決勝': 'SF',
+            '決勝': 'Final'
+        };
+        if ((m = text.match(/^(?:(\d{1,2}\/\d{1,2})\s+)?(?:(1回戦|2回戦|3回戦|準々決勝|準々|準決勝|決勝)\s+)?([^\s※（(]+)(※?)(?:\s*[（(](未確認)[）)])?$/))) {
+            const dt = m[1] ? `${m[1]} ` : '';
+            const rd = m[2] ? `${eeRoundMap[m[2]] || m[2]} ` : '';
+            const oppEn = eeOppMap[m[3]];
+            if (oppEn) {
+                const star = m[4] ? '*' : '';
+                const unv = m[5] ? ' (Unverified)' : '';
+                return `${dt}${rd}${oppEn}${star}${unv}`;
+            }
+        }
+        if (/^(控\s*\/\s*|MIN\s+|TR\s+\d+|約\d+分|先発（|得点のみ|PDF得点のみ|全選手得点報道|※非公式ブログ値|試合別PTS未確認)/.test(text) || (text.includes(' / ') && /\b(MIN|AST|STL|BLK|TR|TO|FG|2P|3P|FT|EFF)\b/.test(text))) {
+            return text
+                .replace(/^控\s*\/\s*/, 'Bench / ')
+                .replace(/MIN\s*(\d+)分/g, 'MIN $1m')
+                .replace(/約(\d+)分/g, '~$1m')
+                .replace(/先発（(\d+)分以下）/g, 'Starter (≤$1m)')
+                .replace(/得点のみ報道確認/g, 'PTS verified via media report')
+                .replace(/得点のみメディア報道確認/g, 'PTS verified via media report')
+                .replace(/PDF得点のみ確認/g, 'PTS only verified in PDF')
+                .replace(/全選手得点報道・個人数値未確認/g, 'Team-wide scoring reported; individual PTS unverified')
+                .replace(/試合別PTS未確認（EFF\s*(\d+)）/g, 'Game PTS unverified (EFF $1)')
+                .replace(/試合別PTS未確認（7位確定）/g, 'Game PTS unverified (7th place)')
+                .replace(/（非公式EFF\s*(\d+)）/g, ' (unofficial EFF $1)')
+                .replace(/（※内訳和(\d+)点）/g, ' (*shot sum $1 PTS)')
+                .replace(/重要勝戦/g, 'Key win')
+                .replace(/PBP前半DR1・AST1経過確認/g, '1H PBP: 1 DR, 1 AST')
+                .replace(/※非公式ブログ値（([^）]+)）/g, '*Unofficial blog tally ($1)');
+        }
 
         return null;
     }
@@ -1235,7 +1588,7 @@
         if ((m = norm.match(/^#([^\s]+)\s+(.+?)\s*の選手詳細を見る$/))) {
             return `View profile: #${m[1]} ${translateEntityName(m[2], true)}`;
         }
-        if ((m = norm.match(/^(.+?)\s*[（(](.+?)[）)]\s*の(?:個人詳細|選手詳細)を見る$/))) {
+        if ((m = norm.match(/^(.+?)\s*[（(](.+?)[）)]\s*の(?:個人詳細|選手詳細|特別プロフィール)を見る$/))) {
             return `View profile: ${translateEntityName(m[1], true)} (${translateEntityName(m[2])})`;
         }
         if ((m = norm.match(/^(.+?)\s*の(?:選手詳細|個人詳細|選手プロフィール)を見る$/))) {
@@ -1274,8 +1627,8 @@
     }
 
     const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'PATH', 'IFRAME']);
-    const SPLIT_NAME_SELECTOR = '.hn-marker-hl, .hn-duo-player-name, .hn-on-subject-name, .ma-mvp-name, .ma-winner-name';
-    const SURNAME_SCOPED_SELECTOR = '.hn-cover-index-player, .twp-mini-sp-surname, .twp-mvp-surname, .tp-chip-name, .tp-leader-name, .tp-leader-pair-btn';
+    const SPLIT_NAME_SELECTOR = '.hn-marker-hl, .hn-duo-player-name, .hn-on-subject-name, .ma-mvp-name, .ma-winner-name, .ee-i18n-rich';
+    const SURNAME_SCOPED_SELECTOR = '.hn-cover-index-player, .twp-mini-sp-surname, .twp-mvp-surname, .tp-chip-name, .tp-leader-name, .tp-leader-pair-btn, .ee-svg-roster-name';
     const TRANSLATABLE_ATTRS = [
         { attr: 'placeholder', origKey: 'i18nOrigPh', appliedKey: 'i18nAppliedPh' },
         { attr: 'aria-label', origKey: 'i18nOrigAria', appliedKey: 'i18nAppliedAria' },
@@ -1583,6 +1936,19 @@
             setTimeout(() => activateGoogleTranslate(), 40);
         },
         resetPlayerOverridesCache,
+        rebuildPlayerMaps() {
+            PLAYER_MAP = null;
+            PLAYER_SURNAME_MAP = null;
+            buildPlayerMaps();
+            if (typeof document !== 'undefined' && document.body && document.body.classList.contains('lang-en') && !isApplying) {
+                isApplying = true;
+                try {
+                    applyDictionaryToSubtree(document.body);
+                } finally {
+                    isApplying = false;
+                }
+            }
+        },
         applyToSubtree: (root) => {
             if (!root) return;
             isApplying = true;
