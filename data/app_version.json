@@ -2,7 +2,7 @@
   "enabled": true,
   "ios": {
     "min_version": "1.0",
-    "latest_version": "1.0",
+    "latest_version": "1.2.4",
     "store_url": "https://apps.apple.com/jp/app/id6846984143",
     "force_title_ja": "アップデートのお願い",
     "force_message_ja": "W+ を快適にご利用いただくため、最新バージョンへのアップデートをお願いいたします。",
@@ -13,5 +13,5 @@
     "optional_title_en": "Update Available",
     "optional_message_en": "A new version of W+ is available on the App Store."
   },
-  "updated_at": "2026-12-28T09:30:00+09:00"
+  "updated_at": "2026-12-29T09:20:00+09:00"
 }
