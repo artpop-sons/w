@@ -2461,7 +2461,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = 'd9e412e4';
+    const I18N_SCRIPT_VER = '7c4c3bec';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {
@@ -11292,15 +11292,86 @@ function formatEeScoutingPointHtml(rawStr) {
     return highlightNums(escapeHtmlStr(str));
 }
 
+function buildEeStyleSnapshotHtml(snapshot) {
+    if (!snapshot || typeof snapshot !== 'object') return '';
+    const titleJa = snapshot.title_ja || '';
+    const noteJa = snapshot.note_ja || '';
+    const legendArr = Array.isArray(snapshot.legend_ja) ? snapshot.legend_ja : [];
+    const legendHtml = legendArr.length > 0
+        ? `<div class="ee-snap-legend">${legendArr.map(lg => `<span class="ee-snap-legend-item is-${escapeHtmlStr(lg.group || 'dom')}"><span class="ee-snap-dot"></span><span class="ee-snap-legend-text">${escapeHtmlStr(lg.label_ja || '')}</span></span>`).join('')}</div>`
+        : '';
+
+    let bodyHtml = '';
+    if (snapshot.type === 'vbars' && Array.isArray(snapshot.items) && snapshot.items.length > 0) {
+        const maxVal = Number(snapshot.max_val) > 0 ? Number(snapshot.max_val) : Math.max(...snapshot.items.map(it => Number(it.val) || 0), 1);
+        const barsHtml = snapshot.items.map(it => {
+            const rawVal = Number(it.val);
+            const safePct = Number.isFinite(rawVal) ? Math.max(0, Math.min(100, (rawVal / maxVal) * 100)).toFixed(1) : '0.0';
+            const grp = it.group === 'intl' ? 'intl' : 'dom';
+            const valText = it.val_text != null ? String(it.val_text) : (Number.isFinite(rawVal) ? String(rawVal) : '');
+            return `
+                <div class="ee-snap-vcol is-${grp}">
+                    <span class="ee-snap-vval">${escapeHtmlStr(valText)}</span>
+                    <div class="ee-snap-vtrack">
+                        <div class="ee-snap-vfill is-${grp}" style="height: ${safePct}%"></div>
+                    </div>
+                    <span class="ee-snap-vlabel">${escapeHtmlStr(it.label_ja || '')}</span>
+                    ${it.sub_ja ? `<span class="ee-snap-vsub">${escapeHtmlStr(it.sub_ja)}</span>` : ''}
+                </div>
+            `;
+        }).join('');
+        bodyHtml = `<div class="ee-snap-vbars">${barsHtml}</div>`;
+    } else if (snapshot.type === 'pair_hbars' && Array.isArray(snapshot.rows) && snapshot.rows.length > 0) {
+        const rowsHtml = snapshot.rows.map(row => {
+            const aVal = row.a;
+            const bVal = row.b;
+            const aNum = aVal !== null && aVal !== undefined ? Number(aVal) : NaN;
+            const bNum = bVal !== null && bVal !== undefined ? Number(bVal) : NaN;
+            const aPct = Number.isFinite(aNum) ? Math.max(0, Math.min(100, aNum)).toFixed(1) : null;
+            const bPct = Number.isFinite(bNum) ? Math.max(0, Math.min(100, bNum)).toFixed(1) : null;
+            const aBar = aPct !== null
+                ? `<div class="ee-snap-htrack"><div class="ee-snap-hfill is-ih" style="width: ${aPct}%"></div></div><span class="ee-snap-hval">${escapeHtmlStr(row.a_text || `${aNum}%`)}</span>`
+                : `<span class="ee-snap-hmissing">${escapeHtmlStr(row.a_text || '未確認')}</span>`;
+            const bBar = bPct !== null
+                ? `<div class="ee-snap-htrack"><div class="ee-snap-hfill is-tl" style="width: ${bPct}%"></div></div><span class="ee-snap-hval">${escapeHtmlStr(row.b_text || `${bNum}%`)}</span>`
+                : `<span class="ee-snap-hmissing">${escapeHtmlStr(row.b_text || '未確認')}</span>`;
+            return `
+                <div class="ee-snap-hrow">
+                    <div class="ee-snap-hlabel">${escapeHtmlStr(row.label_ja || '')}</div>
+                    <div class="ee-snap-hbars">
+                        <div class="ee-snap-hline is-ih">${aBar}</div>
+                        <div class="ee-snap-hline is-tl">${bBar}</div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        bodyHtml = `<div class="ee-snap-pair-hbars">${rowsHtml}</div>`;
+    } else {
+        return '';
+    }
+
+    return `
+        <div class="ee-style-snapshot">
+            <div class="ee-snap-head">
+                ${titleJa ? `<div class="ee-snap-title">${escapeHtmlStr(titleJa)}</div>` : ''}
+                ${legendHtml}
+            </div>
+            ${bodyHtml}
+            ${noteJa ? `<div class="ee-snap-note">${escapeHtmlStr(noteJa)}</div>` : ''}
+        </div>
+    `;
+}
+
 function buildEeScoutingCardHtml(opts) {
-    const { isWatch, labelJa, headlineJa, pointsJa, footerJa, quoteContextJa, quoteUrl, sourceJa, fallbackTextJa } = opts;
+    const { labelJa, headlineJa, pointsJa, snapshot, sourceJa, fallbackTextJa, isFullWidth } = opts;
     const hasStructured = headlineJa || (Array.isArray(pointsJa) && pointsJa.length > 0);
+    const fullCls = isFullWidth ? ' is-full-width' : '';
     const sourceHtml = sourceJa
         ? `<div class="ee-scouting-source">${escapeHtmlStr(sourceJa)}</div>`
         : '';
     if (!hasStructured) {
         return `
-            <div class="ee-scouting-card${isWatch ? ' is-watch' : ''}">
+            <div class="ee-scouting-card${fullCls}">
                 <div class="ee-scouting-label">${escapeHtmlStr(labelJa)}</div>
                 <p class="ee-scouting-text">${escapeHtmlStr(fallbackTextJa || '')}</p>
                 ${sourceHtml}
@@ -11311,32 +11382,51 @@ function buildEeScoutingCardHtml(opts) {
     const listHtml = Array.isArray(pointsJa) && pointsJa.length > 0
         ? `<ul class="ee-scouting-list">${pointsJa.map(pt => `<li class="ee-scouting-item ee-i18n-rich">${formatEeScoutingPointHtml(pt)}</li>`).join('')}</ul>`
         : '';
-
-    let footerInnerHtml = '';
-    if (footerJa) {
-        if (isWatch) {
-            footerInnerHtml = `<span class="ee-scouting-kpi-tag">${escapeHtmlStr(footerJa)}</span>`;
-        } else {
-            const safeUrl = quoteUrl ? String(quoteUrl).trim() : '';
-            const isValidUrl = /^https?:\/\//i.test(safeUrl);
-            const contextHtml = quoteContextJa || isValidUrl
-                ? `<div class="ee-quote-context">${quoteContextJa ? `<span class="ee-quote-context-text">${escapeHtmlStr(quoteContextJa)}</span>` : ''}${isValidUrl ? `<a class="ee-quote-source-link" href="${escapeHtmlStr(safeUrl)}" target="_blank" rel="noopener"><span>出典</span><span class="notranslate" translate="no" aria-hidden="true">→</span></a>` : ''}</div>`
-                : '';
-            footerInnerHtml = `${contextHtml}<blockquote class="ee-scouting-quote">${escapeHtmlStr(footerJa)}</blockquote>`;
-        }
-    }
-
-    const footerHtml = footerInnerHtml
-        ? `<div class="ee-scouting-footer">${footerInnerHtml}</div>`
-        : '';
+    const snapshotHtml = buildEeStyleSnapshotHtml(snapshot);
 
     return `
-        <div class="ee-scouting-card${isWatch ? ' is-watch' : ''}">
+        <div class="ee-scouting-card${fullCls}">
             <div class="ee-scouting-label">${escapeHtmlStr(labelJa)}</div>
             ${headlineJa ? `<h3 class="ee-scouting-headline">${escapeHtmlStr(headlineJa)}</h3>` : ''}
             ${listHtml}
-            ${footerHtml}
+            ${snapshotHtml}
             ${sourceHtml}
+        </div>
+    `;
+}
+
+function buildEeCommentsCardHtml(comments) {
+    if (!Array.isArray(comments) || comments.length === 0) return '';
+    const hasCoach = comments.some(c => c && c.speaker_role === 'coach');
+    const titleJa = hasCoach ? '本人・監督コメント集' : '本人コメント集';
+    const itemsHtml = comments.map(c => {
+        if (!c) return '';
+        const role = c.speaker_role === 'coach' ? 'coach' : 'player';
+        const speakerJa = c.speaker_ja || '';
+        const contextJa = c.context_ja || '';
+        const quoteJa = c.quote_ja || '';
+        const sourceJa = c.source_ja || '';
+        const safeUrl = c.source_url ? String(c.source_url).trim() : '';
+        const isValidUrl = /^https?:\/\//i.test(safeUrl);
+        const sourceInnerHtml = sourceJa
+            ? `<div class="ee-comment-source"><span class="ee-comment-source-label">出典：</span>${isValidUrl ? `<a class="ee-comment-source-link" href="${escapeHtmlStr(safeUrl)}" target="_blank" rel="noopener">${escapeHtmlStr(sourceJa)}</a>` : `<span class="ee-comment-source-text">${escapeHtmlStr(sourceJa)}</span>`}</div>`
+            : '';
+        return `
+            <div class="ee-comment-item is-${role}">
+                <div class="ee-comment-head">
+                    ${speakerJa ? `<span class="ee-comment-speaker is-${role}">${escapeHtmlStr(speakerJa)}</span>` : ''}
+                    ${contextJa ? `<span class="ee-comment-context">${escapeHtmlStr(contextJa)}</span>` : ''}
+                </div>
+                ${quoteJa ? `<blockquote class="ee-comment-quote">${escapeHtmlStr(quoteJa)}</blockquote>` : ''}
+                ${sourceInnerHtml}
+            </div>
+        `;
+    }).join('');
+
+    return `
+        <div class="ee-scouting-card is-comments">
+            <div class="ee-scouting-label">${escapeHtmlStr(titleJa)}</div>
+            <div class="ee-comments-list">${itemsHtml}</div>
         </div>
     `;
 }
@@ -11781,28 +11871,19 @@ function renderEarlyEntryPlayerDetail(player) {
         ? `<div class="ee-awards-row">${player.awards_ja.map(a => `<span class="ee-award-chip">${escapeHtmlStr(a)}</span>`).join('')}</div>`
         : '';
 
+    const hasComments = Array.isArray(player.comments) && player.comments.length > 0;
     const scoutingHtml = `
         <div class="ee-scouting-grid">
             ${buildEeScoutingCardHtml({
-                isWatch: false,
                 labelJa: 'プレースタイル・強み',
                 headlineJa: player.style_headline_ja,
                 pointsJa: player.style_points_ja,
-                footerJa: player.style_quote_ja,
-                quoteContextJa: player.style_quote_context_ja,
-                quoteUrl: player.style_quote_url,
+                snapshot: player.style_snapshot,
                 sourceJa: player.scouting_source_ja,
-                fallbackTextJa: player.style_summary_ja
+                fallbackTextJa: player.style_summary_ja,
+                isFullWidth: !hasComments
             })}
-            ${buildEeScoutingCardHtml({
-                isWatch: true,
-                labelJa: 'Wリーグでの注目ポイント',
-                headlineJa: player.watch_headline_ja,
-                pointsJa: player.watch_points_ja,
-                footerJa: player.watch_kpi_ja,
-                sourceJa: player.scouting_source_ja,
-                fallbackTextJa: player.watchpoint_ja
-            })}
+            ${hasComments ? buildEeCommentsCardHtml(player.comments) : ''}
         </div>
     `;
 

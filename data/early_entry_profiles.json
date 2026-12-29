@@ -44,20 +44,62 @@
       "style_points_ja": [
         "国際舞台での圧倒的決定力：U17 W杯準々決勝・豪州戦で32得点（FG 14/25・大会歴代単試合TOP10）、U18アジア杯決勝・豪州戦は第4Qだけで18得点・逆転3Pを含む25得点6アシスト",
         "高効率スコアラーと配球の両立：国際大会ではFT 93.9%（U17）／95.0%（U18・19/20）、高校ではIH2026 A/TO比3.75・TL2026 A/TO比2.75・WC準決勝TOゼロ（5AST）",
-        "鋭いドライブ・フローター・予測のスティール（U18アジア杯平均2.8本・マレーシア戦8本）で流れを引き寄せる"
+        "鋭いドライブ・フローター・予測のスティール（U18アジア杯平均2.8本・マレーシア戦8本）で流れを引き寄せる",
+        "代表と高校の役割スイッチ：年代別代表ではエース兼司令塔（U16 19.4点 / U17 18.1点 / U18 14.8点）、3年時の桜花学園（副主将）では配球最優先の司令塔（TL 10.3点 / IH 9.8点 / WC 8.6点）として機能。ビハインドパスやファウルドローン、U18決勝残り4秒のステップバック逆転3Pなど状況に応じた決定力を発揮"
       ],
-      "style_quote_context_ja": "ウインターカップ2026前の発言（出典：BASKET COUNT 大会前対談記事）",
-      "style_quote_url": "https://basket-count.com/article/detail/282422",
-      "style_quote_ja": "「自分はゲームメークです。ガードが最高のゲームメークをすれば、絶対勝てると思っていて、すごく良いメンバーが揃っていてたくさんの選択肢があるので、良いゲームメークをして勝利に導けるように頑張りたい」",
-      "watchpoint_ja": "国内強豪の徹底マーク下での3P効率（トップリーグ24.2% vs U18アジア杯45.5%）、ファウル管理、富士通の組織バスケとガード陣の中での早期順応。",
-      "watch_headline_ja": "町田瑠唯ら完成されたガード陣との共存と競争",
-      "watch_points_ja": [
-        "徹底マーク下のハーフコート効率：国際大会（U18アジア杯 FG 51.0% / 3P 45.5%）と国内TL（FG 31.8% / 3P 24.2%）のギャップをプロの組織守備の中でどう埋めるか",
-        "ファウル管理と劣勢時の制御：本人もTL最終戦後に課題に挙げた序盤ファウル、WC準決勝第3Qで痛感した流れの立て直し",
-        "2027年2月上旬のチーム合流後、富士通の完成された組織バスケへどこまで早期順応できるか"
-      ],
-      "watch_kpi_ja": "注目KPI：A/TO比 / FT% / ハーフコート3P%",
+      "style_snapshot": {
+        "title_ja": "国際大会 vs 国内高校大会 平均PTS（役割差）",
+        "note_ja": "代表はエース兼司令塔、高校はゲームメーク優先（大会別分離）",
+        "type": "vbars",
+        "max_val": 24,
+        "items": [
+          { "label_ja": "U16アジア", "sub_ja": "2025", "val": 19.4, "val_text": "19.4", "group": "intl" },
+          { "label_ja": "U17 W杯", "sub_ja": "2026", "val": 18.1, "val_text": "18.1", "group": "intl" },
+          { "label_ja": "U18アジア", "sub_ja": "2026", "val": 14.8, "val_text": "14.8", "group": "intl" },
+          { "label_ja": "U18 TL", "sub_ja": "2026", "val": 10.3, "val_text": "10.3", "group": "dom" },
+          { "label_ja": "IH", "sub_ja": "2026", "val": 9.8, "val_text": "9.8", "group": "dom" },
+          { "label_ja": "WC", "sub_ja": "2026", "val": 8.6, "val_text": "8.6", "group": "dom" }
+        ],
+        "legend_ja": [
+          { "group": "intl", "label_ja": "国際大会" },
+          { "group": "dom", "label_ja": "国内高校大会" }
+        ]
+      },
       "scouting_source_ja": "出典：FIBA公式 / JBA公式 / BaskePlus / 各種専門メディア報道",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "ウインターカップ2026前",
+          "quote_ja": "「自分はゲームメークです。ガードが最高のゲームメークをすれば、絶対勝てると思っていて、すごく良いメンバーが揃っていてたくさんの選択肢があるので、良いゲームメークをして勝利に導けるように頑張りたい」",
+          "source_ja": "BASKET COUNT 大会前対談記事",
+          "source_url": "https://basket-count.com/article/detail/282422"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "ウインターカップ2026 初戦後",
+          "quote_ja": "「自分が得点を取るよりも、みんなに得点を取ってもらって、チームを引き上げる感じを意識してやりました」",
+          "source_ja": "Jbasket",
+          "source_url": "https://jbasket.jp/%E5%9B%BD%E5%86%85/b-leag/63463.html"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "U18トップリーグ2026 最終戦後",
+          "quote_ja": "「ファウルコントロールの面は反省すべきところ」",
+          "source_ja": "U18日清食品リーグ公式",
+          "source_url": "https://u18league.japanbasketball.jp/special/article261114003/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "ウインターカップ2026 準決勝後",
+          "quote_ja": "「流れが悪くなった時にゲームをコントロールできなかったのは自分の責任」",
+          "source_ja": "Jbasket",
+          "source_url": "https://jbasket.jp/%E5%AD%A6%E7%94%9F/high-school/63493.html"
+        }
+      ],
       "tournaments": {
         "u18_tl_2026": {
           "id": "u18_tl_2026",
@@ -341,20 +383,52 @@
       "style_points_ja": [
         "直近3大会連続42%超の外角覚醒：IH2026 23.5%（4/17）→ FIBA U18 42.9%（9/21）→ U18 TL 43.6%（17/39・大会1位）→ WC2026 48.1%（13/27・準決勝は3P 7/11の27得点）",
         "サイズとリバウンド献身性：Wリーグ登録179cm（FIBA公式182cm）でTL大阪薫英戦13REB・WC決勝9REBとインサイドでも体を張る",
-        "安定したFT精度（U18アジア杯90.0%・TL 83.3%）と桜花学園主将としてチームを束ねた精神的成熟"
+        "安定したFT精度（U18アジア杯90.0%・TL 83.3%）と桜花学園主将としてチームを束ねた精神的成熟",
+        "1年時から主力・下級生期からの勝負強さ：WC2024は4試合37点（平均9.3点）、2年時のIH2025優勝（決勝19点）・WC2025準優勝（3回戦残り52秒逆転シュート・準決勝20点9R・決勝14点12Rのダブルダブル）を経て、3年時は主将兼エースとして牽引"
       ],
-      "style_quote_context_ja": "3P成功率上昇の背景についての振り返り（出典：BASKET COUNT / Jbasket）",
-      "style_quote_url": "",
-      "style_quote_ja": "「外しても打ち続けるという気持ちを持てるようになりました」",
-      "watchpoint_ja": "高校PF・代表CからSGへのコンバートに伴うペリメーター守備とオンボール保持力、序盤のファウルコントロール。",
-      "watch_headline_ja": "PF/CからSGへの大胆コンバート適応が最大の焦点",
-      "watch_points_ja": [
-        "対ペリメーター守備：高校PF・代表Cから一転、Wリーグのクイックネスに富んだガード陣に外でついていけるか",
-        "プレッシャー下のボール保持力：WC決勝残り20秒でのスティール喪失の教訓と、TL福井戦で課題とした第1Qファウル管理",
-        "桜花学園OG・大神雄子HCのもと、大型3&D／オフボールスコアラーとしてどこまで早期起用されるか"
-      ],
-      "watch_kpi_ja": "注目KPI：C&S 3P% / DR獲得率 / オンボールTO率",
+      "style_snapshot": {
+        "title_ja": "2026年 4主要大会 平均PTS（全大会で13点台以上）",
+        "note_ja": "※IH2026は準決勝の公表PTS(10)とシュート内訳和(9)に1点差あり",
+        "type": "vbars",
+        "max_val": 20,
+        "items": [
+          { "label_ja": "IH", "sub_ja": "2026", "val": 15.8, "val_text": "15.8※", "group": "dom" },
+          { "label_ja": "U18アジア", "sub_ja": "2026", "val": 13.4, "val_text": "13.4", "group": "intl" },
+          { "label_ja": "U18 TL", "sub_ja": "2026", "val": 16.9, "val_text": "16.9", "group": "dom" },
+          { "label_ja": "WC", "sub_ja": "2026", "val": 14.6, "val_text": "14.6", "group": "dom" }
+        ],
+        "legend_ja": [
+          { "group": "dom", "label_ja": "国内高校大会" },
+          { "group": "intl", "label_ja": "国際大会" }
+        ]
+      },
       "scouting_source_ja": "出典：FIBA公式 / JBA公式 / BaskePlus / 各種専門メディア報道",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "3P成功率上昇の背景について",
+          "quote_ja": "「最初はシュートを外してしまったんですけど、メンタル面ですごく成長できたと思います。外しても打ち続けるという気持ちを持てるようになりました」",
+          "source_ja": "BASKET COUNT / Jbasket",
+          "source_url": ""
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "3年時・主将としての変化",
+          "quote_ja": "「去年はエースという役割だけで、正直なところ自分のプレーが良ければいいという気持ちがありました。でも今年はラストイヤーですし、点差を離されたときでも自分が沈んでいたらダメだと思います」",
+          "source_ja": "U18日清食品リーグ公式",
+          "source_url": "https://u18league.japanbasketball.jp/special/article261107003/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "リーダーシップについて",
+          "quote_ja": "「どちらかといえば静かめに、一人一人に寄り添って声を掛けることが自分らしさ」",
+          "source_ja": "U18日清食品リーグ公式",
+          "source_url": "https://u18league.japanbasketball.jp/special/article261107003/"
+        }
+      ],
       "tournaments": {
         "u18_tl_2026": {
           "id": "u18_tl_2026",
@@ -583,21 +657,67 @@
       "style_headline_ja": "創部1期生で全国8強──流れを一変させる守備＆エナジー源",
       "style_points_ja": [
         "全試合シックスマン起用で圧巻の数字：IH2026は平均24:57で14.0得点・2P 52.9%（18/34）・OR 2.3本。準々決勝・桜花学園戦は34:38出場で2P 9/16の19得点6REB",
-        "「超速バスケ」を支える強固なフィジカル守備・フットワーク・ルーズボールへの執着心（林監督：「北信越だと大学生相手でも平気でプレーできます」）",
-        "創部1期生として福井工大附福井を北信越優勝・IH/WCベスト8へ導いた声出しと献身性"
+        "「超速バスケ」を支える強固なフィジカル守備・フットワーク・ルーズボールへの執着心（北信越では大学生相手にも通用すると林監督も評価）",
+        "創部1期生として福井工大附福井を北信越優勝・IH/WCベスト8へ導いた声出しと献身性",
+        "創部1期生として全国8強へ躍進：2024年創部の福井工大附福井高1期生。2年時IH1回戦15点・WC1回戦11点で全国ベスト16、3年時は北信越優勝・U18 TL Div.1昇格・IH/WCベスト8（WC2回戦慶誠戦は11点・3P1/1・5R・3A）と着実に階段を駆け上がった"
       ],
-      "style_quote_context_ja": "福井工大附福井高での自身の役割についてのコメント（出典：FNNプライムオンライン）",
-      "style_quote_url": "https://www.fnn.jp/articles/-/1083708",
-      "style_quote_ja": "「ディフェンスやルーズボールなど影でチームを支えるようなプレー…期待されてると思う」",
-      "watchpoint_ja": "WリーグSF登録（169cm）に向けた3P試投・成功率の拡大、FT精度（IH 42.9%）とターンオーバー管理。",
-      "watch_headline_ja": "169cmのSFとして輝く鍵は“3Pレンジの確立”",
-      "watch_points_ja": [
-        "2P偏重からの外角拡大：IH2026 3P 1/4（25.0%）・TL確認4G 1/7（14.3%）。林監督・本人ともに課題に挙げる3P試投・成功率の底上げが得意のドライブをさらに活かす",
-        "FT精度とボール管理：IH2026 FT 42.9%（3/7）・平均TO 3.3本、TL確認4G FT 57.1%をプロ基準へ引き上げられるか",
-        "守備強度・ルーズボールという即還元ロールからプレータイムを掴めるか"
-      ],
-      "watch_kpi_ja": "注目KPI：出場時間あたりOR / 2P決定力 / 守備貢献",
+      "style_snapshot": {
+        "title_ja": "ショット成功率スナップショット（参考・大会別）",
+        "note_ja": "TL2026の2P・FG全体値は公式PDF段ずれのため未確認（合算なし）",
+        "type": "pair_hbars",
+        "legend_ja": [
+          { "group": "ih", "label_ja": "IH2026 完全3G" },
+          { "group": "tl", "label_ja": "TL2026 確認4G部分" }
+        ],
+        "rows": [
+          { "label_ja": "2P%", "a": 52.9, "a_text": "52.9% (18/34)", "b": null, "b_text": "未確認" },
+          { "label_ja": "3P%", "a": 25.0, "a_text": "25.0% (1/4)", "b": 14.3, "b_text": "14.3% (1/7)" },
+          { "label_ja": "FT%", "a": 42.9, "a_text": "42.9% (3/7)", "b": 57.1, "b_text": "57.1% (8/14)" }
+        ]
+      },
       "scouting_source_ja": "出典：JBA公式 / BaskePlus / 各種専門メディア報道",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "福井工大附福井高での役割",
+          "quote_ja": "「フットワークでついていく、当たる体の強さを意識している。ディフェンスやルーズボールなど影でチームを支えるようなプレー、コートで声を出すなどの部分が期待されてると思う」",
+          "source_ja": "FNNプライムオンライン",
+          "source_url": "https://www.fnn.jp/articles/-/1083708"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "林慎一郎監督",
+          "context_ja": "U18ブロックリーグ2025取材",
+          "quote_ja": "「彼女にはフィジカルの強さとゴールにアタックできる魅力があります。北信越だと大学生相手でも平気でプレーできます」",
+          "source_ja": "スポーツナビ / JBA公式記事",
+          "source_url": "https://sports.yahoo.co.jp/official/detail/2025102200101-spnaviow"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "林慎一郎監督",
+          "context_ja": "今後の課題について",
+          "quote_ja": "「あとはシュート力が伸びれば、素晴らしい選手になれます」",
+          "source_ja": "スポーツナビ / JBA公式記事",
+          "source_url": "https://sports.yahoo.co.jp/official/detail/2025102200101-spnaviow"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "自身の課題について",
+          "quote_ja": "「アウトサイドシュートをもっと伸ばしていけば、ゴールへのアタックもしやすくなります」",
+          "source_ja": "スポーツナビ / JBA公式記事",
+          "source_url": "https://sports.yahoo.co.jp/official/detail/2025102200101-spnaviow"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "アーリーエントリー加入発表",
+          "quote_ja": "「ルーキーとして日々感謝を忘れずエネルギー全開で頑張ります！」",
+          "source_ja": "シャンソン化粧品公式",
+          "source_url": "https://chansoncosmetics.jp/vmagic/ee_20261216/"
+        }
+      ],
       "tournaments": {
         "ih_2026": {
           "id": "ih_2026",
