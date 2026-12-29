@@ -21,6 +21,17 @@
             .toLowerCase();
     }
 
+    function normalizeTeamDisplay(value) {
+        if (typeof global.normalizeTeamDisplayText === 'function') {
+            return global.normalizeTeamDisplayText(value);
+        }
+        return String(value ?? '')
+            .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+            .replace(/\u3000+/g, ' ')
+            .replace(/ {2,}/g, ' ')
+            .trim();
+    }
+
     function escapeAttr(str) {
         return String(str ?? '')
             .replace(/&/g, '&amp;')
@@ -118,7 +129,7 @@
             query = `from:${xHandle} ${orQuery}`;
         } else {
             const rawName = (teamMaster && (teamMaster.short_name || teamMaster.name)) || fallbackTeamName || '';
-            const cleanName = String(rawName).trim();
+            const cleanName = normalizeTeamDisplay(rawName);
             if (!cleanName) return null;
             query = `${cleanName} ${orQuery}`;
         }
@@ -131,8 +142,8 @@
         const master = getTeamMaster(teamName);
         const sns = (master && master.sns) ? master.sns : {};
         const nick = typeof global.getTeamNickname === 'function'
-            ? global.getTeamNickname(teamName)
-            : teamName;
+            ? normalizeTeamDisplay(global.getTeamNickname(teamName))
+            : normalizeTeamDisplay(teamName);
 
         const links = [];
         const xUrl = safeHttpUrl(sns.x);

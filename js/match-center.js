@@ -135,7 +135,6 @@
             const min = timeMatch[2];
             return (min === '00') ? `${hour}時開始予定` : `${hour}時${min}分開始予定`;
         }
-        if (timeStr) return timeStr;
         return '開催予定';
     }
 
@@ -338,11 +337,22 @@
         return EMPRESS_GAMES.length ? base.concat(EMPRESS_GAMES) : base;
     }
 
+    function normalizeTeamDisplay(value) {
+        if (typeof window.normalizeTeamDisplayText === 'function') {
+            return window.normalizeTeamDisplayText(value);
+        }
+        return String(value ?? '')
+            .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+            .replace(/\u3000+/g, ' ')
+            .replace(/ {2,}/g, ' ')
+            .trim();
+    }
+
     function getTeamNick(name) {
         if (typeof window.getTeamNickname === 'function') {
-            return window.getTeamNickname(name);
+            return normalizeTeamDisplay(window.getTeamNickname(name));
         }
-        return String(name || '');
+        return normalizeTeamDisplay(name);
     }
 
     function getTeamLogo(teamObjOrName) {
@@ -2575,7 +2585,13 @@
 
     function getEmpressBracketTeamNick(fullName, fallbackShort) {
         if (EMPRESS_NICK_MAP[fullName]) return EMPRESS_NICK_MAP[fullName];
-        return fallbackShort || fullName || 'TBD';
+        const normFull = normalizeTeamDisplay(fullName);
+        if (EMPRESS_NICK_MAP[normFull]) return EMPRESS_NICK_MAP[normFull];
+        if (typeof window.getTeamNickname === 'function' && normFull) {
+            const nick = normalizeTeamDisplay(window.getTeamNickname(normFull));
+            if (nick && nick !== normFull) return nick;
+        }
+        return normalizeTeamDisplay(fallbackShort || fullName || 'TBD');
     }
 
     function ensureEmpressBracketTabEl() {
@@ -2705,7 +2721,7 @@
                 return `
                     <div class="mc-eb-slot${inCls}${outCls}${outWinCls}${inWinCls}">
                         <button type="button" class="mc-eb-match-card is-${esc(r.id)}${hasWLeague ? ' is-wleague-card' : ''}" data-eb-game-id="${esc(g.game_id || '')}"${topBgStyle}
-                            aria-label="${esc(g.match_code || '')} ${esc(g.home_team || '')} 対 ${esc(g.away_team || '')} の詳細を見る">
+                            aria-label="${esc(g.match_code || '')} ${esc(normalizeTeamDisplay(g.home_team || ''))} 対 ${esc(normalizeTeamDisplay(g.away_team || ''))} の詳細を見る">
                             <div class="mc-eb-card-head">
                                 <span class="mc-eb-meta">${esc(meta)}</span>
                                 ${stBadge}
@@ -3218,6 +3234,7 @@
     }
 
     window.WLeagueMatchCenterPreview = {
+        formatScheduledTopLabel,
         buildDetailHeroHtml,
         buildHeadToHeadSection,
         renderPreviewCompareHtml,

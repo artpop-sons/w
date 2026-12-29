@@ -105,10 +105,22 @@
         return `${n.toLocaleString('ja-JP')}回`;
     }
 
+    function normalizeTeamDisplay(value) {
+        if (typeof window.normalizeTeamDisplayText === 'function') {
+            return window.normalizeTeamDisplayText(value);
+        }
+        return String(value ?? '')
+            .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+            .replace(/\u3000+/g, ' ')
+            .replace(/ {2,}/g, ' ')
+            .trim();
+    }
+
     function getShortTeamName(fullName) {
         if (typeof window.getTeamNickname === 'function') {
-            return window.getTeamNickname(fullName);
+            return normalizeTeamDisplay(window.getTeamNickname(fullName));
         }
+        const norm = normalizeTeamDisplay(fullName);
         const map = {
             'ENEOSサンフラワーズ': 'サンフラワーズ',
             '富士通 レッドウェーブ': 'レッドウェーブ',
@@ -123,10 +135,11 @@
             '山梨クィーンビーズ': 'クィーンビーズ',
             'プレステージインターナショナル アランマーレ': 'アランマーレ',
             '新潟アルビレックスBBラビッツ': 'BBラビッツ',
+            '広島イーグレッツ': 'イーグレッツ',
             '姫路イーグレッツ': 'イーグレッツ',
             'SMBC TOKYO SOLUA': 'SOLUA'
         };
-        return map[fullName] || fullName;
+        return map[norm] || norm;
     }
 
     function getThumbUrl(videoId) {
@@ -570,7 +583,7 @@
             .slice(0, 3)
             .map(
                 t =>
-                    `<button type="button" class="vt-chip-team" data-vt-filter-team="${escapeHtml(t)}" title="${escapeHtml(t)}の動画で絞り込む">${escapeHtml(getShortTeamName(t))}</button>`
+                    `<button type="button" class="vt-chip-team" data-vt-filter-team="${escapeHtml(t)}" title="${escapeHtml(normalizeTeamDisplay(t))}の動画で絞り込む">${escapeHtml(getShortTeamName(t))}</button>`
             )
             .join('');
 

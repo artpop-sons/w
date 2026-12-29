@@ -18,11 +18,16 @@
         'サンシャインラビッツ': 'Sunshine Rabbits',
         'ENEOSサンフラワーズ': 'ENEOS Sunflowers',
         'ＥＮＥＯＳサンフラワーズ': 'ENEOS Sunflowers',
+        'ENEOS': 'ENEOS',
+        'ＥＮＥＯＳ': 'ENEOS',
         'サンフラワーズ': 'Sunflowers',
         'シャンソン化粧品 シャンソンVマジック': 'Chanson V-Magic',
         'シャンソン化粧品シャンソンVマジック': 'Chanson V-Magic',
+        'シャンソン化粧品 シャンソンＶマジック': 'Chanson V-Magic',
+        'シャンソン化粧品シャンソンＶマジック': 'Chanson V-Magic',
         'シャンソン化粧品': 'Chanson',
         'シャンソンVマジック': 'Chanson V-Magic',
+        'シャンソンＶマジック': 'Chanson V-Magic',
         'シャンソン': 'Chanson',
         'Vマジック': 'V-Magic',
         'Ｖマジック': 'V-Magic',
@@ -43,7 +48,13 @@
         'アイシン': 'Aisin',
         'ウィングス': 'Wings',
         'SMBC TOKYO SOLUA': 'SMBC Tokyo Solua',
+        'ＳＭＢＣ ＴＯＫＹＯ ＳＯＬＵＡ': 'SMBC Tokyo Solua',
+        'SMBCTOKYOSOLUA': 'SMBC Tokyo Solua',
+        'TOKYO SOLUA': 'Tokyo Solua',
+        'SMBC': 'SMBC',
+        'ＳＭＢＣ': 'SMBC',
         'SOLUA': 'Solua',
+        'ＳＯＬＵＡ': 'Solua',
         '東京羽田ヴィッキーズ': 'Tokyo Haneda Vickies',
         '東京羽田': 'Tokyo Haneda',
         'ヴィッキーズ': 'Vickies',
@@ -63,7 +74,9 @@
         '三菱電機': 'Mitsubishi Electric',
         'コアラーズ': 'Koalas',
         '新潟アルビレックスBBラビッツ': 'Niigata Albirex BB Rabbits',
+        '新潟アルビレックスＢＢラビッツ': 'Niigata Albirex BB Rabbits',
         'アルビレックスBBラビッツ': 'Albirex BB Rabbits',
+        'アルビレックスＢＢラビッツ': 'Albirex BB Rabbits',
         'ＢＢラビッツ': 'BB Rabbits',
         'BBラビッツ': 'BB Rabbits',
         '新潟': 'Niigata',
@@ -713,12 +726,18 @@
         return `${k >= 100 ? Math.round(k) : Number(k.toFixed(1))}K`;
     }
 
+    function normalizeFullWidthAscii(s) {
+        return String(s || '').replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+    }
+
     function translateEntityName(raw, allowSurname = false) {
         const norm = normalizeJpSpaces(raw);
         if (!norm) return '';
+        const normAscii = normalizeFullWidthAscii(norm);
         const pMap = getPlayerEnMap();
         if (pMap[norm]) return pMap[norm];
         if (TEAM_EXACT_EN[norm]) return TEAM_EXACT_EN[norm];
+        if (TEAM_EXACT_EN[normAscii]) return TEAM_EXACT_EN[normAscii];
         if (allowSurname) {
             const sMap = getPlayerSurnameEnMap();
             if (sMap[norm]) return sMap[norm];
@@ -1180,11 +1199,13 @@
         const trimmed = String(rawText || '').trim();
         if (!trimmed) return null;
         const norm = normalizeJpSpaces(trimmed);
+        const normAscii = normalizeFullWidthAscii(norm);
         const pMap = getPlayerEnMap();
         if (pMap[trimmed]) return pMap[trimmed];
         if (pMap[norm]) return pMap[norm];
         if (TEAM_EXACT_EN[trimmed]) return TEAM_EXACT_EN[trimmed];
         if (TEAM_EXACT_EN[norm]) return TEAM_EXACT_EN[norm];
+        if (TEAM_EXACT_EN[normAscii]) return TEAM_EXACT_EN[normAscii];
         if (UI_EXACT_EN[trimmed]) return UI_EXACT_EN[trimmed];
         if (UI_EXACT_EN[norm]) return UI_EXACT_EN[norm];
         const pat = translatePatternText(norm);

@@ -40,32 +40,44 @@
             .replace(/'/g, '&#39;');
     }
 
+    function normalizeTeamDisplay(value) {
+        if (typeof window.normalizeTeamDisplayText === 'function') {
+            return window.normalizeTeamDisplayText(value);
+        }
+        return String(value ?? '')
+            .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+            .replace(/\u3000+/g, ' ')
+            .replace(/ {2,}/g, ' ')
+            .trim();
+    }
+
     function getTeamNick(fullName) {
         if (!fullName) return '';
         if (typeof window.getTeamNickname === 'function') {
-            return window.getTeamNickname(fullName);
+            return normalizeTeamDisplay(window.getTeamNickname(fullName));
         }
+        const norm = normalizeTeamDisplay(fullName);
         const map = {
             'トヨタ自動車 アンテロープス': 'アンテロープス',
             'トヨタ紡織 サンシャインラビッツ': 'サンシャインラビッツ',
             '富士通 レッドウェーブ': 'レッドウェーブ',
             'ENEOSサンフラワーズ': 'サンフラワーズ',
             'デンソー アイリス': 'アイリス',
-            'シャンソン化粧品 シャンソンVマジック': 'シャンソンVマジック',
+            'シャンソン化粧品 シャンソンVマジック': 'Vマジック',
             '日立ハイテク クーガーズ': 'クーガーズ',
             'アイシン ウィングス': 'ウィングス',
             '三菱電機 コアラーズ': 'コアラーズ',
-            '東京羽田ヴィッキーズ': '東京羽田ヴィッキーズ',
-            '山梨クィーンビーズ': '山梨クィーンビーズ',
+            '東京羽田ヴィッキーズ': 'ヴィッキーズ',
+            '山梨クィーンビーズ': 'クィーンビーズ',
             'プレステージインターナショナル アランマーレ': 'アランマーレ',
-            '姫路イーグレッツ': '姫路イーグレッツ',
-            '広島イーグレッツ': '広島イーグレッツ',
-            '新潟アルビレックスBBラビッツ': '新潟BBラビッツ',
-            'SMBC TOKYO SOLUA': 'SMBC TOKYO SOLUA'
+            '姫路イーグレッツ': 'イーグレッツ',
+            '広島イーグレッツ': 'イーグレッツ',
+            '新潟アルビレックスBBラビッツ': 'BBラビッツ',
+            'SMBC TOKYO SOLUA': 'SOLUA'
         };
-        if (map[fullName]) return map[fullName];
-        const parts = String(fullName).trim().split(/\s+/);
-        return parts.length > 1 ? parts.slice(1).join(' ') : fullName;
+        if (map[norm]) return map[norm];
+        const parts = norm.split(/\s+/);
+        return parts.length > 1 ? parts.slice(1).join(' ') : norm;
     }
 
     function loadSpotlightAssets() {

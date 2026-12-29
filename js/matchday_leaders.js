@@ -49,6 +49,17 @@
         return overridesPromise;
     }
 
+    function normalizeTeamDisplay(value) {
+        if (typeof window !== 'undefined' && typeof window.normalizeTeamDisplayText === 'function') {
+            return window.normalizeTeamDisplayText(value);
+        }
+        return String(value ?? '')
+            .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+            .replace(/\u3000+/g, ' ')
+            .replace(/ {2,}/g, ' ')
+            .trim();
+    }
+
     function applyAwardsDataToDom(data, preserveSelected = false) {
         if (!data || !data.days) return false;
         awardsData = data;
@@ -1392,7 +1403,7 @@
                         <div class="ma-mvp-left">
                             <div class="ma-mvp-name-row">
                                 <div class="ma-mvp-name${mvpLongCls}" data-ma-player="${esc(mvp.player)}">${renderTokenizedNameHtml(mvp.player)}</div>
-                                <div class="ma-mvp-team">${esc(mvp.team_short)}</div>
+                                <div class="ma-mvp-team">${esc(normalizeTeamDisplay(mvp.team_short))}</div>
                             </div>
                             ${mvpSubStatsLine ? `<div class="ma-mvp-sub-stats">${esc(mvpSubStatsLine)}</div>` : ''}
                         </div>
@@ -1416,7 +1427,7 @@
         };
 
         const renderWinnerItemHtml = (w) =>
-            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}<span class="ma-winner-text">${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(w.team_short)}</span></span></div>`;
+            `<div class="ma-winner-item">${renderCircleUniformSvgHtml(w.team_short, w.jersey, 22)}<span class="ma-winner-text">${renderWinnerNameHtml(w.player)}<span class="ma-winner-sub">${esc(normalizeTeamDisplay(w.team_short))}</span></span></div>`;
 
         // 1. TOP SCORER
         const scorer = aw.scorer;
@@ -2182,7 +2193,7 @@
                 cat: 'TOP SCORER',
                 items: scorerWinners,
                 compact: false,
-                lines: scorerWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                lines: scorerWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: normalizeTeamDisplay(w.team_short), jersey: w.jersey })),
                 bars: scorerWinners.map(w => {
                     const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
                     return {
@@ -2197,7 +2208,7 @@
                 cat: '3PT LEADER',
                 items: shooterWinners,
                 compact: false,
-                lines: shooterWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                lines: shooterWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: normalizeTeamDisplay(w.team_short), jersey: w.jersey })),
                 bars: shooterWinners.map(w => {
                     const barCols = resolveLeaderTeamBarColors(w.team_short, isDark, pal.accent);
                     return {
@@ -2212,7 +2223,7 @@
                 cat: 'PLAYMAKER',
                 items: pmItems,
                 compact: pmItems.length >= 3,
-                lines: pmItems.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                lines: pmItems.map(w => ({ name: getLeaderDisplayName(w.player), sub: normalizeTeamDisplay(w.team_short), jersey: w.jersey })),
                 bars: pmItems.map(w => {
                     const ast = Number(w.ast) || 0;
                     const teamAst = Number(w.team_ast) || ast || 1;
@@ -2232,7 +2243,7 @@
                 cat: 'SECOND CHANCE',
                 items: scWinners,
                 compact: scWinners.length >= 3,
-                lines: scWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                lines: scWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: normalizeTeamDisplay(w.team_short), jersey: w.jersey })),
                 bars: scWinners.map(w => {
                     const orb = Number(w.orb) || 0;
                     const drb = Number(w.drb) || 0;
@@ -2260,7 +2271,7 @@
                 cat: 'BEST DEFENDER',
                 items: defenderWinners,
                 compact: Boolean(defenderWinners.length >= 3),
-                lines: defenderWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                lines: defenderWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: normalizeTeamDisplay(w.team_short), jersey: w.jersey })),
                 bars: defenderWinners.map(w => {
                     const tot = Math.max(1, Number(w.stocks) || (w.stl + w.blk) || 1);
                     const stlPct = Math.round((w.stl / tot) * 100);
@@ -2284,7 +2295,7 @@
                 cat: 'BEST SIXTH PLAYER',
                 items: sixthWinners,
                 compact: false,
-                lines: sixthWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: w.team_short, jersey: w.jersey })),
+                lines: sixthWinners.map(w => ({ name: getLeaderDisplayName(w.player), sub: normalizeTeamDisplay(w.team_short), jersey: w.jersey })),
                 bars: sixthWinners.map(w => {
                     const tot = Math.max(1, Number(w.pts) || 1);
                     const p2 = Number(w.pts_2p) || 0;
@@ -2721,7 +2732,7 @@
 
             c.fillStyle = pal.sub;
             c.font = `700 14px ${FONT_NUM}`;
-            c.fillText(mvp.team_short, idX, y + 74 + extraMvpH);
+            c.fillText(normalizeTeamDisplay(mvp.team_short), idX, y + 74 + extraMvpH);
 
             // 右端 WIA+ 角丸正方形枠 + 主役 1 指標
             const wiaSize = 68;

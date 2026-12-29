@@ -38,6 +38,17 @@
         return String(n);
     }
 
+    function normalizeTeamDisplay(value) {
+        if (typeof globalScope.normalizeTeamDisplayText === 'function') {
+            return globalScope.normalizeTeamDisplayText(value);
+        }
+        return String(value ?? '')
+            .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+            .replace(/\u3000+/g, ' ')
+            .replace(/ {2,}/g, ' ')
+            .trim();
+    }
+
     function resolveUniformColors(teamName) {
         if (typeof globalScope.getTeamUniformColors === 'function') {
             return globalScope.getTeamUniformColors(teamName);
@@ -286,7 +297,7 @@
                 subLine = `FG ${c.heroFraction || ''}・${String(c.pctLabel || '').replace(/^FG\s*/i, '')}`.replace(/・$/, '');
             } else if (c.template === 'one_number') {
                 if (c.subjectType === 'team' || c.teamName) {
-                    titleMain = String(c.teamName || c.team || '').split(/[\s\u3000]+/)[0] + ' 主力5人';
+                    titleMain = normalizeTeamDisplay(c.teamName || c.team || '').split(/[\s\u3000]+/)[0] + ' 主力5人';
                     subLine = `TOP5シェア ${c.heroNumber || ''}%`;
                 } else {
                     const unit = String(c.heroUnit || '').trim().toUpperCase();
@@ -399,7 +410,7 @@
         const heroUniformHtml = heroCard ? renderCardUniform(heroCard, 'tank', 44) : '';
         const heroPlayerName = formatPlayerNameChunks((heroCard && heroCard.playerName) || '');
         const heroMeta = heroCard
-            ? `${escapeHtml('#' + normalizeJerseyNumber(heroCard))} / ${escapeHtml(heroCard.team || '')}`
+            ? `${escapeHtml('#' + normalizeJerseyNumber(heroCard))} / ${escapeHtml(normalizeTeamDisplay(heroCard.team || ''))}`
             : '';
         const hook = getHeroHookInfo(heroCard);
         const ipadDetailHtml = buildCoverIpadDetailHtml(heroCard);
@@ -554,7 +565,7 @@
                             ${uniformHtml}
                             <div class="hn-hero-player-text">
                                 <h3 class="hn-hero-player-name"><span class="hn-marker-hl">${formatPlayerNameChunks(card.playerName || '')}</span></h3>
-                                <div class="hn-hero-player-meta">${escapeHtml('#' + normalizeJerseyNumber(card))} · ${escapeHtml(card.team || '')}</div>
+                                <div class="hn-hero-player-meta">${escapeHtml('#' + normalizeJerseyNumber(card))} · ${escapeHtml(normalizeTeamDisplay(card.team || ''))}</div>
                             </div>
                         </div>
                         <div class="hn-sub-stat-block">
@@ -614,7 +625,7 @@
                         <span class="hn-mimosa-pill">HOTLINE ✦</span>
                         <span class="hn-period-pill">${escapeHtml(card.periodLabel || card.date || '')}</span>
                     </div>
-                    <div class="hn-duo-team-line">${escapeHtml(card.team || '')}</div>
+                    <div class="hn-duo-team-line">${escapeHtml(normalizeTeamDisplay(card.team || ''))}</div>
                     <div class="hn-duo-lockup">
                         <div class="hn-duo-member">
                             ${pUniform}
@@ -738,7 +749,7 @@
                         ${uniformHtml}
                         <div class="hn-hero-player-text">
                             <h3 class="hn-hero-player-name is-hh-name">${escapeHtml(card.playerName || '')}</h3>
-                            <div class="hn-hero-player-meta">${escapeHtml('#' + normalizeJerseyNumber(card))} · ${escapeHtml(card.team || '')}</div>
+                            <div class="hn-hero-player-meta">${escapeHtml('#' + normalizeJerseyNumber(card))} · ${escapeHtml(normalizeTeamDisplay(card.team || ''))}</div>
                         </div>
                     </div>
                     <div class="hn-hh-sub-row">
@@ -776,7 +787,7 @@
                 <span class="hn-on-subject-kind">TEAM DATA</span>
                 <div class="hn-on-subject-main">
                     <span class="hn-on-team-swatch" style="background-color:${escapeHtml(swatchColor)};" aria-hidden="true"></span>
-                    <span class="hn-on-subject-name">${escapeHtml(tName)}</span>
+                    <span class="hn-on-subject-name">${escapeHtml(normalizeTeamDisplay(tName))}</span>
                 </div>
             </div>`;
         }

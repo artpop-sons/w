@@ -95,16 +95,28 @@
         return parts[0] || s;
     }
 
+    function normalizeTeamDisplay(value) {
+        if (typeof globalScope.normalizeTeamDisplayText === 'function') {
+            return globalScope.normalizeTeamDisplayText(value);
+        }
+        return String(value ?? '')
+            .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+            .replace(/\u3000+/g, ' ')
+            .replace(/ {2,}/g, ' ')
+            .trim();
+    }
+
     function getTeamNick(fullName) {
         if (!fullName) return '';
         if (typeof globalScope.getTeamNickname === 'function') {
-            return globalScope.getTeamNickname(fullName);
+            return normalizeTeamDisplay(globalScope.getTeamNickname(fullName));
         }
         if (globalScope.WLeagueSpotlight && typeof globalScope.WLeagueSpotlight.getTeamNick === 'function') {
-            return globalScope.WLeagueSpotlight.getTeamNick(fullName);
+            return normalizeTeamDisplay(globalScope.WLeagueSpotlight.getTeamNick(fullName));
         }
-        const parts = String(fullName).trim().split(/\s+/);
-        return parts.length > 1 ? parts.slice(1).join(' ') : String(fullName);
+        const norm = normalizeTeamDisplay(fullName);
+        const parts = norm.split(/\s+/);
+        return parts.length > 1 ? parts.slice(1).join(' ') : norm;
     }
 
     function getTeamLogo(teamFull) {
@@ -967,7 +979,7 @@
         return `
             <button type="button" class="twp-bday-player-btn${extraCls}"
                 data-twp-bday-player="${esc(pName)}"
-                title="${esc(pName)} (${esc(p['チーム名'] || '')}) の個人詳細を見る">
+                title="${esc(pName)} (${esc(normalizeTeamDisplay(p['チーム名'] || ''))}) の個人詳細を見る">
                 ${avatarHtml}
                 <span class="twp-bday-player-name">${esc(pName)}</span>
                 ${teamNick ? `<span class="twp-bday-player-team">${esc(teamNick)}</span>` : ''}
@@ -1551,7 +1563,7 @@
         const teamChips = teamList
             .slice(0, 3)
             .filter(Boolean)
-            .map(t => `<button type="button" class="twp-chip-team" data-twp-filter-team="${esc(t)}" title="${esc(t)}の動画で絞り込む">${esc(getTeamNick(t))}</button>`)
+            .map(t => `<button type="button" class="twp-chip-team" data-twp-filter-team="${esc(t)}" title="${esc(normalizeTeamDisplay(t))}の動画で絞り込む">${esc(getTeamNick(t))}</button>`)
             .join('');
         const playerChips = playerList
             .slice(0, 3)

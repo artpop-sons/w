@@ -60,6 +60,17 @@
             .toLowerCase();
     }
 
+    function normalizeTeamDisplay(value) {
+        if (typeof global.normalizeTeamDisplayText === 'function') {
+            return global.normalizeTeamDisplayText(value);
+        }
+        return String(value ?? '')
+            .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+            .replace(/\u3000+/g, ' ')
+            .replace(/ {2,}/g, ' ')
+            .trim();
+    }
+
     function esc(str) {
         return String(str ?? '')
             .replace(/&/g, '&amp;')
@@ -775,7 +786,7 @@
                 <span>チーム情報＆選手名鑑</span>
             </div>
             <div class="tp-title-row">
-                <h2 class="tp-team-name" id="tp-modal-team-name">${esc(team.team_name)}</h2>
+                <h2 class="tp-team-name" id="tp-modal-team-name">${esc(normalizeTeamDisplay(team.team_name))}</h2>
                 <button type="button" class="tp-copy-url-btn" id="tp-copy-url-btn" title="このチームのURLをコピー">
                     <svg viewBox="0 0 24 24" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                     <span>URLをコピー</span>
@@ -970,7 +981,7 @@
         };
 
         const formatTeamCardName = (teamName) => {
-            const raw = String(teamName || '').trim();
+            const raw = normalizeTeamDisplay(teamName);
             if (!raw) return '';
             // 英字のみのチーム名（例: SMBC TOKYO SOLUA）は単語間のスペースを維持する
             if (/^[A-Za-z0-9\s\-_.]+$/.test(raw)) {
@@ -1084,7 +1095,7 @@
             return `
                 <button type="button" class="tp-dir-tile" data-tp-team="${esc(t.team_name)}" data-tp-div="${esc(divKey)}"
                     style="--tile-team-color:${esc(color)};--tile-on-color:${esc(onColor)};"
-                    title="${esc(t.team_name)} のチーム情報＆選手名鑑を開く">
+                    title="${esc(normalizeTeamDisplay(t.team_name))} のチーム情報＆選手名鑑を開く">
                     <div class="tp-dir-card-body">
                         <div class="tp-dir-top-row">
                             <div class="tp-dir-rank-wl">
