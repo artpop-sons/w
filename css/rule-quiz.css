@@ -1337,13 +1337,13 @@ body.french-casual-theme.font-size-large #home-rule-teaser .rt-head .section-tit
     position: absolute;
     top: 14px;
     right: 16px;
-    color: #E2E8F0 !important;
-    background: rgba(255, 255, 255, 0.12) !important;
-    border-color: rgba(255, 255, 255, 0.22) !important;
+    color: #E2E8F0;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.22);
 }
 
 .rq-master-close:hover {
-    background: rgba(255, 255, 255, 0.22) !important;
+    background: rgba(255, 255, 255, 0.22);
 }
 
 .rq-master-emblem {

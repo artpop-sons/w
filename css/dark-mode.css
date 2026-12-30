@@ -2665,21 +2665,21 @@ html[data-theme="dark"] tr[style*="rgb(250, 245, 235)"] {
 
 /* 「全問クリアの特典」装飾バッジ（ダーク背景で上品かつ高コントラストに） */
 html[data-theme="dark"] .rt-rewards-info-btn {
-    background: linear-gradient(135deg, rgba(232, 197, 123, 0.20) 0%, rgba(181, 146, 76, 0.30) 100%) !important;
-    border: 1px solid rgba(232, 197, 123, 0.65) !important;
-    color: #FDE68A !important;
-    box-shadow: 0 2px 10px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(253, 230, 138, 0.22) !important;
+    background: linear-gradient(135deg, rgba(232, 197, 123, 0.20) 0%, rgba(181, 146, 76, 0.30) 100%);
+    border: 1px solid rgba(232, 197, 123, 0.65);
+    color: #FDE68A;
+    box-shadow: 0 2px 10px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(253, 230, 138, 0.22);
 }
 
 html[data-theme="dark"] .rt-rewards-info-btn:hover {
-    background: linear-gradient(135deg, rgba(232, 197, 123, 0.28) 0%, rgba(181, 146, 76, 0.40) 100%) !important;
-    border-color: #FDE68A !important;
-    color: #FEF3C7 !important;
+    background: linear-gradient(135deg, rgba(232, 197, 123, 0.28) 0%, rgba(181, 146, 76, 0.40) 100%);
+    border-color: #FDE68A;
+    color: #FEF3C7;
 }
 
 html[data-theme="dark"] .rt-rewards-info-btn .rt-rewards-label,
 html[data-theme="dark"] .rt-rewards-info-btn .rt-rewards-chevron {
-    color: #FDE68A !important;
+    color: #FDE68A;
 }
 
 /* ゴールド色 (#8A6D3B / #7D6231) をダーク背景で明るく上品なシャンパンゴールドに */

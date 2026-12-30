@@ -30,17 +30,17 @@
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    padding: 0 !important;
-    margin: 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.06em;
-    color: #9E7E45 !important;
+    color: #9E7E45;
     line-height: 1.3;
     cursor: pointer;
     transition: opacity 0.16s ease;
@@ -57,48 +57,47 @@
 }
 
 html[data-theme="dark"] #home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn {
-    color: #FBBF24 !important;
+    color: #FBBF24;
 }
 
-/* 5. Q1〜Q3 リスト（選択カード）：囲み枠を廃止し、細い下線＋選択行のみ左3pxルージュラインの端正なリストへ */
+/* 5. Q1〜Q3 リスト（選択カード）：囲み枠・左太線アクセントを廃止し、細い下線のみの端正なリストへ */
 #home-rule-teaser .rt-pc-list {
-    gap: 0 !important;
+    gap: 0;
     border-top: 1px solid #E8E1D8;
 }
 
 #home-rule-teaser .rt-pc-item {
     gap: 4px 8px;
-    padding: 9px 10px 9px 11px !important;
-    border: none !important;
-    border-bottom: 1px solid #E8E1D8 !important;
-    border-left: 3px solid transparent !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
+    padding: 9px 10px;
+    border: none;
+    border-bottom: 1px solid #E8E1D8;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 #home-rule-teaser .rt-pc-item:hover {
-    background: rgba(27, 39, 66, 0.035) !important;
-    border-left-color: rgba(27, 39, 66, 0.28) !important;
+    background: rgba(24, 41, 54, 0.045);
+    border-bottom-color: rgba(24, 41, 54, 0.28);
 }
 
 #home-rule-teaser .rt-pc-item.is-active {
-    background: rgba(214, 54, 73, 0.045) !important;
-    border-left-color: #D63649 !important;
-    box-shadow: none !important;
+    background: rgba(140, 52, 58, 0.06);
+    border-bottom-color: rgba(140, 52, 58, 0.36);
+    box-shadow: none;
 }
 
 #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
-    background: transparent !important;
+    background: transparent;
 }
 
 #home-rule-teaser .rt-pc-qnum {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    color: #64748B !important;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    color: #64748B;
     font-family: var(--fc-font-en-ui, 'Josefin Sans', sans-serif);
     font-size: 0.72rem;
     font-weight: 600;
@@ -113,24 +112,24 @@ html[data-theme="dark"] #home-rule-teaser #rq-rt-master-btn.rt-master-badge-btn 
 }
 
 #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
-    background: transparent !important;
-    color: #D63649 !important;
+    background: transparent;
+    color: #8C343A;
     font-weight: 700;
 }
 
 #home-rule-teaser .rt-pc-cat {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    color: #64748B !important;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    color: #64748B;
     font-size: 0.71rem;
     font-weight: 500;
     flex-shrink: 0;
 }
 
 #home-rule-teaser .rt-pc-item.is-active .rt-pc-cat {
-    color: #475569 !important;
+    color: #475569;
 }
 
 #home-rule-teaser .rt-pc-title {
@@ -149,41 +148,40 @@ html[data-theme="dark"] #home-rule-teaser .rt-pc-list {
 }
 
 html[data-theme="dark"] #home-rule-teaser .rt-pc-item {
-    background: transparent !important;
-    border-bottom-color: #262D38 !important;
-    border-left-color: transparent !important;
-    box-shadow: none !important;
+    background: transparent;
+    border-bottom-color: #262D38;
+    box-shadow: none;
 }
 
 html[data-theme="dark"] #home-rule-teaser .rt-pc-item:hover {
-    background: rgba(255, 255, 255, 0.035) !important;
-    border-left-color: rgba(147, 197, 253, 0.4) !important;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom-color: rgba(230, 237, 243, 0.36);
 }
 
 html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-active {
-    background: rgba(251, 113, 133, 0.08) !important;
-    border-left-color: #FB7185 !important;
-    box-shadow: none !important;
+    background: rgba(212, 106, 113, 0.10);
+    border-bottom-color: rgba(212, 106, 113, 0.45);
+    box-shadow: none;
 }
 
 html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-solved:not(.is-active) {
-    background: transparent !important;
+    background: transparent;
 }
 
 html[data-theme="dark"] #home-rule-teaser .rt-pc-qnum,
 html[data-theme="dark"] #home-rule-teaser .rt-pc-cat {
-    background: transparent !important;
-    border: none !important;
-    color: #8B949E !important;
+    background: transparent;
+    border: none;
+    color: #8B949E;
 }
 
 html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-active .rt-pc-qnum {
-    background: transparent !important;
-    color: #FB7185 !important;
+    background: transparent;
+    color: #D46A71;
 }
 
 html[data-theme="dark"] #home-rule-teaser .rt-pc-item.is-active .rt-pc-cat {
-    color: #B6C0CC !important;
+    color: #B6C0CC;
 }
 
 html[data-theme="dark"] #home-rule-teaser .rt-pc-title {
@@ -197,11 +195,11 @@ html[data-theme="dark"] #home-rule-teaser .rt-pc-item:not(.is-active) .rt-pc-tit
 /* 5.5. 「全45問 攻略進捗」エリア：背景・囲み枠を撤去してスッキリ表示 */
 #home-rule-teaser .rt-pc-progress,
 #home-rule-teaser .rt-pc-progress {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 4px 0 2px !important;
-    box-shadow: none !important;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 4px 0 2px;
+    box-shadow: none;
 }
 
 /* 6. スマホ幅（767px以下）でも下段の進捗バー＆図鑑・EXボタンを崩れず表示 */
