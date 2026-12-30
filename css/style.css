@@ -30226,3 +30226,1129 @@ html[data-theme="dark"] body.french-casual-theme #tp-modal-backdrop a:focus-visi
     outline-color: #E6EDF3;
 }
 /* === [/EDITORIAL] header-subtitle-and-team-modal === */
+
+/* === [EDITORIAL] tab-club === */
+/* 記録達成クラブタブ（#tab-club）：#career-club-section ＋ #home-milestone-banner
+   - 保護対象：.team-logo-mini（チームエンブレム SVG/画像）、.birthday-avatar（正円選手写真）、[hidden] 制御 */
+
+/* 1. セクション大枠コンテナ（斜め Top ボーダー撤去＋4辺均一 1px 細枠＋紙テクスチャ直接重ね） */
+body.french-casual-theme section#tab-club.tab-panel #career-club-section.card-section,
+body.french-casual-theme section#tab-club.tab-panel #career-club-section.card-section.fc-nested-section,
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner.home-milestone-banner.club-milestone-banner:not([hidden]) {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-repeat: repeat;
+    background-size: var(--paper-texture-size, 512px 512px);
+    background-position: 0 0;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    padding-top: 20px;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #career-club-section.card-section.fc-nested-section::before,
+body.french-casual-theme section#tab-club.tab-panel #career-club-section.card-section.fc-nested-section::after,
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner.club-milestone-banner::before,
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner.club-milestone-banner::after {
+    content: none;
+    display: none;
+    background-image: none;
+    border-bottom: none;
+}
+
+/* 2. 見出し・アイブロウ・左縦細線・デボス 2 段ヘアライン（左寄せ固定） */
+body.french-casual-theme section#tab-club.tab-panel #career-club-section .career-club-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 10px 16px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #career-club-section .french-kicker {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(11.5px * var(--w-font-scale, 1));
+    letter-spacing: 0.09em;
+    color: var(--ed-ink-eyebrow, #263844);
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #career-club-section .section-title,
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-banner-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #career-club-section .section-title::before,
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-banner-title::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #career-club-section .section-title::after,
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-banner-title::after {
+    content: none;
+    display: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #career-club-section .section-desc {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-banner-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 4px 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-banner-head::before {
+    flex: 0 0 100%;
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(11.5px * var(--w-font-scale, 1));
+    letter-spacing: 0.09em;
+    color: var(--ed-ink-eyebrow, #263844);
+    text-shadow: none;
+    line-height: 1.2;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-banner-sub {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink-muted, #3E4756);
+    text-shadow: none;
+}
+
+/* 3. ディビジョン切替トグル（全リーグ / プレミア / フューチャー） */
+body.french-casual-theme section#tab-club.tab-panel .leaders-div-tabs.career-club-scope-toggle {
+    margin-left: auto;
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-track, rgba(72, 66, 56, 0.24));
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    padding: 3px;
+    gap: 3px;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn {
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid transparent;
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.active,
+body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.is-active,
+body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.is-active[data-club-scope="all"],
+body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.active[data-club-scope="all"] {
+    background-color: var(--ed-accent-navy, #182936);
+    background-image: none;
+    border-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.is-active[data-club-scope="premier"],
+body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.active[data-club-scope="premier"] {
+    background-color: var(--ed-accent-red, #8C343A);
+    background-image: none;
+    border-color: var(--ed-accent-red, #8C343A);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.is-active[data-club-scope="future"],
+body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.active[data-club-scope="future"] {
+    background-color: var(--ed-accent-green, #2E5E4E);
+    background-image: none;
+    border-color: var(--ed-accent-green, #2E5E4E);
+    color: #FFFFFF;
+}
+
+/* 4. ツールバー：部門タブ（下線タブ型）＋ランク凡例 */
+body.french-casual-theme section#tab-club.tab-panel .career-club-toolbar {
+    justify-content: flex-start;
+    gap: 10px 14px;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tabs {
+    gap: 4px 10px;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-bottom: 1.5px solid transparent;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    padding: 6px 4px 7px;
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    text-shadow: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab .cct-code {
+    color: var(--ed-ink, #182936);
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab .cct-count {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    padding: 0;
+    min-width: 0;
+    color: var(--ed-ink-muted, #3E4756);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-bottom-color: rgba(24, 41, 54, 0.36);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab.active {
+    background-color: transparent;
+    background-image: none;
+    border-bottom-color: var(--ed-accent-navy, #182936);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab.active .cct-code,
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab.active .cct-count {
+    background-color: transparent;
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab.is-legend-tab {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1.5px solid transparent;
+    color: #7D6231;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab.is-legend-tab .cct-code {
+    color: #7D6231;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab.is-legend-tab:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-bottom-color: rgba(158, 126, 69, 0.55);
+    color: #7D6231;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab.is-legend-tab.active {
+    background-color: transparent;
+    border-bottom-color: #9E7E45;
+    color: #7D6231;
+    box-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tab.is-legend-tab.active .cct-code {
+    color: #7D6231;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-legend {
+    margin-left: auto;
+    color: var(--ed-ink-muted, #3E4756);
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .cc-dot {
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .cc-dot.t-legend {
+    background-color: #9E7E45;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .cc-dot.t-elite {
+    background-color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .cc-dot.t-major {
+    background-color: var(--ed-accent-navy, #182936);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .cc-dot.t-std {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+}
+
+/* 5. ティアカード（左 4px 太線・グラデーション撤去 → 4辺均一 1px 細枠＋紙テクスチャ直接重ね） */
+body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card,
+body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-major {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-repeat: repeat;
+    background-size: var(--paper-texture-size, 512px 512px);
+    background-position: 96px 40px;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-legend,
+body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-elite {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    background-image: var(--paper-texture-url);
+    background-repeat: repeat;
+    background-size: var(--paper-texture-size, 512px 512px);
+    background-position: 244px 128px;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-std {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: var(--paper-texture-url);
+    background-repeat: repeat;
+    background-size: var(--paper-texture-size, 512px 512px);
+    background-position: 48px 160px;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .cc-tier-rank {
+    color: var(--ed-ink-muted, #3E4756);
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-legend .cc-tier-rank {
+    color: #7D6231;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-elite .cc-tier-rank {
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .cc-tier-count {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    padding: 0;
+    color: var(--ed-ink-muted, #3E4756);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 6. チケットバッジ（全カラーバリエーション明示・角丸ゼロ・影なし・グラデーション撤去） */
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge .ct-cat {
+    background-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge .ct-val {
+    color: var(--ed-ink, #182936);
+    font-variant-numeric: tabular-nums;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge .ct-val small {
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-legend {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    background-image: none;
+    border-color: #9E7E45;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-legend .ct-cat {
+    background-color: #9E7E45;
+    color: #FFFFFF;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-legend .ct-val {
+    color: #7D6231;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-elite {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    background-image: none;
+    border-color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-elite .ct-cat {
+    background-color: var(--ed-accent-red, #8C343A);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-elite .ct-val {
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-major {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border-color: var(--ed-accent-navy, #182936);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-major .ct-cat {
+    background-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-std {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border-color: rgba(24, 41, 54, 0.24);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-std .ct-cat {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    color: var(--ed-ink, #182936);
+    border-right: 1px solid rgba(72, 66, 56, 0.22);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-std .ct-val {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-sage {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border-color: var(--ed-accent-green, #2E5E4E);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-sage .ct-cat {
+    background-color: var(--ed-accent-green, #2E5E4E);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-sage .ct-val {
+    color: var(--ed-accent-green, #2E5E4E);
+}
+
+/* 7. 達成選手チップ（4辺均一 1px 細枠・角丸ゼロ・影なし・左太線撤去） */
+body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip {
+    padding: 5px 10px 5px 7px;
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+    color: var(--ed-ink, #182936);
+    text-shadow: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: rgba(24, 41, 54, 0.42);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-m-name,
+body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip:hover .cc-m-name {
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-m-team {
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-div-tag {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-div-tag.is-p {
+    background-color: var(--ed-accent-red, #8C343A);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-div-tag.is-f {
+    background-color: var(--ed-accent-green, #2E5E4E);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-m-val {
+    border-left: 1px solid rgba(72, 66, 56, 0.18);
+    color: var(--ed-ink, #182936);
+    font-variant-numeric: tabular-nums;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-m-val small {
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-legend .career-club-member-chip .cc-m-val {
+    color: #7D6231;
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-elite .career-club-member-chip .cc-m-val {
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-empty {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme section#tab-club.tab-panel .career-club-footnote {
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+/* 8. 記録達成カウントダウン（#home-milestone-banner） */
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-zone {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    background-image: none;
+    border: 1px solid rgba(158, 126, 69, 0.34);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-head {
+    justify-content: flex-start;
+    text-align: left;
+    gap: 4px 10px;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-script {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 400;
+    color: #7D6231;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-jp {
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-period {
+    margin-left: auto;
+    color: #7D6231;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-chip {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border: 1px solid rgba(158, 126, 69, 0.36);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+    color: var(--ed-ink, #182936);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-chip:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: rgba(158, 126, 69, 0.65);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-ach-date {
+    background-color: #7D6231;
+    color: #FFFFFF;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-ach-record {
+    color: #7D6231;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-countdown-divider {
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-countdown-divider::after {
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+    color: var(--ed-ink, #182936);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip.is-imminent {
+    border-color: rgba(140, 52, 58, 0.38);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: rgba(24, 41, 54, 0.42);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip.is-imminent:hover {
+    border-color: rgba(140, 52, 58, 0.68);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip-name {
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip-team,
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip-record {
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-status-badge {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-status-badge.is-imminent {
+    background-color: var(--ed-accent-red, #8C343A);
+    border: 1px solid var(--ed-accent-red, #8C343A);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-status-badge.is-upcoming {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-footer-row {
+    justify-content: flex-start;
+    gap: 8px;
+    border-top: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-top);
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-toggle-btn,
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-club-jump-btn,
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-toggle-btn {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    color: var(--ed-ink, #182936);
+    text-shadow: none;
+    transform: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-toggle-btn:hover,
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-club-jump-btn:hover,
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-toggle-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-toggle-btn {
+    margin-left: auto;
+}
+
+/* 9. フォーカスリング */
+body.french-casual-theme section#tab-club.tab-panel button:focus-visible,
+body.french-casual-theme section#tab-club.tab-panel a:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* 10. レスポンシブ調整（スマホ幅で右寄せ margin-left: auto を解除） */
+@media (max-width: 768px) {
+    body.french-casual-theme section#tab-club.tab-panel #career-club-section .career-club-scope-toggle {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    body.french-casual-theme section#tab-club.tab-panel .career-club-legend {
+        margin-left: 0;
+    }
+
+    body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-period,
+    body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-toggle-btn {
+        margin-left: 0;
+    }
+}
+
+/* 11. ダークモード（紙テクスチャ・ライト色・青系色・影の漏れを完全遮断） */
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #career-club-section.card-section,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #career-club-section.card-section.fc-nested-section,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner.home-milestone-banner.club-milestone-banner:not([hidden]) {
+    --paper-texture-url: none;
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #career-club-section .career-club-section-header,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #career-club-section .career-club-toolbar,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-banner-head {
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #career-club-section .french-kicker,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-banner-head::before {
+    color: var(--text-secondary, #A5B1BF);
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #career-club-section .section-title,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-banner-title {
+    color: #E6EDF3;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #career-club-section .section-title::before,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-banner-title::before {
+    background-color: rgba(230, 237, 243, 0.35);
+    background-image: none;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #career-club-section .section-desc,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-banner-sub,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-legend,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .cc-tier-rank,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .cc-tier-count,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-footnote {
+    color: #A5B1BF;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .leaders-div-tabs.career-club-scope-toggle {
+    background-color: #1E242C;
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn:hover {
+    background-color: #242C36;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.active,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.is-active,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.is-active[data-club-scope="all"],
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.active[data-club-scope="all"] {
+    background-color: #2D3947;
+    border-color: rgba(230, 237, 243, 0.28);
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.is-active[data-club-scope="premier"],
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.active[data-club-scope="premier"] {
+    background-color: #8C343A;
+    border-color: #8C343A;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.is-active[data-club-scope="future"],
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .leaders-div-tab.career-club-scope-btn.active[data-club-scope="future"] {
+    background-color: #2E5E4E;
+    border-color: #2E5E4E;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tab {
+    background-color: transparent;
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tab .cct-code,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tab .cct-count {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tab:hover {
+    background-color: #242C36;
+    border-bottom-color: rgba(230, 237, 243, 0.34);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tab.active {
+    background-color: transparent;
+    border-bottom-color: #E6EDF3;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tab.active .cct-code,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tab.active .cct-count {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tab.is-legend-tab,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tab.is-legend-tab .cct-code {
+    color: #E8C57B;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tab.is-legend-tab:hover {
+    background-color: #242C36;
+    border-bottom-color: rgba(232, 197, 123, 0.55);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tab.is-legend-tab.active {
+    border-bottom-color: #E8C57B;
+    color: #E8C57B;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .cc-dot.t-legend {
+    background-color: #E8C57B;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .cc-dot.t-elite {
+    background-color: #E58C92;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .cc-dot.t-major {
+    background-color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .cc-dot.t-std {
+    background-color: #1E242C;
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-major {
+    --paper-texture-url: none;
+    background-color: #1E242C;
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-legend,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-elite {
+    --paper-texture-url: none;
+    background-color: #20262F;
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-std {
+    --paper-texture-url: none;
+    background-color: #1B2129;
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-legend .cc-tier-rank,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-legend .career-club-member-chip .cc-m-val {
+    color: #E8C57B;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-elite .cc-tier-rank,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-elite .career-club-member-chip .cc-m-val {
+    color: #E58C92;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge {
+    background-color: #1E242C;
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge .ct-cat {
+    background-color: #2D3947;
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge .ct-val {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge .ct-val small {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-legend {
+    background-color: #20262F;
+    border-color: rgba(232, 197, 123, 0.45);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-legend .ct-cat {
+    background-color: #9E7E45;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-legend .ct-val {
+    color: #E8C57B;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-elite {
+    background-color: #20262F;
+    border-color: rgba(229, 140, 146, 0.45);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-elite .ct-cat {
+    background-color: #8C343A;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-elite .ct-val {
+    color: #E58C92;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-major {
+    border-color: rgba(230, 237, 243, 0.28);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-major .ct-cat {
+    background-color: #2D3947;
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-std .ct-cat {
+    background-color: #242C36;
+    color: #E6EDF3;
+    border-right-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-std .ct-val {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-sage {
+    border-color: rgba(110, 231, 183, 0.42);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-sage .ct-cat {
+    background-color: #2E5E4E;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-ticket-badge.t-sage .ct-val {
+    color: #6EE7B7;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip {
+    background-color: #161B22;
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-m-name,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip:hover .cc-m-name,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-m-val {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-m-team,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-m-val small {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-m-val {
+    border-left-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-div-tag.is-p {
+    background-color: #8C343A;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-member-chip .cc-div-tag.is-f {
+    background-color: #2E5E4E;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-empty {
+    background-color: #1E242C;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-zone {
+    background-color: #20262F;
+    background-image: none;
+    border-color: rgba(232, 197, 123, 0.34);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-script,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-period,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-ach-record {
+    color: #E8C57B;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-jp,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip-name {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-countdown-divider,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip-team,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip-record {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-countdown-divider::after {
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-chip,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip {
+    background-color: #1E242C;
+    background-image: none;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-chip {
+    border-color: rgba(232, 197, 123, 0.36);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip.is-imminent {
+    border-color: rgba(229, 140, 146, 0.44);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-chip:hover,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-chip:hover {
+    border-color: rgba(232, 197, 123, 0.68);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-chip.is-imminent:hover {
+    border-color: rgba(229, 140, 146, 0.72);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-ach-date {
+    background-color: #9E7E45;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-status-badge.is-imminent {
+    background-color: #8C343A;
+    border: 1px solid #8C343A;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-status-badge.is-upcoming {
+    background-color: #20262F;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-footer-row {
+    border-top-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-toggle-btn,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-club-jump-btn,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-toggle-btn {
+    background-color: #1E242C;
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-achieved-toggle-btn:hover,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-club-jump-btn:hover,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner .ms-toggle-btn:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #F0F6FC;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel button:focus-visible,
+html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel a:focus-visible {
+    outline-color: #E6EDF3;
+}
+/* === [/EDITORIAL] tab-club === */
