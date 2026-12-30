@@ -5969,7 +5969,7 @@ tr:hover {
    ========================================================================= */
 
 :root {
-    --fc-bg-body: #FAF9F6;
+    --fc-bg-body: #EFECE6;
     --fc-bg-card: #FDFAF6;
     --fc-bg-subtle: #F7F2EC;
     --fc-bg-tint: #EFE9E2;
@@ -15383,8 +15383,7 @@ body.french-casual-theme #tab-player #player-career-club .profile-career-badges 
 /* クイック導線バナー (HOME & 選手タブ上部) */
 .ee-quick-banner {
     background: linear-gradient(180deg, #F7FBFD 0%, #EDF5F9 100%);
-    border: 1px solid #B9D5E3 !important;
-    border-top: 3px solid #246A8A !important;
+    border: 1px solid rgba(72, 66, 56, 0.28);
     border-radius: 12px;
     padding: 14px 18px 16px;
     margin-bottom: 16px;
@@ -17947,8 +17946,8 @@ html[data-theme="dark"] .ee-quick-card .ee-qc-tagline {
 .ee-quick-banner {
     background-color: #C4C9BA;
     background-image: none;
-    border: none !important;
-    border-top: none !important;
+    border: none;
+    border-top: none;
     border-radius: 0;
     box-shadow: none;
     padding: 26px 28px 28px;
@@ -21698,6 +21697,7 @@ body.french-casual-theme #tab-home div.card-section.home-leaders-section {
     isolation: isolate;
     background-color: var(--paper-surface-bg);
     background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.28);
     border-radius: 0;
 }
 
@@ -21801,8 +21801,7 @@ body.french-casual-theme #tab-home section#home-match-center.card-section {
     overflow: hidden;
     background-color: var(--paper-surface-bg);
     background-image: none;
-    border: none;
-    border-top: none;
+    border: 1px solid rgba(72, 66, 56, 0.28);
     border-radius: 0;
     box-shadow: none;
 }
@@ -21852,7 +21851,7 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
 
 /* 内側の選手枠（#F2F0EA + 紙テクスチャ v2 + 角丸ゼロ + 影なし） */
 body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] #twp-bento-mvp-tile .twp-mvp-card {
-    background-color: #F8F7F4;
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
     background-image: var(--paper-texture-url);
     background-size: var(--paper-texture-size);
     background-repeat: repeat;
@@ -22178,9 +22177,9 @@ html[data-theme="dark"] body.french-casual-theme .app-header .header-actions .he
 /* === [EDITORIAL] shared-tokens-and-utilities (v1) === */
 :root {
 /*     紙面・背景 */
-    --ed-bg-body: var(--fc-bg-body, #FAF9F6);
+    --ed-bg-body: var(--fc-bg-body, #EFECE6);
     --ed-surface-bg: var(--paper-surface-bg, #FEFEFC);
-    --ed-card-bg: #F8F7F4;
+    --ed-card-bg: #FFFFFF;
     --ed-card-bg-hover: #F2F0EB;
     --ed-card-bg-hover-strong: #ECEAE3;
     --ed-card-bg-elevated: #FFFFFF;
@@ -24987,7 +24986,7 @@ body.french-casual-theme section#tab-fanzone.tab-panel #home-rule-teaser.card-se
     background-image: var(--paper-texture-url);
     background-size: var(--paper-texture-size);
     background-repeat: repeat;
-    border: 1px solid rgba(72, 66, 56, 0.16);
+    border: 1px solid rgba(72, 66, 56, 0.28);
     border-radius: var(--ed-radius, 0);
     box-shadow: none;
     position: relative;
@@ -27010,7 +27009,7 @@ body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-ca
     background-image: var(--paper-texture-url);
     background-size: var(--paper-texture-size);
     background-repeat: repeat;
-    border: 1px solid rgba(72, 66, 56, 0.16);
+    border: 1px solid rgba(72, 66, 56, 0.28);
     border-radius: var(--ed-radius, 0);
     box-shadow: none;
     position: relative;
@@ -28056,7 +28055,7 @@ body.french-casual-theme section#tab-player.tab-panel .conn-card {
     background-image: var(--paper-texture-url);
     background-size: var(--paper-texture-size);
     background-repeat: repeat;
-    border: 1px solid rgba(72, 66, 56, 0.16);
+    border: 1px solid rgba(72, 66, 56, 0.28);
     border-radius: var(--ed-radius, 0);
     box-shadow: none;
 }
@@ -30240,7 +30239,7 @@ body.french-casual-theme section#tab-club.tab-panel #home-milestone-banner.home-
     background-repeat: repeat;
     background-size: var(--paper-texture-size, 512px 512px);
     background-position: 0 0;
-    border: 1px solid rgba(72, 66, 56, 0.16);
+    border: 1px solid rgba(72, 66, 56, 0.28);
     border-radius: var(--ed-radius, 0);
     box-shadow: none;
     padding-top: 20px;
@@ -31394,7 +31393,7 @@ body.french-casual-theme section#tab-links.tab-panel .card-section {
     background-repeat: repeat;
     background-size: var(--paper-texture-size, 512px 512px);
     background-position: 0 0;
-    border: 1px solid rgba(72, 66, 56, 0.16);
+    border: 1px solid rgba(72, 66, 56, 0.28);
     border-radius: var(--ed-radius, 0);
     box-shadow: none;
     padding-top: 20px;
