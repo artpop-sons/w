@@ -2156,10 +2156,11 @@
         }
 
         const isBentoLayout = host.getAttribute('data-fun-layout') === 'bento';
+        const isEditorialFunLayout = isBentoLayout && host.getAttribute('data-fun-skin') === 'editorial';
         const classicHtml = renderClassicColumnHtml(bundle.classic, fallbackHighlight, fallbackGame, isBentoLayout);
-        const faceListForRender = isBentoLayout ? faceVideos.slice(0, 1) : faceVideos;
+        const faceListForRender = isEditorialFunLayout ? [] : (isBentoLayout ? faceVideos.slice(0, 1) : faceVideos);
         const tmListForRender = tmVideos.slice(0, 1);
-        const faceHtml = renderPlayerFaceColumnHtml(faceListForRender);
+        const faceHtml = isEditorialFunLayout ? '' : renderPlayerFaceColumnHtml(faceListForRender);
         const timeMachineHtml = renderTimeMachineHtml(tmListForRender, bundle.ymdDash, isBentoLayout);
         const postmarkHtml = renderPostmarkStampHtml(bundle.ymdDash);
         const dailyQuiz = pickDailyRuleQuiz(bundle.ymdDash, ruleCases);
@@ -2202,7 +2203,40 @@
         }
         const dateInfo = getJstDateInfo(bundle.ymdDash);
         const dotDate = dateInfo.ymdSlash.replace(/\//g, '.');
-        const bentoGridInnerHtml = isBentoLayout
+        const bentoGridInnerHtml = isEditorialFunLayout
+            ? `
+                <div class="twp-bento-row twp-bento-row-1 twp-editorial-row">
+                    <header class="twp-bento-header" aria-label="Fun">
+                        <div class="twp-bento-header-top">
+                            <span class="twp-bento-kicker">DAILY CLIP</span>
+                            <span class="twp-bento-date">毎日更新</span>
+                        </div>
+                        <hr class="twp-bento-divider" aria-hidden="true">
+                        <section id="home-birthday-banner" class="home-birthday-banner bday-ticker-bar twp-bento-bday-inline" aria-label="誕生日が近い選手" hidden></section>
+                        <hr id="twp-bento-imminent-divider" class="twp-bento-divider" aria-hidden="true" hidden>
+                        <section id="twp-bento-imminent-milestones" class="twp-bento-imminent-inline" aria-label="もうすぐ記録達成" hidden></section>
+                    </header>
+                    <article class="twp-col-card is-classic" aria-label="今シーズンの名勝負をもう一度 スコアと動画">
+                        ${postmarkHtml}
+                        <div class="twp-classic-head-row">
+                            <h3 class="twp-col-title"><span class="twp-col-title-text">今シーズンの名勝負をもう一度</span></h3>
+                            ${classicScoreBtnHtml}
+                        </div>
+                        <div class="twp-col-body">${classicHtml}</div>
+                    </article>
+                    ${quizTileHtml}
+                </div>
+                <div class="twp-bento-row twp-bento-row-2 twp-editorial-row">
+                    ${newspaperTileHtml}
+                    <article class="twp-col-card is-timemachine" aria-label="あの頃にタイムスリップ">
+                        <h3 class="twp-col-title"><span class="twp-col-title-text">あの頃に<br>タイムスリップ</span></h3>
+                        <div class="twp-col-body">${timeMachineHtml}</div>
+                    </article>
+                    ${mvpTileHtml}
+                </div>
+                ${mobileAccBarHtml}
+            `
+            : isBentoLayout
             ? `
                 <div class="twp-bento-row twp-bento-row-1">
                     <header class="twp-bento-header" aria-label="Fun">

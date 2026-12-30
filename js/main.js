@@ -1198,11 +1198,39 @@ window.updateHeaderLastUpdatedBadge = updateHeaderLastUpdatedBadge;
 // -------------------------------------------------------------------------
 // 2. イベントバインディング
 // -------------------------------------------------------------------------
+function updateNavAccordionToggleState(toggleBtn, isOpen) {
+    if (!toggleBtn) return;
+    toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    const closedLabel = toggleBtn.dataset.labelClosed;
+    const openLabel = toggleBtn.dataset.labelOpen;
+    if (!closedLabel || !openLabel) return; // 旧マークアップ (index.html) 互換ガード
+    const isEn = Boolean(document.body && document.body.classList.contains('lang-en'));
+    const nextLabel = isOpen
+        ? (isEn ? 'Close' : openLabel)
+        : (isEn ? 'Menu' : closedLabel);
+    const labelEl = toggleBtn.querySelector('.nav-accordion-label');
+    if (labelEl) labelEl.textContent = nextLabel;
+    toggleBtn.setAttribute(
+        'aria-label',
+        isOpen
+            ? (isEn ? 'Close menu' : 'メニューを閉じる')
+            : (isEn ? 'Open menu' : 'メニューを開く')
+    );
+}
+
+function syncMobileNavBackdrop(isOpen) {
+    const backdrop = document.getElementById('mobile-nav-backdrop');
+    if (backdrop) {
+        backdrop.classList.toggle('is-open', Boolean(isOpen));
+    }
+}
+
 function closeMobileNavAccordion() {
     const acc = document.getElementById('mobile-nav-accordion');
     const toggleBtn = document.getElementById('nav-accordion-toggle');
     if (acc) acc.classList.remove('is-open');
-    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+    syncMobileNavBackdrop(false);
+    updateNavAccordionToggleState(toggleBtn, false);
 }
 
 // =========================================================================
@@ -2335,10 +2363,19 @@ function bindGlobalEvents() {
     const navAccordion = document.getElementById('mobile-nav-accordion');
     const navAccordionToggle = document.getElementById('nav-accordion-toggle');
     if (navAccordion && navAccordionToggle) {
+        const navBackdrop = document.getElementById('mobile-nav-backdrop');
         navAccordionToggle.addEventListener('click', () => {
             const isOpen = navAccordion.classList.toggle('is-open');
-            navAccordionToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            syncMobileNavBackdrop(isOpen);
+            updateNavAccordionToggleState(navAccordionToggle, isOpen);
         });
+        if (navBackdrop) {
+            navBackdrop.addEventListener('click', () => {
+                if (navAccordion.classList.contains('is-open')) {
+                    closeMobileNavAccordion();
+                }
+            });
+        }
         document.addEventListener('click', (e) => {
             if (!navAccordion.classList.contains('is-open')) return;
             if (navAccordion.contains(e.target) || navAccordionToggle.contains(e.target)) return;
@@ -10482,8 +10519,6 @@ function renderEarlyEntryQuickBanners() {
             const numBadge = safeNum ? `<span class="ee-qc-num notranslate" translate="no">#${escapeHtmlStr(safeNum)}</span>` : '';
             const teamNick = getTeamNickname(p.team_name);
             const posHeight = [p.pos, p.height_cm ? `${p.height_cm}cm` : ''].filter(Boolean).join(' / ');
-            const isLimited = p.stats_tier === 'limited';
-            const limitedBadge = isLimited ? `<span class="ee-limited-pill">参考データ</span>` : '';
             const isActive = APP_STATE.activeTab === 'tab-player' && APP_STATE.detailPlayerName === p['選手名'];
 
             return `
@@ -10499,7 +10534,6 @@ function renderEarlyEntryQuickBanners() {
                     <div class="ee-qc-mid">
                         <span class="ee-qc-name">${escapeHtmlStr(p['選手名'])}</span>
                         <span class="ee-qc-school">${escapeHtmlStr(p.high_school || '')}</span>
-                        ${limitedBadge}
                     </div>
                     <div class="ee-qc-bottom">
                         <span class="ee-qc-tagline">${escapeHtmlStr(p.tagline_ja || '')}</span>

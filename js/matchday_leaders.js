@@ -8,6 +8,11 @@
     const OVERRIDES_URL = 'data/player_overrides.json';
     const WPLUS_LOGO_LIGHT_SRC = 'img/brand-logo-wplus-light.png';
     const WPLUS_LOGO_DARK_SRC = 'img/brand-logo-wplus-256.png';
+    const PAPER_TEXTURE_LIGHT_SRC = 'img/paper-texture-light.png?v=2';
+    const PAPER_TEXTURE_ALPHA_FRAME = 0.55;
+    const PAPER_TEXTURE_ALPHA_CARD = 0.65;
+    let paperTextureImg = null;
+    let paperTexturePromise = null;
     const FONT_JP = "'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif";
     const FONT_UI = "'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif";
     const FONT_NUM = "'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif";
@@ -1871,6 +1876,66 @@
         });
     }
 
+    function loadPaperTextureImage() {
+        if (paperTextureImg && paperTextureImg.naturalWidth > 0 && paperTextureImg.naturalHeight > 0) {
+            return Promise.resolve(paperTextureImg);
+        }
+        if (paperTexturePromise) return paperTexturePromise;
+        if (typeof Image !== 'function') return Promise.resolve(null);
+
+        paperTexturePromise = new Promise((resolve) => {
+            const img = new Image();
+            let settled = false;
+            const timer = setTimeout(() => {
+                if (!settled) {
+                    settled = true;
+                    paperTexturePromise = null;
+                    resolve(null);
+                }
+            }, 2500);
+            img.onload = () => {
+                if (!settled) {
+                    settled = true;
+                    clearTimeout(timer);
+                    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                        paperTextureImg = img;
+                        resolve(img);
+                    } else {
+                        paperTexturePromise = null;
+                        resolve(null);
+                    }
+                }
+            };
+            img.onerror = () => {
+                if (!settled) {
+                    settled = true;
+                    clearTimeout(timer);
+                    paperTexturePromise = null;
+                    resolve(null);
+                }
+            };
+            img.src = PAPER_TEXTURE_LIGHT_SRC;
+        });
+        return paperTexturePromise;
+    }
+
+    function drawPaperTextureOverlay(ctx, paperImg, x, y, w, h, alpha) {
+        if (!paperImg || !paperImg.naturalWidth || !paperImg.naturalHeight) return;
+        ctx.save();
+        try {
+            const pattern = ctx.createPattern(paperImg, 'repeat');
+            if (pattern) {
+                ctx.globalAlpha = typeof alpha === 'number' ? alpha : PAPER_TEXTURE_ALPHA_CARD;
+                ctx.fillStyle = pattern;
+                ctx.fillRect(x, y, w, h);
+            }
+        } catch (_) {
+            // 読み込み・パターン生成失敗時は単色背景へフォールバック
+        } finally {
+            ctx.restore();
+        }
+    }
+
     function drawJerseyCanvas(c, x, y, w, h, teamFull, no, isDark) {
         const col = getUniformColors(teamFull);
         const num = String(no == null ? '' : no).trim();
@@ -2137,36 +2202,68 @@
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         const isPremier = divKey === 'premier';
         const divLabel = isPremier ? 'PREMIER' : 'FUTURE';
-        const logoImg = await loadBrandLogoImage(isDark);
+        const [logoImg, paperImg] = await Promise.all([
+            loadBrandLogoImage(isDark),
+            isDark ? Promise.resolve(null) : loadPaperTextureImage()
+        ]);
 
         const pal = isDark ? {
             bg: '#161B22',
             subtle: '#1E242C',
+            mvpBg: '#1E242C',
             card: '#161B22',
             border: '#30363D',
+            hairlineTop: '#30363D',
+            hairlineBottom: 'transparent',
             barTrack: '#262C36',
             ink: '#F0F6FC',
+            eyebrow: '#A5B1BF',
             sub: '#C9D1D9',
             muted: '#8F9AA8',
             accent: isPremier ? '#FB7185' : '#4ADEAA',
             gold: '#FBBF24',
-            teal: '#38BDF8',
+            teal: '#A5B1BF',
             amber: '#FBBF24',
-            slate: '#64748B'
+            slate: '#64748B',
+            vbar: 'rgba(230, 237, 243, 0.35)'
         } : {
-            bg: '#FDFAF6',
-            subtle: '#F7F2EC',
-            card: '#FDFAF6',
-            border: '#E5DED6',
-            barTrack: '#EDE6DD',
-            ink: '#1B2742',
-            sub: '#404D64',
-            muted: '#56637A',
-            accent: isPremier ? '#D63649' : '#2E5E4E',
-            gold: '#9E7E45',
-            teal: '#0E7490',
-            amber: '#9E7E45',
-            slate: '#94A3B8'
+            bg: '#FAF9F6',
+            subtle: '#F8F7F4',
+            mvpBg: '#FBF9F5',
+            card: '#FFFFFF',
+            border: 'rgba(72, 66, 56, 0.16)',
+            hairlineTop: 'rgba(72, 66, 56, 0.18)',
+            hairlineBottom: 'rgba(255, 255, 255, 0.72)',
+            barTrack: '#ECEAE3',
+            ink: '#182936',
+            eyebrow: '#263844',
+            sub: 'rgba(24, 41, 54, 0.78)',
+            muted: '#3E4756',
+            accent: isPremier ? '#8C343A' : '#2E5E4E',
+            gold: '#182936',
+            teal: '#182936',
+            amber: '#182936',
+            slate: '#3E4756',
+            vbar: 'rgba(24, 41, 54, 0.35)'
+        };
+
+        const drawDebossHairline = (x1, ly, x2) => {
+            c.save();
+            c.setLineDash([]);
+            c.lineWidth = 1;
+            c.strokeStyle = pal.hairlineTop;
+            c.beginPath();
+            c.moveTo(x1, ly + 0.5);
+            c.lineTo(x2, ly + 0.5);
+            c.stroke();
+            if (pal.hairlineBottom && pal.hairlineBottom !== 'transparent') {
+                c.strokeStyle = pal.hairlineBottom;
+                c.beginPath();
+                c.moveTo(x1, ly + 1.5);
+                c.lineTo(x2, ly + 1.5);
+                c.stroke();
+            }
+            c.restore();
         };
 
         const aw = divData.awards || {};
@@ -2359,7 +2456,9 @@
         const mvpRole = mvp ? classifyMvpRole(mvp, mvpCtx) : 'scorer';
         const mvpSubStatsLine = mvp ? resolveMvpSubStatsLine(mvp, mvpRole) : '';
         const mvpTopH = (mvpSubStatsLine ? 124 : 114) + extraMvpH;
-        const mvpRoleAccent = resolveMvpRoleAccent(mvpRole, isPremier, isDark);
+        const mvpRoleAccent = isDark
+            ? (mvpRole === 'playmaker' ? '#E6EDF3' : (mvpRole === 'rebounder' ? '#4ADEAA' : (isPremier ? '#FB7185' : '#4ADEAA')))
+            : (mvpRole === 'playmaker' ? '#182936' : (mvpRole === 'rebounder' ? '#2E5E4E' : (isPremier ? '#8C343A' : '#2E5E4E')));
         const mvpFeaturedDonut = mvp ? resolveMvpFeaturedDonut(mvp, mvpRole, mvpCtx, mvpRoleAccent) : null;
         const mvpReasonData = mvp ? buildMvpReasonData(mvp, mvpRole, mvpCtx, mvpFeaturedDonut ? mvpFeaturedDonut.kind : '') : null;
 
@@ -2541,9 +2640,14 @@
 
         c.fillStyle = pal.bg;
         c.fillRect(0, 0, logicalW, logicalH);
+        if (!isDark) {
+            drawPaperTextureOverlay(c, paperImg, 0, 0, logicalW, logicalH, PAPER_TEXTURE_ALPHA_FRAME);
+        }
 
-        c.fillStyle = pal.accent;
-        c.fillRect(0, 0, logicalW, 7);
+        // エディトリアル仕様：上部太線撤去、4辺均一1px細枠
+        c.strokeStyle = pal.border;
+        c.lineWidth = 1;
+        c.strokeRect(0.5, 0.5, logicalW - 1, logicalH - 1);
 
         const drawDonutCanvas = (cx, cy, r, pct, strokeCol, lineW = 6, fontSize = 12) => {
             const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
@@ -2587,10 +2691,10 @@
                 c.font = `700 9.5px ${FONT_JP}`;
                 const bdgX = bx + lw + 5;
                 const bdgY = by - 0.5;
-                drawRoundRect(c, bdgX, bdgY, bdgW, 13, 6.5);
-                c.fillStyle = isDark ? 'rgba(56, 189, 248, 0.16)' : 'rgba(14, 116, 144, 0.12)';
+                drawRoundRect(c, bdgX, bdgY, bdgW, 13, 0);
+                c.fillStyle = isDark ? 'rgba(230, 237, 243, 0.12)' : 'rgba(46, 94, 78, 0.10)';
                 c.fill();
-                c.fillStyle = pal.teal;
+                c.fillStyle = isDark ? '#E6EDF3' : '#2E5E4E';
                 c.fillText(barItem.badge, bdgX + 5, by + 9.5);
                 c.font = `700 11px ${FONT_NUM}`;
                 c.fillStyle = pal.sub;
@@ -2600,7 +2704,7 @@
 
             const ty = by + 14;
             const th = 6;
-            drawRoundRect(c, bx, ty, bw, th, 3);
+            drawRoundRect(c, bx, ty, bw, th, 0);
             c.fillStyle = pal.barTrack;
             c.fill();
 
@@ -2611,9 +2715,6 @@
                 const gap = segs.length > 1 ? 2 : 0;
                 const availW = Math.max(1, bw - gap * (segs.length - 1));
                 const totalPct = segs.reduce((acc, s) => acc + Math.max(0, Number(s.pct) || 0), 0) || 100;
-                c.save();
-                drawRoundRect(c, bx, ty, bw, th, 3);
-                c.clip();
                 let curX = bx;
                 segs.forEach((seg, idx) => {
                     const isLast = idx === segs.length - 1;
@@ -2626,12 +2727,11 @@
                         curX += sw + gap;
                     }
                 });
-                c.restore();
             } else {
                 const seg = segs[0];
                 const sw = Math.max(0, Math.min(bw, Math.round((bw * (Number(seg.pct) || 0)) / 100)));
                 if (sw > 0) {
-                    drawRoundRect(c, bx, ty, sw, th, 3);
+                    drawRoundRect(c, bx, ty, sw, th, 0);
                     c.fillStyle = seg.col;
                     c.fill();
                 }
@@ -2641,18 +2741,18 @@
         let y = activePlan.tightMode ? 24 : 28;
         c.textBaseline = 'alphabetic';
 
-        // Eyebrow & Title & Date（PC閲覧 .ma-card-head-top と同一構成）
+        // Eyebrow & Title & Date（エディトリアル仕様：斜体セリフアイブロウ＋単一2px左縦細線）
         c.textAlign = 'left';
         c.textBaseline = 'alphabetic';
-        c.fillStyle = pal.muted;
-        c.font = `700 15px ${FONT_CORMORANT}`;
+        c.fillStyle = pal.eyebrow;
+        c.font = `italic 500 15px ${FONT_CORMORANT}`;
         c.fillText(`W ${divLabel}`, padX, y + 12);
 
-        c.fillStyle = pal.accent;
-        c.fillRect(padX, y + 24, 4.5, 19);
+        c.fillStyle = pal.vbar;
+        c.fillRect(padX, y + 24, 2, 19);
         c.fillStyle = pal.ink;
         c.font = `900 25px ${FONT_SERIF}`;
-        c.fillText('MATCHDAY LEADERS', padX + 12, y + 42);
+        c.fillText('MATCHDAY LEADERS', padX + 10, y + 42);
 
         c.textAlign = 'right';
         c.fillStyle = pal.sub;
@@ -2662,59 +2762,20 @@
         y += activePlan.tightMode ? 64 : 68;
         const mvpTopY = y;
 
-        // MVP Box（案C：背面台紙＋角丸実線＋内側ステッチ＋マステ風ラベル）
+        // MVP Box（エディトリアル仕様：角丸ゼロ・影なし・4辺均一1px細枠・強調サブ枠 #FBF9F5）
         const mvpBoxW = logicalW - padX * 2;
-        const backBg = isDark
-            ? (isPremier ? 'rgba(184, 148, 72, 0.07)' : '#12261F')
-            : (isPremier ? '#F4EFE8' : '#ECF3F0');
-        const backBorder = isDark
-            ? (isPremier ? 'rgba(212, 175, 95, 0.22)' : 'rgba(74, 222, 170, 0.16)')
-            : (isPremier ? 'rgba(158, 126, 69, 0.22)' : 'rgba(46, 94, 78, 0.18)');
-        const boxBorder = isDark
-            ? (isPremier ? 'rgba(212, 175, 95, 0.34)' : '#244D3F')
-            : (isPremier ? '#DBD3C9' : '#C3D8CE');
-        const stitchBorder = isDark
-            ? (isPremier ? 'rgba(212, 175, 95, 0.28)' : 'rgba(74, 222, 170, 0.20)')
-            : (isPremier ? 'rgba(158, 126, 69, 0.34)' : 'rgba(46, 94, 78, 0.28)');
-
-        // 背面台紙レイヤー
-        c.save();
-        c.translate(padX + mvpBoxW / 2 + 2, y + mvpH / 2 + 2);
-        c.rotate(-0.9 * Math.PI / 180);
-        drawRoundRect(c, -mvpBoxW / 2, -mvpH / 2, mvpBoxW, mvpH, 12);
-        c.fillStyle = backBg;
+        c.shadowColor = 'transparent';
+        c.shadowBlur = 0;
+        c.shadowOffsetY = 0;
+        drawRoundRect(c, padX, y, mvpBoxW, mvpH, 0);
+        c.fillStyle = pal.mvpBg;
         c.fill();
-        c.strokeStyle = backBorder;
-        c.lineWidth = 1;
-        c.stroke();
-        c.restore();
-
-        // 本体枠
-        drawRoundRect(c, padX, y, mvpBoxW, mvpH, 12);
-        if (isDark && isPremier) {
-            c.fillStyle = '#181611';
-            c.fill();
-            const mvpGrad = c.createLinearGradient(padX, y, padX + mvpBoxW, y + mvpH);
-            mvpGrad.addColorStop(0, 'rgba(202, 165, 86, 0.14)');
-            mvpGrad.addColorStop(1, 'rgba(158, 126, 69, 0.06)');
-            c.fillStyle = mvpGrad;
-            c.fill();
-        } else {
-            c.fillStyle = pal.subtle;
-            c.fill();
+        if (!isDark) {
+            drawPaperTextureOverlay(c, paperImg, padX, y, mvpBoxW, mvpH, PAPER_TEXTURE_ALPHA_FRAME);
         }
-        c.strokeStyle = boxBorder;
-        c.lineWidth = 1.5;
-        c.stroke();
-
-        // 内側ステッチ枠
-        c.save();
-        c.setLineDash([4, 3]);
-        drawRoundRect(c, padX + 5, y + 5, mvpBoxW - 10, mvpH - 10, 8);
-        c.strokeStyle = stitchBorder;
+        c.strokeStyle = pal.border;
         c.lineWidth = 1;
         c.stroke();
-        c.restore();
 
         if (mvp) {
             // タンクトップユニフォーム
@@ -2734,24 +2795,20 @@
             c.font = `700 14px ${FONT_NUM}`;
             c.fillText(normalizeTeamDisplay(mvp.team_short), idX, y + 74 + extraMvpH);
 
-            // 右端 WIA+ 角丸正方形枠 + 主役 1 指標
+            // 右端 WIA+ 正方形枠（角丸ゼロ・1px細枠）
             const wiaSize = 68;
             const wiaX = logicalW - padX - 16 - wiaSize;
             const wiaY = y + 20 + Math.floor(extraMvpH / 2);
-            drawRoundRect(c, wiaX, wiaY, wiaSize, wiaSize, 11);
-            c.fillStyle = isDark
-                ? (isPremier ? 'rgba(212, 175, 95, 0.12)' : 'rgba(251, 191, 36, 0.10)')
-                : 'rgba(158, 126, 69, 0.11)';
+            drawRoundRect(c, wiaX, wiaY, wiaSize, wiaSize, 0);
+            c.fillStyle = pal.card;
             c.fill();
-            c.strokeStyle = isDark
-                ? (isPremier ? 'rgba(212, 175, 95, 0.56)' : 'rgba(251, 191, 36, 0.48)')
-                : 'rgba(158, 126, 69, 0.58)';
-            c.lineWidth = 1.5;
+            c.strokeStyle = pal.border;
+            c.lineWidth = 1;
             c.stroke();
 
             c.textAlign = 'center';
             c.textBaseline = 'alphabetic';
-            c.fillStyle = isDark ? '#FBBF24' : '#8C6D35';
+            c.fillStyle = isDark ? '#FBBF24' : pal.ink;
             c.font = `800 17px ${FONT_NUM}`;
             c.fillText(Number(mvp.wia_plus).toFixed(1), wiaX + wiaSize / 2, wiaY + 34);
             c.fillStyle = pal.muted;
@@ -2795,70 +2852,45 @@
                 c.fillText(subDraw, idX, y + 94 + extraMvpH);
             }
 
-            // 上辺またぎ マステ風 ★ MATCHDAY MVP ラベル
+            // 上辺またぎ ★ MATCHDAY MVP バッジ（エディトリアル仕様：角丸ゼロ・影なし・回転なし）
             c.save();
             const tagText = '★ MATCHDAY MVP';
-            c.font = `800 13px ${FONT_SERIF}`;
+            c.font = `800 12px ${FONT_SERIF}`;
             const tagW = c.measureText(tagText).width + 24;
             const tagH = 22;
-            const tagX = padX + 14;
+            const tagX = padX + 16;
             const tagY = y - 11;
-            const tagBg = isDark
-                ? (isPremier ? 'rgba(180, 142, 72, 0.44)' : 'rgba(46, 94, 78, 0.60)')
-                : (isPremier ? 'rgba(245, 229, 183, 0.95)' : 'rgba(218, 238, 228, 0.96)');
-            const tagEdge = isDark
-                ? (isPremier ? 'rgba(251, 191, 36, 0.58)' : 'rgba(74, 222, 170, 0.50)')
-                : (isPremier ? 'rgba(158, 126, 69, 0.55)' : 'rgba(46, 94, 78, 0.50)');
-            const tagColor = isDark
-                ? (isPremier ? '#FEF08A' : '#D1FAE5')
-                : (isPremier ? '#1B2742' : '#1B3D32');
+            const tagBg = pal.accent;
+            const tagColor = isDark ? '#0D1117' : '#FFFFFF';
 
-            c.translate(tagX, tagY + tagH / 2);
-            c.rotate(-1.5 * Math.PI / 180);
-            c.shadowColor = isDark ? 'rgba(0, 0, 0, 0.45)' : 'rgba(27, 39, 66, 0.14)';
-            c.shadowBlur = 5;
-            c.shadowOffsetY = 2;
-            drawRoundRect(c, 0, -tagH / 2, tagW, tagH, 2);
-            c.fillStyle = tagBg;
-            c.fill();
             c.shadowColor = 'transparent';
             c.shadowBlur = 0;
             c.shadowOffsetY = 0;
-
-            c.setLineDash([3, 2]);
-            c.strokeStyle = tagEdge;
-            c.lineWidth = 2;
-            c.beginPath();
-            c.moveTo(1, -tagH / 2);
-            c.lineTo(1, tagH / 2);
-            c.moveTo(tagW - 1, -tagH / 2);
-            c.lineTo(tagW - 1, tagH / 2);
-            c.stroke();
-            c.setLineDash([]);
+            drawRoundRect(c, tagX, tagY, tagW, tagH, 0);
+            c.fillStyle = tagBg;
+            c.fill();
 
             c.textAlign = 'left';
             c.textBaseline = 'middle';
             c.fillStyle = tagColor;
-            c.fillText(tagText, 12, 0.5);
+            c.fillText(tagText, tagX + 12, tagY + tagH / 2 + 0.5);
             c.restore();
 
-            c.strokeStyle = (isDark && isPremier) ? 'rgba(212, 175, 95, 0.20)' : pal.border;
-            c.lineWidth = 1;
-            c.beginPath();
-            c.moveTo(padX + 16, y + 106 + extraMvpH);
-            c.lineTo(logicalW - padX - 16, y + 106 + extraMvpH);
-            c.stroke();
+            drawDebossHairline(padX + 16, y + 106 + extraMvpH, logicalW - padX - 16);
 
             const bodyY = y + mvpTopH;
             const reasonX = padX + 16;
             const donutX = reasonX + reasonCardW + mvpColGap;
-            const cardBg = (isDark && isPremier) ? 'rgba(255, 244, 214, 0.03)' : pal.card;
-            const cardBorder = (isDark && isPremier) ? 'rgba(212, 175, 95, 0.18)' : pal.border;
+            const cardBg = pal.card;
+            const cardBorder = pal.border;
 
-            // 左枠：選出理由カード
-            drawRoundRect(c, reasonX, bodyY, reasonCardW, mvpBodyH, 10);
+            // 左枠：選出理由カード（角丸ゼロ・1px細枠）
+            drawRoundRect(c, reasonX, bodyY, reasonCardW, mvpBodyH, 0);
             c.fillStyle = cardBg;
             c.fill();
+            if (!isDark) {
+                drawPaperTextureOverlay(c, paperImg, reasonX, bodyY, reasonCardW, mvpBodyH, PAPER_TEXTURE_ALPHA_CARD);
+            }
             c.strokeStyle = cardBorder;
             c.lineWidth = 1;
             c.stroke();
@@ -2873,13 +2905,13 @@
                         c.font = `700 9.5px ${FONT_JP}`;
                         const bw = c.measureText(b.text).width + 12;
                         if (rx + bw <= reasonX + reasonCardW - 10) {
-                            drawRoundRect(c, rx, ry - 11, bw, 15, 7.5);
+                            drawRoundRect(c, rx, ry - 11, bw, 15, 0);
                             if (b.kind === 'bench') {
-                                c.fillStyle = isDark ? 'rgba(56, 189, 248, 0.16)' : 'rgba(14, 116, 144, 0.12)';
+                                c.fillStyle = isDark ? 'rgba(230, 237, 243, 0.12)' : 'rgba(24, 41, 54, 0.08)';
                                 c.fill();
-                                c.fillStyle = isDark ? '#38BDF8' : '#0E7490';
+                                c.fillStyle = isDark ? '#E6EDF3' : '#182936';
                             } else {
-                                c.fillStyle = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(27, 39, 66, 0.06)';
+                                c.fillStyle = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(24, 41, 54, 0.06)';
                                 c.fill();
                                 c.fillStyle = pal.sub;
                             }
@@ -2916,18 +2948,18 @@
                             cxPos = reasonX + 12;
                             cyPos += 22;
                         }
-                        drawRoundRect(c, cxPos, cyPos, cw, 18, 5);
+                        drawRoundRect(c, cxPos, cyPos, cw, 18, 0);
                         if (ch.muted) {
-                            c.fillStyle = isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(27, 39, 66, 0.03)';
+                            c.fillStyle = isDark ? 'rgba(255, 255, 255, 0.03)' : '#F8F7F4';
                             c.fill();
-                            c.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.10)' : 'rgba(27, 39, 66, 0.12)';
+                            c.strokeStyle = pal.border;
                             c.lineWidth = 1;
                             c.stroke();
                             c.fillStyle = pal.muted;
                         } else {
-                            c.fillStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(27, 39, 66, 0.06)';
+                            c.fillStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : '#FBF9F5';
                             c.fill();
-                            c.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(27, 39, 66, 0.15)';
+                            c.strokeStyle = pal.border;
                             c.lineWidth = 1;
                             c.stroke();
                             c.fillStyle = pal.ink;
@@ -2938,10 +2970,13 @@
                 }
             }
 
-            // 右枠：強調円グラフカード（1つだけ・大きめ表示）
-            drawRoundRect(c, donutX, bodyY, donutCardW, mvpBodyH, 10);
+            // 右枠：強調円グラフカード（角丸ゼロ・1px細枠）
+            drawRoundRect(c, donutX, bodyY, donutCardW, mvpBodyH, 0);
             c.fillStyle = cardBg;
             c.fill();
+            if (!isDark) {
+                drawPaperTextureOverlay(c, paperImg, donutX, bodyY, donutCardW, mvpBodyH, PAPER_TEXTURE_ALPHA_CARD);
+            }
             c.strokeStyle = cardBorder;
             c.lineWidth = 1;
             c.stroke();
@@ -3056,35 +3091,25 @@
                 drawDuoCellAt(row.cells[0], y, padX + 2, midX - 14, row.namesH, row.topPad, row.barStep);
                 drawDuoCellAt(row.cells[1], y, midX + 14, logicalW - padX - 2, row.namesH, row.topPad, row.barStep);
                 c.strokeStyle = pal.border;
+                c.lineWidth = 1;
                 c.beginPath();
                 c.moveTo(midX, y + 4);
                 c.lineTo(midX, y + row.rowH - 4);
-                if (!isLast) {
-                    c.moveTo(padX, y + row.rowH);
-                    c.lineTo(logicalW - padX, y + row.rowH);
-                }
                 c.stroke();
+                if (!isLast) {
+                    drawDebossHairline(padX, y + row.rowH, logicalW - padX);
+                }
             } else {
                 drawDuoCellAt(row.cells[0], y, padX + 2, logicalW - padX - 2, row.namesH, row.topPad, row.barStep);
                 if (!isLast) {
-                    c.strokeStyle = pal.border;
-                    c.beginPath();
-                    c.moveTo(padX, y + row.rowH);
-                    c.lineTo(logicalW - padX, y + row.rowH);
-                    c.stroke();
+                    drawDebossHairline(padX, y + row.rowH, logicalW - padX);
                 }
             }
             y += row.rowH;
         });
 
         y += activePlan.tightMode ? 4 : 8;
-        c.strokeStyle = pal.border;
-        c.setLineDash([4, 4]);
-        c.beginPath();
-        c.moveTo(padX, y);
-        c.lineTo(logicalW - padX, y);
-        c.stroke();
-        c.setLineDash([]);
+        drawDebossHairline(padX, y, logicalW - padX);
 
         y += 16;
         c.save();
@@ -3126,7 +3151,7 @@
             const bw = 28, bh = 18;
             const bx = logoAreaRight - bw;
             const by = brandMidY - bh / 2;
-            drawRoundRect(c, bx, by, bw, bh, 4);
+            drawRoundRect(c, bx, by, bw, bh, 0);
             c.fillStyle = pal.accent;
             c.fill();
             c.font = `700 10.5px ${FONT_UI}`;

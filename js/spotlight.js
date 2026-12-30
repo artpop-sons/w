@@ -12,6 +12,9 @@
     const OVERRIDES_JSON_URL = 'data/match_spotlight_overrides.json';
     const WPLUS_LOGO_LIGHT_SRC = 'img/brand-logo-wplus-light.png';
     const WPLUS_LOGO_DARK_SRC = 'img/brand-logo-wplus-256.png';
+    const PAPER_TEXTURE_LIGHT_SRC = 'img/paper-texture-light.png?v=2';
+    const PAPER_TEXTURE_ALPHA_FRAME = 0.55;
+    const PAPER_TEXTURE_ALPHA_CARD = 0.65;
     const VALID_TEMPLATES = new Set(['shot_seq', 'assist_hotline', 'half_split', 'defense_hustle']);
     const ALL_TEMPLATES = ['shot_seq', 'assist_hotline', 'half_split', 'defense_hustle'];
 
@@ -19,6 +22,8 @@
     let HIGHLIGHTS_CACHE = null;
     let OVERRIDES_CACHE = null;
     let LOAD_PROMISE = null;
+    let PAPER_TEXTURE_IMG = null;
+    let PAPER_TEXTURE_PROMISE = null;
     let RENDER_SEQ = 0;
     let CARD_STATE_SEQ = 0;
     let HL_CARD_STATE_SEQ = 0;
@@ -2040,6 +2045,7 @@
     const FONT_DISP = "'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif";
     const FONT_NUM = "'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif";
     const FONT_KPI_HERO = "'Barlow Semi Condensed', 'Jost', 'Zen Kaku Gothic New', sans-serif";
+    const FONT_SERIF = "'Cormorant Garamond', Georgia, serif";
 
     async function waitForSpotlightFonts() {
         if (!document.fonts) return;
@@ -2063,34 +2069,44 @@
     }
 
     const PALETTE_LIGHT = {
-        frameBg: '#F3EFEA',
+        frameBg: '#FAF9F6',
         cardBg: '#FFFFFF',
-        cardSubtle: '#F7F2EC',
-        border: '#E5DED6',
-        ink: '#151F33',
-        inkSub: '#404D64',
-        inkMuted: '#56637A',
-        homeTop: '#1B2742',
-        awayTop: '#9E7E45',
-        kpiPrimary: '#B45309',
-        kpiAccent: '#B45309',
-        terra: '#C2410C',
-        slate: '#475569',
-        miss: '#CBD5E1',
-        barTrack: '#EDE6DD',
-        wiaBg: '#EFECE6',
-        wiaInk: '#1B2742',
-        gold: '#9E7E45',
-        dotGrid: 'rgba(21, 31, 51, 0.042)',
-        shadow: 'rgba(21, 31, 51, 0.07)'
+        cardSubtle: '#F8F7F4',
+        cardAccentSubtle: '#FBF9F5',
+        border: 'rgba(72, 66, 56, 0.16)',
+        hairlineTop: 'rgba(72, 66, 56, 0.18)',
+        hairlineBottom: 'rgba(255, 255, 255, 0.72)',
+        ink: '#182936',
+        inkEyebrow: '#263844',
+        inkSub: 'rgba(24, 41, 54, 0.78)',
+        inkMuted: '#3E4756',
+        homeTop: '#182936',
+        awayTop: '#8C343A',
+        kpiPrimary: '#182936',
+        kpiAccent: '#8C343A',
+        terra: '#8C343A',
+        slate: '#182936',
+        green: '#2E5E4E',
+        miss: '#D6D3CB',
+        barTrack: '#ECEAE3',
+        wiaBg: '#FBF9F5',
+        wiaInk: '#182936',
+        gold: '#2E5E4E',
+        headingVbar: 'rgba(24, 41, 54, 0.35)',
+        dotGrid: null,
+        shadow: 'transparent'
     };
 
     const PALETTE_DARK = {
         frameBg: '#0D1117',
         cardBg: '#161B22',
         cardSubtle: '#1E242C',
+        cardAccentSubtle: '#1E242C',
         border: '#30363D',
+        hairlineTop: '#30363D',
+        hairlineBottom: 'transparent',
         ink: '#E6EDF3',
+        inkEyebrow: '#A5B1BF',
         inkSub: '#B1BAC4',
         inkMuted: '#9198A1',
         homeTop: '#3B82F6',
@@ -2099,13 +2115,15 @@
         kpiAccent: '#FBBF24',
         terra: '#FB7185',
         slate: '#64748B',
+        green: '#4ADEAA',
         miss: '#30363D',
         barTrack: '#262C36',
         wiaBg: '#1E293B',
         wiaInk: '#93C5FD',
         gold: '#FBBF24',
+        headingVbar: 'rgba(230, 237, 243, 0.35)',
         dotGrid: null,
-        shadow: 'rgba(0, 0, 0, 0.35)',
+        shadow: 'transparent',
         pill2pBg: '#93C5FD',
         pill2pInk: '#0D1117',
         pill3pBg: '#FDA4AF',
@@ -2113,6 +2131,25 @@
         pillFtBg: '#FCD34D',
         pillFtInk: '#0D1117'
     };
+
+    function drawDebossHairline(ctx, x1, y, x2, PAL) {
+        ctx.save();
+        ctx.setLineDash([]);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = PAL.hairlineTop || PAL.border;
+        ctx.beginPath();
+        ctx.moveTo(x1, y + 0.5);
+        ctx.lineTo(x2, y + 0.5);
+        ctx.stroke();
+        if (PAL.hairlineBottom && PAL.hairlineBottom !== 'transparent') {
+            ctx.strokeStyle = PAL.hairlineBottom;
+            ctx.beginPath();
+            ctx.moveTo(x1, y + 1.5);
+            ctx.lineTo(x2, y + 1.5);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
 
     function getCanvasPalette(isDark) {
         return isDark ? PALETTE_DARK : PALETTE_LIGHT;
@@ -2154,7 +2191,7 @@
             const badgeH2 = 18;
             const bx = logoAreaRight - badgeW2;
             const by = footerMidY - badgeH2 / 2;
-            fillRoundRect(c, bx, by, badgeW2, badgeH2, 4, PAL.homeTop);
+            fillRoundRect(c, bx, by, badgeW2, badgeH2, 0, PAL.homeTop);
             c.font = `700 10.5px ${FONT_UI}`;
             c.fillStyle = '#FFFFFF';
             c.textAlign = 'center';
@@ -2189,6 +2226,66 @@
             };
             img.src = isDark ? WPLUS_LOGO_DARK_SRC : WPLUS_LOGO_LIGHT_SRC;
         });
+    }
+
+    function loadPaperTextureImage() {
+        if (PAPER_TEXTURE_IMG && PAPER_TEXTURE_IMG.naturalWidth > 0 && PAPER_TEXTURE_IMG.naturalHeight > 0) {
+            return Promise.resolve(PAPER_TEXTURE_IMG);
+        }
+        if (PAPER_TEXTURE_PROMISE) return PAPER_TEXTURE_PROMISE;
+        if (typeof Image !== 'function') return Promise.resolve(null);
+
+        PAPER_TEXTURE_PROMISE = new Promise((resolve) => {
+            const img = new Image();
+            let settled = false;
+            const timer = setTimeout(() => {
+                if (!settled) {
+                    settled = true;
+                    PAPER_TEXTURE_PROMISE = null;
+                    resolve(null);
+                }
+            }, 2500);
+            img.onload = () => {
+                if (!settled) {
+                    settled = true;
+                    clearTimeout(timer);
+                    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                        PAPER_TEXTURE_IMG = img;
+                        resolve(img);
+                    } else {
+                        PAPER_TEXTURE_PROMISE = null;
+                        resolve(null);
+                    }
+                }
+            };
+            img.onerror = () => {
+                if (!settled) {
+                    settled = true;
+                    clearTimeout(timer);
+                    PAPER_TEXTURE_PROMISE = null;
+                    resolve(null);
+                }
+            };
+            img.src = PAPER_TEXTURE_LIGHT_SRC;
+        });
+        return PAPER_TEXTURE_PROMISE;
+    }
+
+    function drawPaperTextureOverlay(ctx, paperImg, x, y, w, h, alpha) {
+        if (!paperImg || !paperImg.naturalWidth || !paperImg.naturalHeight) return;
+        ctx.save();
+        try {
+            const pattern = ctx.createPattern(paperImg, 'repeat');
+            if (pattern) {
+                ctx.globalAlpha = typeof alpha === 'number' ? alpha : PAPER_TEXTURE_ALPHA_CARD;
+                ctx.fillStyle = pattern;
+                ctx.fillRect(x, y, w, h);
+            }
+        } catch (_) {
+            // 読み込み・パターン生成失敗時は単色背景へフォールバック
+        } finally {
+            ctx.restore();
+        }
     }
 
     function pathRoundRect(ctx, x, y, w, h, r) {
@@ -2685,7 +2782,10 @@
     async function renderSpotlightCardCanvas(state) {
         await waitForSpotlightFonts();
         const isDark = isDarkThemeActive();
-        const logoImg = await loadBrandLogoImage(isDark);
+        const [logoImg, paperImg] = await Promise.all([
+            loadBrandLogoImage(isDark),
+            isDark ? Promise.resolve(null) : loadPaperTextureImage()
+        ]);
         const PALETTE = getCanvasPalette(isDark);
 
         // 縦型 4:5 (論理 540×675px、2xで 1080×1350px)
@@ -2740,6 +2840,9 @@
         // 1. 額縁背景（クリーム）
         c.fillStyle = PALETTE.frameBg;
         c.fillRect(0, 0, logicalW, logicalH);
+        if (!isDark) {
+            drawPaperTextureOverlay(c, paperImg, 0, 0, logicalW, logicalH, PAPER_TEXTURE_ALPHA_FRAME);
+        }
 
         // 2. 上部メタ行（種別・日付 | チーム愛称 スコア 相手愛称）
         const metaText = `${gameCtx.divLabel}・${gameCtx.dateDot}  |  ${gameCtx.homeNick} ${gameCtx.homeScore} - ${gameCtx.awayScore} ${gameCtx.awayNick}`;
@@ -2754,33 +2857,29 @@
         }
         c.fillText(truncateText(c, metaText, cardW), cardX + 2, topBarH / 2 + 1);
 
-        // 3. カード本体（角丸14・上辺途切れなし）
-        c.save();
-        c.shadowColor = PALETTE.shadow;
-        c.shadowBlur = 16;
-        c.shadowOffsetY = 5;
-        fillRoundRect(c, cardX, cardY, cardW, cardH, 14, PALETTE.cardBg);
-        c.restore();
+        // 3. カード本体（エディトリアル仕様：角丸ゼロ・影なし・4辺均一1px細枠）
+        c.shadowColor = 'transparent';
+        c.shadowBlur = 0;
+        c.shadowOffsetY = 0;
+        fillRoundRect(c, cardX, cardY, cardW, cardH, 0, PALETTE.cardBg);
+        if (!isDark) {
+            drawPaperTextureOverlay(c, paperImg, cardX, cardY, cardW, cardH, PAPER_TEXTURE_ALPHA_CARD);
+        }
+        strokeRoundRect(c, cardX + 0.5, cardY + 0.5, cardW - 1, cardH - 1, 0, PALETTE.border, 1);
 
-        strokeRoundRect(c, cardX + 0.5, cardY + 0.5, cardW - 1, cardH - 1, 14, PALETTE.border, 1);
-
-        // 角丸クリップ内に背景ドット方眼と上辺ラインを描画
-        c.save();
-        pathRoundRect(c, cardX, cardY, cardW, cardH, 14);
-        c.clip();
-
+        // クリップ内に背景ドット方眼（無効時は非描画）
         if (PALETTE.dotGrid) {
+            c.save();
+            pathRoundRect(c, cardX, cardY, cardW, cardH, 0);
+            c.clip();
             c.fillStyle = PALETTE.dotGrid;
             for (let gx = cardX + 14; gx < cardX + cardW; gx += 14) {
                 for (let gy = cardY + 14; gy < cardY + cardH; gy += 14) {
                     c.fillRect(gx, gy, 1.2, 1.2);
                 }
             }
+            c.restore();
         }
-
-        c.fillStyle = topAccent;
-        c.fillRect(cardX, cardY - 1, cardW, 6);
-        c.restore();
 
         // 3.5 左下：かすれ円形ポストマーク風スタンプ（カード左下ラインに軽く跨ぎ、下段要素と重なりすぎない位置）
         const postmark = getPostmarkAsset(gameCtx.divLabel, gameCtx.dateDot, isAway, isDark);
@@ -2802,7 +2901,8 @@
         const badgeH = 48;
         const badgeX = innerX + innerW - badgeW;
         const badgeY = curY;
-        fillRoundRect(c, badgeX, badgeY, badgeW, badgeH, 8, PALETTE.wiaBg);
+        fillRoundRect(c, badgeX, badgeY, badgeW, badgeH, 0, PALETTE.wiaBg);
+        strokeRoundRect(c, badgeX + 0.5, badgeY + 0.5, badgeW - 1, badgeH - 1, 0, PALETTE.border, 1);
 
         c.textAlign = 'right';
         c.textBaseline = 'alphabetic';
@@ -2820,8 +2920,8 @@
         c.textAlign = 'left';
         c.textBaseline = 'alphabetic';
         const sideLbl = isAway ? 'AWAY' : 'HOME';
-        c.font = `600 ${Math.round(11.5 * fScale)}px ${FONT_UI}`;
-        c.fillStyle = topAccent;
+        c.font = `italic 600 ${Math.round(13.5 * fScale)}px ${FONT_SERIF}`;
+        c.fillStyle = PALETTE.inkEyebrow;
         c.fillText(sideLbl, infoX, curY + 14);
         const sideW = c.measureText(sideLbl).width;
         c.font = `500 ${Math.round(13 * fScale)}px ${FONT_JP}`;
@@ -2877,8 +2977,9 @@
         );
         curY += hlLines.length * hlLh + gapHl;
 
-        // 4-3. KPI 2点（主役数値：Barlow Semi Condensed で大きく強調）
-        fillRoundRect(c, innerX, curY, innerW, kpiH, 10, PALETTE.cardSubtle);
+        // 4-3. KPI 2点（主役数値：角丸ゼロ・4辺均一1px細枠）
+        fillRoundRect(c, innerX, curY, innerW, kpiH, 0, PALETTE.cardSubtle);
+        strokeRoundRect(c, innerX + 0.5, curY + 0.5, innerW - 1, kpiH - 1, 0, PALETTE.border, 1);
         const kpis = buildStructuredKpis(p, sideData, tmpl);
         const colW = (innerW - 32) / 2;
         kpis.forEach((k, idx) => {
@@ -3075,14 +3176,7 @@
             if (splits.length) {
                 const subAdd = Math.min(26, Math.round((addViz || 0) * 0.55));
                 curY += 6 + Math.round(subAdd * 0.45);
-                c.strokeStyle = PALETTE.border;
-                c.lineWidth = 1;
-                c.setLineDash([4, 3]);
-                c.beginPath();
-                c.moveTo(innerX, curY);
-                c.lineTo(innerX + innerW, curY);
-                c.stroke();
-                c.setLineDash([]);
+                drawDebossHairline(c, innerX, curY, innerX + innerW, PALETTE);
                 curY += 14 + Math.round(subAdd * 0.55);
 
                 const sTrackX = innerX + 34;
@@ -3096,10 +3190,10 @@
                     c.textBaseline = 'middle';
                     c.fillText(sp.lbl, innerX, sy + 8);
 
-                    fillRoundRect(c, sTrackX, sy + 4, sTrackW, 8, 4, PALETTE.barTrack);
+                    fillRoundRect(c, sTrackX, sy + 4, sTrackW, 8, 0, PALETTE.barTrack);
                     const fw = Math.max(8, Math.round((sp.pct / 100) * sTrackW));
                     const fcol = sp.cls === 'is-3p' ? PALETTE.terra : (sp.cls === 'is-ft' ? PALETTE.gold : PALETTE.slate);
-                    fillRoundRect(c, sTrackX, sy + 4, fw, 8, 4, fcol);
+                    fillRoundRect(c, sTrackX, sy + 4, fw, 8, 0, fcol);
 
                     c.font = `700 11.5px ${FONT_NUM}`;
                     c.fillStyle = PALETTE.inkSub;
@@ -3149,21 +3243,17 @@
                     c.textAlign = 'left';
                     c.fillText(truncateText(c, r.name, nameColW - 28), innerX + 28, ry + 13);
 
-                    fillRoundRect(c, trackX, ry + 8, trackW, 9, 4.5, PALETTE.barTrack);
+                    fillRoundRect(c, trackX, ry + 8, trackW, 9, 0, PALETTE.barTrack);
                     const barW = Math.max(16, Math.round((r.count / maxCnt) * trackW));
                     const tot = Math.max((r.p3 || 0) + (r.p2 || 0) + (r.ft || 0), r.count || 1);
                     const w3 = Math.round(((r.p3 || 0) / tot) * barW);
                     const w2 = Math.round(((r.p2 || 0) / tot) * barW);
                     const wf = Math.max(0, barW - w3 - w2);
 
-                    c.save();
-                    pathRoundRect(c, trackX, ry + 8, barW, 9, 4.5);
-                    c.clip();
                     let sx = trackX;
                     if (w3 > 0) { c.fillStyle = PALETTE.terra; c.fillRect(sx, ry + 8, w3, 9); sx += w3; }
                     if (w2 > 0) { c.fillStyle = PALETTE.slate; c.fillRect(sx, ry + 8, w2, 9); sx += w2; }
                     if (wf > 0) { c.fillStyle = PALETTE.gold; c.fillRect(sx, ry + 8, wf, 9); }
-                    c.restore();
 
                     c.font = `700 12.5px ${FONT_NUM}`;
                     c.fillStyle = PALETTE.inkSub;
@@ -3182,7 +3272,7 @@
                 let lx = innerX;
                 const ly = curY + 8;
                 leg.forEach(item => {
-                    fillRoundRect(c, lx, ly - 4, 9, 9, 2, item.color);
+                    fillRoundRect(c, lx, ly - 4, 9, 9, 0, item.color);
                     c.font = `600 11.5px ${FONT_JP}`;
                     c.fillStyle = PALETTE.inkMuted;
                     c.textAlign = 'left';
@@ -3218,7 +3308,8 @@
             ];
             donuts.forEach((d, idx) => {
                 const bx = innerX + idx * (boxW + 12);
-                fillRoundRect(c, bx, curY, boxW, boxH, 9, PALETTE.cardSubtle);
+                fillRoundRect(c, bx, curY, boxW, boxH, 0, PALETTE.cardSubtle);
+                strokeRoundRect(c, bx + 0.5, curY + 0.5, boxW - 1, boxH - 1, 0, PALETTE.border, 1);
                 drawDonutCanvas(bx + 32, curY + boxH / 2, 20, d.pct, d.col);
                 c.font = `800 14px ${FONT_NUM}`;
                 c.fillStyle = PALETTE.ink;
@@ -3258,10 +3349,10 @@
                 c.fillText(`${val}点`, cx, curY + 12);
 
                 const trackY = curY + 20;
-                fillRoundRect(c, cx - barW / 2, trackY, barW, barAreaH, 7, PALETTE.barTrack);
+                fillRoundRect(c, cx - barW / 2, trackY, barW, barAreaH, 0, PALETTE.barTrack);
                 if (val > 0) {
                     const fh2 = Math.max(10, Math.round((val / maxQ) * barAreaH));
-                    fillRoundRect(c, cx - barW / 2, trackY + barAreaH - fh2, barW, fh2, 7, isPeak ? PALETTE.kpiAccent : PALETTE.kpiPrimary);
+                    fillRoundRect(c, cx - barW / 2, trackY + barAreaH - fh2, barW, fh2, 0, isPeak ? PALETTE.kpiAccent : PALETTE.kpiPrimary);
                 }
 
                 c.font = `700 12px ${FONT_NUM}`;
@@ -3270,15 +3361,8 @@
             });
             curY += barAreaH + 54;
 
-            // 区切り線
-            c.strokeStyle = PALETTE.border;
-            c.lineWidth = 1;
-            c.setLineDash([4, 3]);
-            c.beginPath();
-            c.moveTo(innerX, curY);
-            c.lineTo(innerX + innerW, curY);
-            c.stroke();
-            c.setLineDash([]);
+            // 区切り線（デボス 2 段ヘアライン）
+            drawDebossHairline(c, innerX, curY, innerX + innerW, PALETTE);
             curY += 14 + Math.round(halfAdd * 0.4);
 
             // 下段：前半 vs 後半 ドット + 割合バー
@@ -3309,7 +3393,7 @@
                     if (dx + dotSize > innerX + innerW - 56) break;
                     const active = di < r.dots;
                     const col = active ? (r.isPeak ? PALETTE.kpiAccent : PALETTE.kpiPrimary) : PALETTE.barTrack;
-                    fillRoundRect(c, dx, ry + 4, dotSize, dotSize, 3, col);
+                    fillRoundRect(c, dx, ry + 4, dotSize, dotSize, 0, col);
                 }
 
                 c.font = `700 13.5px ${FONT_NUM}`;
@@ -3320,9 +3404,9 @@
             curY += rows.length * 30 + 8;
 
             if (peakIsSecond) {
-                fillRoundRect(c, innerX, curY, innerW, 8, 4, PALETTE.barTrack);
+                fillRoundRect(c, innerX, curY, innerW, 8, 0, PALETTE.barTrack);
                 const fillW = Math.max(8, Math.round((peakPct / 100) * innerW));
-                fillRoundRect(c, innerX, curY, fillW, 8, 4, PALETTE.kpiAccent);
+                fillRoundRect(c, innerX, curY, fillW, 8, 0, PALETTE.kpiAccent);
                 curY += 20;
             }
 
@@ -3359,11 +3443,11 @@
                     c.fillText(String(m.val), cx, curY + 14);
 
                     const trackY = curY + 22;
-                    fillRoundRect(c, cx - barW / 2, trackY, barW, barAreaH, 8, PALETTE.barTrack);
+                    fillRoundRect(c, cx - barW / 2, trackY, barW, barAreaH, 0, PALETTE.barTrack);
                     const pct = Math.max(0.16, Math.min(1, m.val / scaleMax));
                     const fh2 = Math.round(barAreaH * pct);
                     const hl = m.val === maxVal;
-                    fillRoundRect(c, cx - barW / 2, trackY + barAreaH - fh2, barW, fh2, 8, hl ? PALETTE.kpiAccent : PALETTE.slate);
+                    fillRoundRect(c, cx - barW / 2, trackY + barAreaH - fh2, barW, fh2, 0, hl ? PALETTE.kpiAccent : PALETTE.slate);
 
                     c.font = `700 12px ${FONT_UI}`;
                     c.fillStyle = PALETTE.inkMuted;
@@ -3395,10 +3479,11 @@
                 const tx = innerX + idx * (tileW + tileGap);
                 const isHl = isSpotlightStatHighlighted(t.key, t.rawVal);
                 if (isHl) {
-                    fillRoundRect(c, tx, curY, tileW, tileH, 9, tileTint.bg);
-                    strokeRoundRect(c, tx + 0.5, curY + 0.5, tileW - 1, tileH - 1, 9, tileTint.border, 1);
+                    fillRoundRect(c, tx, curY, tileW, tileH, 0, tileTint.bg);
+                    strokeRoundRect(c, tx + 0.5, curY + 0.5, tileW - 1, tileH - 1, 0, tileTint.border, 1);
                 } else {
-                    fillRoundRect(c, tx, curY, tileW, tileH, 9, PALETTE.cardSubtle);
+                    fillRoundRect(c, tx, curY, tileW, tileH, 0, PALETTE.cardSubtle);
+                    strokeRoundRect(c, tx + 0.5, curY + 0.5, tileW - 1, tileH - 1, 0, PALETTE.border, 1);
                 }
                 c.font = `700 10.5px ${FONT_UI}`;
                 c.fillStyle = PALETTE.inkMuted;
@@ -3417,9 +3502,8 @@
             const noteLines = wrapTextLines(c, note, innerW - 22, 2);
             const noteBoxH = 12 + noteLines.length * 16;
             const noteY = cardY + cardH - noteBoxH - 18;
-            fillRoundRect(c, innerX, noteY, innerW, noteBoxH, 4, PALETTE.cardSubtle);
-            c.fillStyle = PALETTE.awayTop;
-            c.fillRect(innerX, noteY, 3, noteBoxH);
+            fillRoundRect(c, innerX, noteY, innerW, noteBoxH, 0, PALETTE.cardAccentSubtle);
+            strokeRoundRect(c, innerX + 0.5, noteY + 0.5, innerW - 1, noteBoxH - 1, 0, PALETTE.border, 1);
             c.fillStyle = PALETTE.inkSub;
             c.textAlign = 'left';
             c.textBaseline = 'alphabetic';
@@ -4223,7 +4307,10 @@
     async function renderHighlightCardCanvas(state) {
         await waitForSpotlightFonts();
         const isDark = isDarkThemeActive();
-        const logoImg = await loadBrandLogoImage(isDark);
+        const [logoImg, paperImg] = await Promise.all([
+            loadBrandLogoImage(isDark),
+            isDark ? Promise.resolve(null) : loadPaperTextureImage()
+        ]);
         const PALETTE = getCanvasPalette(isDark);
 
         const logicalW = 540;
@@ -4265,6 +4352,9 @@
 
         c.fillStyle = PALETTE.frameBg;
         c.fillRect(0, 0, logicalW, logicalH);
+        if (!isDark) {
+            drawPaperTextureOverlay(c, paperImg, 0, 0, logicalW, logicalH, PAPER_TEXTURE_ALPHA_FRAME);
+        }
 
         const metaText = `${gameCtx.divLabel}・${gameCtx.dateDot}  |  ${gameCtx.homeNick} ${gameCtx.homeScore} - ${gameCtx.awayScore} ${gameCtx.awayNick}`;
         c.fillStyle = PALETTE.inkMuted;
@@ -4278,28 +4368,27 @@
         }
         c.fillText(truncateText(c, metaText, cardW), cardX + 2, topBarH / 2 + 1);
 
-        c.save();
-        c.shadowColor = PALETTE.shadow;
-        c.shadowBlur = 16;
-        c.shadowOffsetY = 5;
-        fillRoundRect(c, cardX, cardY, cardW, cardH, 14, PALETTE.cardBg);
-        c.restore();
-        strokeRoundRect(c, cardX + 0.5, cardY + 0.5, cardW - 1, cardH - 1, 14, PALETTE.border, 1);
+        c.shadowColor = 'transparent';
+        c.shadowBlur = 0;
+        c.shadowOffsetY = 0;
+        fillRoundRect(c, cardX, cardY, cardW, cardH, 0, PALETTE.cardBg);
+        if (!isDark) {
+            drawPaperTextureOverlay(c, paperImg, cardX, cardY, cardW, cardH, PAPER_TEXTURE_ALPHA_CARD);
+        }
+        strokeRoundRect(c, cardX + 0.5, cardY + 0.5, cardW - 1, cardH - 1, 0, PALETTE.border, 1);
 
-        c.save();
-        pathRoundRect(c, cardX, cardY, cardW, cardH, 14);
-        c.clip();
         if (PALETTE.dotGrid) {
+            c.save();
+            pathRoundRect(c, cardX, cardY, cardW, cardH, 0);
+            c.clip();
             c.fillStyle = PALETTE.dotGrid;
             for (let gx = cardX + 14; gx < cardX + cardW; gx += 14) {
                 for (let gy = cardY + 14; gy < cardY + cardH; gy += 14) {
                     c.fillRect(gx, gy, 1.2, 1.2);
                 }
             }
+            c.restore();
         }
-        c.fillStyle = topAccent;
-        c.fillRect(cardX, cardY - 1, cardW, 6);
-        c.restore();
 
         const postmark = getPostmarkAsset(gameCtx.divLabel, gameCtx.dateDot, isAway, isDark);
         if (postmark && postmark.canvas) {
@@ -4349,7 +4438,8 @@
         const badgeW = 86;
         const badgeH = 48;
         const badgeX = innerX + innerW - badgeW;
-        fillRoundRect(c, badgeX, curY, badgeW, badgeH, 8, PALETTE.wiaBg);
+        fillRoundRect(c, badgeX, curY, badgeW, badgeH, 0, PALETTE.wiaBg);
+        strokeRoundRect(c, badgeX + 0.5, curY + 0.5, badgeW - 1, badgeH - 1, 0, PALETTE.border, 1);
 
         const bTop = String(item.badge_top || '');
         const rawBSub = String(item.badge_sub || '');
@@ -4369,8 +4459,8 @@
         }
 
         const sideLbl = isAway ? 'AWAY' : 'HOME';
-        c.font = `700 11.5px ${FONT_UI}`;
-        c.fillStyle = topAccent;
+        c.font = `italic 600 13.5px ${FONT_SERIF}`;
+        c.fillStyle = PALETTE.inkEyebrow;
         c.textAlign = 'left';
         c.textBaseline = 'alphabetic';
         c.fillText(sideLbl, innerX, curY + 13);
@@ -4398,7 +4488,8 @@
         );
         curY += hlH + gapHl;
 
-        fillRoundRect(c, innerX, curY, innerW, kpiH, 10, PALETTE.cardSubtle);
+        fillRoundRect(c, innerX, curY, innerW, kpiH, 0, PALETTE.cardSubtle);
+        strokeRoundRect(c, innerX + 0.5, curY + 0.5, innerW - 1, kpiH - 1, 0, PALETTE.border, 1);
         const colW = (innerW - 36) / 2;
 
         c.font = `500 11.5px ${FONT_JP}`;
@@ -4426,17 +4517,17 @@
         });
         if (kpi.right.r0 != null) {
             const barW2 = (colW - 6) / 2;
-            fillRoundRect(c, rx, curY + 68, barW2, 4, 2, PALETTE.barTrack);
-            fillRoundRect(c, rx, curY + 68, Math.max(4, Math.round((kpi.right.r0 / 100) * barW2)), 4, 2, PALETTE.slate);
+            fillRoundRect(c, rx, curY + 68, barW2, 4, 0, PALETTE.barTrack);
+            fillRoundRect(c, rx, curY + 68, Math.max(4, Math.round((kpi.right.r0 / 100) * barW2)), 4, 0, PALETTE.slate);
             const rx2 = rx + barW2 + 6;
-            fillRoundRect(c, rx2, curY + 68, barW2, 4, 2, PALETTE.barTrack);
-            fillRoundRect(c, rx2, curY + 68, Math.max(4, Math.round((kpi.right.r1 / 100) * barW2)), 4, 2, isAway ? PALETTE.kpiAccent : PALETTE.kpiPrimary);
+            fillRoundRect(c, rx2, curY + 68, barW2, 4, 0, PALETTE.barTrack);
+            fillRoundRect(c, rx2, curY + 68, Math.max(4, Math.round((kpi.right.r1 / 100) * barW2)), 4, 0, isAway ? PALETTE.kpiAccent : PALETTE.kpiPrimary);
         }
 
         curY += kpiH + gapKpi;
 
-        fillRoundRect(c, innerX, curY, innerW, tblBoxH, 10, PALETTE.cardSubtle);
-        strokeRoundRect(c, innerX + 0.5, curY + 0.5, innerW - 1, tblBoxH - 1, 10, PALETTE.border, 1);
+        fillRoundRect(c, innerX, curY, innerW, tblBoxH, 0, PALETTE.cardSubtle);
+        strokeRoundRect(c, innerX + 0.5, curY + 0.5, innerW - 1, tblBoxH - 1, 0, PALETTE.border, 1);
 
         c.font = `700 11.5px ${FONT_JP}`;
         c.fillStyle = PALETTE.inkMuted;
@@ -4447,12 +4538,7 @@
             c.textAlign = 'right';
             c.fillText(item.table_right, innerX + innerW - 14, curY + tblHeadH / 2);
         }
-        c.strokeStyle = PALETTE.border;
-        c.lineWidth = 1;
-        c.beginPath();
-        c.moveTo(innerX, curY + tblHeadH);
-        c.lineTo(innerX + innerW, curY + tblHeadH);
-        c.stroke();
+        drawDebossHairline(c, innerX + 1, curY + tblHeadH - 0.5, innerX + innerW - 1, PALETTE);
 
         const drawMiniBadge = (bx, cy, noStr) => {
             const bw = 23;
@@ -4481,9 +4567,9 @@
             } else {
                 if (pillKind === '3p') bgCol = PALETTE.terra;
                 else if (pillKind === 'ft') bgCol = PALETTE.gold;
-                else bgCol = '#2563EB';
+                else bgCol = PALETTE.homeTop;
             }
-            fillRoundRect(c, rightX - pw, cy - ph / 2, pw, ph, 10, bgCol);
+            fillRoundRect(c, rightX - pw, cy - ph / 2, pw, ph, 0, bgCol);
             c.fillStyle = fgCol;
             c.textAlign = 'center';
             c.textBaseline = 'middle';
@@ -4510,12 +4596,7 @@
         } else {
             rows.forEach((r, idx) => {
                 if (idx > 0) {
-                    c.strokeStyle = PALETTE.border;
-                    c.lineWidth = 1;
-                    c.beginPath();
-                    c.moveTo(innerX + 26, ry);
-                    c.lineTo(innerX + innerW - 12, ry);
-                    c.stroke();
+                    drawDebossHairline(c, innerX + 26, ry - 0.5, innerX + innerW - 12, PALETTE);
                 }
                 const midY = ry + rowH / 2;
                 let dotColor = PALETTE.kpiPrimary;
@@ -4606,11 +4687,7 @@
         }
 
         if (hasMore) {
-            c.strokeStyle = PALETTE.border;
-            c.beginPath();
-            c.moveTo(innerX + 12, ry);
-            c.lineTo(innerX + innerW - 12, ry);
-            c.stroke();
+            drawDebossHairline(c, innerX + 12, ry - 0.5, innerX + innerW - 12, PALETTE);
             c.font = `600 11px ${FONT_JP}`;
             c.fillStyle = PALETTE.inkMuted;
             c.textAlign = 'center';
@@ -4621,18 +4698,14 @@
         curY += tblBoxH + 12;
 
         if (subSum && subSum.kind === 'stack') {
-            fillRoundRect(c, innerX, curY, innerW, 10, 5, PALETTE.barTrack);
+            fillRoundRect(c, innerX, curY, innerW, 10, 0, PALETTE.barTrack);
             const w3 = Math.round((subSum.p3 / subSum.totPts) * innerW);
             const w2 = Math.round((subSum.p2 / subSum.totPts) * innerW);
             const wf = Math.max(0, innerW - w3 - w2);
-            c.save();
-            pathRoundRect(c, innerX, curY, innerW, 10, 5);
-            c.clip();
             let sx = innerX;
             if (w3 > 0) { c.fillStyle = PALETTE.terra; c.fillRect(sx, curY, w3, 10); sx += w3; }
             if (w2 > 0) { c.fillStyle = PALETTE.kpiPrimary; c.fillRect(sx, curY, w2, 10); sx += w2; }
             if (wf > 0) { c.fillStyle = PALETTE.gold; c.fillRect(sx, curY, wf, 10); }
-            c.restore();
 
             let lx = innerX;
             const ly = curY + 24;
@@ -4641,7 +4714,7 @@
             if (subSum.p2 > 0) legItems.push({ col: PALETTE.kpiPrimary, txt: `2P ${subSum.p2}点` });
             if (subSum.ft > 0) legItems.push({ col: PALETTE.gold, txt: `FT ${subSum.ft}点` });
             legItems.forEach(it => {
-                fillRoundRect(c, lx, ly - 4, 9, 9, 2, it.col);
+                fillRoundRect(c, lx, ly - 4, 9, 9, 0, it.col);
                 c.font = `600 11.5px ${FONT_JP}`;
                 c.fillStyle = PALETTE.inkMuted;
                 c.textAlign = 'left';
@@ -4655,7 +4728,8 @@
             const tileH = 54;
             subSum.items.forEach((t, idx) => {
                 const tx = innerX + idx * (tileW + tileGap);
-                fillRoundRect(c, tx, curY, tileW, tileH, 8, PALETTE.cardSubtle);
+                fillRoundRect(c, tx, curY, tileW, tileH, 0, PALETTE.cardSubtle);
+                strokeRoundRect(c, tx + 0.5, curY + 0.5, tileW - 1, tileH - 1, 0, PALETTE.border, 1);
                 c.font = `700 10.5px ${FONT_UI}`;
                 c.fillStyle = PALETTE.inkMuted;
                 c.textAlign = 'center';

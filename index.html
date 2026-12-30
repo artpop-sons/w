@@ -80,17 +80,17 @@
         rel="stylesheet">
     <!-- Plotly.js はグラフ表示時（折りたたみ展開・分析タブ切替時）に js/main.js からオンデマンド遅延読込 -->
     <!-- 外部CSS -->
-    <link rel="stylesheet" href="css/style.css?v=fdb8c4c0">
+    <link rel="stylesheet" href="css/style.css?v=e53a15aa">
     <!-- 動画シアター専用CSS -->
     <link rel="stylesheet" href="css/video-theater.css?v=b25fd4d9">
     <!-- 今日のバスケ1分ルール専用CSS -->
-    <link rel="stylesheet" href="css/rule-quiz.css?v=a440cdb9">
+    <link rel="stylesheet" href="css/rule-quiz.css?v=46b37495">
     <!-- ダークモード専用CSS (html[data-theme="dark"] 時のみ適用) -->
-    <link rel="stylesheet" href="css/dark-mode.css?v=f75911e1">
+    <link rel="stylesheet" href="css/dark-mode.css?v=4ee33545">
     <!-- モバイルUX・レイアウト調整CSS -->
     <link rel="stylesheet" href="css/test-ux.css?v=571ad66f">
     <!-- 今日のバスケ1分ルール スッキリ整理オーバーライドCSS -->
-    <link rel="stylesheet" href="css/rule-quiz-clean.css?v=5e16673f">
+    <link rel="stylesheet" href="css/rule-quiz-clean.css?v=067088f7">
     <!-- HOME マッチセンター（横並び試合スコアボード）＆ 試合詳細モーダル専用CSS -->
     <link rel="stylesheet" href="css/match-center.css?v=148bfc8c">
     <!-- 試合詳細モーダル 注目選手(Player Spotlight)＆チームハイライトCSS -->
@@ -104,7 +104,7 @@
     <!-- サイトの更新履歴モーダル専用CSS -->
     <link rel="stylesheet" href="css/update-history.css?v=33f56689">
     <!-- サイト全体 非リンク長丸枠フラット化オーバーライドCSS -->
-    <link rel="stylesheet" href="css/home-flat-clean.css?v=49869340">
+    <link rel="stylesheet" href="css/home-flat-clean.css?v=659c87b5">
     <!-- HOME 日替わり3列ウィジェット「TODAY'S W+」専用CSS -->
     <link rel="stylesheet" href="css/todays-wplus.css?v=da1c8c27">
     <!-- W+ハイライト新聞（表紙プレビュー＋本紙モーダル）専用CSS -->
@@ -214,10 +214,7 @@
                     : (localStorage.getItem('w_league_dark_variant') || 'carbon');
                 document.documentElement.setAttribute('data-dark-variant', dv === 'navy' ? 'navy' : 'carbon');
                 var forceDark = q.has('theme') && (qv === 'navy' || qv === 'legacy-navy' || qv === 'carbon' || qv === 'carbon-dark');
-                var useDark = forceDark || (t === 'dark') || (!t && (
-                    document.documentElement.getAttribute('data-default-theme') === 'dark' ||
-                    (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
-                ));
+                var useDark = forceDark || (t === 'dark') || (!t && document.documentElement.getAttribute('data-default-theme') === 'dark');
                 if (useDark) {
                     document.documentElement.setAttribute('data-theme', 'dark');
                     document.body.classList.add('dark-theme');
@@ -3770,25 +3767,25 @@
     <!-- チームマスタ連携（公式SNS・欠場/不帯同X検索） -->
     <script src="js/teams-sns.js?v=e02c716f"></script>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=6f6c0db5"></script>
+    <script src="js/main.js?v=a6a626f0"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
     <script src="js/video-theater.js?v=b0924127"></script>
     <!-- 今日のバスケ1分ルール専用JS -->
     <script src="js/rule-quiz.js?v=5bf31a00"></script>
     <!-- ライト / ダーク テーマ切替コントローラ -->
-    <script src="js/theme-toggle.js?v=9926917f"></script>
+    <script src="js/theme-toggle.js?v=12668a35"></script>
     <!-- モバイルUX・選手カード最上部スクロール制御 -->
     <script src="js/test-ux.js?v=17be1ffb"></script>
     <!-- HOME マッチセンター ＆ 試合詳細モーダル専用JS -->
-    <script src="js/match-center.js?v=a354ce2d"></script>
+    <script src="js/match-center.js?v=a64274c4"></script>
     <!-- 試合詳細モーダル 注目選手(Player Spotlight)＆チームハイライトJS -->
-    <script src="js/spotlight.js?v=f83d922d"></script>
+    <script src="js/spotlight.js?v=92fe2d34"></script>
     <!-- W+ハイライト新聞（表紙プレビュー＋本紙モーダル）JS -->
     <script src="js/highlight-newspaper.js?v=2f77662c"></script>
     <!-- HOME 日替わり3列ウィジェット「TODAY'S W+」JS -->
-    <script src="js/todays-wplus.js?v=b3e1b168"></script>
+    <script src="js/todays-wplus.js?v=da103c9a"></script>
     <!-- MATCHDAY LEADERS JS -->
-    <script src="js/matchday_leaders.js?v=40494849"></script>
+    <script src="js/matchday_leaders.js?v=31825f4e"></script>
     <!-- チーム紹介（チームDNA＆コート図）モーダル専用JS -->
     <script src="js/team-profile.js?v=12586e94"></script>
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー制御JS -->

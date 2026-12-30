@@ -2,10 +2,10 @@
  * W+ | いつもの女子バスケ観戦に、ささやかなワクワクを+ — ライト / ダーク テーマ切替コントローラ
  *
  * - 初回アクセス時（localStorage未保存時）:
- *     window.matchMedia('(prefers-color-scheme: dark)') で端末のOS設定を自動反映
+ *     OSのダークモード設定に関わらずライトモード（'light'）で起動
  *     （html に data-default-theme="dark" が明示されているテスト画面ではダーク優先）
  * - 手動切替: ヘッダーの「☀️ / 🌙」切替ボタンで即時反映＆ localStorage ('w_league_theme') へ保存
- * - OS設定変更時: 未保存（自動モード）ならOS側の変更にリアルタイム追従
+ * - OS設定変更時: 自動追従しない（ライトモード／保存済みテーマを維持）
  * - Plotly グラフもミッドナイトスレート配色へ自動変換＆切替時にリアルタイム再描画
  */
 (function initThemeToggle() {
@@ -398,9 +398,6 @@
         if (document.documentElement.getAttribute('data-default-theme') === 'dark') {
             return 'dark';
         }
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            return 'dark';
-        }
         return 'light';
     }
 
@@ -411,23 +408,8 @@
     const urlVariantOverride = getUrlDarkVariantOverride();
     applyDarkVariant(resolveInitialDarkVariant(), Boolean(urlVariantOverride));
 
-    // 初回テーマ適用（URL ?theme=navy|carbon > 保存済み > data-default-theme > OS設定 > light）
+    // 初回テーマ適用（URL ?theme=navy|carbon > 保存済み > data-default-theme > light）
     applyTheme(urlVariantOverride && urlVariantOverride.forceDark ? 'dark' : resolveInitialTheme(), false);
-
-    // OS設定変更時のリアルタイム自動追従（手動設定が未保存のときのみ）
-    if (window.matchMedia) {
-        const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
-        const onOsThemeChange = (e) => {
-            if (!getSavedTheme() && document.documentElement.getAttribute('data-default-theme') !== 'dark') {
-                applyTheme(e.matches ? 'dark' : 'light', false);
-            }
-        };
-        if (typeof darkMq.addEventListener === 'function') {
-            darkMq.addEventListener('change', onOsThemeChange);
-        } else if (typeof darkMq.addListener === 'function') {
-            darkMq.addListener(onOsThemeChange);
-        }
-    }
 
     // ラジオボタンのイベント登録（手動切替）
     document.querySelectorAll('input[name="site_theme"]').forEach(radio => {

@@ -35,6 +35,7 @@
     let EMPRESS_DETAILS_PROMISE = null;
     let EMPRESS_DETAILS_CACHE_VERSION = '';
     let ACTIVE_DATE = null;
+    let USER_SELECTED_DATE = false;
     let ACTIVE_GAME = null;
     let RETURN_TO_GAME = null;
     let RETURN_TO_MATRIX = false;
@@ -595,7 +596,7 @@
             return;
         }
 
-        if (!ACTIVE_DATE || !DATE_MAP.has(ACTIVE_DATE)) {
+        if (!ACTIVE_DATE || !DATE_MAP.has(ACTIVE_DATE) || !USER_SELECTED_DATE) {
             ACTIVE_DATE = pickInitialDate(DATE_GROUPS);
         }
 
@@ -814,6 +815,7 @@
     function selectMatchCenterDate(ymd, smoothScrollTab = true) {
         if (!ymd || !DATE_MAP.has(ymd)) return;
         ACTIVE_DATE = ymd;
+        USER_SELECTED_DATE = true;
         MOBILE_EXPANDED = false;
         const tabsEl = document.getElementById('mc-date-tabs');
         if (tabsEl) {
