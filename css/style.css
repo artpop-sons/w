@@ -26288,10 +26288,10 @@ body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search
     min-width: 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
     body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner),
     body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner > .nav-accordion-search-row) {
-        right: 12px;
+        right: 0;
         width: max-content;
         min-width: 0;
         max-width: calc(100vw - 24px);
@@ -30538,22 +30538,22 @@ body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-maj
 
 body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-legend,
 body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-elite {
-    background-color: var(--ed-mvp-bg, #FBF9F5);
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
     background-image: var(--paper-texture-url);
     background-repeat: repeat;
     background-size: var(--paper-texture-size, 512px 512px);
-    background-position: 244px 128px;
+    background-position: 96px 40px;
     border: 1px solid rgba(72, 66, 56, 0.16);
     border-radius: var(--ed-radius, 0);
     box-shadow: none;
 }
 
 body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-std {
-    background-color: var(--ed-card-bg, #F8F7F4);
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
     background-image: var(--paper-texture-url);
     background-repeat: repeat;
     background-size: var(--paper-texture-size, 512px 512px);
-    background-position: 48px 160px;
+    background-position: 96px 40px;
     border: 1px solid rgba(72, 66, 56, 0.16);
     border-radius: var(--ed-radius, 0);
     box-shadow: none;
@@ -31097,7 +31097,7 @@ html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .car
 html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-legend,
 html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-elite {
     --paper-texture-url: none;
-    background-color: #20262F;
+    background-color: #1E242C;
     background-image: none;
     border-color: var(--dm-border-subtle, #30363D);
     box-shadow: none;
@@ -31105,7 +31105,7 @@ html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .car
 
 html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel .career-club-tier-card.t-std {
     --paper-texture-url: none;
-    background-color: #1B2129;
+    background-color: #1E242C;
     background-image: none;
     border-color: var(--dm-border-subtle, #30363D);
     box-shadow: none;
@@ -31352,3 +31352,30 @@ html[data-theme="dark"] body.french-casual-theme section#tab-club.tab-panel a:fo
     outline-color: #E6EDF3;
 }
 /* === [/EDITORIAL] tab-club === */
+
+/* === [EDITORIAL] vt-player-modal mobile 16:9 fit === */
+@media (max-width: 767px) {
+    body.french-casual-theme #vt-player-modal .vt-modal-player-wrap {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%;
+        aspect-ratio: auto;
+        overflow: hidden;
+    }
+
+    body.french-casual-theme #vt-player-modal #vt-modal-iframe.vt-modal-iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        display: block;
+        border: 0;
+    }
+}
+/* === [/EDITORIAL] vt-player-modal mobile 16:9 fit === */
