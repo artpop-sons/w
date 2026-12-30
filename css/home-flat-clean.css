@@ -936,40 +936,8 @@ html[data-theme="dark"] #tab-player .wl-badge.wl-l {
 
 /* =========================================================================
    5. 観戦・公式リンクタブ (#tab-links)
+   - [EDITORIAL] 移行済み：阻害 !important・角丸・青系色を撤去（スタイル正本は style.css 末尾）
    ========================================================================= */
-#tab-links .official-link-badge,
-#tab-links .team-links-div-badge {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    font-weight: 700;
-}
-
-#tab-links .official-link-badge {
-    color: #9E7E45 !important;
-}
-
-#tab-links .team-links-div-badge {
-    color: #1B2742 !important;
-}
-
-#tab-links .team-links-div-badge.is-future {
-    color: #2E5E4E !important;
-}
-
-html[data-theme="dark"] #tab-links .official-link-badge {
-    color: #FBBF24 !important;
-}
-
-html[data-theme="dark"] #tab-links .team-links-div-badge {
-    color: #93C5FD !important;
-}
-
-html[data-theme="dark"] #tab-links .team-links-div-badge.is-future {
-    color: #34D399 !important;
-}
 
 /* =========================================================================
    6. 各種モーダル（試合詳細・星取表・1分ルール・バースデー・更新履歴・ガイド）
