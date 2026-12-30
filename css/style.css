@@ -32746,3 +32746,108 @@ html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-m
     outline-color: #E6EDF3;
 }
 /* === [/EDITORIAL] modal-about-and-welcome === */
+
+/* === [EDITORIAL] home-daily-name-priority === */
+/* DAILY CLIP 内「Birthday」選手カード：選手名を優先表示し、長すぎる場合はチーム名側を省略 */
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] #home-birthday-banner.twp-bento-bday-inline .bday-ticker-stage {
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] #home-birthday-banner.twp-bento-bday-inline .bday-chip.bday-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] #home-birthday-banner.twp-bento-bday-inline .bday-chip-name {
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] #home-birthday-banner.twp-bento-bday-inline .bday-chip-team {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] #home-birthday-banner.twp-bento-bday-inline .bday-status-badge {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bday-player-btn {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bday-player-name {
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bday-player-team {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* DAILY CLIP 内「もうすぐ記録達成」選手カード：選手名を優先表示し、長すぎる場合はチーム名側を省略 */
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bento-imminent-inline .twp-imminent-ticker-stage {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bento-imminent-inline .twp-imminent-item {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bento-imminent-inline .twp-imminent-name {
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bento-imminent-inline .twp-imminent-team {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bento-imminent-inline .twp-imminent-rec {
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bento-imminent-inline .twp-imminent-rem {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bento-imminent-inline .twp-imminent-item {
+        gap: 5px;
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+}
+/* === [/EDITORIAL] home-daily-name-priority === */
