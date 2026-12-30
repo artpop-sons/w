@@ -31816,3 +31816,933 @@ html[data-theme="dark"] body.french-casual-theme section#tab-links.tab-panel but
     outline-color: #E6EDF3;
 }
 /* === [/EDITORIAL] tab-links === */
+
+/* === [EDITORIAL] modal-about-and-welcome === */
+/* 対象：
+   1. 「W+(ダブリュー・プラス)について」モーダル（#admin-msg-modal）
+   2. 初回訪問時アプリ紹介モーダル（#app-promo-modal-backdrop）
+   保護対象：ロゴ画像・アプリアイコン・公式ストアバッジ・線画アイコンSVG・モーダル開閉制御・モーダル上端ストライプ装飾 */
+
+/* --------------------------------------------------------------------------
+   A. 「W+(ダブリュー・プラス)について」モーダル（#admin-msg-modal）ライト
+   -------------------------------------------------------------------------- */
+body.french-casual-theme #admin-msg-modal.modal-overlay {
+    background-color: var(--ed-backdrop-bg, rgba(30, 34, 38, 0.28));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.french-casual-theme #admin-msg-modal .modal-content.admin-msg-modal-content {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #admin-msg-modal .modal-header {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border-bottom: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-bottom, 0 1px 0 #FFFFFF);
+}
+
+body.french-casual-theme #admin-msg-modal .modal-header .french-kicker {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.09em;
+    color: var(--ed-ink-eyebrow, #263844);
+    text-shadow: none;
+}
+
+body.french-casual-theme #admin-msg-modal .modal-header h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+body.french-casual-theme #admin-msg-modal .modal-header h2::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    background-image: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme #admin-msg-modal .modal-close-btn {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #admin-msg-modal .modal-close-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #admin-msg-modal .modal-close-btn:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme #admin-msg-modal .modal-body.admin-msg-body {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+body.french-casual-theme #admin-msg-modal .modal-body.admin-msg-body::-webkit-scrollbar-thumb {
+    background-color: rgba(24, 41, 54, 0.24);
+    border-radius: var(--ed-radius, 0);
+}
+
+/* 内側エディトリアル枠（旧角丸12px・旧背景を撤去） */
+body.french-casual-theme #admin-msg-modal .wplus-about-editorial {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    color: var(--ed-ink, #182936);
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #admin-msg-modal .wplus-about-hero {
+    width: 100%;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-bottom, 0 1px 0 #FFFFFF);
+}
+
+body.french-casual-theme #admin-msg-modal .wplus-about-hero-title {
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-body .wplus-about-lead {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+/* 無料案内ボックス（旧左3px太線・旧角丸8pxを完全撤去し4辺均一1px細枠へ） */
+body.french-casual-theme #admin-msg-modal .wplus-about-free-box {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    color: var(--ed-ink, #182936);
+    text-shadow: none;
+}
+
+/* セクション見出し・管理人メッセージ見出し（単一2px左縦細線） */
+body.french-casual-theme #admin-msg-modal .wplus-about-section-title,
+body.french-casual-theme #admin-msg-modal .admin-msg-legacy-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+body.french-casual-theme #admin-msg-modal .wplus-about-section-title::before,
+body.french-casual-theme #admin-msg-modal .admin-msg-legacy-heading::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    background-image: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+/* 3列カード（旧角丸10pxを撤去し4辺均一1px細枠＋白紙テクスチャへ） */
+body.french-casual-theme #admin-msg-modal .wplus-about-card {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+/* アイコン枠（旧角丸7px・旧背景を撤去しSVG上はテクスチャ非適用） */
+body.french-casual-theme #admin-msg-modal .wplus-about-card-icon {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #admin-msg-modal .wplus-about-card-title {
+    color: var(--ed-ink, #182936);
+    text-shadow: none;
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-body .wplus-about-card-desc {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+/* 区切り線（デボス2段ヘアライン・旧破線を撤去） */
+body.french-casual-theme #admin-msg-modal .wplus-about-divider {
+    border: none;
+    border-top: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-bottom, 0 1px 0 #FFFFFF);
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-legacy-section p {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-sign {
+    border-top: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-top, inset 0 1px 0 #FFFFFF);
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-sign-date {
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-sign-name {
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-notice-link {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-notice-link:hover {
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-notice-link:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* 個人サイトボタン（旧ピル型角丸9999pxを撤去） */
+body.french-casual-theme #admin-msg-modal .admin-msg-dev-btn {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-dev-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-dev-btn:active {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+}
+
+body.french-casual-theme #admin-msg-modal .admin-msg-dev-btn:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* --------------------------------------------------------------------------
+   B. 初回訪問時アプリ紹介モーダル（#app-promo-modal-backdrop）ライト
+   -------------------------------------------------------------------------- */
+body.french-casual-theme #app-promo-modal-backdrop.ap-modal-backdrop {
+    background-color: var(--ed-backdrop-bg, rgba(30, 34, 38, 0.28));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-dialog {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-header {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border-bottom: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-bottom, 0 1px 0 #FFFFFF);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-brand-link {
+    color: var(--ed-ink, #182936);
+    border-radius: var(--ed-radius, 0);
+    text-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-brand-link:hover {
+    color: var(--ed-ink, #182936);
+    opacity: 0.78;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-brand-link:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-body {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-body::-webkit-scrollbar-thumb {
+    background-color: rgba(24, 41, 54, 0.24);
+    border-radius: var(--ed-radius, 0);
+}
+
+/* 管理人コメント強調サブ枠（旧左3px青系太線を撤去） */
+body.french-casual-theme #app-promo-modal-backdrop .ap-admin-note {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-admin-note-label {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ed-ink-eyebrow, #263844);
+    text-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-admin-note-text {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+/* メイン紹介カード（旧上3px太線を撤去し4辺均一1px細枠へ） */
+body.french-casual-theme #app-promo-modal-backdrop .ap-featured-card {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-badge {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-badge--muted {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border-color: rgba(72, 66, 56, 0.16);
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-badge-dot {
+    background-color: var(--ed-accent-red, #8C343A);
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-featured-name {
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-featured-reading {
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-featured-tagline {
+    color: var(--ed-accent-red, #8C343A);
+    text-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-featured-desc {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-featured-points li,
+body.french-casual-theme #app-promo-modal-backdrop .ap-featured-points li.ap-point-with-video {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-point-num {
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-point-title {
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-featured-video-wrap,
+body.french-casual-theme #app-promo-modal-backdrop .ap-mobile-video-wrap {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-featured-video,
+body.french-casual-theme #app-promo-modal-backdrop .ap-featured-video--mobile {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-featured-video-caption {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    letter-spacing: 0.08em;
+    color: var(--ed-ink-eyebrow, #263844);
+    text-transform: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-badge-cta-link:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* 料金注記（旧左2px縦線を撤去） */
+body.french-casual-theme #app-promo-modal-backdrop .ap-pricing-note,
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-pricing,
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card--kuu .ap-mini-pricing,
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card--avant .ap-mini-pricing {
+    border: none;
+    padding-left: 0;
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-pricing-note strong,
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-pricing strong {
+    color: var(--ed-ink, #182936);
+}
+
+/* 関連アプリセクション（デボス2段ヘアライン＋単一2px左縦細線） */
+body.french-casual-theme #app-promo-modal-backdrop .ap-related-section {
+    border-top: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-top, inset 0 1px 0 #FFFFFF);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-related-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-related-title::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    background-image: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+/* 関連アプリカード（旧上2px色線を撤去し4辺均一1px細枠へ） */
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card,
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card--kuu,
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card--avant {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-name {
+    color: var(--ed-ink, #182936);
+    text-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-sub {
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-desc {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+/* 関連アプリボタン（旧ピル型角丸9999pxを撤去） */
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-pill-btn {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-pill-btn:hover,
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card--kuu .ap-mini-pill-btn:hover,
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card--avant .ap-mini-pill-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-mini-pill-btn:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* モーダルフッター・チェックボックス・CTA・閉じるボタン */
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-footer {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border-top: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-top, inset 0 1px 0 #FFFFFF);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-dont-show-label {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-dont-show-checkbox {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-dont-show-checkbox:hover {
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-dont-show-checkbox:checked {
+    background-color: var(--ed-accent-navy, #182936);
+    border-color: var(--ed-accent-navy, #182936);
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-dont-show-checkbox:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* 主要 CTA ボタン（青系撤去→深赤＋白文字・角丸0・影なし） */
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-site-btn {
+    background-color: var(--ed-accent-red, #8C343A);
+    background-image: none;
+    border: 1px solid var(--ed-accent-red-border, #72282D);
+    border-radius: var(--ed-radius, 0);
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-site-btn:hover {
+    background-color: var(--ed-accent-red-border, #72282D);
+    border-color: var(--ed-accent-red-border, #72282D);
+    color: #FFFFFF;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-site-btn:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* 通常閉じるボタン */
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* --------------------------------------------------------------------------
+   C. ダークモード（html[data-theme="dark"]）
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop {
+    --paper-texture-url: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal.modal-overlay,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop.ap-modal-backdrop {
+    background-color: var(--ed-backdrop-bg, rgba(0, 0, 0, 0.52));
+}
+
+/* ダーク：#admin-msg-modal */
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .modal-content.admin-msg-modal-content,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .modal-header,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .modal-body.admin-msg-body {
+    background-color: #161B22;
+    background-image: none;
+    border-color: #30363D;
+    color: #E6EDF3;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .modal-header {
+    border-bottom: 1px solid #30363D;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .modal-header .french-kicker {
+    color: #A5B1BF;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .modal-header h2,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .wplus-about-hero-title,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .wplus-about-section-title,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-legacy-heading,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .wplus-about-card-title,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-sign-name {
+    color: #E6EDF3;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .modal-header h2::before,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .wplus-about-section-title::before,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-legacy-heading::before {
+    background-color: rgba(230, 237, 243, 0.35);
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .wplus-about-editorial {
+    background-color: #161B22;
+    background-image: none;
+    border-color: #30363D;
+    color: #E6EDF3;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .wplus-about-hero,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .wplus-about-divider,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-sign {
+    border-color: #30363D;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .wplus-about-free-box {
+    background-color: #20262F;
+    background-image: none;
+    border-color: #30363D;
+    color: #E6EDF3;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .wplus-about-card {
+    background-color: #1E242C;
+    background-image: none;
+    border-color: #30363D;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .wplus-about-card-icon,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .modal-close-btn,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-dev-btn {
+    background-color: #1E242C;
+    background-image: none;
+    border-color: #30363D;
+    color: #E6EDF3;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .modal-close-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-dev-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-dev-btn:active {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-body .wplus-about-lead,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-body .wplus-about-card-desc,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-legacy-section p,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-sign-date,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-notice-link {
+    color: #A5B1BF;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-notice-link:hover {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .modal-body.admin-msg-body::-webkit-scrollbar-thumb {
+    background-color: rgba(230, 237, 243, 0.24);
+}
+
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .modal-close-btn:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-notice-link:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #admin-msg-modal .admin-msg-dev-btn:focus-visible {
+    outline-color: #E6EDF3;
+}
+
+/* ダーク：#app-promo-modal-backdrop */
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-dialog,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-header,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-body,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-footer {
+    background-color: #161B22;
+    background-image: none;
+    border-color: #30363D;
+    color: #E6EDF3;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-header {
+    border-bottom: 1px solid #30363D;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-footer,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-related-section {
+    border-top: 1px solid #30363D;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-brand-link,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-featured-name,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-point-title,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-related-title,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-name,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-pricing-note strong,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-pricing strong {
+    color: #E6EDF3;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-brand-link:hover {
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-related-title::before {
+    background-color: rgba(230, 237, 243, 0.35);
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-admin-note {
+    background-color: #20262F;
+    background-image: none;
+    border-color: #30363D;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-admin-note-label,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-admin-note-text,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-featured-reading,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-featured-desc,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-featured-video-caption,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-pricing-note,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-sub,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-desc,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-pricing,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-dont-show-label {
+    color: #A5B1BF;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-featured-tagline,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-point-num {
+    color: #E58C92;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-featured-card,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card--kuu,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card--avant {
+    background-color: #1E242C;
+    background-image: none;
+    border-color: #30363D;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-featured-points li,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-featured-points li.ap-point-with-video,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-featured-video-wrap,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mobile-video-wrap,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-badge,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-pill-btn,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-dont-show-checkbox {
+    background-color: #1E242C;
+    background-image: none;
+    border-color: #30363D;
+    color: #E6EDF3;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-badge--muted {
+    background-color: #161B22;
+    border-color: #30363D;
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-badge-dot {
+    background-color: #D46A71;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close:hover,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-pill-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card--kuu .ap-mini-pill-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-card--avant .ap-mini-pill-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-dont-show-checkbox:hover {
+    border-color: rgba(230, 237, 243, 0.34);
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-dont-show-checkbox:checked {
+    background-color: #8C343A;
+    border-color: #D46A71;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-site-btn {
+    background-color: #8C343A;
+    background-image: none;
+    border-color: #D46A71;
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-site-btn:hover {
+    background-color: #72282D;
+    border-color: #E58C92;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-body::-webkit-scrollbar-thumb {
+    background-color: rgba(230, 237, 243, 0.24);
+}
+
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-brand-link:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-badge-cta-link:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-mini-pill-btn:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-dont-show-checkbox:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-site-btn:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text:focus-visible {
+    outline-color: #E6EDF3;
+}
+/* === [/EDITORIAL] modal-about-and-welcome === */
