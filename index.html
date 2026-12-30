@@ -294,17 +294,6 @@
                                 <span>L</span>
                             </label>
                         </div>
-                        <div class="global-rule-toggle theme-toggle notranslate" translate="no" role="group"
-                            aria-label="表示テーマ切替" title="サイト全体の配色を切り替えます（ライト / ダーク）">
-                            <label class="pill-radio pill-theme" title="ライトモード">
-                                <input type="radio" name="site_theme" value="light" checked>
-                                <span>☀️<span class="theme-label-text">ライト</span></span>
-                            </label>
-                            <label class="pill-radio pill-theme" title="ダークモード">
-                                <input type="radio" name="site_theme" value="dark">
-                                <span>🌙<span class="theme-label-text">ダーク</span></span>
-                            </label>
-                        </div>
                     </div>
                     <div class="csv-upload-box">
                         <button type="button" id="open-nba-tab-btn" class="btn-glossary-trigger btn-nba-trigger"
@@ -317,10 +306,11 @@
                     </div>
                 </div>
                 <button type="button" id="nav-accordion-toggle" class="nav-accordion-toggle" aria-expanded="false"
-                    aria-controls="main-tab-nav" data-active-tab="tab-home">
+                    aria-controls="mobile-nav-accordion" data-active-tab="tab-home"
+                    data-label-closed="メニュー" data-label-open="閉じる" aria-label="メニューを開く">
                     <span class="nav-accordion-toggle-left">
-                        <span class="nav-accordion-hamburger" aria-hidden="true">☰</span>
                         <span class="nav-accordion-label">メニュー</span>
+                        <span class="nav-accordion-hamburger" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="2" y1="12" x2="14" y2="12"/></svg></span>
                     </span>
                     <span class="nav-accordion-arrow" aria-hidden="true">▼</span>
                 </button>
@@ -329,27 +319,41 @@
 
         <!-- ナビゲーションメニュー (全画面サイズでアコーディオン展開 + Quick Search内蔵) -->
         <div id="mobile-nav-accordion" class="nav-accordion">
-            <form id="home-quick-search" class="home-quick-search nav-accordion-search" role="search"
-                aria-label="選手クイック検索" autocomplete="off">
-                <div class="hqs-box">
-                    <span class="hqs-kicker" aria-hidden="true">Quick Search</span>
-                    <div class="hqs-input-wrap">
-                        <svg class="hqs-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
-                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                            aria-hidden="true">
-                            <circle cx="11" cy="11" r="7.5"></circle>
-                            <path d="m20 20-3.8-3.8"></path>
-                        </svg>
-                        <input type="search" id="home-quick-search-input" class="hqs-input"
-                            placeholder="選手名・コートネーム・チーム名で検索（中黒なしOK）"
-                            aria-label="選手名・コートネーム・チーム名で検索" autocomplete="off" spellcheck="false">
-                        <button type="button" id="home-quick-search-clear" class="hqs-clear" aria-label="検索をクリア"
-                            hidden>×</button>
+            <div class="nav-accordion-inner">
+            <div class="nav-accordion-search-row">
+                <form id="home-quick-search" class="home-quick-search nav-accordion-search" role="search"
+                    aria-label="選手クイック検索" autocomplete="off">
+                    <div class="hqs-box">
+                        <span class="hqs-kicker" aria-hidden="true">Quick Search</span>
+                        <div class="hqs-input-wrap">
+                            <svg class="hqs-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <circle cx="11" cy="11" r="7.5"></circle>
+                                <path d="m20 20-3.8-3.8"></path>
+                            </svg>
+                            <input type="search" id="home-quick-search-input" class="hqs-input"
+                                placeholder="選手名・コートネーム・チーム名で検索（中黒なしOK）"
+                                aria-label="選手名・コートネーム・チーム名で検索" autocomplete="off" spellcheck="false">
+                            <button type="button" id="home-quick-search-clear" class="hqs-clear" aria-label="検索をクリア"
+                                hidden>×</button>
+                        </div>
                     </div>
+                    <div id="home-quick-search-results" class="hqs-dropdown" role="listbox" aria-label="検索候補" hidden>
+                    </div>
+                </form>
+                <div class="global-rule-toggle theme-toggle notranslate" translate="no" role="group"
+                    aria-label="表示テーマ切替" title="サイト全体の配色を切り替えます（ライト / ダーク）">
+                    <label class="pill-radio pill-theme" title="ライトモード">
+                        <input type="radio" name="site_theme" value="light" checked>
+                        <span>☀️<span class="theme-label-text">ライト</span></span>
+                    </label>
+                    <label class="pill-radio pill-theme" title="ダークモード">
+                        <input type="radio" name="site_theme" value="dark">
+                        <span>🌙<span class="theme-label-text">ダーク</span></span>
+                    </label>
                 </div>
-                <div id="home-quick-search-results" class="hqs-dropdown" role="listbox" aria-label="検索候補" hidden>
-                </div>
-            </form>
+            </div>
             <nav id="main-tab-nav" class="tab-nav">
                 <button class="tab-btn active" data-tab="tab-home">
                     🏠 HOME
@@ -407,8 +411,10 @@
                     </button>
                 </div>
             </nav>
+            </div>
         </div>
     </header>
+    <div id="mobile-nav-backdrop" class="nav-accordion-backdrop" aria-hidden="true"></div>
 
     <main class="container">
         <!-- パンくずリスト (HOME以外のタブで自動表示) -->
@@ -424,7 +430,7 @@
                 <section id="home-match-center" class="card-section home-match-center" aria-label="試合スコアボード" data-show-latest-game-date="true" hidden></section>
 
                 <!-- HOME 日替わりウィジェット：Fun（旧 TODAY'S W+） -->
-                <section id="home-todays-wplus" class="card-section home-original-section home-todays-wplus" aria-label="Fun" data-fun-frame="none" data-fun-layout="bento" hidden></section>
+                <section id="home-todays-wplus" class="card-section home-original-section home-todays-wplus" aria-label="Fun" data-fun-frame="none" data-fun-layout="bento" data-fun-skin="editorial" hidden></section>
             </div>
 
             <!-- HOME 2026-27 アーリーエントリー 高卒3選手 クイック導線 -->
