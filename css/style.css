@@ -32850,4 +32850,57 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .
         padding-right: 7px;
     }
 }
+
+/* スマホ表示（〜768px）：DAILY CLIP 大枠コンテナの幅を画面幅基準に固定し、選手カード長による伸縮を防止 */
+@media (max-width: 768px) {
+    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow-x: hidden;
+    }
+
+    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-grid {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow-x: hidden;
+    }
+
+    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bento-header {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        margin-inline: 0;
+    }
+
+    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] #home-birthday-banner.twp-bento-bday-inline,
+    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bento-imminent-inline:not([hidden]) {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] #home-birthday-banner.twp-bento-bday-inline .bday-ticker-stage,
+    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bento-imminent-inline .twp-imminent-ticker-stage {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-layout="bento"] .twp-bento-imminent-inline .twp-imminent-item {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+}
 /* === [/EDITORIAL] home-daily-name-priority === */
