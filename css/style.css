@@ -21675,7 +21675,7 @@ html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[da
    - #home-todays-wplus[data-fun-skin="editorial"] 大枠は設計どおり透明直置きを維持（内側カードに紙背景あり）
    ========================================================================= */
 :root {
-    --paper-surface-bg: #FEFEFC;
+    --paper-surface-bg: #F6F4EF;
     --paper-texture-section-opacity: 1;
 }
 
@@ -22178,7 +22178,7 @@ html[data-theme="dark"] body.french-casual-theme .app-header .header-actions .he
 :root {
 /*     紙面・背景 */
     --ed-bg-body: var(--fc-bg-body, #EFECE6);
-    --ed-surface-bg: var(--paper-surface-bg, #FEFEFC);
+    --ed-surface-bg: var(--paper-surface-bg, #F6F4EF);
     --ed-card-bg: #FFFFFF;
     --ed-card-bg-hover: #F2F0EB;
     --ed-card-bg-hover-strong: #ECEAE3;
