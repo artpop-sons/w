@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 YouTube Data API v3 のみを使用して Wリーグ公式チャンネル (@WLEAGUE_official) の動画一覧を取得し、
-既存の選手データJSON (data/w_premire_player_data.json) と連携させて
+既存の選手データJSON (data/w_premire_full_data.json) と連携させて
 独自コンテンツ用JSON (data/w_league_videos.json) を生成・差分更新するスクリプト。
 
 使い方:
@@ -29,8 +29,7 @@ MAX_RESULTS_PER_PAGE = 50
 DEFAULT_RECENT_REFRESH_LIMIT = 100
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-PLAYER_DATA_PATH = os.path.join(BASE_DIR, "data", "w_premire_player_data.json")
-FALLBACK_FULL_DATA_PATH = os.path.join(BASE_DIR, "data", "w_premire_full_data.json")
+PLAYER_DATA_PATH = os.path.join(BASE_DIR, "data", "w_premire_full_data.json")
 OUTPUT_JSON_PATH = os.path.join(BASE_DIR, "data", "w_league_videos.json")
 HOME_OUTPUT_JSON_PATH = os.path.join(BASE_DIR, "data", "w_league_videos_home.json")
 
@@ -224,24 +223,12 @@ def build_player_id(player_obj, index):
 
 def load_player_and_team_masters():
     """
-    data/w_premire_player_data.json から選手マスターとチームマスターを読み込む。
-    ファイルが存在しない場合は data/w_premire_full_data.json にフォールバックする。
+    data/w_premire_full_data.json から選手マスター（全15チーム）とチームマスターを読み込む。
     """
     raw_players = []
 
     if os.path.isfile(PLAYER_DATA_PATH):
         with open(PLAYER_DATA_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        if isinstance(data, list):
-            raw_players = data
-        elif isinstance(data, dict) and isinstance(data.get("players"), list):
-            raw_players = data["players"]
-    elif os.path.isfile(FALLBACK_FULL_DATA_PATH):
-        print(
-            f"[INFO] {PLAYER_DATA_PATH} が見つからないため "
-            f"{FALLBACK_FULL_DATA_PATH} から選手マスターを読み込みます。"
-        )
-        with open(FALLBACK_FULL_DATA_PATH, "r", encoding="utf-8") as f:
             full_data = json.load(f)
         for league_key in ("premier", "future"):
             league_block = full_data.get(league_key, {})
