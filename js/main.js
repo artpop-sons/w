@@ -3503,29 +3503,34 @@ function populateSelectMenus() {
     if (schoolSelect) {
         const hsCounts = {};
         const univCounts = {};
+        const addSchool = (bucket, raw, type) => {
+            const k = normalizeSchoolKey(raw, type);
+            if (!k) return;
+            (bucket[k] = bucket[k] || { raws: [], cnt: 0 });
+            bucket[k].raws.push(String(raw).trim());
+            bucket[k].cnt++;
+        };
         APP_STATE.players.forEach(p => {
-            const hs = p['出身高校'];
-            const univ = p['出身大学'];
-            if (hs && hs !== '-') hsCounts[hs] = (hsCounts[hs] || 0) + 1;
-            if (univ && univ !== '-') univCounts[univ] = (univCounts[univ] || 0) + 1;
+            addSchool(hsCounts, p['出身高校'], 'hs');
+            addSchool(univCounts, p['出身大学'], 'univ');
         });
         schoolSelect.innerHTML = `<option value="all">すべての出身校 (高校・大学)</option>`;
         const hsGroup = document.createElement('optgroup');
         hsGroup.label = '🏫 出身高校';
-        Object.entries(hsCounts).sort((a, b) => b[1] - a[1]).forEach(([name, cnt]) => {
+        Object.entries(hsCounts).sort((a, b) => b[1].cnt - a[1].cnt).forEach(([key, v]) => {
             const opt = document.createElement('option');
-            opt.value = `hs:${name}`;
-            opt.textContent = `${name} (${cnt}名)`;
+            opt.value = key;
+            opt.textContent = `${pickSchoolLabel(v.raws)} (${v.cnt}名)`;
             hsGroup.appendChild(opt);
         });
         schoolSelect.appendChild(hsGroup);
 
         const univGroup = document.createElement('optgroup');
         univGroup.label = '🎓 出身大学';
-        Object.entries(univCounts).sort((a, b) => b[1] - a[1]).forEach(([name, cnt]) => {
+        Object.entries(univCounts).sort((a, b) => b[1].cnt - a[1].cnt).forEach(([key, v]) => {
             const opt = document.createElement('option');
-            opt.value = `univ:${name}`;
-            opt.textContent = `${name} (${cnt}名)`;
+            opt.value = key;
+            opt.textContent = `${pickSchoolLabel(v.raws)} (${v.cnt}名)`;
             univGroup.appendChild(opt);
         });
         schoolSelect.appendChild(univGroup);
@@ -4207,10 +4212,10 @@ function matchesSchoolFilter(player) {
     const sf = APP_STATE.schoolFilter;
     if (!sf || sf === 'all') return true;
     if (sf.startsWith('hs:')) {
-        return player['出身高校'] === sf.slice(3);
+        return normalizeSchoolKey(player['出身高校'], 'hs') === sf;
     }
     if (sf.startsWith('univ:')) {
-        return player['出身大学'] === sf.slice(5);
+        return normalizeSchoolKey(player['出身大学'], 'univ') === sf;
     }
     return true;
 }
@@ -8603,6 +8608,50 @@ function getSimilarPlayers(targetPlayer, topN = 3) {
     return scored.slice(0, topN);
 }
 
+// -------------------------------------------------------------------------
+// 出身校名の正規化（同窓判定の比較専用。表示テキストは元データのまま）
+// -------------------------------------------------------------------------
+// 校名変更・略称・異体字のうち「同一校」と確定できるものだけを明示マッピング（キー＝機械的正規化後）
+const SCHOOL_ALIAS_MAP = {
+    hs: {
+        '柴田学園大付柴田学園': '柴田学園'   // 2022年 柴田学園高 → 柴田学園大学附属柴田学園高（校名変更・同一校）
+    },
+    univ: {
+        '日本体育大': '日本体大',
+        '大阪体育大': '大阪体大',
+        '日本女子体育大': '日本女体大'
+    }
+};
+const SCHOOL_INVALID_VALUES = new Set(['', '-', '－', 'ー', '―', '—', '不明', '不詳', '未定', '未登録', 'なし', '無し', 'null', 'undefined', 'n/a', 'na', 'unknown']);
+const SCHOOL_PREF_PREFIX_RE = /^(?:北海|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)?(?:県立|府立|都立|道立|市立)/;
+
+// type: 'hs' | 'univ'。未登録値は null。戻り値は種別接頭辞付きキー（高校と大学は衝突しない）
+function normalizeSchoolKey(raw, type) {
+    if (raw === null || raw === undefined) return null;
+    let s = String(raw).normalize('NFKC').replace(/[\s\u3000]+/g, '').trim();
+    if (SCHOOL_INVALID_VALUES.has(s.toLowerCase())) return null;
+    s = s.replace(/鷗/g, '鴎').replace(SCHOOL_PREF_PREFIX_RE, '');
+    s = s.replace(/[・･·.,、，()（）「」『』"'“”]/g, '');
+    s = s.replace(/大学(?=[附付])/g, '大').replace(/[附付]属?/g, '付');
+    if (type === 'hs') {
+        s = s.replace(/大学/g, '大').replace(/(?:高等学校|高校|高)$/, '');
+    } else {
+        s = s.replace(/女子大(?:学)?$/, '女大').replace(/大学$/, '大');
+    }
+    if (!s) return null;
+    const canon = (SCHOOL_ALIAS_MAP[type] || {})[s];
+    return `${type}:${canon || s}`;
+}
+
+// 同一キーに集約された元表記のうち最頻（同数は先着）を表示名に採用（比較には使わない）
+function pickSchoolLabel(rawList) {
+    const cnt = new Map();
+    rawList.forEach(r => cnt.set(r, (cnt.get(r) || 0) + 1));
+    let best = '', bestN = 0;
+    cnt.forEach((n, r) => { if (n > bestN) { best = r; bestN = n; } });
+    return best;
+}
+
 function renderPlayerConnectionsCard(player) {
     const container = document.getElementById('player-connections-card');
     if (!container) return;
@@ -8636,11 +8685,13 @@ function renderPlayerConnectionsCard(player) {
     // 2. 同じ高校・大学出身の同窓選手（アーリーエントリー選手も合流）
     const hs = player['出身高校'];
     const univ = player['出身大学'];
-    const sameHs = (hs && hs !== '-')
-        ? connectionPool.filter(p => p['選手名'] !== player['選手名'] && p['出身高校'] === hs)
+    const hsKey = normalizeSchoolKey(hs, 'hs');
+    const univKey = normalizeSchoolKey(univ, 'univ');
+    const sameHs = hsKey
+        ? connectionPool.filter(p => p['選手名'] !== player['選手名'] && normalizeSchoolKey(p['出身高校'], 'hs') === hsKey)
         : [];
-    const sameUniv = (univ && univ !== '-')
-        ? connectionPool.filter(p => p['選手名'] !== player['選手名'] && p['出身大学'] === univ)
+    const sameUniv = univKey
+        ? connectionPool.filter(p => p['選手名'] !== player['選手名'] && normalizeSchoolKey(p['出身大学'], 'univ') === univKey)
         : [];
 
     const makeChip = (p, isExtra = false) => {
@@ -8670,11 +8721,11 @@ function renderPlayerConnectionsCard(player) {
     };
 
     let schoolHtml = '';
-    if (hs && hs !== '-') {
+    if (hsKey) {
         schoolHtml += `<div class="chip-group-label">🏫 ${escapeHtmlStr(hs)} 出身の同窓 (${sameHs.length}名)</div>`;
         schoolHtml += buildAlumniChipsBlock(sameHs);
     }
-    if (univ && univ !== '-') {
+    if (univKey) {
         schoolHtml += `<div class="chip-group-label">🎓 ${escapeHtmlStr(univ)} 出身の同窓 (${sameUniv.length}名)</div>`;
         schoolHtml += buildAlumniChipsBlock(sameUniv);
     }
@@ -9408,24 +9459,33 @@ function renderFanZoneMatchup() {
 
         // 2. 同じ高校出身の同窓対決（アーリーエントリー選手も合流）
         const formatStoryPlayerHtml = (p) => `${escapeHtmlStr(p['選手名'])}${getEarlyEntryPillHtml(p, true)}`;
-        const hsMapA = {};
-        storyPlayersA.forEach(p => { if (p['出身高校'] && p['出身高校'] !== '-') (hsMapA[p['出身高校']] = hsMapA[p['出身高校']] || []).push(formatStoryPlayerHtml(p)); });
-        const hsMapB = {};
-        storyPlayersB.forEach(p => { if (p['出身高校'] && p['出身高校'] !== '-') (hsMapB[p['出身高校']] = hsMapB[p['出身高校']] || []).push(formatStoryPlayerHtml(p)); });
-        Object.keys(hsMapA).forEach(hs => {
-            if (hsMapB[hs]) {
-                stories.push(`<div class="story-item">🏫 <b>${escapeHtmlStr(hs)} 同窓対決</b>: [${escapeHtmlStr(getTeamNickname(teamAName))}] ${hsMapA[hs].join('・')} 🆚 [${escapeHtmlStr(getTeamNickname(teamBName))}] ${hsMapB[hs].join('・')}</div>`);
+        const buildSchoolMap = (list, field, type, toEntry) => {
+            const m = {};
+            list.forEach(p => {
+                const k = normalizeSchoolKey(p[field], type);
+                if (!k) return;
+                (m[k] = m[k] || { raws: [], items: [] });
+                m[k].raws.push(String(p[field]).trim());
+                m[k].items.push(toEntry(p));
+            });
+            return m;
+        };
+        const hsMapA = buildSchoolMap(storyPlayersA, '出身高校', 'hs', formatStoryPlayerHtml);
+        const hsMapB = buildSchoolMap(storyPlayersB, '出身高校', 'hs', formatStoryPlayerHtml);
+        Object.keys(hsMapA).forEach(k => {
+            if (hsMapB[k]) {
+                const hs = pickSchoolLabel(hsMapA[k].raws);
+                stories.push(`<div class="story-item">🏫 <b>${escapeHtmlStr(hs)} 同窓対決</b>: [${escapeHtmlStr(getTeamNickname(teamAName))}] ${hsMapA[k].items.join('・')} 🆚 [${escapeHtmlStr(getTeamNickname(teamBName))}] ${hsMapB[k].items.join('・')}</div>`);
             }
         });
 
         // 3. 同じ大学出身の同窓対決
-        const univMapA = {};
-        playersA.forEach(p => { if (p['出身大学'] && p['出身大学'] !== '-') (univMapA[p['出身大学']] = univMapA[p['出身大学']] || []).push(p['選手名']); });
-        const univMapB = {};
-        playersB.forEach(p => { if (p['出身大学'] && p['出身大学'] !== '-') (univMapB[p['出身大学']] = univMapB[p['出身大学']] || []).push(p['選手名']); });
-        Object.keys(univMapA).forEach(univ => {
-            if (univMapB[univ]) {
-                stories.push(`<div class="story-item">🎓 <b>${univ} 同窓対決</b>: [${getTeamNickname(teamAName)}] ${univMapA[univ].join('・')} 🆚 [${getTeamNickname(teamBName)}] ${univMapB[univ].join('・')}</div>`);
+        const univMapA = buildSchoolMap(playersA, '出身大学', 'univ', p => p['選手名']);
+        const univMapB = buildSchoolMap(playersB, '出身大学', 'univ', p => p['選手名']);
+        Object.keys(univMapA).forEach(k => {
+            if (univMapB[k]) {
+                const univ = pickSchoolLabel(univMapA[k].raws);
+                stories.push(`<div class="story-item">🎓 <b>${univ} 同窓対決</b>: [${getTeamNickname(teamAName)}] ${univMapA[k].items.join('・')} 🆚 [${getTeamNickname(teamBName)}] ${univMapB[k].items.join('・')}</div>`);
             }
         });
     }
@@ -9632,11 +9692,13 @@ function renderFanZoneSchoolRanking() {
     const schoolMap = {};
 
     APP_STATE.players.forEach(p => {
-        const sName = p[key];
-        if (!sName || sName === '-') return;
+        const sKey = normalizeSchoolKey(p[key], key === '出身大学' ? 'univ' : 'hs');
+        if (!sKey) return;
+        const sName = sKey;
         if (!schoolMap[sName]) {
-            schoolMap[sName] = { name: sName, players: [], totPts: 0, totReb: 0, totAst: 0, sumPpg: 0 };
+            schoolMap[sName] = { name: '', raws: [], players: [], totPts: 0, totReb: 0, totAst: 0, sumPpg: 0 };
         }
+        schoolMap[sName].raws.push(String(p[key]).trim());
         schoolMap[sName].players.push(p);
         schoolMap[sName].totPts += (p['通算']?.['ポイント'] || 0);
         schoolMap[sName].totReb += (p['通算']?.['トータルリバウンド数'] || 0);
@@ -9644,6 +9706,7 @@ function renderFanZoneSchoolRanking() {
         schoolMap[sName].sumPpg += (p['ポイント'] || 0);
     });
 
+    Object.values(schoolMap).forEach(sc => { sc.name = pickSchoolLabel(sc.raws); });
     const list = Object.values(schoolMap).sort((a, b) => {
         if (b.totPts !== a.totPts) return b.totPts - a.totPts;
         return b.players.length - a.players.length;
