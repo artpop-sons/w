@@ -609,6 +609,5 @@
         bindEvents();
     }
 
-    window.openUpdateHistoryModal = openModal;
     window.resetUpdateHistoryCache = resetHistoryState;
 })();

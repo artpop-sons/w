@@ -533,15 +533,6 @@ body.french-casual-theme section#tab-player.tab-panel .btn-copy-player-url.is-co
     color: #FFFFFF;
 }
 
-body.french-casual-theme section#tab-player.tab-panel .jersey-badge-mini {
-    background-color: var(--ed-accent-navy, #182936);
-    background-image: none;
-    color: #FFFFFF;
-    border: 1px solid var(--ed-accent-navy, #182936);
-    border-radius: var(--ed-radius, 0);
-    box-shadow: none;
-}
-
 body.french-casual-theme section#tab-player.tab-panel .profile-bio-grid,
 body.french-casual-theme section#tab-player.tab-panel .profile-career-badges,
 body.french-casual-theme section#tab-player.tab-panel .profile-team-highlights,
@@ -1499,12 +1490,6 @@ html[data-theme="dark"] body.french-casual-theme section#tab-player.tab-panel .c
     background-color: #242C36;
     color: #E6EDF3;
     border-right-color: var(--dm-border-subtle, #30363D);
-}
-
-html[data-theme="dark"] body.french-casual-theme section#tab-player.tab-panel .jersey-badge-mini {
-    background-color: #2D3947;
-    border-color: rgba(230, 237, 243, 0.28);
-    color: #F0F6FC;
 }
 
 html[data-theme="dark"] body.french-casual-theme section#tab-player.tab-panel .tp-team-select:focus-visible,

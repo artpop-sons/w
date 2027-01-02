@@ -469,10 +469,8 @@ html[data-theme="dark"] .table-scroll-hint-pill {
    - [EDITORIAL] 移行済み：!important・角丸・左太線・青系色を中立化
    ========================================================================= */
 #tab-player .career-ms-note-pill,
-#tab-player .career-ms-rem-badge,
 #tab-player .wl-badge,
-#tab-player .sim-score-pill,
-#tab-player .jersey-badge-mini {
+#tab-player .sim-score-pill {
     background: transparent !important;
     border: none !important;
     border-radius: 0 !important;
@@ -491,18 +489,10 @@ html[data-theme="dark"] .table-scroll-hint-pill {
     font-weight: 600;
 }
 
-#tab-player .career-ms-rem-badge,
-#tab-player .sim-score-pill,
-#tab-player .jersey-badge-mini {
+#tab-player .sim-score-pill {
     color: #1B2742 !important;
     color: #182936;
     font-weight: 700;
-}
-
-#tab-player .career-ms-rem-badge.is-imminent {
-    color: #D63649 !important;
-    color: #8C343A;
-    font-weight: 800;
 }
 
 #tab-player .wl-badge.wl-w {
@@ -572,15 +562,12 @@ html[data-theme="dark"] #tab-player .alumni-chip small {
     color: #A5B1BF;
 }
 
-html[data-theme="dark"] #tab-player .career-ms-rem-badge,
 html[data-theme="dark"] #tab-player .sim-score-pill,
-html[data-theme="dark"] #tab-player .jersey-badge-mini,
 html[data-theme="dark"] #tab-player .wl-badge.wl-w {
     color: #93C5FD !important;
     color: #E6EDF3;
 }
 
-html[data-theme="dark"] #tab-player .career-ms-rem-badge.is-imminent,
 html[data-theme="dark"] #tab-player .wl-badge.wl-l {
     color: #FB7185 !important;
     color: #E58C92;
@@ -849,9 +836,7 @@ html[data-theme="dark"] #update-history-modal .uh-filter-btn.is-active {
 #tab-pbp .pbp-launcher-div-pill,
 #tab-pbp .pbp-cached-pill,
 #tab-compare .player-selector-badge,
-#tab-compare .badge-count,
-#tab-nba .beta-badge,
-.beta-badge {
+#tab-compare .badge-count {
     background: transparent !important;
     border: none !important;
     border-radius: 0 !important;
@@ -874,10 +859,6 @@ html[data-theme="dark"] #update-history-modal .uh-filter-btn.is-active {
     color: #2E5E4E !important;
 }
 
-.beta-badge {
-    color: #9E7E45 !important;
-}
-
 html[data-theme="dark"] #tab-pbp .pbp-launcher-div-pill,
 html[data-theme="dark"] #tab-compare .player-selector-badge,
 html[data-theme="dark"] #tab-compare .badge-count {
@@ -887,10 +868,6 @@ html[data-theme="dark"] #tab-compare .badge-count {
 html[data-theme="dark"] #tab-pbp .pbp-launcher-div-pill.future,
 html[data-theme="dark"] #tab-pbp .pbp-cached-pill {
     color: #34D399 !important;
-}
-
-html[data-theme="dark"] .beta-badge {
-    color: #FBBF24 !important;
 }
 
 /* =========================================================================

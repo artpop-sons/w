@@ -472,9 +472,7 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
     }
 
     body.french-casual-theme .nav-accordion-label,
-    body.french-casual-theme .nav-accordion-current,
-    body.french-casual-theme:not(.font-size-small) .nav-accordion-label,
-    body.french-casual-theme:not(.font-size-small) .nav-accordion-current {
+    body.french-casual-theme:not(.font-size-small) .nav-accordion-label {
         font-size: 14px;
     }
 
@@ -589,8 +587,7 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         font-size: 13px;
     }
 
-    body.french-casual-theme.font-size-small .nav-accordion-label,
-    body.french-casual-theme.font-size-small .nav-accordion-current {
+    body.french-casual-theme.font-size-small .nav-accordion-label {
         font-size: 12.5px;
     }
 
@@ -627,8 +624,7 @@ body.french-casual-theme .header-font-lang-row .font-size-toggle .toggle-label {
         font-size: 16.5px;
     }
 
-    body.french-casual-theme.font-size-large .nav-accordion-label,
-    body.french-casual-theme.font-size-large .nav-accordion-current {
+    body.french-casual-theme.font-size-large .nav-accordion-label {
         font-size: 16px;
     }
 

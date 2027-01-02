@@ -839,12 +839,6 @@ body.french-casual-theme .alumni-chip:hover {
     color: var(--fc-primary);
 }
 
-body.french-casual-theme .jersey-badge-mini,
-body.french-casual-theme .jersey-circle {
-    background: var(--fc-primary);
-    box-shadow: 0 2px 6px rgba(27, 39, 66, 0.16);
-}
-
 /* テーブル強調列・高度分析（PBP）・モーダル */
 body.french-casual-theme .highlight-col {
     background-color: rgba(158, 126, 69, 0.08);
@@ -887,54 +881,7 @@ body.french-casual-theme .wimpact-modal-header {
     background: #FDFAF6;
 }
 
-body.french-casual-theme .source-badge {
-    background: #FAF8F4;
-    border-color: var(--fc-primary-border);
-    color: var(--fc-primary);
-}
-
-body.french-casual-theme .btn-upload {
-    color: var(--fc-primary);
-    border-color: var(--fc-primary-border);
-}
-
-body.french-casual-theme .btn-upload:hover {
-    background: var(--fc-primary-soft);
-}
-
 /* ご利用ガイド：お問い合わせ Xアカウントボタン */
-body.french-casual-theme .notice-contact-actions {
-    margin-top: 14px;
-}
-
-body.french-casual-theme .notice-x-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 18px;
-    border-radius: 999px;
-    background: var(--fc-primary);
-    border: 1px solid var(--fc-primary);
-    color: #FFFFFF;
-    font-family: var(--fc-font-jp);
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 2px 8px rgba(27, 39, 66, 0.14);
-    transition: background 0.16s ease, border-color 0.16s ease, transform 0.15s ease;
-}
-
-body.french-casual-theme .notice-x-btn:hover {
-    background: var(--fc-accent);
-    border-color: var(--fc-accent);
-    color: #FFFFFF;
-    transform: translateY(-1px);
-}
-
-body.french-casual-theme .notice-x-logo {
-    font-size: 15px;
-    line-height: 1;
-}
 
 /* ご利用ガイド：Formspree お問い合わせフォーム */
 body.french-casual-theme .notice-contact-form-wrap {
@@ -1146,8 +1093,7 @@ body.french-casual-theme:not(.font-size-small) .nav-accordion-toggle {
     font-size: 13.5px;
 }
 
-body.french-casual-theme:not(.font-size-small) .nav-accordion-label,
-body.french-casual-theme:not(.font-size-small) .nav-accordion-current {
+body.french-casual-theme:not(.font-size-small) .nav-accordion-label {
     font-size: 13.5px;
 }
 
@@ -1231,10 +1177,6 @@ body.french-casual-theme:not(.font-size-small) .section-title {
 body.french-casual-theme:not(.font-size-small) .section-desc {
     font-size: 14.5px;
     line-height: 1.7;
-}
-
-body.french-casual-theme:not(.font-size-small) .fanzone-subhead {
-    font-size: 16px;
 }
 
 /* HOME クイック選手検索 */
@@ -1500,7 +1442,6 @@ body.french-casual-theme:not(.font-size-small) .pcb-title {
 
 body.french-casual-theme:not(.font-size-small) .pcb-kicker,
 body.french-casual-theme:not(.font-size-small) .pcb-note,
-body.french-casual-theme:not(.font-size-small) .career-ms-foot,
 body.french-casual-theme:not(.font-size-small) .career-ms-note-pill {
     font-size: 12px;
 }
@@ -1509,21 +1450,6 @@ body.french-casual-theme:not(.font-size-small) .career-ticket-badge,
 body.french-casual-theme:not(.font-size-small) .ct-cat,
 body.french-casual-theme:not(.font-size-small) .ct-val {
     font-size: 13px;
-}
-
-body.french-casual-theme:not(.font-size-small) .career-ms-label {
-    font-size: 13px;
-}
-
-body.french-casual-theme:not(.font-size-small) .career-ms-label small {
-    font-size: 11.5px;
-}
-
-body.french-casual-theme:not(.font-size-small) .career-ms-cur,
-body.french-casual-theme:not(.font-size-small) .career-ms-cur b,
-body.french-casual-theme:not(.font-size-small) .career-ms-rem-badge,
-body.french-casual-theme:not(.font-size-small) .career-ms-rem-badge b {
-    font-size: 14.5px;
 }
 
 /* 記録達成クラブ */
@@ -1617,8 +1543,7 @@ body.french-casual-theme:not(.font-size-small) .modal-header h2 {
     font-size: 17.5px;
 }
 
-body.french-casual-theme:not(.font-size-small) .notice-ext-link,
-body.french-casual-theme:not(.font-size-small) .notice-x-btn {
+body.french-casual-theme:not(.font-size-small) .notice-ext-link {
     font-size: 14px;
 }
 
@@ -1662,8 +1587,7 @@ body.french-casual-theme.font-size-large .nav-accordion-toggle {
     font-size: 15.5px;
 }
 
-body.french-casual-theme.font-size-large .nav-accordion-label,
-body.french-casual-theme.font-size-large .nav-accordion-current {
+body.french-casual-theme.font-size-large .nav-accordion-label {
     font-size: 15.5px;
 }
 
@@ -1708,10 +1632,6 @@ body.french-casual-theme.font-size-large .section-title {
 body.french-casual-theme.font-size-large .section-desc {
     font-size: 16.5px;
     line-height: 1.75;
-}
-
-body.french-casual-theme.font-size-large .fanzone-subhead {
-    font-size: 18px;
 }
 
 /* HOME クイック選手検索 */
@@ -1968,7 +1888,6 @@ body.french-casual-theme.font-size-large .pcb-title {
 
 body.french-casual-theme.font-size-large .pcb-kicker,
 body.french-casual-theme.font-size-large .pcb-note,
-body.french-casual-theme.font-size-large .career-ms-foot,
 body.french-casual-theme.font-size-large .career-ms-note-pill {
     font-size: 13.5px;
 }
@@ -1977,21 +1896,6 @@ body.french-casual-theme.font-size-large .career-ticket-badge,
 body.french-casual-theme.font-size-large .ct-cat,
 body.french-casual-theme.font-size-large .ct-val {
     font-size: 14.5px;
-}
-
-body.french-casual-theme.font-size-large .career-ms-label {
-    font-size: 14.5px;
-}
-
-body.french-casual-theme.font-size-large .career-ms-label small {
-    font-size: 13px;
-}
-
-body.french-casual-theme.font-size-large .career-ms-cur,
-body.french-casual-theme.font-size-large .career-ms-cur b,
-body.french-casual-theme.font-size-large .career-ms-rem-badge,
-body.french-casual-theme.font-size-large .career-ms-rem-badge b {
-    font-size: 16px;
 }
 
 /* 記録達成クラブ */
@@ -2084,8 +1988,7 @@ body.french-casual-theme.font-size-large .modal-header h2 {
     font-size: 19.5px;
 }
 
-body.french-casual-theme.font-size-large .notice-ext-link,
-body.french-casual-theme.font-size-large .notice-x-btn {
+body.french-casual-theme.font-size-large .notice-ext-link {
     font-size: 15.5px;
 }
 
@@ -3371,12 +3274,10 @@ body.french-casual-theme:not(.font-size-small) .btn-toggle-charts { font-size: 1
 body.french-casual-theme:not(.font-size-small) .official-link-badge,
 body.french-casual-theme:not(.font-size-small) .team-links-div-badge { font-size: 12px; }
 body.french-casual-theme:not(.font-size-small) .official-link-host { font-size: 12.5px; }
-body.french-casual-theme:not(.font-size-small) .notice-header-back-btn,
 body.french-casual-theme:not(.font-size-small) .notice-num,
 body.french-casual-theme:not(.font-size-small) .admin-msg-sign-date,
 body.french-casual-theme:not(.font-size-small) .admin-msg-dev-btn,
 body.french-casual-theme:not(.font-size-small) .admin-msg-notice-link { font-size: 13px; }
-body.french-casual-theme:not(.font-size-small) .notice-bottom-back-btn,
 body.french-casual-theme:not(.font-size-small) .admin-msg-sign-name { font-size: 14.5px; }
 body.french-casual-theme:not(.font-size-small) .notice-contact-form-title,
 body.french-casual-theme:not(.font-size-small) .notice-form-submit { font-size: 15px; }
@@ -3424,12 +3325,10 @@ body.french-casual-theme.font-size-large .btn-toggle-charts { font-size: 16px; }
 body.french-casual-theme.font-size-large .official-link-badge,
 body.french-casual-theme.font-size-large .team-links-div-badge { font-size: 13.5px; }
 body.french-casual-theme.font-size-large .official-link-host { font-size: 14px; }
-body.french-casual-theme.font-size-large .notice-header-back-btn,
 body.french-casual-theme.font-size-large .notice-num,
 body.french-casual-theme.font-size-large .admin-msg-sign-date,
 body.french-casual-theme.font-size-large .admin-msg-dev-btn,
 body.french-casual-theme.font-size-large .admin-msg-notice-link { font-size: 14.5px; }
-body.french-casual-theme.font-size-large .notice-bottom-back-btn,
 body.french-casual-theme.font-size-large .admin-msg-sign-name { font-size: 16px; }
 body.french-casual-theme.font-size-large .notice-contact-form-title,
 body.french-casual-theme.font-size-large .notice-form-submit { font-size: 16.5px; }

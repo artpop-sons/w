@@ -88,7 +88,7 @@
     const UI_EXACT_EN = {
         // ヘッダー・ナビ
         'いつもの女子バスケ観戦に、ささやかなワクワクを': "A Little Extra Spark for Every Women's Basketball Game",
-        'いつもの女子バスケ観戦に、ささやかなワクワクを+': "A Little Extra Spark for Every Women's Basketball Game+",
+        'いつもの女子バスケ観戦に、ささやかなワクワクを+': "Extra Spark for Every Women's Basketball Game",
         'W+ | いつもの女子バスケ観戦に、ささやかなワクワクを': "W+ | A Little Extra Spark for Every Women's Basketball Game",
         'W+ | いつもの女子バスケ観戦に、ささやかなワクワクを+': "W+ | A Little Extra Spark for Every Women's Basketball Game+",
         'W+ | いつもの女子バスケ観戦に、': "W+ | A Little Extra Spark ",
@@ -97,6 +97,8 @@
         'ファンサイト': 'Fan Site',
         '管理人からのメッセージ': 'Note from Admin',
         'W+(ダブリュー・プラス)について': 'About W+',
+        'W+(ダブリュー・プラス)はニュース・日程＆見どころから、順位・選手プロフィール＆通算記録達成クラブまでをまとめた Wリーグ 応援ファンサイト': 'W+ is a W-League fan site featuring news, schedules & previews, standings, player profiles & the All-Time Milestone Club',
+        'W+(ダブリュー・プラス)は対戦の見どころやハイライト動画等で楽しむWリーグ応援サイト': 'W+ is a W-League fan site featuring matchup previews, video highlights & more',
         '更新情報：': 'Updates: ',
         '試合データ：': 'Games: ',
         'ディビジョン:': 'Division:',
@@ -104,11 +106,12 @@
         'フューチャー': 'Future',
         '全リーグ': 'All Divisions',
         'チーム情報を見る': 'Team Profile',
-        '※ 円ゲージはリーグ内相対評価（平均失点は少ないほど高評価）': '* Ring gauge shows relative league standing (lower OPPG ranks higher)',
+        '※ 円ゲージはリーグ内相対評価（平均失点は少ないほど高評価）': '* Ring gauge shows relative league standing (lower OPP PPG ranks higher)',
+        'Wリーグ プレミア': 'W-League Premier',
         'Wリーグ フューチャー': 'W-League Future',
         'Wリーグ': 'W-League',
         'NBAルール': 'NBA Rules',
-        '文字サイズ:': 'Text:',
+        '文字サイズ:': 'Text Size:',
         'フォント:': 'Font:',
         '文字:': 'Size:',
         'ライト': 'Light',
@@ -123,7 +126,7 @@
         '🌟 試合日程＆見どころ': 'Schedule & Previews',
         '🏆 チーム順位＆個人成績': 'Standings & Leaders',
         '⛹️‍♀️ チーム＆選手プロフィール': 'Teams & Players',
-        '記録達成クラブ': 'Career Club',
+        '記録達成クラブ': 'Milestone Club',
         '🎬 動画シアター': 'Video Theater',
         '🔗 観戦・公式リンク': 'Watch & Official Links',
         '📘 今日のバスケ1分ルール': 'Daily 1-Min Rule',
@@ -149,13 +152,13 @@
         '週末のWリーグ、やさしくおさらい。': 'Weekend W-League, Made Simple.',
         'W+ 貢献内訳データ': 'W+ Impact Breakdown',
         'WIA+ (総合貢献度)': 'WIA+ (Overall Impact)',
-        '攻撃権創出 (OR+STL)': 'Extra Poss. (OR+STL)',
-        '守備的圧力 (DR+2×Stocks)': 'Def. Stops (DR+2×Stocks)',
-        '堅実性 ((P+R+A)/TO)': 'Reliability ((P+R+A)/TO)',
-        '創出得点': 'PTS CREATED',
+        '攻撃権創出 (OR+STL)': 'Extra Poss. (ORB+STL)',
+        '守備的圧力 (DR+2×Stocks)': 'Def. Pressure (DRB+2×Stocks)',
+        '堅実性 ((P+R+A)/TO)': 'Reliability ((P+R+A)/TOV)',
+        '創出得点': 'PTS Created',
         '接戦決着': 'Close Finish',
         '注目記録': 'Featured Stat',
-        '6TH PLAYER #1': 'TOP 6TH PLAYER',
+        '6TH PLAYER #1': 'Top 6th Player',
 
         // HOME 主要セクション・SNS・バナー
         '部門リーダー': 'Category Leaders',
@@ -167,8 +170,8 @@
         '全試合日程・会場を見る →': 'Full Schedule & Venues →',
         '記録達成カウントダウン': 'Milestone Watch',
         '記録達成おめでとう': 'Milestone Achieved',
-        'まもなく達成': 'Upcoming Countdown',
-        '記録達成クラブはこちら →': 'View Career Club →',
+        'まもなく達成': 'Approaching Milestone',
+        '記録達成クラブはこちら →': 'View Milestone Club →',
         'Wリーグ・女子バスケ 最新ニュース': 'Latest W-League & Women\'s Basketball News',
         'すべて': 'All',
         '全員': 'All',
@@ -230,8 +233,8 @@
         'ベンチWIA+': 'Bench WIA+',
 
         // 記録達成クラブ
-        '公式戦通算 記録達成クラブ一覧': 'All-Time Career Club Roster',
-        '公式戦通算 記録達成クラブ': 'All-Time Career Club',
+        '公式戦通算 記録達成クラブ一覧': 'All-Time Milestone Club Roster',
+        '公式戦通算 記録達成クラブ': 'All-Time Milestone Club',
         'プレーオフ含む': 'Incl. Playoffs',
         'シーズン登録': 'Season Status',
         '選択中ディビジョン': 'Selected Division',
@@ -263,7 +266,7 @@
         'ミスの少ない堅実なプレーでチームを支えた': 'Anchored the team with steady, low-turnover play',
         '攻守にわたる積極的なプレーでチームの勝利に貢献': 'Made aggressive two-way plays to propel the win',
         '攻守にわたる積極的なプレーでチームを牽引': 'Led the team with aggressive two-way play',
-        'TO 0（ミスなし）': '0 TO (Clean)',
+        'TO 0（ミスなし）': '0 TOV (Clean)',
 
         // 表ヘッダー・基本スタッツラベル
         '順位': 'Rank',
@@ -274,11 +277,11 @@
         '試合': 'GP',
         '試合数': 'GP',
         '勝-敗': 'W-L',
-        '勝率': 'Win%',
+        '勝率': 'WIN%',
         '失点': 'OPP PTS',
-        '得失点差': 'Diff',
+        '得失点差': 'DIFF',
         '攻撃権創出': 'Extra Poss.',
-        '守備的圧力': 'Def. Stops',
+        '守備的圧力': 'Def. Pressure',
         '堅実性': 'Reliability',
         '対戦予習': 'Preview',
         '週': 'Week',
@@ -292,14 +295,14 @@
         '試合中': 'In Progress',
         '前半終了時点スコア': 'Halftime Score',
         '試合終了後に最終スコアへ更新': 'Final score updates after game',
-        '平均失点': 'OPPG',
+        '平均失点': 'OPP PPG',
         'スターター': 'Starter',
         'ベンチ': 'Bench',
         'ベンチ比': 'Bench %',
         '平均リバウンド': 'RPG',
         '平均出場時間': 'MPG',
         '出場時間': 'MIN',
-        '出場分': 'MPG',
+        '出場分': 'MIN',
         '身長': 'HT',
         '年齡': 'Age',
         '年齢': 'Age',
@@ -313,12 +316,14 @@
         '最新2試合': 'Latest 2 Games',
         '公式YouTube': 'Official YouTube',
         '公式YouTube ↗': 'Official YouTube ↗',
+        '条件をリセット': 'Reset Filters',
+        'リセット': 'Reset',
         '全チーム': 'All Teams',
         '表示中': 'Current',
         '該当する選手が見つかりません': 'No matching players found',
         '点': 'pts',
         '分': 'min',
-        '創出': 'OFF',
+        '創出': 'Extra Poss.',
         '通算得点': 'Career PTS',
         '通算リバウンド': 'Career REB',
         '通算アシスト': 'Career AST',
@@ -329,15 +334,16 @@
         'カードをタップで当日を表示': 'Tap a card to view that day',
         '暫定': 'Provisional',
         'W+ Original Picks': 'W+ Original Picks',
-        '※ W+独自のスタッツ集計による自動選出': '※ Auto-selected via W+ custom stats',
+        '※ W+独自のスタッツ集計による自動選出': '* Auto-selected via W+ custom stats',
         'W+独自のスタッツ集計による自動選出': 'Auto-selected via W+ custom stats',
         '得点': 'PTS',
         '得点王': 'Top Scorer',
-        '3P王': '3PT Leader',
+        '3P王': '3P Leader',
         '守備王': 'Best Defender',
-        '6thプレイヤー': 'Best 6th Player',
-        'アシスト': 'Playmaker',
-        'OR王': 'Second Chance',
+        '6thプレイヤー': '6th Player',
+        'アシスト王': 'Assists Leader',
+        'アシスト': 'Assists',
+        'OR王': 'ORB Leader',
         '基本プロフィール・経歴': 'Basic Profile & Career',
         '折りたたむ': 'Show less',
         'ポジション': 'POS',
@@ -346,8 +352,10 @@
         '生年月日': 'Birthdate',
         '出身地': 'Hometown',
         'プレイ歴': 'Career History',
-        'ベンチ入り': 'On Bench',
-        '途中出場': 'Off Bench',
+        'ベンチ入り': 'Active',
+        '途中出場': 'Off the Bench',
+        '先発出場': 'GS',
+        '先発数': 'GS',
         '先発': 'Starter',
         '守備': 'Defense',
         'オフェンス': 'Offense',
@@ -548,16 +556,16 @@
         'FG成功率': 'FG%',
         'FT成功率': 'FT%',
         '3P成功率': '3P%',
-        '出場試合 / 平均MIN': 'GP / AVG MIN',
+        '出場試合 / 平均MIN': 'GP / MPG',
         '大会平均出場時間': 'Tournament MPG',
         '平均得点 (PPG)': 'PPG',
         'リバウンド (RPG)': 'RPG',
         'アシスト (APG)': 'APG',
         '2P成功率': '2P%',
         'FG% / FT%': 'FG% / FT%',
-        'STL / BLK (平均)': 'STL / BLK (AVG)',
-        '1試合平均': 'Per game',
-        '1試合平均 (STL / BLK)': 'Per game (STL / BLK)',
+        'STL / BLK (平均)': 'STL/BLK (PG)',
+        '1試合平均': 'Per Game',
+        '1試合平均 (STL / BLK)': 'Per Game (STL/BLK)',
         '大会総得点': 'Total PTS',
         '平均アシスト': 'APG',
         '平均スティール': 'SPG',
@@ -573,7 +581,7 @@
         '3P成功率 (3P%)': '3-Point % (3P%)',
         '3P成功率 (3P%) [注目]': '3-Point % (3P%) [Key]',
         'FT成功率 (FT%)': 'Free Throw % (FT%)',
-        'AST / TO 比': 'AST / TO Ratio',
+        'AST / TO 比': 'AST/TO Ratio',
         '平均リバウンド (TR平均)': 'Rebounds Per Game (RPG)',
         '2P成功率 (2P%・参考)': '2-Point % (2P%, Ref.)',
         '平均オフェンスREB (ORB平均・参考)': 'Offensive Rebounds (ORPG, Ref.)',
@@ -713,7 +721,7 @@
         '言語切替': 'Language switcher',
         '表示言語を切り替えます（JP：日本語 / EN：English）': 'Switch display language (JP / EN)',
         '日本語 (Japanese)': 'Japanese (日本語)',
-        '文字サイズ切替': 'Font size switcher',
+        '文字サイズ切替': 'Text size switcher',
         'サイト全体の文字サイズを切り替えます（S：コンパクト / M：標準 / L：大きめ）': 'Adjust text size (S / M / L)',
         '文字サイズ：コンパクト（S）': 'Text size: Small (S)',
         '文字サイズ：標準（M）': 'Text size: Medium (M)',
@@ -741,7 +749,7 @@
         'ここだけのオリジナル指標': 'W+ Original Metric',
         '第93回 皇后杯 トーナメント表': '93rd Empress\'s Cup Bracket',
         '表示対象ディビジョン': 'Division filter',
-        '記録達成クラブ部門': 'Career Club categories',
+        '記録達成クラブ部門': 'Milestone Club categories',
         'クラブランク凡例': 'Club tier legend',
         'チーム＆選手表示切替': 'Switch Teams / Players view',
         '1分ルールクイズを開く': 'Open 1-Min Rule Quiz',
@@ -821,13 +829,13 @@
         'ディフェンスリバウンド': 'Defensive Rebounds',
         'トータルリバウンド': 'Total Rebounds',
         'ターンオーバー': 'Turnovers',
-        '攻撃権創出 (OR + STL)': 'Extra Possessions (OR + STL)',
-        '守備的圧力 (DR + 2×(STL+BLK))': 'Defensive Stops (DR + 2×(STL+BLK))',
-        '堅実性 ((PTS+TR+AST)/TO)': 'Reliability ((PTS+TR+AST)/TO)',
+        '攻撃権創出 (OR + STL)': 'Extra Possessions (ORB + STL)',
+        '守備的圧力 (DR + 2×(STL+BLK))': 'Defensive Pressure (DRB + 2×(STL+BLK))',
+        '堅実性 ((PTS+TR+AST)/TO)': 'Reliability ((PTS+REB+AST)/TOV)',
         'W-League Impact Analytics（BPM 2.0 × PBP 融合スコア）': 'W-League Impact Analytics (BPM 2.0 × PBP Hybrid Score)',
         'ベンチ出場試合の合算スタッツから算出した WIA+（シーズン総合と同基準）': 'Bench WIA+ calculated from games played off the bench',
         '2026-27 アーリーエントリー': '2026-27 Early Entry',
-        '比較基準大会': 'Primary baseline tournament',
+        '比較基準大会': 'Baseline Tournament',
         '大会スタッツ切替': 'Switch tournament stats',
         '身長・ポジション帯分布プロット': 'Height & position distribution plot'
     };
@@ -963,8 +971,11 @@
                 const enWords = en.split(/\s+/);
                 const enLast = enWords[enWords.length - 1] || '';
                 if (/[・･]/.test(jp)) {
-                    const dotTail = jp.split(/[・･]/).pop();
+                    const dotParts = jp.split(/[・･]/).map(s => s.trim()).filter(Boolean);
+                    const dotHead = dotParts[0];
+                    const dotTail = dotParts[dotParts.length - 1];
                     addSurname(dotTail, enLast);
+                    if (dotHead && enWords[0]) addSurname(dotHead, enWords[0]);
                 } else {
                     const firstTok = normalizeJpSpaces(jp).split(' ')[0];
                     addSurname(firstTok, enLast);
@@ -1280,7 +1291,7 @@
         }
         if ((m = text.match(/^(本人平均|時点平均)\s*([\d.]+)\s*\/\s*リーグ基準\s*([\d.]+)$/))) {
             const prefix = m[1] === '本人平均' ? 'Season Avg' : 'Avg to Date';
-            return `${prefix} ${m[2]} / League Base ${m[3]}`;
+            return `${prefix} ${m[2]} / League Avg ${m[3]}`;
         }
         if ((m = text.match(/^ベンチ平均\s*WIA\+\s*([\d.]+)\s*\((\d+)\/(\d+)試合\)$/))) {
             return `Bench Avg WIA+ ${m[1]} (${m[2]}/${m[3]} GP)`;
@@ -1293,13 +1304,13 @@
             return `${m[1]} Game WIA+`;
         }
         if ((m = text.match(/^(\d{1,2}\/\d{1,2})\s+守備的圧力$/))) {
-            return `${m[1]} Def. Stops`;
+            return `${m[1]} Def. Pressure`;
         }
         if ((m = text.match(/^リーグ基準\s*([\d.]+)\s*の\s*([\d.]+)倍$/))) {
-            return `${m[2]}x League Base (${m[1]})`;
+            return `${m[2]}x League Avg (${m[1]})`;
         }
         if ((m = text.match(/^ベンチ出場\s*(\d+)\s*\/\s*(\d+)\s*試合[（(]平均([\d.]+)得点[）)]$/))) {
-            return `Off Bench ${m[1]}/${m[2]} GP (${m[3]} PPG)`;
+            return `Off the Bench ${m[1]}/${m[2]} GP (${m[3]} PPG)`;
         }
         if ((m = text.match(/^リーグ平均\s*([\d.]+)%[（(]全(\d+)チーム最小[）)]$/))) {
             return `League Avg ${m[1]}% (Lowest of ${m[2]} Teams)`;
@@ -1416,7 +1427,7 @@
             return `Powered the offense with efficient shooting (${m[1]}% FG)`;
         }
         if ((m = text.match(/^TO (\d+)（A\/TO ([\d.]+)）$/))) {
-            return `${m[1]} TO (A/TO ${m[2]})`;
+            return `${m[1]} TO (AST/TO ${m[2]})`;
         }
         if ((m = text.match(/^チーム得点シェア (\d+)%$/))) {
             return `Team PTS Share ${m[1]}%`;
@@ -1472,6 +1483,9 @@
         if ((m = text.match(/^(\d+)得点$/))) {
             return `${m[1]} PTS`;
         }
+        if ((m = text.match(/^各(\d+)得点$/))) {
+            return `${m[1]} PTS`;
+        }
         if ((m = text.match(/^(\d+)\s*\/\s*(\d+)本$/))) {
             return `${m[1]}/${m[2]}`;
         }
@@ -1481,7 +1495,31 @@
         if ((m = text.match(/^計(\d+)本$/))) {
             return `${m[1]} total`;
         }
-        if ((m = text.match(/^(2P|3P|FT|FG|OR|ORB|DR|DRB|REB|TR|AST|STL|BLK)\s*(\d+)本$/))) {
+        if ((m = text.match(/^シェア\s*(\d+)%$/))) {
+            return `${m[1]}% of Team PTS`;
+        }
+        if ((m = text.match(/^(?:(.+?)\s+)?チーム得点の\s*(\d+)%$/))) {
+            return m[1] ? `${translateEntityName(m[1], true)} · ${m[2]}% of Team PTS` : `${m[2]}% of Team PTS`;
+        }
+        if ((m = text.match(/^(?:(.+?)\s+)?チームASTの\s*(\d+)%$/))) {
+            return m[1] ? `${translateEntityName(m[1], true)} · ${m[2]}% of Team AST` : `${m[2]}% of Team AST`;
+        }
+        if ((m = text.match(/^(.+?)\s+3P成功率$/))) {
+            return `${translateEntityName(m[1], true)} 3P%`;
+        }
+        if ((m = text.match(/^(.+?)\s+((?:STL|BLK|ORB|DRB|2P|3P|FT)\s+\d+(?:・(?:STL|BLK|ORB|DRB|2P|3P|FT)\s+\d+)*)$/))) {
+            return `${translateEntityName(m[1], true)} ${m[2]}`;
+        }
+        if ((m = text.match(/^3P\s*(?:各)?(\d+)本$/))) {
+            return `${m[1]} 3PM`;
+        }
+        if ((m = text.match(/^OR\s*(?:各)?(\d+)本$/))) {
+            return `${m[1]} ORB`;
+        }
+        if ((m = text.match(/^(?:各)?(\d+)アシスト$/))) {
+            return `${m[1]} AST`;
+        }
+        if ((m = text.match(/^(2P|FT|FG|ORB|DR|DRB|REB|TR|AST|STL|BLK)\s*(\d+)本$/))) {
             return `${m[1]} ${m[2]}`;
         }
         if ((m = text.match(/^(\d+)本目\s*\((.+?)\)$/))) {
@@ -1527,9 +1565,6 @@
         }
         if ((m = text.match(/^(\d+)部門$/))) {
             return `${m[1]} ${Number(m[1]) === 1 ? 'Category' : 'Categories'}`;
-        }
-        if ((m = text.match(/^OR\s*(\d+)本$/))) {
-            return `${m[1]} ORB`;
         }
         if ((m = text.match(/^全チーム\s*[（(](\d+)[）)]$/))) {
             return `All Teams (${m[1]})`;
@@ -1577,10 +1612,10 @@
             return `Total ${m[1]}`;
         }
         if ((m = text.match(/^計(\d+)本 \(OR (\d+) \/ DR (\d+)\)$/))) {
-            return `Total ${m[1]} (OR ${m[2]} / DR ${m[3]})`;
+            return `Total ${m[1]} (ORB ${m[2]} / DRB ${m[3]})`;
         }
         if ((m = text.match(/^計(\d+) \/ TO (\d+) \(A\/TO ([\d.]+)\)$/))) {
-            return `Total ${m[1]} / TO ${m[2]} (A/TO ${m[3]})`;
+            return `Total ${m[1]} / TO ${m[2]} (AST/TO ${m[3]})`;
         }
         if ((m = text.match(/^計 STL (\d+) \/ BLK (\d+)$/))) {
             return `Total STL ${m[1]} / BLK ${m[2]}`;
@@ -1622,7 +1657,7 @@
             return `${kMap[m[1]] || m[1]}: ${m[2]}`;
         }
         if ((m = text.match(/^A\/TO:\s*([\d.]+)$/))) {
-            return `A/TO: ${m[1]}`;
+            return `AST/TO: ${m[1]}`;
         }
         if ((m = text.match(/^(FG%|3P%|2P%|FT%):\s*([\d.]+%)(?:\s*\((\d+)位\))?$/))) {
             return `${m[1]}: ${m[2]}${m[3] ? ` (#${m[3]})` : ''}`;
@@ -1821,7 +1856,15 @@
     }
 
     const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'PATH', 'IFRAME']);
-    const SPLIT_NAME_SELECTOR = '.hn-marker-hl, .hn-duo-player-name, .hn-on-subject-name, .ma-mvp-name, .ma-winner-name, .ee-i18n-rich';
+    const SPLIT_NAME_SELECTOR = '.hn-marker-hl, .hn-duo-player-name, .hn-on-subject-name, .ma-mvp-name, .ma-winner-name, .ma-row-val, .ma-row-cat, .ee-i18n-rich';
+    const MA_CAT_EN_MAP = {
+        'TOP SCORER': [{ text: 'Top ', accent: false }, { text: 'Scorer', accent: true }],
+        '3PT LEADER': [{ text: '3P', accent: true }, { text: ' Leader', accent: false }],
+        'PLAYMAKER': [{ text: 'Assists', accent: true }, { text: ' Leader', accent: false }],
+        'SECOND CHANCE': [{ text: 'ORB', accent: true }, { text: ' Leader', accent: false }],
+        'BEST DEFENDER': [{ text: 'Best ', accent: false }, { text: 'Defender', accent: true }],
+        'BEST SIXTH PLAYER': [{ text: 'Top ', accent: false }, { text: '6th Player', accent: true }]
+    };
     const SURNAME_SCOPED_SELECTOR = '.hn-cover-index-player, .twp-mini-sp-surname, .twp-mvp-surname, .tp-chip-name, .tp-leader-name, .tp-leader-pair-btn, .ee-svg-roster-name';
     const TRANSLATABLE_ATTRS = [
         { attr: 'placeholder', origKey: 'i18nOrigPh', appliedKey: 'i18nAppliedPh' },
@@ -1940,9 +1983,46 @@
                 }
             }
 
+            // Matchday Leaders カテゴリ見出し（ツートン構造を保ちつつ i18n 方針に統一）
+            if (el.classList && el.classList.contains('ma-row-cat')) {
+                const combined = normalizeJpSpaces(el.textContent).toUpperCase();
+                const segs = MA_CAT_EN_MAP[combined];
+                if (segs && combined !== el.dataset.i18nJaApplied) {
+                    el.dataset.i18nJaHtml = el.innerHTML;
+                    el.dataset.i18nJaApplied = combined;
+                    el.innerHTML = segs.map(seg => `<span class="${seg.accent ? 'ma-row-cat-accent' : 'ma-row-cat-base'}">${seg.text}</span>`).join('');
+                    markNotranslate(el);
+                    continue;
+                }
+            }
+
+            // Matchday Leaders 数値＋単位（ma-val-num / ma-val-unit のスタイルを保ちつつ誤訳防止）
+            if (el.classList && el.classList.contains('ma-row-val')) {
+                const combined = normalizeJpSpaces(el.textContent);
+                if (combined && combined !== el.dataset.i18nJaApplied) {
+                    const catEl = el.closest && el.closest('.ma-duo-top-cell') && el.closest('.ma-duo-top-cell').querySelector('.ma-row-cat');
+                    const isDef = Boolean(catEl && String(catEl.textContent || '').toUpperCase().includes('DEFENDER'));
+                    const defMatch = isDef ? combined.match(/^(?:各)?(\d+)本$/) : null;
+                    const hit = defMatch ? `${defMatch[1]} STOCKS` : lookupExactOrPattern(combined);
+                    if (hit && hit !== combined) {
+                        const pm = hit.match(/^([+-]?\d+(?:\.\d+)?)(.*)$/);
+                        el.dataset.i18nJaHtml = el.innerHTML;
+                        el.dataset.i18nJaApplied = hit;
+                        if (pm) {
+                            const suf = pm[2] ? `<span class="ma-val-unit">${pm[2]}</span>` : '';
+                            el.innerHTML = `<span class="ma-val-num">${pm[1]}</span>${suf}`;
+                        } else {
+                            el.textContent = hit;
+                        }
+                        markNotranslate(el);
+                        continue;
+                    }
+                }
+            }
+
             // <span>で姓名分割されているコンテナ（.hn-marker-hl / .hn-duo-player-name / .ma-mvp-name / .ma-winner-name 等）
             if (isSplitTokenContainer(el)) {
-                const combined = normalizeJpSpaces(el.textContent);
+                const combined = normalizeJpSpaces(el.textContent).replace(/([・･])\s+/g, '$1');
                 if (combined && combined !== el.dataset.i18nJaApplied) {
                     const hit = lookupExactOrPattern(combined, true);
                     if (hit && hit !== combined) {

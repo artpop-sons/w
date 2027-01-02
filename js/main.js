@@ -464,9 +464,6 @@ function hydrateBundle(bundle, sourceLabel) {
     APP_STATE.bundle = bundle;
     APP_STATE.schedule = bundle.schedule || [];
 
-    const badge = document.getElementById('data-source-badge');
-    if (badge) badge.textContent = sourceLabel;
-
     applyLeagueDivision(APP_STATE.league || 'premier');
     syncEarlyEntryPlayersWithBundle();
     renderEarlyEntryQuickBanners();
@@ -2497,7 +2494,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = 'da628a74';
+    const I18N_SCRIPT_VER = '7f49d980';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {

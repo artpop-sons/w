@@ -166,7 +166,10 @@
         const disp = getLeaderDisplayName(rawName);
         const tokens = splitLeaderNameTokens(disp);
         if (!tokens.length) return '';
-        return tokens.map(t => `<span class="ma-name-tok">${esc(t)}</span>`).join(' ');
+        return tokens.map((t, i) => {
+            const sep = (i > 0 && !tokens[i - 1].endsWith('・')) ? ' ' : '';
+            return `${sep}<span class="ma-name-tok">${esc(t)}</span>`;
+        }).join('');
     }
 
     let awardsData = null;

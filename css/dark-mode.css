@@ -235,10 +235,6 @@ html[data-theme="dark"] .app-header {
     background: linear-gradient(135deg, var(--dm-bg-card) 0%, var(--dm-bg-card) 55%, var(--dm-primary-soft) 100%);
     border-bottom: 1px solid var(--fc-border);
 }
-html[data-theme="dark"] .brand-badge {
-    background: var(--dm-bg-card);
-    color: #8AB4F8;
-}
 html[data-theme="dark"] .last-updated-badge {
     background: var(--dm-primary-soft);
     border: 1px solid var(--fc-primary-border);
@@ -273,11 +269,6 @@ html[data-theme="dark"] body.french-casual-theme .brand-logo-img--dark {
 html[data-theme="dark"] .tagline-plus {
     color: #F3C6BE;
 }
-html[data-theme="dark"] .beta-badge {
-    background: var(--dm-bg-tint);
-    border: 1px solid var(--dm-amber-border);
-    color: #F0B96B;
-}
 html[data-theme="dark"] .brand-area .subtitle {
     color: var(--fc-ink-sub);
 }
@@ -297,18 +288,6 @@ html[data-theme="dark"] .pill-radio span:hover {
 }
 html[data-theme="dark"] .league-division-toggle {
     border-color: var(--fc-primary-border);
-    background: var(--dm-bg-card);
-}
-html[data-theme="dark"] .btn-upload {
-    background: var(--dm-bg-card);
-    color: #8AB4F8;
-    border: 1px solid var(--fc-border);
-}
-html[data-theme="dark"] .btn-upload:hover {
-    background: var(--dm-bg-card);
-}
-html[data-theme="dark"] .source-badge {
-    color: #8AB4F8;
     background: var(--dm-bg-card);
 }
 html[data-theme="dark"] .tab-btn {
@@ -397,10 +376,6 @@ html[data-theme="dark"] .home-top5-more-btn.is-warm-more {
     border-color: var(--fc-border);
     background: var(--dm-surface-glass-90);
     color: #F47A8A;
-}
-html[data-theme="dark"] .home-top5-more-btn.is-emerald-more {
-    border-color: var(--fc-sage-border);
-    background: var(--dm-surface-glass-90);
 }
 html[data-theme="dark"] .home-top5-more-btn.is-amber-more {
     border-color: var(--dm-amber-border);
@@ -743,9 +718,6 @@ html[data-theme="dark"] .wl-w {
     background: var(--dm-sage-soft);
     color: #5CC9A0;
 }
-html[data-theme="dark"] .heave-none-badge {
-    color: #6EE7B7;
-}
 html[data-theme="dark"] .wl-l {
     background: var(--dm-bg-tint);
     color: #F47A8A;
@@ -777,9 +749,6 @@ html[data-theme="dark"] .selector-group select {
     background-color: var(--dm-bg-card);
     border: 1.5px solid var(--fc-primary-border);
     color: var(--fc-ink);
-}
-html[data-theme="dark"] .jersey-badge-mini {
-    border: 2px solid var(--fc-border);
 }
 html[data-theme="dark"] .profile-bio-grid {
     color: var(--fc-ink-sub);
@@ -987,9 +956,6 @@ html[data-theme="dark"] .similar-item:hover {
 html[data-theme="dark"] .alumni-chip:hover {
     background: var(--dm-bg-card);
 }
-html[data-theme="dark"] .fanzone-subhead {
-    border-left: 4px solid var(--dm-amber-border);
-}
 html[data-theme="dark"] .best5-date-picker {
     background: var(--dm-bg-card);
     border: 1.5px solid var(--dm-amber-border);
@@ -1083,13 +1049,7 @@ html[data-theme="dark"] .nav-accordion-label {
     color: var(--fc-ink-muted);
 }
 }
-@media (min-width: 0px) {
-html[data-theme="dark"] .nav-accordion-current {
-    background: var(--dm-bg-card);
-    border: 1px solid var(--fc-primary-border);
-    color: #8AB4F8;
-}
-}
+
 @media (min-width: 0px) {
 html[data-theme="dark"] .nav-accordion-arrow {
     color: var(--fc-ink-muted);
@@ -1151,16 +1111,6 @@ html[data-theme="dark"] .nav-accordion-extras {
     border-top: 1px dashed var(--fc-border);
 }
 }
-html[data-theme="dark"] .notice-header-back-btn {
-    background: var(--dm-bg-card);
-    border: 1px solid var(--fc-border);
-    color: #8AB4F8;
-}
-html[data-theme="dark"] .notice-header-back-btn:hover {
-    background: var(--dm-bg-card);
-    border-color: var(--fc-primary-border);
-    color: #8AB4F8;
-}
 html[data-theme="dark"] .notice-num {
     background: var(--dm-primary-soft);
     color: #8AB4F8;
@@ -1173,14 +1123,8 @@ html[data-theme="dark"] .notice-num.green {
     background: var(--dm-sage-soft);
     color: #5CC9A0;
 }
-html[data-theme="dark"] .notice-bottom-back-btn {
-    border: 1px solid var(--fc-border);
-}
 html[data-theme="dark"] .dow-sun {
     color: #F47A8A;
-}
-html[data-theme="dark"] .notice-bottom-back-btn:hover {
-    background: var(--dm-bg-card);
 }
 html[data-theme="dark"] body.french-casual-theme .admin-msg-trigger {
     background: var(--dm-bg-card);
@@ -1431,19 +1375,11 @@ html[data-theme="dark"] body.french-casual-theme .app-footer {
 html[data-theme="dark"] .artpop-brand-footer {
     color: #9CA3AF;
 }
-html[data-theme="dark"] .artpop-brand-footer--compact {
-    border-top-color: var(--fc-border);
-}
 html[data-theme="dark"] .ap-footer-ghost-btn {
     color: var(--ap-ink-secondary, #B8C1CC);
 }
 html[data-theme="dark"] .ap-footer-ghost-btn:hover {
     color: var(--ap-ink, #E6EDF3);
-}
-html[data-theme="dark"] .notice-support-btn {
-    background: var(--dm-primary-bg) !important;
-    color: #E2E8F0 !important;
-    border-color: var(--fc-primary-border) !important;
 }
 html[data-theme="dark"] body.french-casual-theme #matchup-highlights-row>.matchup-hometown-box, html[data-theme="dark"] body.french-casual-theme #matchup-highlights-row>.matchup-birthday-box, html[data-theme="dark"] body.french-casual-theme #matchup-highlights-row>.matchup-milestone-box {
     background: var(--dm-bg-card);
@@ -1546,18 +1482,6 @@ html[data-theme="dark"] body.french-casual-theme .career-ticket-badge.t-legend .
 html[data-theme="dark"] body.french-casual-theme .career-ticket-badge.t-elite {
     background: linear-gradient(135deg, var(--dm-bg-card) 0%, var(--dm-bg-card) 100%);
 }
-html[data-theme="dark"] body.french-casual-theme .career-ms-rem-badge {
-    background: var(--dm-bg-card);
-}
-html[data-theme="dark"] body.french-casual-theme .career-ms-track {
-    background: var(--dm-bg-tint);
-}
-html[data-theme="dark"] body.french-casual-theme .career-ms-fill {
-    background: var(--dm-primary-bg);
-}
-html[data-theme="dark"] body.french-casual-theme .career-ms-fill.is-reb {
-    background: var(--dm-primary-bg);
-}
 html[data-theme="dark"] body.french-casual-theme .nba-explainer-banner {
     background: var(--dm-bg-card);
 }
@@ -1572,9 +1496,6 @@ html[data-theme="dark"] body.french-casual-theme .pbp-launcher-group {
 }
 html[data-theme="dark"] body.french-casual-theme .pbp-launcher-div-pill.premier {
     background: var(--dm-primary-bg);
-}
-html[data-theme="dark"] body.french-casual-theme .pbp-team-card {
-    background: var(--dm-bg-card);
 }
 html[data-theme="dark"] body.french-casual-theme .kpi-card, html[data-theme="dark"] body.french-casual-theme .q-winrate-card {
     background: var(--dm-bg-card);
@@ -1605,12 +1526,6 @@ html[data-theme="dark"] body.french-casual-theme .g-tag.warn {
     border-color: var(--dm-amber-border);
 }
 html[data-theme="dark"] body.french-casual-theme .wr-seg.wr-bpm {
-    background: var(--dm-primary-bg);
-}
-html[data-theme="dark"] body.french-casual-theme .notice-header-back-btn, html[data-theme="dark"] body.french-casual-theme .notice-bottom-back-btn {
-    background: var(--dm-bg-card);
-}
-html[data-theme="dark"] body.french-casual-theme .notice-header-back-btn:hover, html[data-theme="dark"] body.french-casual-theme .notice-bottom-back-btn:hover {
     background: var(--dm-primary-bg);
 }
 html[data-theme="dark"] body.french-casual-theme .notice-lead-card {
@@ -1723,9 +1638,6 @@ html[data-theme="dark"] body.french-casual-theme .similar-item:hover {
 html[data-theme="dark"] body.french-casual-theme .alumni-chip:hover {
     background: var(--dm-bg-card);
 }
-html[data-theme="dark"] body.french-casual-theme .jersey-badge-mini, html[data-theme="dark"] body.french-casual-theme .jersey-circle {
-    background: var(--dm-primary-bg);
-}
 html[data-theme="dark"] body.french-casual-theme .stint-trigger-badge {
     background: var(--dm-bg-card);
 }
@@ -1734,12 +1646,6 @@ html[data-theme="dark"] body.french-casual-theme .wimpact-glossary-card {
 }
 html[data-theme="dark"] body.french-casual-theme .wimpact-modal-header {
     background: var(--dm-bg-card);
-}
-html[data-theme="dark"] body.french-casual-theme .source-badge {
-    background: var(--dm-bg-card);
-}
-html[data-theme="dark"] body.french-casual-theme .notice-x-btn {
-    background: var(--dm-primary-bg);
 }
 html[data-theme="dark"] body.french-casual-theme .notice-contact-form-wrap {
     border-top-color: var(--dm-border-subtle);

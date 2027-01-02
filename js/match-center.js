@@ -3248,14 +3248,8 @@
     window.renderHomeMatchCenter = renderMatchCenter;
     window.refreshMatchCenterStatuses = refreshStatusesIfChanged;
     window.closeMatchCenterModal = closeMatchDetailModal;
-    window.openMatchCenterMatrix = openMatrixModal;
     window.openMatchCenterDetailByMatch = openMatchDetailByMatch;
     window.invalidateMatchCenterDetailsCache = invalidateDetailsCache;
-    window.invalidateMatchCenterHalftimeCache = () => {
-        HALFTIME_LOADED_AT = 0;
-        HALFTIME_PROMISE = null;
-        return loadHalftimeScores(true);
-    };
     window.refreshMatchCenterHalftimeScores = () => loadHalftimeScores(true);
     window.refreshMatchCenterEmpressCup = () => loadEmpressCupSchedule(true).then(() => renderMatchCenter());
 

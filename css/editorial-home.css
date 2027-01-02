@@ -10,10 +10,14 @@
     --paper-texture-size: 512px 512px;
     --paper-texture-card-opacity: 0.85;
     --paper-texture-hero-opacity: 0.55;
+    --paper-surface-bg: #F6F4EF;
+    --paper-texture-section-opacity: 1;
 }
 
 html[data-theme="dark"] {
     --paper-texture-url: none;
+    --paper-surface-bg: var(--dm-bg-card, #161B22);
+    --paper-texture-section-opacity: 0;
 }
 
 /* 層1: ページ背景（スクロールに追従する自然な紙面） */
@@ -228,11 +232,6 @@ body.french-casual-theme #tab-home #home-awards-section .ma-capture-area .ma-car
     white-space: nowrap;
     font-size: calc(0.72rem * var(--w-font-scale, 1));
     line-height: 1.2;
-}
-
-/* 仕切り線より下：★ MATCHDAY MVP のはみ出しバッジ(top: -12px)が触れないよう上余白を確保 */
-body.french-casual-theme #tab-home #home-awards-section .ma-capture-area .ma-mvp-box {
-    margin-top: 30px;
 }
 
 @media (max-width: 640px) {
@@ -586,15 +585,8 @@ html[data-theme="dark"] .ee-quick-banner .ee-quick-card .ee-qc-school {
    ========================================================================= */
 body.french-casual-theme #tab-home #home-match-center.card-section,
 body.french-casual-theme #tab-home #home-match-center {
-    position: relative;
-    isolation: isolate;
     overflow: hidden;
-    background-color: var(--fc-bg-card, #FDFAF6);
-    background-image: none;
-    border: none;
-    border-top: none;
-    border-radius: 12px;
-    box-shadow: var(--fc-shadow-card, 0 2px 10px rgba(27, 39, 66, 0.048));
+    box-shadow: none;
     padding: 26px 28px 28px;
 }
 
@@ -665,8 +657,6 @@ body.french-casual-theme #tab-home #home-match-center .mc-empress-bracket-trigge
 body.french-casual-theme #tab-home #home-match-center .mc-date-bar {
     padding-bottom: 12px;
     margin-bottom: 18px;
-    border-bottom: 1px solid rgba(72, 66, 56, 0.26);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 body.french-casual-theme #tab-home #home-match-center .mc-cal-trigger {
@@ -1166,45 +1156,9 @@ body.french-casual-theme .app-header #nav-accordion-toggle.nav-accordion-toggle[
 }
 
 /* パネルフェード開閉（.nav-accordion-inner がある pre-index.html のみ適用） */
-body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-4px);
-    margin-top: 0;
-    transition:
-        opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-        transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-        grid-template-rows 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-        margin-top 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-        visibility 0s linear 0.45s;
-}
-
-body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) > .nav-accordion-inner {
-    min-height: 0;
-    overflow: hidden;
-}
-
 body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) .home-quick-search {
     display: block;
     margin-bottom: 10px;
-}
-
-body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion.is-open:has(> .nav-accordion-inner) {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
-    margin-top: 10px;
-    transition:
-        opacity 0.65s cubic-bezier(0.37, 0, 0.63, 1),
-        transform 0.65s cubic-bezier(0.37, 0, 0.63, 1),
-        grid-template-rows 0.65s cubic-bezier(0.37, 0, 0.63, 1),
-        margin-top 0.65s cubic-bezier(0.37, 0, 0.63, 1),
-        visibility 0s linear 0s;
 }
 
 body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion.is-open:has(> .nav-accordion-inner) > .nav-accordion-inner {
@@ -1320,14 +1274,7 @@ html[data-theme="dark"] body.french-casual-theme .app-header #mobile-nav-accordi
    - 内側 W PREMIER / W FUTURE カード（.ma-capture-area）には一切非干渉
    ========================================================================= */
 body.french-casual-theme #tab-home section#home-awards-section.card-section {
-    position: relative;
-    isolation: isolate;
     overflow: hidden;
-    background-color: var(--fc-bg-card, #FDFAF6);
-    background-image: none;
-    border: none;
-    border-top: none;
-    border-radius: 0;
     box-shadow: none;
     padding: 26px 28px 28px;
 }
@@ -1341,8 +1288,6 @@ body.french-casual-theme #tab-home section#home-awards-section .section-header {
     padding-bottom: 14px;
     padding-right: 68px;
     margin-bottom: 18px;
-    border-bottom: 1px solid rgba(72, 66, 56, 0.26);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 body.french-casual-theme #tab-home section#home-awards-section .french-kicker {
@@ -1526,8 +1471,6 @@ body.french-casual-theme #tab-home section#home-awards-section .ma-mobile-tab.is
 
 /* ダークモード安全処理（section#home-awards-section） */
 html[data-theme="dark"] body.french-casual-theme #tab-home section#home-awards-section.card-section {
-    background-color: var(--dm-bg-card, #161B22);
-    background-image: none;
     border: 1px solid var(--dm-border-subtle, #30363D);
     border-top: 1px solid var(--dm-border-subtle, #30363D);
     box-shadow: none;
@@ -1608,17 +1551,7 @@ html[data-theme="dark"] body.french-casual-theme #tab-home section#home-awards-s
    - 直前調整（無枠・右寄せ・回転・フェード・項目無枠・ダーク分岐）は完全維持
    ========================================================================= */
 
-body.french-casual-theme .app-header #mobile-nav-accordion:has(> .nav-accordion-inner) .tab-nav {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 10px 14px;
-    max-height: calc(100vh - 140px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-
 body.french-casual-theme .app-header #mobile-nav-accordion:has(> .nav-accordion-inner) .tab-nav .tab-btn {
-    padding: 10px 8px;
     font-size: 13px;
     white-space: nowrap;
     overflow-wrap: anywhere;
@@ -1633,29 +1566,13 @@ body.french-casual-theme .app-header #mobile-nav-accordion:has(> .nav-accordion-
     }
 }
 
-body.french-casual-theme .app-header #mobile-nav-accordion:has(> .nav-accordion-inner) .nav-accordion-extras {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 6px;
-    margin-top: 4px;
-    padding-top: 8px;
-}
-
 /* =========================================================================
    HOME「Wリーグ 公式動画ピックアップ（#home-video-section）」新デザイン統一
    - video-theater.css (2,2,1) に勝つよう section#home-video-section (2,2,2) で指定
    - 動画サムネイル（.vt-thumb-wrap / .hv-sub-thumb / img）にはテクスチャ非適用
    ========================================================================= */
 body.french-casual-theme #tab-home section#home-video-section.card-section {
-    position: relative;
-    isolation: isolate;
     overflow: hidden;
-    background-color: var(--fc-bg-card, #FDFAF6);
-    background-image: none;
-    border: none;
-    border-top: none;
-    border-radius: 0;
     box-shadow: none;
     padding: 26px 28px 28px;
 }
@@ -1668,8 +1585,6 @@ body.french-casual-theme #tab-home section#home-video-section.card-section > * {
 body.french-casual-theme #tab-home section#home-video-section .home-video-header {
     padding-bottom: 14px;
     margin-bottom: 18px;
-    border-bottom: 1px solid rgba(72, 66, 56, 0.26);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 body.french-casual-theme #tab-home section#home-video-section .home-video-header .french-kicker {
@@ -1747,14 +1662,7 @@ body.french-casual-theme #tab-home section#home-video-section .hv-pick-badge {
    HOME「Wリーグ・女子バスケ 最新ニュース（#home-news-section）」新デザイン統一
    ========================================================================= */
 body.french-casual-theme #tab-home div#home-news-section.card-section {
-    position: relative;
-    isolation: isolate;
     overflow: hidden;
-    background-color: var(--fc-bg-card, #FDFAF6);
-    background-image: none;
-    border: none;
-    border-top: none;
-    border-radius: 0;
     box-shadow: none;
     padding: 26px 28px 28px;
 }
@@ -1767,8 +1675,6 @@ body.french-casual-theme #tab-home div#home-news-section.card-section > * {
 body.french-casual-theme #tab-home div#home-news-section .home-news-header {
     padding-bottom: 14px;
     margin-bottom: 16px;
-    border-bottom: 1px solid rgba(72, 66, 56, 0.26);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 body.french-casual-theme #tab-home div#home-news-section .home-news-title-row > .french-kicker {
@@ -1852,8 +1758,6 @@ body.french-casual-theme #tab-home div#home-news-section .home-news-item:hover {
 /* ダークモード安全処理（#home-video-section / #home-news-section） */
 html[data-theme="dark"] body.french-casual-theme #tab-home section#home-video-section.card-section,
 html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section.card-section {
-    background-color: var(--dm-bg-card, #161B22);
-    background-image: none;
     border: 1px solid var(--dm-border-subtle, #30363D);
     border-top: 1px solid var(--dm-border-subtle, #30363D);
     box-shadow: none;
@@ -1917,14 +1821,7 @@ html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section
    - .home-stats-cta-banner や他タブへは一切非干渉
    ========================================================================= */
 body.french-casual-theme #tab-home div.card-section.home-leaders-section {
-    position: relative;
-    isolation: isolate;
     overflow: hidden;
-    background-color: var(--fc-bg-card, #FDFAF6);
-    background-image: none;
-    border: none;
-    border-top: none;
-    border-radius: 0;
     box-shadow: none;
     padding: 26px 28px 28px;
 }
@@ -1938,8 +1835,6 @@ body.french-casual-theme #tab-home div.card-section.home-leaders-section > * {
 body.french-casual-theme #tab-home div.card-section.home-leaders-section .section-header {
     padding-bottom: 14px;
     margin-bottom: 18px;
-    border-bottom: 1px solid rgba(72, 66, 56, 0.26);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 body.french-casual-theme #tab-home div.card-section.home-leaders-section .french-kicker {
@@ -2110,8 +2005,6 @@ body.french-casual-theme #tab-home div.card-section.home-leaders-section .home-t
 
 /* ダークモード安全処理（.home-leaders-section） */
 html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section {
-    background-color: var(--dm-bg-card, #161B22);
-    background-image: none;
     border: 1px solid var(--dm-border-subtle, #30363D);
     border-top: 1px solid var(--dm-border-subtle, #30363D);
     box-shadow: none;
@@ -2230,6 +2123,7 @@ body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .
     left: auto;
     z-index: 120;
     display: block;
+    grid-template-rows: 0fr;
     width: max-content;
     min-width: min(460px, calc(100vw - 24px));
     max-width: calc(100vw - 24px);
@@ -2256,6 +2150,7 @@ body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .
 }
 
 body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion.is-open:has(> .nav-accordion-inner) {
+    grid-template-rows: 1fr;
     margin-top: 0;
     opacity: 1;
     visibility: visible;
@@ -2268,11 +2163,14 @@ body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion.is-open
 }
 
 body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) > .nav-accordion-inner {
+    min-height: 0;
     overflow: visible;
 }
 
 /* 内側の白い二重角丸ボックスを撤去し、項目を直接 #F2F0EA 紙面へ並べる */
 body.french-casual-theme .app-header #mobile-nav-accordion:has(> .nav-accordion-inner) .tab-nav {
+    grid-template-columns: 1fr;
+    overscroll-behavior: contain;
     background: transparent;
     border: none;
     border-radius: 0;
@@ -2345,6 +2243,9 @@ body.french-casual-theme .app-header #mobile-nav-accordion:has(> .nav-accordion-
 }
 
 body.french-casual-theme .app-header #mobile-nav-accordion:has(> .nav-accordion-inner) .nav-accordion-extras {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr;
     margin-top: 8px;
     padding-top: 8px;
     border-top: 1px solid rgba(72, 66, 56, 0.26);
@@ -2895,14 +2796,6 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
 
 /* 見出し下・区切り線：デボス2段ヘアライン + 左縦細線 */
 
-body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-divider {
-    border: none;
-    height: 1px;
-    background: rgba(72, 66, 56, 0.24);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
-    margin: 8px 0;
-}
-
 body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-col-title {
     color: #182936;
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
@@ -2995,15 +2888,6 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
 }
 
 /* W+ PRESS（横伸び防止・多重影除去・タグ角丸ゼロ／丸バッジ .hn-zine-sticker・.hn-cover-data-mark は保護） */
-body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .hn-zine-sheet {
-    max-width: 360px;
-    width: 100%;
-    margin-inline: auto;
-    border-radius: 0;
-    box-shadow: none;
-    border: 1px solid rgba(72, 66, 56, 0.28);
-}
-
 body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .hn-zine-weekend-pill,
 body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .hn-zine-sneak-pill,
 body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .hn-cover-cat-pill,
@@ -3315,6 +3199,9 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
     max-width: 100%;
     width: 100%;
     margin-inline: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border: 1px solid rgba(72, 66, 56, 0.28);
 }
 
 @media (min-width: 744px) {
@@ -3389,19 +3276,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[da
    ========================================================================= */
 
 /* --- 1. #home-match-center 背景を .ee-quick-banner 実効値（var(--fc-bg-card, #FDFAF6)＋紙テクスチャv2）と完全一致 --- */
-body.french-casual-theme #tab-home #home-match-center.card-section,
-body.french-casual-theme #tab-home #home-match-center {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background-color: var(--fc-bg-card, #FDFAF6);
-    background-image: none;
-    border: none;
-    border-top: none;
-    border-radius: 0;
-    box-shadow: none;
-}
-
 body.french-casual-theme #tab-home #home-match-center > * {
     position: relative;
     z-index: 1;
@@ -3409,8 +3283,6 @@ body.french-casual-theme #tab-home #home-match-center > * {
 
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center.card-section,
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center {
-    background-color: var(--dm-bg-card, #161B22);
-    background-image: none;
     border: 1px solid var(--dm-border-subtle, #30363D);
     border-top: 1px solid var(--dm-border-subtle, #30363D);
     box-shadow: none;
@@ -3488,8 +3360,11 @@ body.french-casual-theme #tab-home div.card-section.home-leaders-section > .home
 }
 
 body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-divider {
+    border: none;
+    height: 1px;
     background: rgba(64, 60, 52, 0.22);
     box-shadow: 0 1px 0 #FFFFFF;
+    margin: 8px 0;
 }
 
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-date-bar,
@@ -3820,16 +3695,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[da
    - .app-header には絶対に overflow: hidden を付けない（メニュー展開・バックドロップ保護）
    - #home-todays-wplus[data-fun-skin="editorial"] 大枠は設計どおり透明直置きを維持（内側カードに紙背景あり）
    ========================================================================= */
-:root {
-    --paper-surface-bg: #F6F4EF;
-    --paper-texture-section-opacity: 1;
-}
-
-html[data-theme="dark"] {
-    --paper-surface-bg: var(--dm-bg-card, #161B22);
-    --paper-texture-section-opacity: 0;
-}
-
 /* --- 1. ::before 方式で紙テクスチャを統一する HOME Section 大枠（6セクション） --- */
 body.french-casual-theme #tab-home #home-match-center.card-section,
 body.french-casual-theme #tab-home #home-match-center,
@@ -3996,7 +3861,6 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
     background-image: var(--paper-texture-url);
     border-color: rgba(24, 41, 54, 0.42);
     box-shadow: none;
-    outline: none;
 }
 
 body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] #twp-bento-mvp-tile .twp-mvp-card:focus-visible {
@@ -4162,6 +4026,7 @@ html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[da
    ※ .ma-mvp-box は ::before / ::after 使用中のため直接重ね方式
    ※ .ma-mvp-reason-card / .ma-mvp-donut-card も SVG 保護のため直接重ね方式で適用 */
 body.french-casual-theme #tab-home #home-awards-section .ma-capture-area .ma-mvp-box {
+    margin-top: 30px;
     background-color: #FBF9F5;
     background-image: var(--paper-texture-url);
     background-size: var(--paper-texture-size);

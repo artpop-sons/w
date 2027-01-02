@@ -103,14 +103,6 @@ body.french-casual-theme #tab-home #home-match-center .mc-game-card.is-future {
 }
 
 /* 2. 高卒3選手クイックカード（.ee-quick-card：::before 紙テクスチャ opacity 0.85 維持＋境界溶け防止の極薄枠線） */
-body.french-casual-theme #tab-home .ee-quick-card {
-    background-color: var(--ed-card-bg-bright);
-    border: 1px solid rgba(72, 66, 56, 0.16);
-    border-radius: 0;
-    box-shadow: none;
-}
-
-body.french-casual-theme #tab-home .ee-quick-card:hover,
 body.french-casual-theme #tab-home .ee-quick-card.is-current {
     border: 1px solid rgba(72, 66, 56, 0.22);
     border-radius: 0;
@@ -557,13 +549,17 @@ body.french-casual-theme #tab-home div#home-news-section .home-news-link:hover .
 
 /* 3. アーリーエントリー高卒3選手カード（.ee-quick-card）のホバー効果復活 */
 body.french-casual-theme #tab-home .ee-quick-card {
+    background-color: var(--ed-card-bg-bright);
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: 0;
+    box-shadow: none;
     cursor: pointer;
     transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 body.french-casual-theme #tab-home .ee-quick-card:hover {
     background-color: var(--ed-card-bg-hover, #F2F0EB);
-    border-color: rgba(24, 41, 54, 0.42);
+    border: 1px solid rgba(24, 41, 54, 0.42);
     border-radius: 0;
     box-shadow: none;
     cursor: pointer;
@@ -784,10 +780,7 @@ body.french-casual-theme #mc-detail-backdrop .mc-modal-close-btn,
 body.french-casual-theme #mc-matrix-backdrop .mc-mx-close-btn,
 body.french-casual-theme #vt-player-modal .vt-modal-close,
 body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close,
-body.french-casual-theme #twp-modal .twp-modal-close,
-body.french-casual-theme #rq-modal-backdrop .rm-close-btn,
-body.french-casual-theme #rq-master-backdrop .rm-close-btn,
-body.french-casual-theme #rq-rewards-info-backdrop .rm-close-btn {
+body.french-casual-theme #twp-modal .twp-modal-close {
     width: 36px;
     height: 36px;
     padding: 0;
@@ -1077,6 +1070,7 @@ body.french-casual-theme #notice-modal .notice-num {
     background-image: none;
     color: #FFFFFF;
     box-shadow: none;
+    text-shadow: none;
 }
 
 body.french-casual-theme #notice-modal .notice-num.danger {
@@ -1177,9 +1171,6 @@ body.french-casual-theme #rq-rewards-info-backdrop .rq-btn-subtle:hover {
 }
 
 body.french-casual-theme .modal-overlay .modal-header-glossary-btn,
-body.french-casual-theme .modal-overlay .notice-header-back-btn,
-body.french-casual-theme .modal-overlay .notice-bottom-back-btn,
-body.french-casual-theme .modal-overlay .notice-support-btn,
 body.french-casual-theme #mc-detail-backdrop .mc-back-btn,
 body.french-casual-theme #vt-player-modal .vt-modal-yt-link,
 body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text,
@@ -1190,8 +1181,6 @@ body.french-casual-theme #app-promo-modal-backdrop .ap-modal-site-btn {
 }
 
 body.french-casual-theme .modal-overlay .modal-header-glossary-btn,
-body.french-casual-theme .modal-overlay .notice-header-back-btn,
-body.french-casual-theme .modal-overlay .notice-bottom-back-btn,
 body.french-casual-theme #mc-detail-backdrop .mc-back-btn,
 body.french-casual-theme #vt-player-modal .vt-modal-yt-link,
 body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text {
@@ -1201,8 +1190,6 @@ body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text {
 }
 
 body.french-casual-theme .modal-overlay .modal-header-glossary-btn:hover,
-body.french-casual-theme .modal-overlay .notice-header-back-btn:hover,
-body.french-casual-theme .modal-overlay .notice-bottom-back-btn:hover,
 body.french-casual-theme #mc-detail-backdrop .mc-back-btn:hover,
 body.french-casual-theme #vt-player-modal .vt-modal-yt-link:hover,
 body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text:hover {
@@ -1591,8 +1578,6 @@ html[data-theme="dark"] body.french-casual-theme #notice-modal .notice-form-text
 }
 
 html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-header-glossary-btn,
-html[data-theme="dark"] body.french-casual-theme .modal-overlay .notice-header-back-btn,
-html[data-theme="dark"] body.french-casual-theme .modal-overlay .notice-bottom-back-btn,
 html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-back-btn,
 html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-modal-yt-link,
 html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text {
@@ -1602,8 +1587,6 @@ html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-m
 }
 
 html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-header-glossary-btn:hover,
-html[data-theme="dark"] body.french-casual-theme .modal-overlay .notice-header-back-btn:hover,
-html[data-theme="dark"] body.french-casual-theme .modal-overlay .notice-bottom-back-btn:hover,
 html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-back-btn:hover,
 html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-modal-yt-link:hover,
 html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text:hover {
@@ -1715,10 +1698,6 @@ body.french-casual-theme #notice-modal .modal-body .french-kicker {
     text-shadow: none;
 }
 
-body.french-casual-theme #notice-modal .notice-num {
-    text-shadow: none;
-}
-
 /* 3. 星取表（#mc-matrix-backdrop）内の角丸ゼロ化（○/●勝敗記号・sticky・横スクロール・勝敗色・盾SVG・テーブル本体紙テクスチャ非適用は保護） */
 body.french-casual-theme #mc-matrix-backdrop .mc-mx-row-rank,
 body.french-casual-theme #mc-matrix-backdrop .mc-mx-col-rank {
@@ -1818,6 +1797,7 @@ body.french-casual-theme #rq-master-backdrop .rm-close-btn,
 body.french-casual-theme #rq-rewards-info-backdrop .rm-close-btn {
     width: 36px;
     height: 36px;
+    padding: 0;
     border-radius: var(--ed-radius, 0);
     background-color: var(--ed-card-bg, #F8F7F4);
     background-image: none;
@@ -1825,6 +1805,7 @@ body.french-casual-theme #rq-rewards-info-backdrop .rm-close-btn {
     color: var(--ed-ink, #182936);
     box-shadow: none;
     text-shadow: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 /* 2. #rq-modal-backdrop（クイズ本編・解説） */
