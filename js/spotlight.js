@@ -5024,7 +5024,7 @@
             enhanceMatchDetailBody(body);
         });
         observer.observe(body, { childList: true });
-        window.addEventListener('resize', () => syncHeroSnsAndQuarterTable(body));
+        window.addEventListener('resize', () => syncHeroSnsAndQuarterTable(body), { passive: true });
         window.addEventListener('pageshow', () => syncHeroSnsAndQuarterTable(body));
         enhanceMatchDetailBody(body);
     }

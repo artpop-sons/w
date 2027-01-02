@@ -37,6 +37,48 @@
     order: 3;
 }
 
+/* 初回HTML描画〜JS初期順序確定までの高さ0崩壊（後続セクション浮き上がりCLS）を防止 */
+#tab-home .home-lead-stack:not([data-lead-ready="true"]) {
+    min-height: 336px;
+}
+
+@media (max-width: 743px) {
+    #tab-home .home-lead-stack:not([data-lead-ready="true"]) {
+        min-height: 312px;
+    }
+}
+
+/* 非試合日の初回非同期フェッチ待機中：order:1 領域を即時予約してスコアボード押し下げCLSを防止 */
+body.french-casual-theme #tab-home .home-lead-stack:not(.has-game-today) > #home-todays-wplus.card-section[data-twp-pending="true"]:not([hidden]),
+#tab-home .home-lead-stack:not(.has-game-today) > #home-todays-wplus[data-twp-pending="true"]:not([hidden]) {
+    display: block;
+    min-height: 700px;
+    margin-bottom: 18px;
+    background: rgba(248, 247, 244, 0.55);
+    border: 1px solid rgba(72, 66, 56, 0.10);
+    box-sizing: border-box;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-lead-stack:not(.has-game-today) > #home-todays-wplus.card-section[data-twp-pending="true"]:not([hidden]),
+html[data-theme="dark"] #tab-home .home-lead-stack:not(.has-game-today) > #home-todays-wplus[data-twp-pending="true"]:not([hidden]) {
+    background: rgba(22, 27, 34, 0.45);
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+@media (min-width: 744px) and (max-width: 1133px) {
+    body.french-casual-theme #tab-home .home-lead-stack:not(.has-game-today) > #home-todays-wplus.card-section[data-twp-pending="true"]:not([hidden]),
+    #tab-home .home-lead-stack:not(.has-game-today) > #home-todays-wplus[data-twp-pending="true"]:not([hidden]) {
+        min-height: 880px;
+    }
+}
+
+@media (max-width: 743px) {
+    body.french-casual-theme #tab-home .home-lead-stack:not(.has-game-today) > #home-todays-wplus.card-section[data-twp-pending="true"]:not([hidden]),
+    #tab-home .home-lead-stack:not(.has-game-today) > #home-todays-wplus[data-twp-pending="true"]:not([hidden]) {
+        min-height: 900px;
+    }
+}
+
 /* -------------------------------------------------------------------------
    0.2 試合日専用：エアメール＆付箋風トリガーボタン
    ------------------------------------------------------------------------- */

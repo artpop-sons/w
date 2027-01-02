@@ -636,6 +636,10 @@ body.french-casual-theme .hqs-item:focus-visible {
     outline: none;
 }
 
+body.french-casual-theme .hqs-item:focus-visible {
+    box-shadow: inset 0 0 0 1.5px var(--fc-primary, #1B2742);
+}
+
 body.french-casual-theme .hqs-item-main {
     flex: 1;
     min-width: 0;
@@ -3611,6 +3615,12 @@ body.french-casual-theme.font-size-large #fanzone-hot-grid .hot-card b { font-si
 .wplus-provisional:focus-visible {
     animation: none;
     opacity: 1;
+}
+
+.wplus-provisional:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 3px;
 }
 
 .wplus-provisional::after {

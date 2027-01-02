@@ -80,18 +80,18 @@
         rel="stylesheet">
     <!-- Plotly.js はグラフ表示時（折りたたみ展開・分析タブ切替時）に js/main.js からオンデマンド遅延読込 -->
     <!-- 外部CSS -->
-    <link rel="stylesheet" href="css/style.css?v=0928e796">
+    <link rel="stylesheet" href="css/style.css?v=a801cad0">
     <link rel="stylesheet" href="css/theme-french-casual.css?v=456ec51a">
-    <link rel="stylesheet" href="css/features-common.css?v=78e05a7c">
+    <link rel="stylesheet" href="css/features-common.css?v=70b70ed0">
     <link rel="stylesheet" href="css/early-entry.css?v=3c050327">
     <link rel="stylesheet" href="css/editorial-home.css?v=1b9cb026">
     <link rel="stylesheet" href="css/editorial-core-modals.css?v=3fef7fac">
-    <link rel="stylesheet" href="css/editorial-tabs-match.css?v=d6f91162">
+    <link rel="stylesheet" href="css/editorial-tabs-match.css?v=4102ec58">
     <link rel="stylesheet" href="css/editorial-tabs-player.css?v=ac948b8a">
     <!-- 動画シアター専用CSS -->
-    <link rel="stylesheet" href="css/video-theater.css?v=b25fd4d9">
+    <link rel="stylesheet" href="css/video-theater.css?v=49a1e0b6">
     <!-- 今日のバスケ1分ルール専用CSS -->
-    <link rel="stylesheet" href="css/rule-quiz.css?v=7e6f017d">
+    <link rel="stylesheet" href="css/rule-quiz.css?v=2f421023">
     <!-- ダークモード専用CSS (html[data-theme="dark"] 時のみ適用) -->
     <link rel="stylesheet" href="css/dark-mode.css?v=21e7f0c9">
     <!-- モバイルUX・レイアウト調整CSS -->
@@ -113,7 +113,7 @@
     <!-- サイト全体 非リンク長丸枠フラット化オーバーライドCSS -->
     <link rel="stylesheet" href="css/home-flat-clean.css?v=2554628d">
     <!-- HOME 日替わり3列ウィジェット「TODAY'S W+」専用CSS -->
-    <link rel="stylesheet" href="css/todays-wplus.css?v=60f763cf">
+    <link rel="stylesheet" href="css/todays-wplus.css?v=90e659fc">
     <!-- W+ハイライト新聞（表紙プレビュー＋本紙モーダル）専用CSS -->
     <link rel="stylesheet" href="css/highlight-newspaper.css?v=743f3c58">
     <!-- Google Analytics 4 (本番環境のみ自動有効化) -->
@@ -328,7 +328,7 @@
                     data-label-closed="メニュー" data-label-open="閉じる" aria-label="メニューを開く">
                     <span class="nav-accordion-toggle-left">
                         <span class="nav-accordion-label">メニュー</span>
-                        <span class="nav-accordion-hamburger" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="2" y1="12" x2="14" y2="12"/></svg></span>
+                        <span class="nav-accordion-hamburger" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><line x1="2" y1="4" x2="14" y2="4"/><line x1="2" y1="8" x2="14" y2="8"/><line x1="2" y1="12" x2="14" y2="12"/></svg></span>
                     </span>
                     <span class="nav-accordion-arrow" aria-hidden="true">▼</span>
                 </button>
@@ -1077,7 +1077,7 @@
                     <div class="filter-stack">
                         <div class="sub-field">
                             <span class="sub-label">集計単位:</span>
-                            <select id="stat-mode-select">
+                            <select id="stat-mode-select" aria-label="集計単位">
                                 <option value="avg" selected>1試合平均 (DNP除外)</option>
                                 <option value="total">シーズン通算 (合計)</option>
                                 <option value="per40">40分換算 (Per 40 Min)</option>
@@ -1085,7 +1085,7 @@
                         </div>
                         <div class="sub-field">
                             <span class="sub-label">最低出場時間 (平均):</span>
-                            <select id="min-filter-select">
+                            <select id="min-filter-select" aria-label="最低出場時間 (平均)">
                                 <option value="0" selected>すべて表示 (0分〜)</option>
                                 <option value="5">5分以上 / 試合</option>
                                 <option value="10">10分以上 / 試合 (推奨)</option>
@@ -1095,7 +1095,7 @@
                         </div>
                         <div class="sub-field">
                             <span class="sub-label">レーダー正規化基準:</span>
-                            <select id="radar-norm-select">
+                            <select id="radar-norm-select" aria-label="レーダー正規化基準">
                                 <option value="filtered_max" selected>フィルタ内最大値 = 100</option>
                                 <option value="league_max">リーグ全体最大値 = 100</option>
                             </select>
@@ -1108,19 +1108,19 @@
                     <div class="filter-stack">
                         <div class="sub-field">
                             <span class="sub-label">チーム:</span>
-                            <select id="team-select">
+                            <select id="team-select" aria-label="チーム絞り込み">
                                 <option value="all">すべてのチーム (8チーム)</option>
                             </select>
                         </div>
                         <div class="sub-field">
                             <span class="sub-label">学年別 (4/2〜翌4/1生まれ):</span>
-                            <select id="cohort-select">
+                            <select id="cohort-select" aria-label="学年別絞り込み">
                                 <option value="all">すべての学年 (全世代)</option>
                             </select>
                         </div>
                         <div class="sub-field">
                             <span class="sub-label">出身校別 (高校・大学):</span>
-                            <select id="school-select">
+                            <select id="school-select" aria-label="出身校別絞り込み">
                                 <option value="all">すべての出身校</option>
                             </select>
                         </div>
@@ -1144,7 +1144,7 @@
                                 class="badge-count">0名選択中</span></label>
                         <div class="player-list-actions">
                             <input type="text" id="player-search-input" class="input-search"
-                                placeholder="選手名・チームで検索...">
+                                placeholder="選手名・チームで検索..." aria-label="比較する選手を検索">
                             <button id="deselect-all-btn" class="btn-deselect">全解除</button>
                         </div>
                     </div>
@@ -2039,9 +2039,9 @@
                                 data-leaders-div="future">フューチャー</button>
                         </div>
                         <div class="matchup-selectors">
-                            <select id="matchup-team-a"></select>
+                            <select id="matchup-team-a" aria-label="対戦チームA"></select>
                             <span class="vs-badge">VS</span>
-                            <select id="matchup-team-b"></select>
+                            <select id="matchup-team-b" aria-label="対戦チームB"></select>
                         </div>
                     </div>
                 </div>
@@ -3366,11 +3366,11 @@
 
                     <div class="rm-stage-bar">
                         <div class="rm-ctrl-group">
-                            <button type="button" id="rq-rm-btn-play" class="rm-ctrl-btn" title="再生 / 一時停止"></button>
-                            <button type="button" id="rq-rm-btn-slow" class="rm-ctrl-btn" title="スロー再生">0.5×</button>
+                            <button type="button" id="rq-rm-btn-play" class="rm-ctrl-btn" title="再生 / 一時停止" aria-label="再生 / 一時停止"></button>
+                            <button type="button" id="rq-rm-btn-slow" class="rm-ctrl-btn" title="スロー再生" aria-label="スロー再生 (0.5倍速)">0.5×</button>
                             <button type="button" id="rq-rm-btn-replay" class="rm-ctrl-btn" title="最初から">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                                    stroke-linecap="round" stroke-linejoin="round">
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
                                     <path d="M3 3v5h5" />
                                 </svg>
@@ -3439,7 +3439,7 @@
                 <div id="rq-master-pane-encyclopedia" class="rq-master-pane active">
                     <div class="rq-enc-toolbar">
                         <div id="rq-enc-cat-pills" class="rq-enc-cat-pills"></div>
-                        <input type="search" id="rq-enc-search" class="rq-enc-search" placeholder="キーワードでルールを検索（例: トラベリング、8秒、ファウル）">
+                        <input type="search" id="rq-enc-search" class="rq-enc-search" aria-label="キーワードでルールを検索" placeholder="キーワードでルールを検索（例: トラベリング、8秒、ファウル）">
                     </div>
                     <div id="rq-enc-list" class="rq-enc-list"></div>
                     <div class="rq-enc-footer-actions">
@@ -3583,7 +3583,7 @@
                     <a href="https://artpop-sons.github.io/" target="_blank" rel="noopener noreferrer"
                         class="ap-modal-brand-link" aria-label="ARTPOP &amp; SONS 公式サイトを開く">
                         <img src="img/brand-logo-artpop.png?v=e3af362f" alt="" width="28" height="28"
-                            class="ap-modal-brand-mark" decoding="async">
+                            class="ap-modal-brand-mark" loading="lazy" decoding="async">
                         <span class="ap-modal-brand-text">ARTPOP<span class="ap-amp">&amp;</span>SONS</span>
                     </a>
                 </h2>
@@ -3610,7 +3610,7 @@
 
                     <div class="ap-featured-head">
                         <img src="img/app-icon-wplus.png?v=7c3e325c" alt="W+ アプリアイコン" width="64" height="64"
-                            class="ap-featured-icon" decoding="async">
+                            class="ap-featured-icon" loading="lazy" decoding="async">
                         <div class="ap-featured-titles">
                             <div class="ap-featured-name-row">
                                 <h3 class="ap-featured-name">W+</h3>
@@ -3664,7 +3664,7 @@
                             <a href="#" data-store-app="wplus" data-store-url="#" class="ap-badge-cta-link"
                                 aria-label="W+ を App Store からダウンロード">
                                 <img src="img/app-store-badge-ja.svg?v=a844fa2f" alt="App Storeからダウンロード" width="144"
-                                    height="42" class="ap-badge-cta-img" decoding="async">
+                                    height="42" class="ap-badge-cta-img" loading="lazy" decoding="async">
                             </a>
                         </div>
                         <p class="ap-pricing-note">
@@ -3759,7 +3759,7 @@
         <div class="ap-banner-inner">
             <div class="ap-banner-left">
                 <img src="img/app-icon-wplus.png?v=7c3e325c" alt="" width="36" height="36" class="ap-banner-icon"
-                    decoding="async">
+                    loading="lazy" decoding="async">
                 <div class="ap-banner-copy">
                     <span class="ap-banner-title">W+ iPhone/iPadアプリ</span>
                     <span class="ap-banner-sub">3Dルールクイズや試合予定をアプリで</span>
@@ -3791,11 +3791,11 @@
     <!-- チームマスタ連携（公式SNS・欠場/不帯同X検索） -->
     <script src="js/teams-sns.js?v=e02c716f"></script>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=44efbbe2"></script>
+    <script src="js/main.js?v=ca3ca2e6"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
     <script src="js/video-theater.js?v=b0924127"></script>
     <!-- 今日のバスケ1分ルール専用JS -->
-    <script src="js/rule-quiz.js?v=ffac21c6"></script>
+    <script src="js/rule-quiz.js?v=8e8d179c"></script>
     <!-- ライト / ダーク テーマ切替コントローラ -->
     <script src="js/theme-toggle.js?v=12668a35"></script>
     <!-- モバイルUX・選手カード最上部スクロール制御 -->
@@ -3803,17 +3803,17 @@
     <!-- HOME マッチセンター ＆ 試合詳細モーダル専用JS -->
     <script src="js/match-center.js?v=3f8563bf"></script>
     <!-- 試合詳細モーダル 注目選手(Player Spotlight)＆チームハイライトJS -->
-    <script src="js/spotlight.js?v=101a017b"></script>
+    <script src="js/spotlight.js?v=f89c823b"></script>
     <!-- W+ハイライト新聞（表紙プレビュー＋本紙モーダル）JS -->
-    <script src="js/highlight-newspaper.js?v=2f77662c"></script>
+    <script src="js/highlight-newspaper.js?v=31900a0c"></script>
     <!-- HOME 日替わり3列ウィジェット「TODAY'S W+」JS -->
-    <script src="js/todays-wplus.js?v=e82dd7f2"></script>
+    <script src="js/todays-wplus.js?v=cd0825fb"></script>
     <!-- MATCHDAY LEADERS JS -->
-    <script src="js/matchday_leaders.js?v=f6c49238"></script>
+    <script src="js/matchday_leaders.js?v=9ea6be5c"></script>
     <!-- チーム紹介（チームDNA＆コート図）モーダル専用JS -->
     <script src="js/team-profile.js?v=12586e94"></script>
     <!-- アプリ紹介モーダル ＆ 画面下部常設 App Store バナー制御JS -->
-    <script src="js/app-promo.js?v=fcaed05c"></script>
+    <script src="js/app-promo.js?v=8f0768af"></script>
     <!-- サイトの更新履歴モーダル制御JS -->
     <script src="js/update-history.js?v=f1352970"></script>
 </body>

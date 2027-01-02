@@ -2464,6 +2464,7 @@ body.french-casual-theme section#tab-highlights.tab-panel .input-search:focus {
 body.french-casual-theme section#tab-highlights.tab-panel button:focus-visible,
 body.french-casual-theme section#tab-highlights.tab-panel a:focus-visible,
 body.french-casual-theme section#tab-highlights.tab-panel select:focus-visible,
+body.french-casual-theme section#tab-highlights.tab-panel .input-search:focus-visible,
 body.french-casual-theme section#tab-highlights.tab-panel .tp-team-trigger:focus-visible {
     outline: 1.5px solid var(--ed-focus-color, #182936);
     outline-offset: 2px;

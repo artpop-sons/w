@@ -630,6 +630,18 @@ body.french-casual-theme #home-rule-teaser .rt-head .section-title::before {
     border: 1.5px solid var(--fc-primary, #1B2742);
 }
 
+html[data-theme="dark"] .rm-dot-o {
+    background: #1B2742;
+    color: #FDFAF6;
+    border: 1px solid rgba(240, 246, 252, 0.32);
+}
+
+html[data-theme="dark"] .rm-dot-d {
+    background: #FDFAF6;
+    color: #1B2742;
+    border-color: #1B2742;
+}
+
 /* 選択肢（回答後に「正解」「あなたの回答（不正解）」バッジ明示） */
 .rm-choices {
     display: grid;

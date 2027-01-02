@@ -12,6 +12,7 @@
     const PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 20,12 8,19" fill="currentColor"></polygon></svg>';
     const VIDEOS_JSON_URL = 'data/w_league_videos.json';
     const EMPRESS_JSON_URL = 'data/empress_cup_93.json';
+    const EMPRESS_DATES_CACHE_KEY = 'w_league_empress_dates_v1';
     const RULE45_JSON_URL = 'data/rule45.json';
     const FALLBACK_RULE_QUIZ = {
         id: 'charge-lateral',
@@ -893,16 +894,51 @@
         }
     }
 
-    function syncLeadStackOrder(hasGameToday) {
+    function getSyncKnownEmpressGames() {
+        if (globalScope.W_LEAGUE_EMPRESS_DATA && Array.isArray(globalScope.W_LEAGUE_EMPRESS_DATA.games)) {
+            return globalScope.W_LEAGUE_EMPRESS_DATA.games;
+        }
+        try {
+            if (globalScope.sessionStorage) {
+                const raw = globalScope.sessionStorage.getItem(EMPRESS_DATES_CACHE_KEY);
+                if (raw) {
+                    const dates = JSON.parse(raw);
+                    if (Array.isArray(dates)) {
+                        return dates.map(d => ({ date: String(d || '') }));
+                    }
+                }
+            }
+        } catch (_) { }
+        return [];
+    }
+
+    function cacheEmpressGameDates(games) {
+        if (!Array.isArray(games)) return;
+        try {
+            if (globalScope.sessionStorage) {
+                const dates = Array.from(new Set(
+                    games.map(g => g && String(g.date || g['試合日'] || '').replace(/-/g, '/')).filter(Boolean)
+                ));
+                globalScope.sessionStorage.setItem(EMPRESS_DATES_CACHE_KEY, JSON.stringify(dates));
+            }
+        } catch (_) { }
+    }
+
+    function syncLeadStackOrder(hasGameToday, options = {}) {
         const stack = document.getElementById('home-lead-stack');
         if (!stack) return;
         const isGameDay = Boolean(hasGameToday);
+        stack.setAttribute('data-lead-ready', 'true');
         stack.classList.toggle('has-game-today', isGameDay);
 
         const host = document.getElementById('home-todays-wplus');
         const { triggerWrap } = ensureGameDayModalNodes();
         if (isGameDay) {
             if (triggerWrap) triggerWrap.hidden = false;
+            if (host) {
+                host.removeAttribute('data-twp-pending');
+                host.removeAttribute('aria-busy');
+            }
             if (host && !UI_STATE.isModalOpen) {
                 if (host.parentNode !== stack) stack.appendChild(host);
                 host.hidden = true;
@@ -910,8 +946,16 @@
         } else {
             if (triggerWrap) triggerWrap.hidden = true;
             closeTodaysModal({ keepInlineVisible: true });
-            if (host && host.innerHTML) {
-                host.hidden = false;
+            if (host) {
+                if (host.innerHTML) {
+                    host.removeAttribute('data-twp-pending');
+                    host.removeAttribute('aria-busy');
+                    host.hidden = false;
+                } else if (options.reservePending) {
+                    host.setAttribute('data-twp-pending', 'true');
+                    host.setAttribute('aria-busy', 'true');
+                    host.hidden = false;
+                }
             }
         }
     }
@@ -2107,8 +2151,10 @@
         }, IMMINENT_OFFSET_MS);
     }
 
-    function renderTodaysWidget(host, bundle, videosList, scheduleList, ruleCases) {
+    function renderTodaysWidget(host, bundle, videosList, scheduleList, ruleCases, newspaperIssues) {
         if (!host) return;
+        host.removeAttribute('data-twp-pending');
+        host.removeAttribute('aria-busy');
 
         const videoMap = new Map();
         if (bundle.classic && bundle.classic.video) {
@@ -2318,7 +2364,12 @@
 
         bindWidgetEvents(host, videoMap);
         if (isBentoLayout && globalScope.WPlusHighlightNewspaper && typeof globalScope.WPlusHighlightNewspaper.mountCover === 'function') {
-            globalScope.WPlusHighlightNewspaper.mountCover(host.querySelector('.twp-bento-newspaper-tile'));
+            const npTile = host.querySelector('.twp-bento-newspaper-tile');
+            if (Array.isArray(newspaperIssues)) {
+                globalScope.WPlusHighlightNewspaper.mountCover(npTile, newspaperIssues);
+            } else {
+                globalScope.WPlusHighlightNewspaper.mountCover(npTile);
+            }
         }
         const quizBoardHost = document.getElementById('twp-bento-quiz-board-host');
         if (quizBoardHost) {
@@ -2342,7 +2393,8 @@
     // -------------------------------------------------------------------------
     // 7. 起動・データフェッチ
     // -------------------------------------------------------------------------
-    async function loadAllAssetsForTodaysWPlus() {
+    async function loadAllAssetsForTodaysWPlus(options = {}) {
+        const preloadNewspaper = Boolean(options && options.preloadNewspaper);
         const spPromise = (globalScope.WLeagueSpotlight && typeof globalScope.WLeagueSpotlight.loadAssets === 'function')
             ? globalScope.WLeagueSpotlight.loadAssets().catch(() => ({ data: null, overrides: {} }))
             : Promise.resolve({ data: null, overrides: {} });
@@ -2366,6 +2418,7 @@
                 .then(json => {
                     if (json && Array.isArray(json.games)) {
                         globalScope.W_LEAGUE_EMPRESS_DATA = json;
+                        cacheEmpressGameDates(json.games);
                     }
                     return json;
                 })
@@ -2391,7 +2444,21 @@
                 })
                 .catch(() => null);
 
-        const [spAssets, videosJson, empressJson, ruleJson, awardsJson] = await Promise.all([spPromise, videosPromise, empressPromise, rulePromise, awardsPromise]);
+        const newspaperPromise = (preloadNewspaper && globalScope.WPlusHighlightNewspaper && typeof globalScope.WPlusHighlightNewspaper.fetchIssues === 'function')
+            ? globalScope.WPlusHighlightNewspaper.fetchIssues().catch(() => null)
+            : Promise.resolve(null);
+
+        const [spAssets, videosJson, empressJson, ruleJson, awardsJson, newspaperIssues] = await Promise.all([
+            spPromise,
+            videosPromise,
+            empressPromise,
+            rulePromise,
+            awardsPromise,
+            newspaperPromise
+        ]);
+        if (empressJson && Array.isArray(empressJson.games)) {
+            cacheEmpressGameDates(empressJson.games);
+        }
         const ruleCases = Array.isArray(ruleJson)
             ? ruleJson
             : (ruleJson && Array.isArray(ruleJson.cases) ? ruleJson.cases : []);
@@ -2401,7 +2468,8 @@
             videos: (videosJson && Array.isArray(videosJson.videos)) ? videosJson.videos : [],
             empressGames: (empressJson && Array.isArray(empressJson.games)) ? empressJson.games : [],
             ruleCases,
-            awardsData: awardsJson || null
+            awardsData: awardsJson || null,
+            newspaperIssues: Array.isArray(newspaperIssues) ? newspaperIssues : null
         };
     }
 
@@ -2413,13 +2481,24 @@
         const seq = ++UI_STATE.bootSeq;
         const info = getJstDateInfo();
 
-        // 1. まず同期利用可能な Wリーグ日程で即座に表示順を確定（ガタつき防止）
+        // 1. まず同期利用可能な Wリーグ日程＋既知の皇后杯日程で即座に表示順・予約枠を確定（CLS防止）
         const wSchedule = getWLeagueScheduleFromGlobal();
-        syncLeadStackOrder(hasGameOnDate(info.ymdDash, wSchedule, []));
+        const syncEmpressGames = getSyncKnownEmpressGames();
+        const initialHasGame = hasGameOnDate(info.ymdDash, wSchedule, syncEmpressGames);
+        syncLeadStackOrder(initialHasGame, { reservePending: !initialHasGame });
         refreshTodayBirthdayBanner(info.ymdDash);
 
-        // 2. スポットライト・動画・皇后杯データを並列取得
-        const assets = await loadAllAssetsForTodaysWPlus();
+        // 2. スポットライト・動画・皇后杯（非試合日はハイライト新聞表紙も）を並列取得
+        let assets;
+        try {
+            assets = await loadAllAssetsForTodaysWPlus({ preloadNewspaper: !initialHasGame });
+        } catch (err) {
+            if (seq === UI_STATE.bootSeq) {
+                host.removeAttribute('data-twp-pending');
+                host.removeAttribute('aria-busy');
+            }
+            throw err;
+        }
         if (seq !== UI_STATE.bootSeq) return;
         const latestSchedule = getWLeagueScheduleFromGlobal();
         const bundle = buildDailyBundle(info.ymdDash, {
@@ -2433,7 +2512,7 @@
 
         syncLeadStackOrder(bundle.hasGameToday);
         refreshTodayBirthdayBanner(info.ymdDash);
-        renderTodaysWidget(host, bundle, assets.videos, latestSchedule, assets.ruleCases);
+        renderTodaysWidget(host, bundle, assets.videos, latestSchedule, assets.ruleCases, assets.newspaperIssues);
     }
 
     // -------------------------------------------------------------------------

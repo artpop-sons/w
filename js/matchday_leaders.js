@@ -3490,7 +3490,7 @@
 
         window.addEventListener('resize', () => {
             requestAnimationFrame(syncHeroBoxHeights);
-        });
+        }, { passive: true });
 
         if (typeof MutationObserver === 'function') {
             const themeObs = new MutationObserver((mutations) => {

@@ -1259,11 +1259,12 @@
             }
         }
 
-        const ICON_PAUSE = `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span>Pause</span>`;
-        const ICON_PLAY = `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg><span>Play</span>`;
+        const ICON_PAUSE = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span>Pause</span>`;
+        const ICON_PLAY = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg><span>Play</span>`;
 
         function syncPlayButton() {
             dom.rmBtnPlay.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
+            dom.rmBtnPlay.setAttribute("aria-label", isPlaying ? "一時停止" : "再生");
         }
 
         function renderDailyTabs(containerEl, onSelect) {

@@ -2518,6 +2518,7 @@ function bindGlobalEvents() {
     };
     const applySiteLang = (lang, persist = false) => {
         const normalized = lang === 'en' ? 'en' : 'ja';
+        document.documentElement.lang = normalized;
         syncLangRadios(normalized);
         if (persist) {
             try { localStorage.setItem(LANG_KEY, normalized); } catch (_) { }
@@ -5766,9 +5767,9 @@ async function renderPlayerTeamHighlights(player) {
         return `
             <button type="button" class="pth-card" data-pth-vid="${escapeHtmlStr(video.video_id)}" data-pth-url="${escapeHtmlStr(video.url || '')}">
                 <div class="pth-thumb-wrap">
-                    <img src="${escapeHtmlStr(thumbUrl)}" alt="${escapeHtmlStr(video.title || '')}" loading="lazy" class="pth-thumb" />
+                    <img src="${escapeHtmlStr(thumbUrl)}" alt="${escapeHtmlStr(video.title || '')}" loading="lazy" decoding="async" class="pth-thumb" />
                     <span class="pth-play-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>
                     </span>
                     ${video.duration ? `<span class="pth-duration">${escapeHtmlStr(video.duration)}</span>` : ''}
                 </div>

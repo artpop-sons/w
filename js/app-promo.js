@@ -255,7 +255,7 @@
             if (isModalOpen) {
                 syncVideoPlayback(true);
             }
-        });
+        }, { passive: true });
 
         // バナー閉じるイベント（×押下で以降は非表示）
         if (bannerCloseBtn) {

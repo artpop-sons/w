@@ -369,6 +369,11 @@ html[data-theme="dark"] .vt-updated-text {
     cursor: pointer;
 }
 
+.vt-search-clear:focus-visible {
+    outline: 2px solid var(--fc-primary, #1B2742);
+    outline-offset: 2px;
+}
+
 .vt-select {
     width: 100%;
     padding: 9px 12px;
@@ -802,6 +807,19 @@ html[data-theme="dark"] .vt-updated-text {
 .vt-retry-btn:hover {
     background: var(--fc-primary, #1B2742);
     color: #FFFFFF;
+}
+
+.vt-more-btn:focus-visible,
+.vt-retry-btn:focus-visible {
+    outline: 2px solid var(--fc-primary, #1B2742);
+    outline-offset: 2px;
+}
+
+html[data-theme="dark"] .vt-more-btn:hover,
+html[data-theme="dark"] .vt-retry-btn:hover {
+    background: var(--dm-primary-bg, #1F4EA3);
+    border-color: var(--dm-primary-bg, #1F4EA3);
+    color: var(--dm-active-text, #F0F6FC);
 }
 
 /* -------------------------------------------------------------------------
