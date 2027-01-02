@@ -4201,3 +4201,104 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
     }
 }
 
+/* =========================================================================
+   W+ PRESS 表紙：本紙モーダル準拠の紙テクスチャ・左端折り目影・厚みエッジ
+   - HOME 表紙（.hn-zine-sheet）のみに限定（本紙モーダル側には非干渉）
+   - フォント・文字サイズ・配色・マーカー・88pxユニフォーム・2x選手名・DOMは維持
+   ========================================================================= */
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-sheet {
+    position: relative;
+    isolation: isolate;
+    width: calc(100% - 5px);
+    max-width: calc(100% - 5px);
+    margin: 0 5px 5px 0;
+    background-color: #FFFDF9;
+    background-image: var(--hn-paper-fiber-light), var(--hn-paper-grain-light), var(--hn-cover-sheen), var(--hn-paper-vignette);
+    background-size: 240px 240px, 180px 180px, 100% 100%, 100% 100%;
+    background-repeat: repeat, repeat, no-repeat, no-repeat;
+    border: 1px solid #1E1B18;
+    box-shadow:
+        inset 0 0 14px rgba(30, 27, 24, 0.045),
+        2px 2px 0 0 #EFE9DE,
+        3px 3px 0 0 rgba(30, 27, 24, 0.85),
+        4px 4px 0 0 #E5DDD0,
+        5px 5px 0 0 rgba(30, 27, 24, 0.72),
+        0 6px 14px rgba(30, 27, 24, 0.10);
+}
+
+/* 左端の綴じ目・折り筋（約11.5px位置の暗溝＋直後のハイライト筋＋右方向減衰影） */
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-sheet::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 32px;
+    background: linear-gradient(
+        90deg,
+        rgba(30, 27, 24, 0.09) 0%,
+        rgba(30, 27, 24, 0.03) 26%,
+        rgba(30, 27, 24, 0.14) 36%,
+        rgba(255, 255, 255, 0.52) 44%,
+        rgba(30, 27, 24, 0.045) 58%,
+        rgba(30, 27, 24, 0.015) 78%,
+        transparent 100%
+    );
+    pointer-events: none;
+    z-index: 4;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-sheet::after {
+    opacity: var(--hn-grain-opacity, 0.28);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 3;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-collage {
+    background-color: #FDF2F5;
+    background-image: var(--hn-halftone-rose), var(--hn-paper-grain-light), var(--hn-paper-fiber-light);
+    background-size: 5px 5px, 180px 180px, 240px 240px;
+    background-repeat: repeat, repeat, repeat;
+}
+
+/* carbon ダークモード（background-color / background-image 分離維持・コントラスト調整） */
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-sheet {
+    background-color: #141214;
+    background-image: var(--hn-paper-fiber-dark), var(--hn-paper-grain-dark), var(--hn-paper-vignette-dark);
+    background-size: 240px 240px, 180px 180px, 100% 100%;
+    background-repeat: repeat, repeat, no-repeat;
+    border-color: rgba(246, 241, 236, 0.44);
+    box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.24),
+        2px 2px 0 0 #1E1B1E,
+        3px 3px 0 0 rgba(246, 241, 236, 0.34),
+        4px 4px 0 0 #262226,
+        5px 5px 0 0 rgba(246, 241, 236, 0.26),
+        0 8px 18px rgba(0, 0, 0, 0.42);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-sheet::before {
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.28) 0%,
+        rgba(0, 0, 0, 0.12) 26%,
+        rgba(0, 0, 0, 0.38) 36%,
+        rgba(255, 255, 255, 0.09) 44%,
+        rgba(0, 0, 0, 0.14) 60%,
+        transparent 100%
+    );
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-sheet::after {
+    opacity: var(--hn-grain-opacity-dark, 0.14);
+    mix-blend-mode: soft-light;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-collage {
+    background-color: #21171B;
+    background-image: var(--hn-halftone-dark), var(--hn-paper-grain-dark), var(--hn-paper-fiber-dark);
+    background-size: 5px 5px, 180px 180px, 240px 240px;
+    background-repeat: repeat, repeat, repeat;
+}
+
