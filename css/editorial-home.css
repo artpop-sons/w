@@ -4166,3 +4166,38 @@ html[data-theme="dark"] body.french-casual-theme .app-header .header-actions .he
     color: rgba(230, 237, 243, 0.58);
 }
 
+/* =========================================================================
+   W+ PRESS 表紙 01 ヒーロー：ユニフォーム（88px）＆選手名（2倍）のみ拡大
+   - 既存フォント・ウェイト・文字色・黄色マーカー・その他構成は一切変更しない
+   ========================================================================= */
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-hero-player-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-hero-player-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-hero-player-name {
+    font-size: calc(1.96rem * var(--w-font-scale, 1));
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 743px) {
+    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-hero-player-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+    }
+
+    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile .hn-zine-hero-player-name {
+        font-size: calc(1.64rem * var(--w-font-scale, 1));
+    }
+}
+

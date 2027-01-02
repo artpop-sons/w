@@ -407,7 +407,7 @@
         const heroCard = cards[0] || null;
         const issueNum = Number(issue.issueNumber) || 1;
         const dateLabel = escapeHtml(issue.dateLabel || '');
-        const heroUniformHtml = heroCard ? renderCardUniform(heroCard, 'tank', 44) : '';
+        const heroUniformHtml = heroCard ? renderCardUniform(heroCard, 'tank', 88) : '';
         const heroPlayerName = formatPlayerNameChunks((heroCard && heroCard.playerName) || '');
         const heroMeta = heroCard
             ? `${escapeHtml('#' + normalizeJerseyNumber(heroCard))} / ${escapeHtml(normalizeTeamDisplay(heroCard.team || ''))}`
