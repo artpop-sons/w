@@ -268,20 +268,20 @@
     function buildCoverTocItems(issue) {
         const cards = Array.isArray(issue && issue.cards) ? issue.cards : [];
         if (cards.length <= 1) return [];
-        return cards.slice(1, 4).map((c, idx) => {
+        return cards.slice(1, 3).map((c, idx) => {
             const cat = mapTemplateCategory(c.template);
             const issueIdxStr = padTwo(idx + 2);
-            const isExtra = idx >= 2;
             if (c.template === 'hotline' && c.passer && c.scorer) {
                 const pObj = { name: c.passer.name, team: c.team, number: c.passer.number };
                 const sObj = { name: c.scorer.name, team: c.team, number: c.scorer.number };
-                const duoHtml = `<span class="hn-cover-duo-badges">${renderCardUniform(pObj, 'round', 22)}${renderCardUniform(sObj, 'round', 22)}</span>`;
+                const duoRoundHtml = `<span class="hn-cover-duo-badges">${renderCardUniform(pObj, 'round', 22)}${renderCardUniform(sObj, 'round', 22)}</span>`;
+                const duoTankHtml = `<span class="hn-cover-duo-badges">${renderCardUniform(pObj, 'tank', 44)}${renderCardUniform(sObj, 'tank', 44)}</span>`;
                 return {
                     num: issueIdxStr,
-                    isExtra,
                     catLabel: cat.label,
                     catCls: cat.cls,
-                    badgeHtml: duoHtml,
+                    badgeHtml: duoRoundHtml,
+                    badgeTankHtml: duoTankHtml,
                     titleMain: `${shortSurname(c.passer.name)} × ${shortSurname(c.scorer.name)}`,
                     subLine: `創出 ${Number(c.createdPts) || 0}得点 (${Number(c.astCount) || 0} AST)`
                 };
@@ -322,11 +322,13 @@
             }
             return {
                 num: issueIdxStr,
-                isExtra,
                 catLabel: cat.label,
                 catCls: cat.cls,
                 badgeHtml: hasPlayer
                     ? renderCardUniform(c, 'round', 26)
+                    : '<span class="hn-cover-data-mark" aria-hidden="true">#</span>',
+                badgeTankHtml: hasPlayer
+                    ? renderCardUniform(c, 'tank', 50)
                     : '<span class="hn-cover-data-mark" aria-hidden="true">#</span>',
                 titleMain,
                 subLine
@@ -418,9 +420,12 @@
 
         const tocListHtml = tocItems.length > 0
             ? `<ul class="hn-zine-index-list" aria-label="今号の小見出し">${tocItems.map((item) => `
-                <li class="hn-cover-index-item${item.isExtra ? ' is-toc-extra' : ''}">
+                <li class="hn-cover-index-item">
                     <span class="hn-cover-index-num">${escapeHtml(item.num)}</span>
-                    <span class="hn-cover-index-badge">${item.badgeHtml}</span>
+                    <span class="hn-cover-index-badge">
+                        <span class="hn-cover-badge-round">${item.badgeHtml}</span>
+                        <span class="hn-cover-badge-tank">${item.badgeTankHtml || item.badgeHtml}</span>
+                    </span>
                     <div class="hn-cover-index-content">
                         <div class="hn-cover-index-player">${escapeHtml(item.titleMain)}</div>
                         <div class="hn-cover-index-sub-row">
@@ -446,15 +451,18 @@
                         </div>
                         <span class="hn-zine-vol-sub">${dateLabel}</span>
                     </div>
-                    <div class="hn-zine-sticker" aria-label="VOL.${issueNum}">
-                        <span class="hn-zine-sticker-top">VOL.${issueNum}</span>
-                        <span class="hn-zine-sticker-sub">NEW</span>
+                    <div class="hn-zine-masthead-right">
+                        <span class="hn-zine-vol-sub hn-zine-vol-sub-spread">${dateLabel}</span>
+                        <div class="hn-zine-sticker" aria-label="VOL.${issueNum}">
+                            <span class="hn-zine-sticker-top">VOL.${issueNum}</span>
+                            <span class="hn-zine-sticker-sub">NEW</span>
+                        </div>
                     </div>
                 </header>
                 <div class="hn-zine-body">
                     <div class="hn-zine-collage">
                         <div class="hn-zine-hero-player-row">
-                            ${heroUniformHtml}
+                            <div class="hn-zine-hero-uni-slot">${heroUniformHtml}</div>
                             <div class="hn-zine-hero-player-info">
                                 <div class="hn-zine-hero-player-name"><span class="hn-marker-hl">${heroPlayerName}</span></div>
                                 <div class="hn-zine-hero-player-meta">${heroMeta}</div>
