@@ -166,18 +166,6 @@ html[data-theme="dark"] #tab-home #home-news-section .news-new-badge {
 }
 
 /* 6. 部門リーダー TOP 5：独自指標ラベル */
-#tab-home #kpi-summary-bar .leaders-top5-orig-pill {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    color: #9E7E45 !important;
-    font-weight: 700;
-}
-
-html[data-theme="dark"] #tab-home #kpi-summary-bar .leaders-top5-orig-pill {
-    color: #FBBF24 !important;
-}
 
 /* =========================================================================
    試合日程＆見どころタブ (#tab-fanzone)：非リンク長丸枠のフラット化
@@ -197,42 +185,11 @@ html[data-theme="dark"] #tab-home #kpi-summary-bar .leaders-top5-orig-pill {
     font-weight: 700;
 }
 
-#tab-fanzone .matchup-kpi-pill {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    color: #243047 !important;
-}
-
-#tab-fanzone .matchup-kpi-pill.is-record strong {
-    color: #1B2742;
-}
-
 html[data-theme="dark"] #tab-fanzone .vs-badge {
     color: #FBBF24 !important;
 }
 
-html[data-theme="dark"] #tab-fanzone .matchup-kpi-pill {
-    color: #C9D1D9 !important;
-}
-
-html[data-theme="dark"] #tab-fanzone .matchup-kpi-pill.is-record strong {
-    color: #E6EDF3;
-}
-
 /* 2. 直接対決結果・今後のスケジュール・公式試合日程テーブルの静的ピル */
-#tab-fanzone .matchup-sched-chip {
-    border-radius: 0;
-    background: #FEFEFC;
-    border: 1px solid rgba(72, 66, 56, 0.16);
-    box-shadow: none;
-}
-
-#tab-fanzone .matchup-sched-chip.played {
-    border-color: rgba(72, 66, 56, 0.18);
-}
 
 #tab-fanzone .wl-badge {
     background: transparent;
@@ -262,15 +219,6 @@ html[data-theme="dark"] #tab-fanzone .matchup-kpi-pill.is-record strong {
     font-weight: 600;
 }
 
-html[data-theme="dark"] #tab-fanzone .matchup-sched-chip {
-    background: #1E242C;
-    border-color: #30363D;
-}
-
-html[data-theme="dark"] #tab-fanzone .matchup-sched-chip.played {
-    border-color: #30363D;
-}
-
 html[data-theme="dark"] #tab-fanzone .wl-badge.wl-w {
     color: #E6EDF3;
 }
@@ -285,300 +233,14 @@ html[data-theme="dark"] #tab-fanzone .city-pill {
 }
 
 /* 2-b. 今季の直接対決結果（Head-to-Head）＆ 今後の直接対決スケジュール（Upcoming Games）視認性改善 */
-#tab-fanzone #matchup-overview-box .matchup-sched-chip.h2h-result-row,
-#tab-fanzone #matchup-overview-box .matchup-sched-chip.upcoming-sched-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 14px;
-    padding: 10px 14px;
-}
-
-#tab-fanzone #matchup-overview-box .h2h-main-info,
-#tab-fanzone #matchup-overview-box .upcoming-main-info {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px 14px;
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-#tab-fanzone #matchup-overview-box .h2h-result-row .matchup-sched-ext-links,
-#tab-fanzone #matchup-overview-box .upcoming-sched-row .matchup-sched-ext-links {
-    margin-left: auto;
-    flex-shrink: 0;
-}
 
 /* Head-to-Head（今季の直接対決結果） */
-#tab-fanzone .h2h-date {
-    color: #243247;
-    font-weight: 600;
-    font-size: 0.92em;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-#tab-fanzone .h2h-matchup-line {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 8px;
-}
-
-#tab-fanzone .h2h-team {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-
-#tab-fanzone .h2h-team.is-winner .h2h-team-name {
-    font-weight: 700;
-    color: #151F33;
-}
-
-#tab-fanzone .h2h-team.is-loser .h2h-team-name {
-    font-weight: 400;
-    color: #556275;
-}
-
-#tab-fanzone .h2h-win-tag {
-    display: inline-block;
-    font-family: var(--fc-font-ui, 'Josefin Sans', sans-serif);
-    font-size: 0.74em;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1;
-    padding: 2px 5px;
-    border-radius: 0;
-    color: #182936;
-    background: rgba(24, 41, 54, 0.08);
-    vertical-align: middle;
-}
-
-#tab-fanzone .h2h-score-group {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 4px;
-    margin: 0 2px;
-}
-
-#tab-fanzone .h2h-score {
-    font-variant-numeric: tabular-nums;
-    font-size: 1.12em;
-    line-height: 1.1;
-}
-
-#tab-fanzone .h2h-score.is-winner {
-    font-weight: 700;
-    color: #151F33;
-}
-
-#tab-fanzone .h2h-score.is-loser {
-    font-weight: 400;
-    color: #556275;
-}
-
-#tab-fanzone .h2h-score-sep {
-    color: #64748B;
-    font-weight: 500;
-    font-size: 0.92em;
-}
-
-#tab-fanzone .h2h-venue {
-    font-size: 0.86em;
-    color: #4E5B70;
-    font-weight: 400;
-}
 
 /* Upcoming Games（今後の直接対決スケジュール） */
-#tab-fanzone .upcoming-datetime {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 6px;
-}
-
-#tab-fanzone .upcoming-week {
-    font-size: 0.86em;
-    font-weight: 600;
-    color: #475569;
-    white-space: nowrap;
-}
-
-#tab-fanzone .upcoming-date {
-    font-weight: 700;
-    color: #151F33;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-#tab-fanzone .upcoming-tipoff {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 4px;
-    margin-left: 3px;
-    padding-left: 8px;
-    border-left: 1.5px solid rgba(27, 39, 66, 0.28);
-    white-space: nowrap;
-}
-
-#tab-fanzone .upcoming-tipoff-time {
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    font-size: 1.04em;
-    color: #1B2742;
-}
-
-#tab-fanzone .upcoming-tipoff-label {
-    font-family: var(--fc-font-ui, 'Josefin Sans', sans-serif);
-    font-size: 0.74em;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: #3E4C63;
-}
-
-#tab-fanzone .upcoming-card-match {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 5px;
-}
-
-#tab-fanzone .upcoming-home-tag {
-    font-size: 0.82em;
-    font-weight: 600;
-    color: #4E5B70;
-    letter-spacing: 0.02em;
-}
-
-#tab-fanzone .upcoming-team-name {
-    font-weight: 700;
-    color: #151F33;
-}
-
-#tab-fanzone .upcoming-vs {
-    font-size: 0.86em;
-    font-weight: 500;
-    color: #4E5B70;
-}
-
-#tab-fanzone .upcoming-venue {
-    font-size: 0.86em !important;
-    color: #4E5B70 !important;
-    font-weight: 400 !important;
-}
-
-#tab-fanzone .upcoming-city {
-    font-size: 1em !important;
-    color: #4E5B70 !important;
-    font-weight: 400 !important;
-}
-
-#tab-fanzone .upcoming-note {
-    font-size: 0.84em;
-    color: #B45309;
-}
 
 /* ダークモード対応 */
-html[data-theme="dark"] #tab-fanzone .h2h-date {
-    color: #D5DCE4;
-}
-
-html[data-theme="dark"] #tab-fanzone .h2h-team.is-winner .h2h-team-name,
-html[data-theme="dark"] #tab-fanzone .h2h-score.is-winner {
-    color: #F0F6FC;
-}
-
-html[data-theme="dark"] #tab-fanzone .h2h-team.is-loser .h2h-team-name,
-html[data-theme="dark"] #tab-fanzone .h2h-score.is-loser {
-    color: #A5B1BF;
-}
-
-html[data-theme="dark"] #tab-fanzone .h2h-win-tag {
-    color: #E6EDF3;
-    background: rgba(230, 237, 243, 0.14);
-}
-
-html[data-theme="dark"] #tab-fanzone .h2h-score-sep {
-    color: #8F9AA8;
-}
-
-html[data-theme="dark"] #tab-fanzone .h2h-venue {
-    color: #A5B1BF;
-}
-
-html[data-theme="dark"] #tab-fanzone .upcoming-week {
-    color: #A8B3C1;
-}
-
-html[data-theme="dark"] #tab-fanzone .upcoming-date,
-html[data-theme="dark"] #tab-fanzone .upcoming-tipoff-time {
-    color: #F0F6FC;
-}
-
-html[data-theme="dark"] #tab-fanzone .upcoming-tipoff {
-    border-left-color: rgba(174, 184, 197, 0.42);
-}
-
-html[data-theme="dark"] #tab-fanzone .upcoming-tipoff-label {
-    color: #B8C3D1;
-}
-
-html[data-theme="dark"] #tab-fanzone .upcoming-home-tag,
-html[data-theme="dark"] #tab-fanzone .upcoming-vs {
-    color: #A5B1BF;
-}
-
-html[data-theme="dark"] #tab-fanzone .upcoming-team-name {
-    color: #E6EDF3;
-}
-
-html[data-theme="dark"] #tab-fanzone .upcoming-venue,
-html[data-theme="dark"] #tab-fanzone .upcoming-city {
-    color: #A5B1BF !important;
-}
-
-html[data-theme="dark"] #tab-fanzone .upcoming-note {
-    color: #FBBF24;
-}
 
 /* スマホ幅レスポンシブ調整 */
-@media (max-width: 768px) {
-
-    #tab-fanzone #matchup-overview-box .matchup-sched-chip.h2h-result-row,
-    #tab-fanzone #matchup-overview-box .matchup-sched-chip.upcoming-sched-row {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-        gap: 8px;
-        padding: 10px 12px;
-    }
-
-    #tab-fanzone #matchup-overview-box .h2h-main-info,
-    #tab-fanzone #matchup-overview-box .upcoming-main-info {
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-    }
-
-    #tab-fanzone #matchup-overview-box .upcoming-datetime {
-        flex-direction: row !important;
-        align-items: baseline !important;
-        justify-content: flex-start !important;
-        gap: 4px 6px;
-    }
-
-    #tab-fanzone #matchup-overview-box .h2h-result-row .matchup-sched-ext-links,
-    #tab-fanzone #matchup-overview-box .upcoming-sched-row .matchup-sched-ext-links {
-        margin-left: 0;
-        width: 100%;
-        justify-content: flex-start;
-        gap: 6px;
-    }
-}
 
 /* 3. 凱旋・地元選手 / 誕生日が近い選手 / 記録達成カウントダウン（見出し補足＆選手チップ） */
 #tab-fanzone .hometown-banner-sub,

@@ -1098,10 +1098,6 @@
             return Boolean(dom.exList) && exCases.length > 0;
         }
 
-        function isExMastered() {
-            return exCases.length > 0 && exStats.solved.length >= exCases.length;
-        }
-
         function getCurrentModalCase() {
             if (activeMode === "ex") return exCases[currentExIdx];
             if (activeMode === "encyclopedia") return allCases[currentEncIdx];

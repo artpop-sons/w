@@ -126,13 +126,6 @@
         return '';
     }
 
-    function resolveTeamAccent(teamFull) {
-        const map = (typeof globalScope.TEAM_COLORS === 'object' && globalScope.TEAM_COLORS)
-            ? globalScope.TEAM_COLORS
-            : FALLBACK_TEAM_COLORS;
-        return map[teamFull] || '#1B2742';
-    }
-
     function getJstDateInfo(dateInput) {
         let y, m, d, dowIdx;
         if (typeof dateInput === 'string' && dateInput.trim()) {
@@ -1187,12 +1180,6 @@
                 </div>
             </div>
         `;
-    }
-
-    function formatSpotlightMonthDay(dateStr) {
-        const m = String(dateStr || '').match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
-        if (!m) return '';
-        return `${Number(m[2])}/${Number(m[3])}`;
     }
 
     function buildSingleSpotlightRowHtml(ctx, pick, usedEndings, options) {

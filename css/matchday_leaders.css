@@ -182,45 +182,6 @@ html[data-theme="dark"] .is-future .ma-card-eyebrow-bar {
     }
 }
 
-.ma-card-head-main {
-    display: flex;
-    align-items: baseline;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-bottom: 14px;
-}
-
-.ma-card-headline {
-    margin: 0;
-    font-family: 'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif;
-    font-size: calc(clamp(1.18rem, 1.8vw, 1.54rem) * var(--w-font-scale, 1));
-    font-weight: 900;
-    letter-spacing: 0.03em;
-    color: #1B2742;
-    line-height: 1.05;
-}
-
-.ma-card-headline .ma-hl-accent {
-    color: var(--fc-accent, #D63649);
-}
-
-.is-future .ma-card-headline .ma-hl-accent {
-    color: var(--fc-sage, #2E5E4E);
-}
-
-html[data-theme="dark"] .is-future .ma-card-headline .ma-hl-accent {
-    color: #4ADEAA;
-}
-
-.ma-card-games-cnt {
-    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
-    font-size: calc(0.82rem * var(--w-font-scale, 1));
-    font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums;
-    color: var(--fc-ink-sub, #404D64);
-    white-space: nowrap;
-}
-
 /* ヒーロー MVP ボックス（案C：二重ステッチ枠＆背面台紙＆マステ風ラベル） */
 .ma-mvp-box {
     position: relative;
@@ -345,14 +306,6 @@ html[data-theme="dark"] .is-future .ma-mvp-box::after {
 .ma-mvp-left {
     min-width: 0;
     flex: 1;
-}
-
-.ma-mvp-badge-row {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-bottom: 3px;
-    flex-wrap: nowrap;
 }
 
 .ma-mvp-head {
@@ -581,25 +534,6 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
     gap: 5px;
 }
 
-.ma-mvp-reason-kicker {
-    font-size: calc(0.68rem * var(--w-font-scale, 1));
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: var(--fc-accent, #D63649);
-}
-
-.is-future .ma-mvp-reason-kicker {
-    color: var(--fc-sage, #2E5E4E);
-}
-
-.ma-mvp-box[data-mvp-role="playmaker"] .ma-mvp-reason-kicker {
-    color: #0284C7;
-}
-
-.ma-mvp-box[data-mvp-role="rebounder"] .ma-mvp-reason-kicker {
-    color: var(--fc-sage, #2E5E4E);
-}
-
 .ma-mvp-reason-badge {
     display: inline-flex;
     align-items: center;
@@ -803,11 +737,6 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
         letter-spacing: -0.01em;
     }
 
-    .ma-mvp-reason-badges,
-    .ma-mvp-reason-chips {
-        flex-wrap: wrap;
-    }
-
     .ma-mvp-donut-card {
         padding: 8px 6px;
         gap: 4px;
@@ -853,29 +782,6 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
     font-weight: 700;
     font-variant-numeric: lining-nums tabular-nums;
     fill: #1B2742;
-}
-
-.ma-donut-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    min-width: 0;
-}
-
-.ma-donut-val {
-    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
-    font-size: calc(0.77rem * var(--w-font-scale, 1));
-    font-weight: 800;
-    font-variant-numeric: lining-nums tabular-nums;
-    line-height: 1.15;
-    color: #1B2742;
-}
-
-.ma-donut-lbl {
-    font-size: calc(0.64rem * var(--w-font-scale, 1));
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--fc-ink-muted, #56637A);
 }
 
 /* BEST SCORER / BEST SHOOTER 1行2列グリッド */
@@ -945,20 +851,6 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
 }
 
 /* 下段部門リスト */
-.ma-list {
-    list-style: none;
-    margin: 0 0 10px;
-    padding: 0;
-}
-
-.ma-row {
-    padding: 8px 2px 9px;
-    border-bottom: 1px solid var(--fc-border, #E5DED6);
-}
-
-.ma-row:last-child {
-    border-bottom: none;
-}
 
 .ma-row-top {
     display: flex;
@@ -985,13 +877,6 @@ html[data-theme="dark"] .is-premier .ma-metric-col.is-wia-mobile {
 .ma-row-cat-base {
     color: var(--fc-ink, #151F33);
     font-weight: 600;
-}
-
-.ma-row-team-float {
-    font-size: calc(0.8rem * var(--w-font-scale, 1));
-    font-weight: 700;
-    color: var(--fc-ink-muted, #56637A);
-    white-space: nowrap;
 }
 
 .ma-row-bottom {
@@ -1206,12 +1091,6 @@ html[data-theme="dark"] .ma-bar-seg.is-teal {
     line-height: 1.25;
 }
 
-.ma-playmaker-row {
-    padding: 9px 2px 10px;
-    border-top: 1px solid var(--fc-border, #E5DED6);
-    margin-bottom: 4px;
-}
-
 .ma-no-to-pill {
     display: inline-block;
     margin-left: 5px;
@@ -1256,47 +1135,7 @@ html[data-theme="dark"] .ma-bar-seg.is-amber {
     color: var(--fc-ink-muted, #56637A);
 }
 
-.ma-card-footer-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 4px;
-}
-
 /* W+ ロゴ＋ダブリュー・プラス（右下クレジット） */
-.ma-brand-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    flex-shrink: 0;
-}
-
-.ma-brand-logo-img {
-    height: 16px;
-    width: auto;
-    display: block;
-}
-
-.ma-brand-logo-img.is-dark {
-    display: none;
-}
-
-html[data-theme="dark"] .ma-brand-logo-img.is-light {
-    display: none;
-}
-
-html[data-theme="dark"] .ma-brand-logo-img.is-dark {
-    display: block;
-}
-
-.ma-brand-label {
-    font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
-    font-size: calc(0.65rem * var(--w-font-scale, 1));
-    font-weight: 700;
-    color: var(--fc-ink-muted, #56637A);
-    white-space: nowrap;
-}
 
 /* スポットライト準拠の画像保存ボタン行 */
 .ma-save-footer {
@@ -1423,14 +1262,12 @@ html[data-theme="dark"] .ma-pending-sub {
 }
 
 /* ダークモード高コントラスト調整 */
-html[data-theme="dark"] .ma-card-headline,
 html[data-theme="dark"] .ma-mvp-name,
 html[data-theme="dark"] .ma-metric-num.is-m2,
 html[data-theme="dark"] .ma-metric-num.is-neutral,
 html[data-theme="dark"] .ma-mvp-reason-headline,
 html[data-theme="dark"] .ma-mvp-donut-val,
 html[data-theme="dark"] .ma-mvp-chip,
-html[data-theme="dark"] .ma-donut-val,
 html[data-theme="dark"] .ma-winner-name {
     color: var(--dm-active-text, #F0F6FC);
 }
@@ -1461,17 +1298,11 @@ html[data-theme="dark"] .ma-mvp-chip.is-muted {
     color: #8B949E;
 }
 
-html[data-theme="dark"] .ma-mvp-box[data-mvp-role="playmaker"] .ma-metric-num.is-accent,
-html[data-theme="dark"] .ma-mvp-box[data-mvp-role="playmaker"] .ma-mvp-reason-kicker {
+html[data-theme="dark"] .ma-mvp-box[data-mvp-role="playmaker"] .ma-metric-num.is-accent {
     color: #38BDF8;
 }
 
-html[data-theme="dark"] .ma-mvp-box[data-mvp-role="rebounder"] .ma-metric-num.is-accent,
-html[data-theme="dark"] .ma-mvp-box[data-mvp-role="rebounder"] .ma-mvp-reason-kicker {
-    color: #4ADEAA;
-}
-
-html[data-theme="dark"] .is-future .ma-mvp-reason-kicker {
+html[data-theme="dark"] .ma-mvp-box[data-mvp-role="rebounder"] .ma-metric-num.is-accent {
     color: #4ADEAA;
 }
 
@@ -1480,9 +1311,7 @@ html[data-theme="dark"] .ma-donut-pct-txt {
 }
 
 html[data-theme="dark"] .ma-card-date,
-html[data-theme="dark"] .ma-card-games-cnt,
 html[data-theme="dark"] .ma-mvp-team,
-html[data-theme="dark"] .ma-row-team-float,
 html[data-theme="dark"] .ma-bar-meta,
 html[data-theme="dark"] .ma-save-img-btn {
     color: #C9D1D9;
@@ -1639,15 +1468,6 @@ html[data-theme="dark"] .ma-row-cat-base {
         line-height: normal;
     }
 
-    .ma-donut-row {
-        gap: 8px;
-    }
-
-    .ma-donut-item {
-        padding: 6px 7px;
-        gap: 6px;
-    }
-
     .ma-duo-top-grid {
         grid-template-columns: 1fr;
     }
@@ -1697,12 +1517,6 @@ html[data-theme="dark"] #player-matchday-awards.player-ma-awards {
     flex-direction: column;
     gap: 2px;
     min-width: 0;
-}
-
-.player-ma-kicker {
-    font-size: calc(13.5px * var(--w-font-scale, 1)) !important;
-    line-height: 1.15;
-    margin-bottom: 1px;
 }
 
 .player-ma-title-wrap {

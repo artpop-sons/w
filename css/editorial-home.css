@@ -256,13 +256,6 @@ body.french-casual-theme #tab-home #home-awards-section .ma-capture-area .ma-mvp
 }
 
 /* ダークモード安全処理（#F2F0EA / 白ハイライト / 白 text-shadow をオフ） */
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-awards-section .ma-capture-area,
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-awards-section .is-premier .ma-capture-area,
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-awards-section .is-future .ma-capture-area {
-    background-color: var(--fc-bg-card, #161B22);
-    background-image: none;
-    border-top: none;
-}
 
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-awards-section .ma-capture-area .ma-card-head-top {
     border-bottom-color: rgba(255, 255, 255, 0.12);
@@ -605,28 +598,6 @@ body.french-casual-theme #tab-home #home-match-center {
     padding: 26px 28px 28px;
 }
 
-body.french-casual-theme #tab-home #home-match-center::before {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 0;
-    height: auto;
-    border-radius: inherit;
-    background-color: transparent;
-    background-image: var(--paper-texture-url);
-    background-size: var(--paper-texture-size);
-    background-repeat: repeat;
-    background-position: 36px 24px;
-    opacity: 0.62;
-    pointer-events: none;
-    z-index: 0;
-}
-
-body.french-casual-theme #tab-home #home-match-center > * {
-    position: relative;
-    z-index: 1;
-}
-
 /* ヘッダー（アイブロウ・タイトル・補足・星取表ボタン・皇后杯ボタン） */
 body.french-casual-theme #tab-home #home-match-center .mc-header .french-kicker {
     font-family: var(--fc-font-en-script, 'Cormorant Garamond', Georgia, serif);
@@ -808,10 +779,6 @@ body.french-casual-theme #tab-home #home-match-center .mc-team-score.is-winner {
 }
 
 /* カード内下部：点線仕切りを左右余白付きデボス2段ヘアラインへ変更 */
-body.french-casual-theme #tab-home #home-match-center .mc-card-footer {
-    border-top: 1px solid rgba(72, 66, 56, 0.28);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-}
 
 /* 濃い文字のみ控えめな活版／デボス表現（バッジ・盾・赤スコア・皇后杯ボタンには未適用） */
 body.french-casual-theme #tab-home #home-match-center .mc-team-name,
@@ -841,18 +808,6 @@ body.french-casual-theme #tab-home #home-match-center .mc-game-card:hover .mc-ca
 }
 
 /* ダークモード安全処理（#FDFAF6 / #F2F0EA / 白ハイライト / 白 text-shadow をオフ） */
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center.card-section,
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center {
-    background-color: var(--dm-bg-card, #161B22);
-    background-image: none;
-    border: 1px solid var(--dm-border-subtle, #30363D);
-    border-top: 1px solid var(--dm-border-subtle, #30363D);
-    box-shadow: none;
-}
-
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center::before {
-    display: none;
-}
 
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-header .french-kicker {
     color: var(--text-secondary, #9198A1);
@@ -884,11 +839,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .m
     background: rgba(255, 255, 255, 0.06);
     border-color: #484F58;
     color: #F0F6FC;
-}
-
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-date-bar {
-    border-bottom-color: var(--dm-border-subtle, #30363D);
-    box-shadow: none;
 }
 
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-cal-trigger {
@@ -925,13 +875,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .m
     background: rgba(145, 152, 161, 0.32);
 }
 
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-game-card,
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-game-card.is-future {
-    background-color: var(--dm-bg-subtle, #1E242C);
-    background-image: none;
-    border: 1px solid var(--dm-border-subtle, #30363D);
-}
-
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-game-card:hover,
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-game-card.is-future:hover {
     background-color: #252C35;
@@ -940,11 +883,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .m
 
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-team-score.is-winner {
     color: #FB7185;
-}
-
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-card-footer {
-    border-top-color: rgba(255, 255, 255, 0.12);
-    box-shadow: none;
 }
 
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-team-name,
@@ -1254,10 +1192,6 @@ body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .
     margin-bottom: 10px;
 }
 
-body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) .tab-nav {
-    display: grid;
-}
-
 body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion.is-open:has(> .nav-accordion-inner) {
     grid-template-rows: 1fr;
     opacity: 1;
@@ -1396,23 +1330,6 @@ body.french-casual-theme #tab-home section#home-awards-section.card-section {
     border-radius: 0;
     box-shadow: none;
     padding: 26px 28px 28px;
-}
-
-body.french-casual-theme #tab-home section#home-awards-section.card-section::before {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 0;
-    height: auto;
-    border-radius: 0;
-    background-color: transparent;
-    background-image: var(--paper-texture-url);
-    background-size: var(--paper-texture-size);
-    background-repeat: repeat;
-    background-position: 36px 24px;
-    opacity: 0.62;
-    pointer-events: none;
-    z-index: 0;
 }
 
 body.french-casual-theme #tab-home section#home-awards-section.card-section > * {
@@ -1616,15 +1533,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home section#home-awards-s
     box-shadow: none;
 }
 
-html[data-theme="dark"] body.french-casual-theme #tab-home section#home-awards-section.card-section::before {
-    display: none;
-}
-
-html[data-theme="dark"] body.french-casual-theme #tab-home section#home-awards-section .section-header {
-    border-bottom-color: var(--dm-border-subtle, #30363D);
-    box-shadow: none;
-}
-
 html[data-theme="dark"] body.french-casual-theme #tab-home section#home-awards-section .french-kicker {
     color: var(--text-secondary, #9198A1);
     text-shadow: none;
@@ -1699,16 +1607,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home section#home-awards-s
    - pre-index.html 確認用（index.html には .nav-accordion-inner がないため非干渉）
    - 直前調整（無枠・右寄せ・回転・フェード・項目無枠・ダーク分岐）は完全維持
    ========================================================================= */
-body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) {
-    width: max-content;
-    max-width: calc(100vw - 24px);
-    margin-left: auto;
-    margin-right: 0;
-}
-
-body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion.is-open:has(> .nav-accordion-inner) {
-    margin-top: 8px;
-}
 
 body.french-casual-theme .app-header #mobile-nav-accordion:has(> .nav-accordion-inner) .tab-nav {
     grid-template-columns: 1fr;
@@ -1760,23 +1658,6 @@ body.french-casual-theme #tab-home section#home-video-section.card-section {
     border-radius: 0;
     box-shadow: none;
     padding: 26px 28px 28px;
-}
-
-body.french-casual-theme #tab-home section#home-video-section.card-section::before {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 0;
-    height: auto;
-    border-radius: 0;
-    background-color: transparent;
-    background-image: var(--paper-texture-url);
-    background-size: var(--paper-texture-size);
-    background-repeat: repeat;
-    background-position: 36px 24px;
-    opacity: 0.62;
-    pointer-events: none;
-    z-index: 0;
 }
 
 body.french-casual-theme #tab-home section#home-video-section.card-section > * {
@@ -1878,23 +1759,6 @@ body.french-casual-theme #tab-home div#home-news-section.card-section {
     padding: 26px 28px 28px;
 }
 
-body.french-casual-theme #tab-home div#home-news-section.card-section::before {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 0;
-    height: auto;
-    border-radius: 0;
-    background-color: transparent;
-    background-image: var(--paper-texture-url);
-    background-size: var(--paper-texture-size);
-    background-repeat: repeat;
-    background-position: 36px 24px;
-    opacity: 0.62;
-    pointer-events: none;
-    z-index: 0;
-}
-
 body.french-casual-theme #tab-home div#home-news-section.card-section > * {
     position: relative;
     z-index: 1;
@@ -1968,13 +1832,6 @@ body.french-casual-theme #tab-home div#home-news-section .news-filter-btn.active
     color: #FFFFFF;
 }
 
-body.french-casual-theme #tab-home div#home-news-section .home-news-item {
-    border-radius: 0;
-    border-bottom: 1px solid rgba(72, 66, 56, 0.18);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
-    transition: background-color 0.16s ease;
-}
-
 body.french-casual-theme #tab-home div#home-news-section .home-news-item:hover {
     background: #F8F7F4;
 }
@@ -2002,17 +1859,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section
     box-shadow: none;
 }
 
-html[data-theme="dark"] body.french-casual-theme #tab-home section#home-video-section.card-section::before,
-html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section.card-section::before {
-    display: none;
-}
-
-html[data-theme="dark"] body.french-casual-theme #tab-home section#home-video-section .home-video-header,
-html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .home-news-header {
-    border-bottom-color: var(--dm-border-subtle, #30363D);
-    box-shadow: none;
-}
-
 html[data-theme="dark"] body.french-casual-theme #tab-home section#home-video-section .home-video-header .french-kicker,
 html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .home-news-title-row > .french-kicker,
 html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .news-updated-pill {
@@ -2029,13 +1875,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section
 html[data-theme="dark"] body.french-casual-theme #tab-home section#home-video-section .home-video-header .section-title::before,
 html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .section-title::before {
     background: rgba(230, 237, 243, 0.35);
-}
-
-html[data-theme="dark"] body.french-casual-theme #tab-home section#home-video-section .hv-main-card,
-html[data-theme="dark"] body.french-casual-theme #tab-home section#home-video-section .hv-sub-card {
-    background-color: var(--dm-bg-subtle, #1E242C);
-    background-image: none;
-    border-color: var(--dm-border-subtle, #30363D);
 }
 
 html[data-theme="dark"] body.french-casual-theme #tab-home section#home-video-section .hv-main-card:hover,
@@ -2067,11 +1906,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section
     color: #FFFFFF;
 }
 
-html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .home-news-item {
-    border-bottom-color: rgba(255, 255, 255, 0.08);
-    box-shadow: none;
-}
-
 html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .home-news-item:hover {
     background: rgba(255, 255, 255, 0.04);
 }
@@ -2093,24 +1927,6 @@ body.french-casual-theme #tab-home div.card-section.home-leaders-section {
     border-radius: 0;
     box-shadow: none;
     padding: 26px 28px 28px;
-}
-
-body.french-casual-theme #tab-home div.card-section.home-leaders-section::before {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 0;
-    height: auto;
-    border-bottom: none;
-    border-radius: 0;
-    background-color: transparent;
-    background-image: var(--paper-texture-url);
-    background-size: var(--paper-texture-size);
-    background-repeat: repeat;
-    background-position: 36px 24px;
-    opacity: 0.62;
-    pointer-events: none;
-    z-index: 0;
 }
 
 body.french-casual-theme #tab-home div.card-section.home-leaders-section > * {
@@ -2237,11 +2053,6 @@ body.french-casual-theme #tab-home div.card-section.home-leaders-section > .home
     box-shadow: none;
 }
 
-body.french-casual-theme #tab-home div.card-section.home-leaders-section > .home-top5-grid {
-    border-top: 1px solid rgba(72, 66, 56, 0.26);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-}
-
 body.french-casual-theme #tab-home div.card-section.home-leaders-section .home-top5-header {
     border-bottom: 1px solid rgba(72, 66, 56, 0.24);
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
@@ -2306,15 +2117,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home
     box-shadow: none;
 }
 
-html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section::before {
-    display: none;
-}
-
-html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .section-header {
-    border-bottom-color: var(--dm-border-subtle, #30363D);
-    box-shadow: none;
-}
-
 html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .french-kicker,
 html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-latest-game-text {
     color: var(--text-secondary, #9198A1);
@@ -2369,16 +2171,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home
     background: rgba(255, 255, 255, 0.06);
     border-color: #484F58;
     color: #F0F6FC;
-}
-
-html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card,
-html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card.is-original,
-html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card.is-metric-original,
-html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card.is-emerald-original,
-html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section > .home-top5-grid > .home-top5-card.leaders-top5-card {
-    background-color: var(--dm-bg-subtle, #1E242C);
-    background-image: none;
-    border-color: var(--dm-border-subtle, #30363D);
 }
 
 html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card:hover,
@@ -2560,12 +2352,6 @@ body.french-casual-theme .app-header #mobile-nav-accordion:has(> .nav-accordion-
     gap: 2px;
 }
 
-@media (max-width: 768px) {
-    body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) {
-        right: 10px;
-    }
-}
-
 @media (max-width: 640px) {
     body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) {
         right: 12px;
@@ -2584,13 +2370,6 @@ body.french-casual-theme .app-header #mobile-nav-accordion:has(> .nav-accordion-
 /* ダークモード安全処理（バックドロップ・オーバーレイパネル・検索バー） */
 html[data-theme="dark"] body.french-casual-theme .nav-accordion-backdrop {
     background: rgba(0, 0, 0, 0.52);
-}
-
-html[data-theme="dark"] body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) {
-    background-color: var(--dm-bg-card, #161B22);
-    background-image: none;
-    border-color: var(--dm-border-subtle, #30363D);
-    box-shadow: none;
 }
 
 html[data-theme="dark"] body.french-casual-theme .app-header #mobile-nav-accordion:has(> .nav-accordion-inner) .tab-nav {
@@ -2651,14 +2430,9 @@ html[data-theme="dark"] body.french-casual-theme .app-header #mobile-nav-accordi
 body.french-casual-theme #tab-home .card-section,
 body.french-casual-theme #tab-home .card-section::before,
 body.french-casual-theme #tab-home .card-section::after,
-body.french-casual-theme #tab-home #home-match-center.card-section,
-body.french-casual-theme #tab-home #home-match-center,
-body.french-casual-theme #tab-home #home-match-center::before,
 body.french-casual-theme #tab-home #home-match-center::after,
 body.french-casual-theme #tab-home #home-early-entry-banner.card-section.ee-quick-banner,
 body.french-casual-theme #tab-home #home-early-entry-banner.ee-quick-banner,
-body.french-casual-theme #tab-home .ee-quick-banner,
-body.french-casual-theme #tab-home .ee-quick-banner::before,
 body.french-casual-theme #tab-home .ee-quick-banner::after {
     border-radius: 0;
 }
@@ -2670,8 +2444,6 @@ body.french-casual-theme #tab-home #home-match-center .mc-div-badge,
 body.french-casual-theme #tab-home #home-match-center .mc-empress-pbp-note,
 body.french-casual-theme #tab-home #home-match-center .mc-status-badge,
 body.french-casual-theme #tab-home #home-match-center .mc-vs-pill,
-body.french-casual-theme #tab-home #home-match-center .mc-game-card,
-body.french-casual-theme #tab-home #home-match-center .mc-game-card.is-future,
 body.french-casual-theme #tab-home #home-early-entry-banner .ee-quick-card,
 body.french-casual-theme #tab-home #home-early-entry-banner .ee-quick-card::before,
 body.french-casual-theme #tab-home #home-early-entry-banner .ee-quick-card::after,
@@ -2724,7 +2496,6 @@ body.french-casual-theme #tab-home #home-awards-section .leader-mvp-badge {
 }
 
 /* 5. Standings & Stats バナー（.home-stats-cta-banner） */
-body.french-casual-theme #tab-home .home-stats-cta-banner,
 body.french-casual-theme #tab-home .home-stats-cta-banner::before,
 body.french-casual-theme #tab-home .home-stats-cta-banner::after,
 body.french-casual-theme #tab-home .home-stats-cta-kicker,
@@ -2752,11 +2523,7 @@ body.french-casual-theme #tab-home .home-leaders-section .home-top5-row:hover,
 body.french-casual-theme #tab-home .home-leaders-section .top5-rank-badge,
 body.french-casual-theme #tab-home .home-leaders-section .home-top5-rank,
 body.french-casual-theme #tab-home .home-leaders-section .leaders-empty-slots-note,
-body.french-casual-theme #tab-home .home-leaders-section .leaders-top5-orig-pill,
-body.french-casual-theme #tab-home .home-leaders-section .leaders-top5-toggle-btn,
-body.french-casual-theme #tab-home .home-leaders-section .leaders-top5-close-btn,
 body.french-casual-theme #tab-home .home-leaders-section .wimpact-pill-badge,
-body.french-casual-theme #tab-home .home-leaders-section .wimpact-card-detail-btn,
 body.french-casual-theme #tab-home .home-leaders-section .wimpact-ratio-bar {
     border-radius: 0;
 }
@@ -2790,9 +2557,6 @@ body.french-casual-theme #tab-home ::-webkit-scrollbar-thumb {
    ========================================================================= */
 
 /* --- A. メニュー内 Quick Search ＋ ライト / ダーク 横並び --- */
-body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner > .nav-accordion-search-row) {
-    min-width: min(560px, calc(100vw - 24px));
-}
 
 body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row {
     display: flex;
@@ -2808,11 +2572,6 @@ body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search
     min-width: 0;
     width: auto;
     margin-bottom: 0;
-}
-
-body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .hqs-box {
-    box-sizing: border-box;
-    width: 100%;
 }
 
 body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .global-rule-toggle.theme-toggle {
@@ -2900,10 +2659,6 @@ body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search
     body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .hqs-kicker {
         font-size: 11.5px;
         padding-right: 6px;
-    }
-
-    body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .hqs-input {
-        font-size: 12px;
     }
 
     body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .global-rule-toggle.theme-toggle {
@@ -3112,11 +2867,6 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
 }
 
 /* DAILY CLIP：上部マステ風テープ・斜め回転・黄色付箋影を撤去 */
-body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-header::before,
-body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-header::after {
-    display: none;
-    content: none;
-}
 
 body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-header {
     overflow: hidden;
@@ -3144,12 +2894,6 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
 }
 
 /* 見出し下・区切り線：デボス2段ヘアライン + 左縦細線 */
-body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-header-top {
-    padding-bottom: 10px;
-    margin-bottom: 6px;
-    border-bottom: 1px solid rgba(72, 66, 56, 0.26);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
-}
 
 body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-divider {
     border: none;
@@ -3236,9 +2980,6 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
 }
 
 /* 今日のルールクイズ（コート図解内のボール・O/D円は SVG なので保護） */
-body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-quiz-cat,
-body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-quiz-choice,
-body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-quiz-opt,
 body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-quiz-board-wrap,
 body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-diff-badge.is-top-left {
     border-radius: 0;
@@ -3316,15 +3057,10 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
         gap: 14px;
     }
 
-    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-row-1.twp-editorial-row > .twp-col-card.is-classic {
-        grid-column: 1 / -1;
-        order: -1;
-    }
 }
 
 /* スマホ（1列・DOM順そのまま） */
 @media (max-width: 743px) {
-    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-grid,
     body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-editorial-row,
     body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-row-2.twp-editorial-row {
         display: flex;
@@ -3347,25 +3083,9 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
 }
 
 /* ダークモード安全処理（#F2F0EA・紙テクスチャ・白ハイライト・白 text-shadow をすべてオフ） */
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-header,
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-col-card.is-classic,
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-quiz-tile,
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-mvp-tile:not([hidden]),
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-newspaper-tile,
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-col-card.is-timemachine {
-    background-color: var(--dm-bg-card, #161B22);
-    background-image: none;
-    border-color: var(--dm-border-subtle, #30363D);
-    box-shadow: none;
-}
 
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-header-top {
     border-bottom-color: var(--dm-border-subtle, #30363D);
-    box-shadow: none;
-}
-
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-divider {
-    background: var(--dm-border-subtle, #30363D);
     box-shadow: none;
 }
 
@@ -3616,12 +3336,6 @@ body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"]
     }
 }
 
-@media (min-width: 744px) and (max-width: 1133px) {
-    body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .twp-bento-row-2.twp-editorial-row > .twp-bento-newspaper-tile {
-        grid-column: 1 / -1;
-    }
-}
-
 @media (max-width: 743px) {
     body.french-casual-theme #tab-home #home-todays-wplus[data-fun-skin="editorial"] .hn-zine-body {
         display: flex;
@@ -3688,23 +3402,6 @@ body.french-casual-theme #tab-home #home-match-center {
     box-shadow: none;
 }
 
-body.french-casual-theme #tab-home #home-match-center::before {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 0;
-    height: auto;
-    border-radius: 0;
-    background-color: transparent;
-    background-image: var(--paper-texture-url);
-    background-size: var(--paper-texture-size);
-    background-repeat: repeat;
-    background-position: 36px 24px;
-    opacity: 0.62;
-    pointer-events: none;
-    z-index: 0;
-}
-
 body.french-casual-theme #tab-home #home-match-center > * {
     position: relative;
     z-index: 1;
@@ -3717,10 +3414,6 @@ html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center {
     border: 1px solid var(--dm-border-subtle, #30363D);
     border-top: 1px solid var(--dm-border-subtle, #30363D);
     box-shadow: none;
-}
-
-html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center::before {
-    display: none;
 }
 
 /* --- 2. DAILY CLIP タイトル下の2本線・空白削除 ＋ コンテンツ量なりの高さへ縮小 --- */
@@ -4185,19 +3878,6 @@ body.french-casual-theme #tab-home div#home-news-section.card-section::before { 
 body.french-casual-theme #tab-home div.card-section.home-leaders-section::before { background-position: 196px 220px; }
 
 /* --- 2. 直接重ね方式（::before 非使用）：Standings & Stats バナー --- */
-body.french-casual-theme #tab-home .home-stats-cta-banner {
-    background-color: var(--paper-surface-bg);
-    background-image: var(--paper-texture-url);
-    background-size: var(--paper-texture-size);
-    background-repeat: repeat;
-    background-position: 210px 48px;
-    border-radius: 0;
-}
-
-body.french-casual-theme #tab-home .home-stats-cta-banner:hover {
-    background-color: #F4F0E8;
-    background-image: var(--paper-texture-url);
-}
 
 /* --- 3. 直接重ね方式（overflow: hidden 絶対禁止）：ヘッダー（.app-header） --- */
 body.french-casual-theme .app-header {
@@ -4217,14 +3897,8 @@ html[data-theme="dark"] body.french-casual-theme #tab-home .ee-quick-banner,
 html[data-theme="dark"] body.french-casual-theme #tab-home section#home-awards-section.card-section,
 html[data-theme="dark"] body.french-casual-theme #tab-home section#home-video-section.card-section,
 html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section.card-section,
-html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section,
-html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner {
+html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section {
     background-color: var(--dm-bg-card, #161B22);
-    background-image: none;
-}
-
-html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner:hover {
-    background-color: var(--dm-bg-subtle, #1E242C);
     background-image: none;
 }
 

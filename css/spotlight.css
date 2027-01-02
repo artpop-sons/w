@@ -356,16 +356,6 @@ html[data-theme="dark"] {
     flex-wrap: wrap;
 }
 
-.sp-en-sub {
-    font-family: var(--fc-font-en-script, Georgia, serif);
-    font-style: italic;
-    font-weight: 600;
-    font-size: calc(0.84rem * var(--sp-scale));
-    line-height: 1.2;
-    color: var(--sp-ink-muted);
-    letter-spacing: 0.03em;
-}
-
 .sp-wia-help-btn {
     appearance: none;
     background: transparent;
@@ -561,13 +551,6 @@ html[data-theme="dark"] .sp-card-postmark {
     transform: translateX(2px);
 }
 
-.sp-player-no {
-    font-family: var(--fc-font-en-ui, sans-serif);
-    font-size: calc(0.78rem * var(--sp-scale));
-    font-weight: 700;
-    color: var(--sp-ink-muted);
-}
-
 .sp-wia-badge {
     flex-shrink: 0;
     display: inline-flex;
@@ -684,26 +667,6 @@ html[data-theme="dark"] .sp-card-postmark {
 }
 
 /* テンプレート1: shot_seq */
-.sp-shot-quarters {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 8px 10px;
-}
-
-.sp-shot-q-group {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.sp-shot-q-lbl {
-    font-family: var(--fc-font-en-ui, sans-serif);
-    font-size: calc(0.62rem * var(--sp-scale));
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--sp-ink-muted);
-}
 
 .sp-shot-dots {
     display: inline-flex;
@@ -939,53 +902,6 @@ html[data-theme="dark"] .sp-card-postmark {
 }
 
 /* テンプレート4: defense_hustle */
-.sp-def-bars {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.sp-def-row {
-    display: grid;
-    grid-template-columns: 46px minmax(0, 1fr) 28px;
-    align-items: center;
-    gap: 8px;
-}
-
-.sp-def-lbl {
-    font-family: var(--fc-font-en-ui, sans-serif);
-    font-size: calc(0.7rem * var(--sp-scale));
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--sp-ink-sub);
-}
-
-.sp-def-track {
-    height: 8px;
-    background: var(--sp-bar-track);
-    border-radius: 999px;
-    overflow: hidden;
-}
-
-.sp-def-fill {
-    height: 100%;
-    background: var(--sp-slate);
-    border-radius: 999px;
-}
-
-.sp-def-fill.is-highlight {
-    background: var(--sp-kpi-accent);
-}
-
-.sp-def-val {
-    font-family: var(--fc-font-jp, sans-serif);
-    font-size: calc(0.74rem * var(--sp-scale));
-    font-weight: 700;
-    line-height: 1.2;
-    text-align: right;
-    color: var(--sp-ink);
-    font-variant-numeric: tabular-nums lining-nums;
-}
 
 /* 5段目：補足 & 極小フッター */
 .sp-override-note {
@@ -1490,16 +1406,6 @@ html[data-theme="dark"] .sp-card .sp-card-footer {
     gap: 10px;
 }
 
-.sp-hl-meta-flow {
-    font-family: var(--fc-font-jp, sans-serif);
-    font-size: calc(0.74rem * var(--sp-scale));
-    font-weight: 600;
-    font-variant-numeric: tabular-nums lining-nums;
-    line-height: 1.3;
-    color: var(--sp-ink-sub);
-    overflow-wrap: anywhere;
-}
-
 .sp-hl-card .sp-kpi-label {
     white-space: nowrap;
     overflow: hidden;
@@ -1526,61 +1432,6 @@ html[data-theme="dark"] .sp-card .sp-card-footer {
 
 .sp-hl-cat-badge .sp-wia-lbl {
     color: var(--sp-ink-muted);
-}
-
-.sp-hl-hero {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.sp-hl-kicker {
-    font-family: var(--sp-font-jp);
-    font-size: calc(0.76rem * var(--sp-scale));
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--sp-home-top);
-}
-
-.sp-hl-card .sp-hl-kicker {
-    color: var(--sp-team-label, var(--sp-home-top));
-}
-
-.sp-hl-main-metric {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.sp-hl-main-num {
-    font-family: 'Barlow Semi Condensed', var(--sp-font-ui);
-    font-size: calc(2.25rem * var(--sp-scale));
-    font-weight: 700;
-    font-variant-numeric: tabular-nums lining-nums;
-    line-height: 1.02;
-    color: var(--sp-kpi-primary);
-}
-
-.sp-hl-card .sp-hl-main-num {
-    color: var(--sp-kpi-accent);
-}
-
-.sp-hl-main-unit {
-    font-family: var(--sp-font-jp);
-    font-size: calc(0.92rem * var(--sp-scale));
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--sp-ink);
-}
-
-.sp-hl-summary {
-    margin: 2px 0 0;
-    font-family: var(--sp-font-jp);
-    font-size: calc(0.76rem * var(--sp-scale));
-    font-weight: 500;
-    line-height: 1.45;
-    color: var(--sp-ink-sub);
 }
 
 .sp-hl-table-box {
@@ -1723,29 +1574,6 @@ html[data-theme="dark"] .sp-card .sp-card-footer {
     color: var(--sp-ink-muted);
     white-space: nowrap;
     flex-shrink: 0;
-}
-
-.sp-hl-pts-badge,
-.sp-hl-ast-cnt {
-    font-family: var(--sp-font-ui);
-    font-size: calc(0.75rem * var(--sp-scale));
-    font-weight: 700;
-    font-variant-numeric: tabular-nums lining-nums;
-    color: var(--sp-kpi-primary);
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.sp-hl-card .sp-hl-pts-badge,
-.sp-hl-card .sp-hl-ast-cnt {
-    color: var(--sp-kpi-accent);
-}
-
-.sp-hl-ast-cnt small {
-    font-family: var(--sp-font-jp);
-    font-size: calc(0.62rem * var(--sp-scale));
-    font-weight: 500;
-    color: var(--sp-ink-muted);
 }
 
 .sp-hl-more-row,
@@ -1981,24 +1809,6 @@ html[data-theme="dark"] .sp-hl-pill.is-ft {
 }
 
 /* Step 1: タイトル2段組・アシスト区切り線・注記 */
-.sp-headline-group {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.sp-headline-fact {
-    margin: 0;
-}
-
-.sp-sub-hook {
-    margin: 0;
-    font-family: var(--sp-font-jp);
-    font-size: calc(0.84rem * var(--sp-scale));
-    font-weight: 700;
-    line-height: 1.4;
-    color: var(--sp-terra);
-}
 
 .sp-kpi-item.is-positive .sp-kpi-val {
     color: var(--sp-kpi-primary);

@@ -1323,7 +1323,6 @@ function renderBirthdayChipsHtml(items, extraSet, opts = {}) {
     }).join('');
 }
 
-let BIRTHDAY_EXPANDED = false;
 let BIRTHDAY_TICKER_TIMER = null;
 let BIRTHDAY_TICKER_PAUSED = false;
 let BIRTHDAY_TICKER_HOVER_WIRED = false;
@@ -2498,7 +2497,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = '5a7e8d11';
+    const I18N_SCRIPT_VER = 'da628a74';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {
@@ -4459,7 +4458,6 @@ function renderKpiSummaryBar() {
     const crownSvg = `<svg class="kpi-crown-icon" viewBox="0 0 24 24" width="16" height="16" fill="#f59e0b" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18z"/><line x1="4" y1="21" x2="20" y2="21" stroke="#b45309" stroke-width="2" stroke-linecap="round"/></svg>`;
     const originalBadgeMarkup = `<span class="leader-original-wrap" aria-label="ここだけのオリジナルRanking"><span class="leader-original-badge"><span class="orig-sub">ここだけの</span><span class="orig-main">オリジナル</span><span class="orig-main">Ranking</span></span></span>`;
     const originalMetricBadgeMarkup = `<span class="leader-original-wrap is-metric-badge" aria-label="ここだけのオリジナル指標"><span class="leader-original-badge"><span class="orig-sub">ここだけの</span><span class="orig-main">オリジナル</span><span class="orig-main">指標</span></span></span>`;
-    const fmtSigned1 = (v) => `${Number(v || 0) >= 0 ? '+' : ''}${Number(v || 0).toFixed(1)}`;
     const fmtSigned2 = (v) => Number(v || 0).toFixed(1);
 
     const featuredCategories = [
@@ -5321,14 +5319,6 @@ function renderTab2PlayerDetail() {
     renderPlayerGameTrend(player);
     renderPlayerOpponentChart(player);
     renderPlayerGameLogTable(player);
-}
-
-function getLeagueRank(player, key) {
-    const pool = APP_STATE.players.filter(p => p['出場時間_分'] >= 10);
-    const actualKey = getRuleKey(key);
-    const sorted = [...pool].sort((a, b) => (b[actualKey] || 0) - (a[actualKey] || 0));
-    const idx = sorted.findIndex(p => p['選手名'] === player['選手名']);
-    return idx >= 0 ? `リーグ ${idx + 1}位` : `参考記録`;
 }
 
 const _playerDivisionRankCache = new Map();

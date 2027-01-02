@@ -667,17 +667,6 @@
         return candidates[0] ? candidates[0].tmpl : 'defense_hustle';
     }
 
-    function resolveTemplate(p, overrideSide, excludeTmpl) {
-        if (overrideSide && VALID_TEMPLATES.has(overrideSide.template)) {
-            return overrideSide.template;
-        }
-        const auto = VALID_TEMPLATES.has(p.auto_template) ? p.auto_template : 'defense_hustle';
-        if (excludeTmpl && auto === excludeTmpl) {
-            return pickFallbackTemplate(p, excludeTmpl);
-        }
-        return auto;
-    }
-
     function hashCommentSeed(str) {
         const s = String(str || '');
         let h = 2166136261;
@@ -2042,7 +2031,6 @@
     // =========================================================================
     const FONT_JP = "'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif";
     const FONT_UI = "'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif";
-    const FONT_DISP = "'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif";
     const FONT_NUM = "'Jost', 'Zen Kaku Gothic New', 'Helvetica Neue', sans-serif";
     const FONT_KPI_HERO = "'Barlow Semi Condensed', 'Jost', 'Zen Kaku Gothic New', sans-serif";
     const FONT_SERIF = "'Cormorant Garamond', Georgia, serif";
@@ -2462,14 +2450,6 @@
         });
     }
 
-    function buildCanvasKpis(p, sideData, tmpl) {
-        return buildStructuredKpis(p, sideData, tmpl).map(item => ({
-            label: item.label,
-            val: item.parts.map(pt => pt.text).join(''),
-            accent: item.accent
-        }));
-    }
-
     function drawTankUniformCanvas(c, x, y, w, h, teamFull, no, isDark) {
         const col = getUniformColors(teamFull);
         const num = String(no == null ? '' : no).trim();
@@ -2625,40 +2605,6 @@
         }
 
         c.restore();
-    }
-
-    function layoutShotSeqRows(shots, maxStreak, streakRange, innerW, dotSize) {
-        const byQ = new Map();
-        const hasMajorStreak = Array.isArray(streakRange) && (maxStreak || 0) >= 4;
-        shots.forEach((s, idx) => {
-            const q = s.q || 1;
-            if (!byQ.has(q)) byQ.set(q, []);
-            const inStreak = hasMajorStreak && idx >= streakRange[0] && idx <= streakRange[1];
-            byQ.get(q).push({ ...s, inStreak });
-        });
-        const qKeys = Array.from(byQ.keys()).sort((a, b) => a - b);
-        const ds = dotSize || 23;
-        const dotGap = 6;
-        const groupGap = 16;
-        const rows = [];
-        let curRow = [];
-        let curX = 0;
-
-        qKeys.forEach(q => {
-            const list = byQ.get(q);
-            const lbl = q <= 4 ? `${q}Q` : `OT${q - 4}`;
-            const dotsW = list.length * ds + Math.max(0, list.length - 1) * dotGap;
-            const groupW = Math.max(26, dotsW);
-            if (curRow.length > 0 && curX + groupW > innerW) {
-                rows.push(curRow);
-                curRow = [];
-                curX = 0;
-            }
-            curRow.push({ q, lbl, list, width: groupW });
-            curX += groupW + groupGap;
-        });
-        if (curRow.length) rows.push(curRow);
-        return { rows, hasMajorStreak, dotSize: ds, dotGap, groupGap };
     }
 
     function estimateSpotlightLayout(c, state, innerW, availH, noteH) {

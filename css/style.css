@@ -461,23 +461,6 @@ body {
     margin-top: 6px;
 }
 
-.kpi-card.clickable-kpi {
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
-}
-
-.kpi-card.clickable-kpi:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-}
-
-.kpi-player-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 4px 0 8px 0;
-}
-
 .kpi-leader-avatar {
     width: 50px;
     height: 50px;
@@ -486,20 +469,6 @@ body {
     justify-content: center;
     flex-shrink: 0;
     filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.14));
-}
-
-.kpi-player-name {
-    font-size: 16.5px;
-    font-weight: 800;
-    color: var(--text-main);
-    line-height: 1.25;
-}
-
-.kpi-player-team {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    font-weight: 700;
-    margin-top: 2px;
 }
 
 #kpi-summary-bar .kpi-value {
@@ -518,176 +487,6 @@ body {
     font-size: 11.5px;
     font-weight: 700;
     color: var(--text-muted);
-}
-
-#kpi-summary-bar .kpi-statline {
-    background: #FDFAF6;
-    padding: 6px 8px;
-    font-size: 12px;
-    line-height: 1.45;
-}
-
-.kpi-statline-main {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 2px 5px;
-}
-
-.kpi-statline-sub {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #1e3a8a;
-    margin-top: 2px;
-}
-
-.leaders-showcase {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.leaders-row {
-    display: grid;
-    gap: 14px;
-}
-
-.leaders-row-5 {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-.leaders-row-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-@media (max-width: 1120px) {
-    .leaders-showcase {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 14px;
-    }
-
-    .leaders-row {
-        display: contents;
-    }
-}
-
-.best5-card.leader-card .best5-avatar {
-    margin-top: 18px;
-}
-
-.best5-card.leader-accent-red {
-    border-top-color: #e11d48;
-}
-
-.best5-card.leader-accent-red .best5-rank-ribbon {
-    background: #e11d48;
-}
-
-.best5-card.leader-accent-green {
-    border-top-color: #059669;
-}
-
-.best5-card.leader-accent-green .best5-rank-ribbon {
-    background: #059669;
-}
-
-.best5-card.leader-accent-blue {
-    border-top-color: #2563eb;
-}
-
-.best5-card.leader-accent-blue .best5-rank-ribbon {
-    background: #2563eb;
-}
-
-.best5-card.leader-accent-amber {
-    border-top-color: #d97706;
-}
-
-.best5-card.leader-accent-amber .best5-rank-ribbon {
-    background: #d97706;
-}
-
-.best5-card.leader-accent-indigo {
-    border-top-color: #4f46e5;
-}
-
-.best5-card.leader-accent-indigo .best5-rank-ribbon {
-    background: #4f46e5;
-}
-
-.best5-card.leader-accent-rose {
-    border-top-color: #be123c;
-}
-
-.best5-card.leader-accent-rose .best5-rank-ribbon {
-    background: #be123c;
-}
-
-.best5-card.leader-accent-teal {
-    border-top-color: #0d9488;
-}
-
-.best5-card.leader-accent-teal .best5-rank-ribbon {
-    background: #0d9488;
-}
-
-.best5-card.leader-accent-violet {
-    border-top-color: #7c3aed;
-}
-
-.best5-card.leader-accent-violet .best5-rank-ribbon {
-    background: #7c3aed;
-}
-
-.best5-card.leader-accent-sky {
-    border-top-color: #0284c7;
-}
-
-.best5-card.leader-accent-sky .best5-rank-ribbon {
-    background: #0284c7;
-}
-
-.best5-card.leader-accent-gold {
-    border-top-color: #d97706;
-}
-
-.best5-card.leader-accent-gold .best5-rank-ribbon {
-    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-}
-
-.best5-card.leader-accent-wimpact {
-    border-top-color: #4f46e5;
-}
-
-.best5-card.leader-accent-wimpact .best5-rank-ribbon {
-    background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
-}
-
-.best5-card.leader-card.is-site-original {
-    background: linear-gradient(180deg, #fffdf7 0%, #fff7ed 100%);
-    border-color: #fed7aa;
-}
-
-.best5-card.leader-card.is-mvp-card {
-    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
-    border-color: #fcd34d;
-    box-shadow: 0 3px 12px rgba(217, 119, 6, 0.14);
-}
-
-.best5-card.leader-card.is-wimpact-card {
-    background: linear-gradient(180deg, #fffdf7 0%, #fff7ed 100%);
-    border-color: #fed7aa;
-    border-top-color: #be123c;
-    box-shadow: 0 3px 14px rgba(190, 18, 60, 0.12);
-}
-
-.best5-card.leader-card.is-blue-original-card {
-    background: linear-gradient(180deg, #f8faff 0%, #eef2ff 100%);
-    border-color: #c7d2fe;
-    border-top-color: #4f46e5;
-    box-shadow: 0 3px 14px rgba(79, 70, 229, 0.14);
 }
 
 .leader-original-wrap {
@@ -751,34 +550,9 @@ body {
     margin-top: 1px;
 }
 
-.best5-card.leader-card.is-mvp-card:not(.is-wimpact-card) .leader-original-badge {
-    background: linear-gradient(180deg, #ea580c 0%, #c2410c 100%);
-}
-
 .leader-mvp-badge.is-wimpact {
     background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
     box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
-}
-
-.wimpact-card-detail-btn {
-    margin-top: 7px;
-    width: 100%;
-    padding: 4px 8px;
-    border-radius: 7px;
-    border: 1px solid #fecdd3;
-    background: rgba(253, 250, 246, 0.92);
-    color: #be123c;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.wimpact-card-detail-btn:hover {
-    background: #be123c;
-    border-color: #be123c;
-    color: #ffffff;
 }
 
 .leaders-head-links {
@@ -942,51 +716,6 @@ html[data-theme="dark"] body.french-casual-theme .leaders-div-tab.career-club-sc
 }
 
 /* 主要部門リーダー直下：5位までのランキング展開トグル＆パネル */
-.leaders-top5-toggle-wrap {
-    margin-top: 16px;
-    display: flex;
-    justify-content: center;
-}
-
-.leaders-top5-toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 9px 26px;
-    border-radius: 999px;
-    border: 1.5px solid #93c5fd;
-    background: #eff6ff;
-    color: #1d4ed8;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.1);
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
-}
-
-.leaders-top5-toggle-btn:hover,
-.leaders-top5-toggle-btn.is-open {
-    background: #2563eb;
-    border-color: #2563eb;
-    color: #ffffff;
-    transform: translateY(-1px);
-}
-
-.leaders-top5-panel {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px dashed #cbd5e1;
-    animation: fadeIn 0.2s ease-in-out;
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
-}
-
-.leaders-top5-panel[hidden] {
-    display: none;
-}
 
 .leaders-top5-showcase {
     display: flex;
@@ -1002,16 +731,6 @@ html[data-theme="dark"] body.french-casual-theme .leaders-div-tab.career-club-sc
     gap: 14px;
     min-width: 0;
     max-width: 100%;
-}
-
-.leaders-top5-grid.leaders-top5-featured {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.leaders-top5-grid.leaders-top5-standard {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
 }
 
 .leaders-top5-card {
@@ -1226,17 +945,13 @@ html[data-theme="dark"] body.french-casual-theme .leaders-div-tab.career-club-sc
     white-space: nowrap;
 }
 
-.leaders-top5-all .leaders-hero-row,
-.leaders-top5-featured .leaders-hero-row,
-.leaders-top5-standard .leaders-hero-row {
+.leaders-top5-all .leaders-hero-row {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
 }
 
-.leaders-top5-all .leaders-hero-stat,
-.leaders-top5-featured .leaders-hero-stat,
-.leaders-top5-standard .leaders-hero-stat {
+.leaders-top5-all .leaders-hero-stat {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -1246,9 +961,7 @@ html[data-theme="dark"] body.french-casual-theme .leaders-div-tab.career-club-sc
     text-align: left;
 }
 
-.leaders-top5-all .leaders-hero-sub,
-.leaders-top5-featured .leaders-hero-sub,
-.leaders-top5-standard .leaders-hero-sub {
+.leaders-top5-all .leaders-hero-sub {
     margin-top: 0;
     text-align: right;
     overflow: hidden;
@@ -1302,22 +1015,6 @@ html[data-theme="dark"] body.french-casual-theme .leaders-div-tab.career-club-sc
     background: #d97706;
     border-color: #d97706;
     color: #ffffff;
-}
-
-.leaders-top5-orig-pill {
-    display: inline-block;
-    margin-right: 5px;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: #f59e0b;
-    color: #ffffff;
-    font-size: 9.5px;
-    font-weight: 900;
-    vertical-align: middle;
-}
-
-.leaders-top5-orig-pill.is-metric {
-    background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
 }
 
 /* WIA+ 詳細解説モーダル専用スタイル */
@@ -1486,36 +1183,9 @@ html[data-theme="dark"] body.french-casual-theme .leaders-div-tab.career-club-sc
     margin-top: 5px;
 }
 
-.leaders-top5-close-wrap {
-    margin-top: 14px;
-    display: flex;
-    justify-content: center;
-}
-
-.leaders-top5-close-btn {
-    padding: 6px 18px;
-    border-radius: 999px;
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-    color: #475569;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.leaders-top5-close-btn:hover {
-    background: #eff6ff;
-    border-color: #93c5fd;
-    color: #1d4ed8;
-}
-
 @media (max-width: 1100px) {
 
-    .leaders-top5-grid,
-    .leaders-top5-grid.leaders-top5-featured,
-    .leaders-top5-grid.leaders-top5-standard {
+    .leaders-top5-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -1523,23 +1193,16 @@ html[data-theme="dark"] body.french-casual-theme .leaders-div-tab.career-club-sc
 /* 744px未満（スマホ）：1列表示 */
 @media (max-width: 743.98px) {
 
-    .leaders-top5-grid,
-    .leaders-top5-grid.leaders-top5-featured,
-    .leaders-top5-grid.leaders-top5-standard {
+    .leaders-top5-grid {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .leaders-top5-toggle-btn {
-        width: 100%;
-    }
 }
 
 /* 744px〜768px（iPad mini 縦）：2列表示時のギャップ調整 */
 @media (min-width: 744px) and (max-width: 768px) {
 
-    .leaders-top5-grid,
-    .leaders-top5-grid.leaders-top5-featured,
-    .leaders-top5-grid.leaders-top5-standard {
+    .leaders-top5-grid {
         gap: 10px;
     }
 }
@@ -1577,42 +1240,10 @@ html[data-theme="dark"] body.french-casual-theme .leaders-div-tab.career-club-sc
     }
 }
 
-.kpi-stat-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    font-weight: 700;
-    color: #334155;
-    white-space: nowrap;
-}
-
-.kpi-stat-item small {
-    font-size: 10.5px;
-    font-weight: 700;
-    opacity: 0.85;
-}
-
-.kpi-stat-item.is-leader {
-    font-size: 14px;
-    font-weight: 900;
-}
-
-.kpi-stat-item.is-leader small {
-    font-size: 11px;
-    font-weight: 800;
-    opacity: 1;
-}
-
 .kpi-crown-icon {
     flex-shrink: 0;
     margin-right: 1px;
     transform: translateY(-1px);
-}
-
-.kpi-stat-sep {
-    color: #cbd5e1;
-    font-weight: 700;
-    user-select: none;
 }
 
 .profile-name-row {
@@ -2127,12 +1758,6 @@ select:focus,
     display: none !important;
 }
 
-.hometown-banner-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #065f46;
-}
-
 .hometown-banner-sub {
     font-size: 11px;
     font-weight: 700;
@@ -2193,12 +1818,6 @@ select:focus,
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 8px;
-}
-
-.bday-banner-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #9f1239;
 }
 
 .bday-banner-sub {
@@ -4899,50 +4518,6 @@ tr:hover {
     padding: 16px;
 }
 
-.matchup-header-vs {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 14px;
-}
-
-.matchup-header-vs .vs-badge {
-    justify-self: center;
-}
-
-.matchup-team-block {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    background: #FDFAF6;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 12px 16px;
-    box-shadow: var(--shadow-sm);
-}
-
-.matchup-team-block>div {
-    min-width: 0;
-}
-
-@media (max-width: 960px) {
-    .matchup-header-vs {
-        grid-template-columns: minmax(0, 1fr);
-        justify-items: center;
-        gap: 10px;
-    }
-
-    .matchup-team-block {
-        max-width: 540px;
-        padding: 10px 14px;
-    }
-}
-
 @media (max-width: 640px) {
     .matchup-selectors {
         flex-direction: column;
@@ -5073,45 +4648,6 @@ tr:hover {
 .btn-matchup-jump:hover {
     transform: translateY(-1px);
     box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
-}
-
-.matchup-sched-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin-top: 8px;
-}
-
-.matchup-sched-chip {
-    background: #FDFAF6;
-    border: 1px solid #cbd5e1;
-    border-left: 3px solid #2563eb;
-    border-radius: 8px;
-    padding: 6px 11px;
-    font-size: 12px;
-    color: #1e293b;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.matchup-sched-chip.played {
-    border-left-color: #10b981;
-}
-
-.matchup-sched-datetime {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-#matchup-upcoming-more[hidden] {
-    display: none !important;
-}
-
-.matchup-more-wrap {
-    margin-top: 8px;
 }
 
 .matchup-more-btn {
@@ -5944,17 +5480,5 @@ tr:hover {
         grid-template-columns: 1fr;
     }
 
-    .matchup-sched-chip {
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 100%;
-    }
-
-    .matchup-sched-datetime {
-        flex-direction: column;
-        align-items: center;
-        gap: 3px;
-        line-height: 1.25;
-    }
 }
 

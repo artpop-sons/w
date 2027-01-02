@@ -230,7 +230,6 @@ html[data-theme="dark"] body.french-casual-theme {
     color: var(--text-primary);
 }
 
-
 /* --- Auto-mapped dark overrides from style.css --- */
 html[data-theme="dark"] .app-header {
     background: linear-gradient(135deg, var(--dm-bg-card) 0%, var(--dm-bg-card) 55%, var(--dm-primary-soft) 100%);
@@ -339,45 +338,10 @@ html[data-theme="dark"] .breadcrumb-current {
 html[data-theme="dark"] #kpi-summary-bar .kpi-value {
     color: #8AB4F8;
 }
-html[data-theme="dark"] #kpi-summary-bar .kpi-statline {
-    background: var(--dm-bg-card);
-}
-html[data-theme="dark"] .kpi-statline-sub {
-    color: #8AB4F8;
-}
-html[data-theme="dark"] .best5-card.leader-card.is-site-original {
-    background: linear-gradient(180deg, var(--dm-bg-card) 0%, var(--dm-bg-card) 100%);
-    border-color: var(--dm-amber-border);
-}
-html[data-theme="dark"] .best5-card.leader-card.is-mvp-card {
-    background: linear-gradient(180deg, var(--dm-bg-card) 0%, var(--dm-bg-tint) 100%);
-    border-color: var(--dm-amber-border);
-}
-html[data-theme="dark"] .best5-card.leader-card.is-wimpact-card {
-    background: linear-gradient(180deg, var(--dm-bg-card) 0%, var(--dm-bg-card) 100%);
-    border-color: var(--dm-amber-border);
-}
-html[data-theme="dark"] .best5-card.leader-card.is-blue-original-card {
-    background: linear-gradient(180deg, var(--dm-bg-card) 0%, var(--dm-bg-subtle) 100%);
-    border-color: var(--fc-primary-border);
-}
-html[data-theme="dark"] .wimpact-card-detail-btn {
-    border: 1px solid var(--fc-border);
-    background: var(--dm-surface-glass-92);
-    color: #F47A8A;
-}
 html[data-theme="dark"] .inline-glossary-link.is-wimpact-link {
     background: var(--dm-bg-subtle);
     border-color: var(--fc-primary-border);
     color: #8AB4F8;
-}
-html[data-theme="dark"] .leaders-top5-toggle-btn {
-    border: 1.5px solid var(--fc-primary-border);
-    background: var(--dm-bg-card);
-    color: #8AB4F8;
-}
-html[data-theme="dark"] .leaders-top5-panel {
-    border-top: 1px dashed var(--fc-border);
 }
 html[data-theme="dark"] .leaders-top5-card {
     background: var(--dm-bg-card);
@@ -423,7 +387,7 @@ html[data-theme="dark"] .leaders-hero-team {
 html[data-theme="dark"] .leaders-hero-sub {
     color: var(--fc-ink-muted);
 }
-html[data-theme="dark"] .leaders-top5-all .leaders-hero-stat, html[data-theme="dark"] .leaders-top5-featured .leaders-hero-stat, html[data-theme="dark"] .leaders-top5-standard .leaders-hero-stat {
+html[data-theme="dark"] .leaders-top5-all .leaders-hero-stat {
     border-top: 1px dashed var(--fc-border);
 }
 html[data-theme="dark"] .top5-mini-num {
@@ -464,23 +428,10 @@ html[data-theme="dark"] .wimpact-lead-box p {
 html[data-theme="dark"] .wimpact-rules-list {
     color: var(--fc-ink-sub);
 }
-html[data-theme="dark"] .leaders-top5-close-btn {
-    border: 1px solid var(--fc-border);
-    background: var(--dm-bg-card);
-    color: var(--fc-ink-sub);
-}
-html[data-theme="dark"] .leaders-top5-close-btn:hover {
-    background: var(--dm-bg-card);
-    border-color: var(--fc-primary-border);
-    color: #8AB4F8;
-}
 @media (max-width: 768px) {
 html[data-theme="dark"] .leaders-top5-card.is-featured-top5 .leaders-hero-stat {
     border-top: 1px dashed var(--fc-border);
 }
-}
-html[data-theme="dark"] .kpi-stat-item {
-    color: var(--fc-ink-sub);
 }
 html[data-theme="dark"] .profile-name-en {
     color: var(--fc-ink-muted);
@@ -540,9 +491,6 @@ html[data-theme="dark"] .matchup-hometown-box {
     background: linear-gradient(135deg, var(--dm-bg-card) 0%, var(--dm-bg-card) 55%, var(--dm-bg-card) 100%);
     border: 1px solid var(--fc-sage-border);
 }
-html[data-theme="dark"] .hometown-banner-title {
-    color: #5CC9A0;
-}
 html[data-theme="dark"] .hometown-banner-sub {
     background: var(--dm-surface-glass-90);
     border: 1px solid var(--fc-sage-border);
@@ -559,9 +507,6 @@ html[data-theme="dark"] .hometown-pref-badge {
 }
 html[data-theme="dark"] .hometown-empty {
     color: var(--fc-ink-muted);
-}
-html[data-theme="dark"] .bday-banner-title {
-    color: #F47A8A;
 }
 html[data-theme="dark"] .bday-banner-sub {
     background: var(--dm-surface-glass-85);
@@ -885,9 +830,6 @@ html[data-theme="dark"] .btn-nba-trigger:hover {
     background: var(--dm-primary-soft);
     color: #8AB4F8;
 }
-html[data-theme="dark"] .modal-content {
-    background: var(--dm-bg-card);
-}
 html[data-theme="dark"] .modal-header {
     background: linear-gradient(135deg, var(--dm-bg-card) 0%, var(--dm-bg-card) 55%, var(--dm-primary-soft) 100%);
     border-bottom: 1px solid var(--fc-border);
@@ -1091,9 +1033,6 @@ html[data-theme="dark"] .hot-card-stat {
 html[data-theme="dark"] .hot-card-sub {
     color: var(--fc-ink-muted);
 }
-html[data-theme="dark"] .matchup-team-block {
-    background: var(--dm-bg-card);
-}
 html[data-theme="dark"] .matchup-pair-row {
     background: var(--dm-bg-card);
 }
@@ -1112,18 +1051,10 @@ html[data-theme="dark"] .city-pill {
     background: var(--dm-bg-subtle);
     color: var(--fc-ink-sub);
 }
-html[data-theme="dark"] .matchup-sched-chip {
-    background: var(--dm-bg-card);
-    border: 1px solid var(--fc-border);
-    color: var(--fc-ink);
-}
 html[data-theme="dark"] .matchup-more-btn {
     border: 1px solid var(--fc-primary-border);
     background: var(--dm-bg-card);
     color: #8AB4F8;
-}
-html[data-theme="dark"] .app-footer {
-    background: var(--dm-bg-card);
 }
 html[data-theme="dark"] .q-winrate-card {
     background: linear-gradient(180deg, var(--dm-bg-card) 0%, var(--dm-bg-card) 100%);
@@ -1251,9 +1182,6 @@ html[data-theme="dark"] .dow-sun {
 html[data-theme="dark"] .notice-bottom-back-btn:hover {
     background: var(--dm-bg-card);
 }
-html[data-theme="dark"] body.french-casual-theme .app-header {
-    background: var(--dm-bg-card);
-}
 html[data-theme="dark"] body.french-casual-theme .admin-msg-trigger {
     background: var(--dm-bg-card);
 }
@@ -1263,9 +1191,6 @@ html[data-theme="dark"] body.french-casual-theme .header-disclaimer-note {
 html[data-theme="dark"] body.french-casual-theme .global-rule-toggle {
     background: var(--dm-bg-card);
 }
-html[data-theme="dark"] body.french-casual-theme .pill-radio input:checked+span {
-    background: var(--dm-primary-bg);
-}
 html[data-theme="dark"] body.french-casual-theme .pill-league input[value="premier"]:checked+span {
     background: var(--dm-primary-bg);
 }
@@ -1274,9 +1199,6 @@ html[data-theme="dark"] body.french-casual-theme .btn-glossary-trigger, html[dat
 }
 html[data-theme="dark"] body.french-casual-theme .btn-nba-trigger.active {
     background: var(--dm-primary-bg);
-}
-html[data-theme="dark"] body.french-casual-theme .tab-btn:hover {
-    background: var(--dm-bg-card);
 }
 @media (min-width: 0px) {
 html[data-theme="dark"] body.french-casual-theme .tab-btn.active {
@@ -1321,13 +1243,6 @@ html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achi
 html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achieved-period {
     color: #E8C57B;
 }
-html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achieved-chip {
-    background: var(--dm-bg-card);
-    border: 1px solid var(--dm-amber-border);
-}
-html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achieved-chip:hover {
-    background: var(--dm-bg-card);
-}
 html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-ach-record {
     color: #E8C57B;
 }
@@ -1341,17 +1256,14 @@ html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-achi
     border-color: #9E7E45;
     color: #FFFFFF;
 }
-html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-chip {
-    background: var(--dm-bg-card);
-}
 html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-club-jump-btn {
     background: var(--dm-bg-card);
     color: #E8C57B;
 }
-html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-toggle-btn, html[data-theme="dark"] body.french-casual-theme #home-birthday-banner .bday-toggle-btn {
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-toggle-btn {
     background: var(--dm-bg-card);
 }
-html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-toggle-btn:hover, html[data-theme="dark"] body.french-casual-theme #home-birthday-banner .bday-toggle-btn:hover {
+html[data-theme="dark"] body.french-casual-theme #home-milestone-banner .ms-toggle-btn:hover {
     background: var(--dm-primary-bg);
 }
 html[data-theme="dark"] body.french-casual-theme #home-birthday-banner.has-today-celebration {
@@ -1359,13 +1271,6 @@ html[data-theme="dark"] body.french-casual-theme #home-birthday-banner.has-today
 }
 html[data-theme="dark"] body.french-casual-theme #home-birthday-banner.has-today-celebration::before {
     border-bottom: 1px solid var(--fc-accent-border);
-}
-html[data-theme="dark"] body.french-casual-theme #home-birthday-banner .bday-today-ribbon {
-    background: linear-gradient(90deg, var(--dm-bg-subtle) 0%, var(--dm-bg-card) 100%);
-    border: 1px solid var(--fc-accent-border);
-}
-html[data-theme="dark"] body.french-casual-theme #home-birthday-banner .bday-today-ribbon-script {
-    color: #F47A8A;
 }
 html[data-theme="dark"] body.french-casual-theme #home-birthday-banner .bday-chip {
     background: var(--dm-bg-card);
@@ -1376,12 +1281,6 @@ html[data-theme="dark"] body.french-casual-theme #home-birthday-banner .bday-chi
 }
 html[data-theme="dark"] body.french-casual-theme #tab-home #home-news-section.card-section {
     background: var(--dm-bg-card);
-}
-html[data-theme="dark"] body.french-casual-theme .news-filter-btn {
-    background: var(--dm-bg-card);
-}
-html[data-theme="dark"] body.french-casual-theme .news-filter-btn.active {
-    background: var(--dm-primary-bg);
 }
 html[data-theme="dark"] body.french-casual-theme .news-cat-pill.cat-wleague {
     background: var(--dm-primary-bg);
@@ -1407,9 +1306,6 @@ html[data-theme="dark"] body.french-casual-theme .news-x-pill {
 }
 html[data-theme="dark"] body.french-casual-theme .news-x-pill:hover {
     background: var(--dm-primary-bg);
-}
-html[data-theme="dark"] body.french-casual-theme .matchup-more-btn {
-    background: var(--dm-bg-card);
 }
 html[data-theme="dark"] body.french-casual-theme .inline-glossary-link.is-wimpact-link {
     background: var(--dm-bg-card);
@@ -1519,9 +1415,6 @@ html[data-theme="dark"] body.french-casual-theme .home-stats-cta-action {
 }
 html[data-theme="dark"] body.french-casual-theme .home-stats-cta-banner:hover .home-stats-cta-action {
     background: var(--dm-primary-bg);
-}
-html[data-theme="dark"] body.french-casual-theme .modal-header {
-    background: var(--dm-bg-card);
 }
 html[data-theme="dark"] body.french-casual-theme .modal-header-glossary-btn:hover {
     background: var(--dm-primary-bg);
@@ -1714,12 +1607,6 @@ html[data-theme="dark"] body.french-casual-theme .g-tag.warn {
 html[data-theme="dark"] body.french-casual-theme .wr-seg.wr-bpm {
     background: var(--dm-primary-bg);
 }
-html[data-theme="dark"] body.french-casual-theme .wimpact-card-detail-btn {
-    background: var(--dm-bg-card);
-}
-html[data-theme="dark"] body.french-casual-theme .wimpact-card-detail-btn:hover {
-    background: var(--dm-primary-bg);
-}
 html[data-theme="dark"] body.french-casual-theme .notice-header-back-btn, html[data-theme="dark"] body.french-casual-theme .notice-bottom-back-btn {
     background: var(--dm-bg-card);
 }
@@ -1747,9 +1634,6 @@ html[data-theme="dark"] body.french-casual-theme .career-club-tab.active {
 html[data-theme="dark"] body.french-casual-theme .career-club-tab.is-legend-tab {
     background: var(--dm-bg-card);
 }
-html[data-theme="dark"] body.french-casual-theme .career-club-tab.is-legend-tab .cct-code {
-    color: #E8C57B;
-}
 html[data-theme="dark"] body.french-casual-theme .cc-dot.t-major {
     background: var(--dm-primary-bg);
 }
@@ -1767,9 +1651,6 @@ html[data-theme="dark"] body.french-casual-theme .career-club-tier-card.t-major 
 }
 html[data-theme="dark"] body.french-casual-theme .career-club-tier-card.t-std {
     background: var(--dm-bg-card);
-}
-html[data-theme="dark"] body.french-casual-theme .career-club-tier-card.t-legend .cc-tier-rank {
-    color: #E8C57B;
 }
 html[data-theme="dark"] body.french-casual-theme .career-club-member-chip {
     background: var(--dm-bg-card);
@@ -1821,23 +1702,11 @@ html[data-theme="dark"] body.french-casual-theme .btn-matchup-jump.is-result:hov
 html[data-theme="dark"] body.french-casual-theme .tipoff-pill {
     background: var(--dm-bg-card);
 }
-html[data-theme="dark"] body.french-casual-theme .matchup-sched-chip:hover {
-    background: var(--dm-bg-card);
-}
 html[data-theme="dark"] body.french-casual-theme .news-player-pill {
     background: var(--dm-bg-card);
 }
 html[data-theme="dark"] body.french-casual-theme .news-player-pill:hover {
     background: var(--dm-primary-bg);
-}
-html[data-theme="dark"] body.french-casual-theme .leaders-top5-toggle-btn {
-    background: var(--dm-bg-card);
-}
-html[data-theme="dark"] body.french-casual-theme .leaders-top5-toggle-btn:hover, html[data-theme="dark"] body.french-casual-theme .leaders-top5-toggle-btn.is-open {
-    background: var(--dm-primary-bg);
-}
-html[data-theme="dark"] body.french-casual-theme .best5-card.leader-accent-wimpact, html[data-theme="dark"] body.french-casual-theme .best5-card.leader-card.is-blue-original-card {
-    background: linear-gradient(180deg, var(--dm-bg-card) 0%, var(--dm-bg-card) 100%);
 }
 html[data-theme="dark"] body.french-casual-theme .title-badge {
     background: var(--dm-bg-card);
@@ -1934,19 +1803,6 @@ html[data-theme="dark"] .wimpact-respect-note {
 html[data-theme="dark"] body.french-casual-theme #matchup-overview-box.matchup-overview-box {
     background: transparent;
 }
-html[data-theme="dark"] body.french-casual-theme #matchup-overview-box .matchup-team-block {
-    background: var(--dm-bg-card);
-}
-html[data-theme="dark"] body.french-casual-theme #matchup-overview-box .matchup-vs-medallion {
-    background: var(--dm-primary-bg);
-    border: 2px solid var(--fc-border);
-}
-html[data-theme="dark"] body.french-casual-theme #matchup-overview-box .matchup-sub-block {
-    background: var(--dm-bg-card);
-}
-html[data-theme="dark"] body.french-casual-theme #matchup-overview-box .matchup-sched-chip {
-    background: var(--dm-bg-card);
-}
 html[data-theme="dark"] body.french-casual-theme #home-birthday-banner.bday-ticker-bar {
     background: var(--dm-bg-card);
 }
@@ -2003,9 +1859,6 @@ html[data-theme="dark"] body.french-casual-theme .bday-modal-card.is-today {
 html[data-theme="dark"] .vt-meta-pill {
     border: 1px solid var(--fc-primary-border, var(--fc-border));
 }
-html[data-theme="dark"] .vt-spot-tab {
-    border: 1px solid var(--fc-border, var(--fc-border));
-}
 html[data-theme="dark"] .vt-popular-subtabs {
     border: 1px solid var(--fc-border, var(--fc-border));
 }
@@ -2037,9 +1890,6 @@ html[data-theme="dark"] .vt-status-bar {
     border-top: 1px solid var(--fc-border, var(--fc-border));
 }
 html[data-theme="dark"] .vt-reset-btn {
-    border: 1px solid var(--fc-border, var(--fc-border));
-}
-html[data-theme="dark"] .vt-card {
     border: 1px solid var(--fc-border, var(--fc-border));
 }
 html[data-theme="dark"] .vt-badge-close {
@@ -2140,9 +1990,6 @@ html[data-theme="dark"] .board-2d-frame {
     background: var(--dm-bg-card);
     border: 1px solid var(--fc-border);
 }
-html[data-theme="dark"] .rule-modal-dialog {
-    border: 1px solid var(--fc-border, var(--fc-border));
-}
 html[data-theme="dark"] .rule-modal-stripe {
     border-bottom: 1px solid var(--fc-border, var(--fc-border));
 }
@@ -2217,23 +2064,6 @@ html[data-theme="dark"] .rq-master-tab.active {
 html[data-theme="dark"] .rq-master-body {
     background: var(--dm-bg-card);
 }
-html[data-theme="dark"] .rq-gift-mode-btn {
-    border: 1px solid var(--fc-border);
-    background: var(--dm-bg-card);
-    color: var(--fc-ink-sub);
-}
-html[data-theme="dark"] .rq-gift-field span {
-    color: var(--fc-ink-sub);
-}
-html[data-theme="dark"] .rq-gift-field input, html[data-theme="dark"] .rq-gift-field select {
-    border: 1px solid var(--fc-border);
-    background: var(--dm-bg-card);
-    color: var(--fc-ink);
-}
-html[data-theme="dark"] .rq-cert-preview-wrap {
-    background: var(--dm-bg-tint);
-    border: 1px solid var(--fc-border);
-}
 html[data-theme="dark"] .rq-btn-subtle {
     border: 1px solid var(--fc-border);
     background: var(--dm-bg-card);
@@ -2289,10 +2119,6 @@ html[data-theme="dark"] .rule-modal-backdrop.is-ex-mode .rm-daily-badge {
     border-color: var(--dm-amber-border);
     color: #F7E3AA;
 }
-html[data-theme="dark"] .rt-rewards-info-btn {
-    border: 1px solid var(--dm-amber-border);
-    background: linear-gradient(135deg, var(--dm-bg-card) 0%, var(--dm-bg-tint) 55%, var(--dm-amber-soft) 100%);
-}
 html[data-theme="dark"] .rt-rewards-chevron {
     color: #E8C57B;
 }
@@ -2336,7 +2162,6 @@ html[data-theme="dark"] .rm-bonus-done-note {
     background: var(--dm-bg-subtle);
     border: 1px solid var(--fc-border);
 }
-
 
 /* -------------------------------------------------------------------------
    2. 個別視認性調整ルール（ミッドナイトスレート仕様準拠）
@@ -2485,7 +2310,6 @@ html[data-theme="dark"] .ms-status-badge,
 html[data-theme="dark"] .vt-meta-pill,
 html[data-theme="dark"] .news-cat-pill,
 html[data-theme="dark"] .home-mu-div-badge,
-html[data-theme="dark"] .matchup-kpi-pill,
 html[data-theme="dark"] .leader-original-badge,
 html[data-theme="dark"] .career-club-member-chip {
     color: #F8FAFC;

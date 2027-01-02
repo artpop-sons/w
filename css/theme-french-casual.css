@@ -1078,7 +1078,6 @@ body.french-casual-theme #home-milestone-banner .ms-banner-head::before {
 }
 
 body.french-casual-theme #home-matchups-banner .matchups-banner-title,
-body.french-casual-theme #home-birthday-banner .bday-banner-title,
 body.french-casual-theme #home-milestone-banner .ms-banner-title {
     display: inline-flex;
     align-items: center;
@@ -1091,7 +1090,6 @@ body.french-casual-theme #home-milestone-banner .ms-banner-title {
 }
 
 body.french-casual-theme #home-matchups-banner .matchups-banner-title::before,
-body.french-casual-theme #home-birthday-banner .bday-banner-title::before,
 body.french-casual-theme #home-milestone-banner .ms-banner-title::before {
     content: "";
     display: inline-block;
@@ -1379,13 +1377,6 @@ body.french-casual-theme #home-milestone-banner .ms-achieved-chip {
     max-width: 100%;
 }
 
-body.french-casual-theme #home-milestone-banner .ms-achieved-chip:hover {
-    transform: translateY(-1px);
-    background: #FAF5EB;
-    border-color: #9E7E45;
-    box-shadow: 0 4px 10px rgba(125, 98, 49, 0.16);
-}
-
 body.french-casual-theme #home-milestone-banner .ms-ach-date {
     font-family: var(--fc-font-en-ui);
     font-size: 10.5px;
@@ -1471,13 +1462,6 @@ body.french-casual-theme #home-milestone-banner .ms-chip {
     max-width: 100%;
 }
 
-body.french-casual-theme #home-milestone-banner .ms-chip:hover {
-    transform: translateY(-1px);
-    background: var(--fc-bg-subtle);
-    border-color: var(--fc-primary);
-    box-shadow: 0 4px 10px rgba(27, 39, 66, 0.11);
-}
-
 body.french-casual-theme #home-milestone-banner .ms-chip-name {
     color: var(--fc-ink);
     font-weight: 700;
@@ -1501,11 +1485,6 @@ body.french-casual-theme #home-milestone-banner .ms-status-badge {
     padding: 1px 7px;
     border-radius: 999px;
     white-space: nowrap;
-}
-
-body.french-casual-theme #home-milestone-banner .ms-status-badge.is-imminent {
-    background: var(--fc-accent);
-    color: #FFFFFF;
 }
 
 body.french-casual-theme #home-milestone-banner .ms-status-badge.is-upcoming {
@@ -1545,8 +1524,7 @@ body.french-casual-theme #home-milestone-banner .ms-club-jump-btn:hover {
     transform: translateY(-1px);
 }
 
-body.french-casual-theme #home-milestone-banner .ms-toggle-btn,
-body.french-casual-theme #home-birthday-banner .bday-toggle-btn {
+body.french-casual-theme #home-milestone-banner .ms-toggle-btn {
     margin-left: auto;
     background: #FDFAF6;
     border: 1px solid var(--fc-primary-border);
@@ -1560,19 +1538,13 @@ body.french-casual-theme #home-birthday-banner .bday-toggle-btn {
     transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-body.french-casual-theme #home-milestone-banner .ms-toggle-btn:hover,
-body.french-casual-theme #home-birthday-banner .bday-toggle-btn:hover {
+body.french-casual-theme #home-milestone-banner .ms-toggle-btn:hover {
     background: var(--fc-primary);
     border-color: var(--fc-primary);
     color: #FFFFFF;
 }
 
 /* PC横並び（1121px以上）時は誕生日を全員表示し、展開ボタンを隠す */
-@media (min-width: 1121px) {
-    body.french-casual-theme #home-bday-video-row #home-birthday-banner .bday-toggle-btn {
-        display: none;
-    }
-}
 
 /* 縦積み（1120px以下）時は本日〜後4日以外の選手を折りたたみ */
 @media (max-width: 1120px) {
@@ -1622,128 +1594,6 @@ body.french-casual-theme #home-birthday-banner.has-today-celebration::before {
             #FAF5EB 4px,
             #FAF5EB 8px);
     border-bottom: 1px solid #F2BCC3;
-}
-
-body.french-casual-theme #home-birthday-banner .bday-today-ribbons {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-    margin-bottom: 10px;
-}
-
-body.french-casual-theme #home-birthday-banner .bday-today-ribbons:last-child {
-    margin-bottom: 0;
-}
-
-body.french-casual-theme #home-birthday-banner .bday-today-ribbon {
-    width: 100%;
-    max-width: 400px;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px 11px;
-    padding: 9px 14px;
-    border-radius: 9px;
-    background: linear-gradient(90deg, #FFF1F2 0%, #FAF5EB 100%);
-    border: 1px solid #F2BCC3;
-    font-family: inherit;
-    color: var(--fc-ink);
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(214, 54, 73, 0.08);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-}
-
-@media (min-width: 744px) {
-    body.french-casual-theme #home-birthday-banner .bday-today-ribbons {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    body.french-casual-theme #home-birthday-banner .bday-today-ribbon {
-        flex: 1 1 310px;
-        max-width: 400px;
-    }
-}
-
-body.french-casual-theme #home-birthday-banner .bday-today-ribbon:hover {
-    transform: translateY(-1px);
-    border-color: var(--fc-accent);
-    box-shadow: 0 5px 12px rgba(214, 54, 73, 0.15);
-}
-
-body.french-casual-theme #home-birthday-banner .bday-today-ribbon-badge {
-    font-family: var(--fc-font-en-ui);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #FFFFFF;
-    background: linear-gradient(135deg, var(--fc-accent) 0%, #9E7E45 100%);
-    padding: 3px 9px 2px;
-    border-radius: 999px;
-    white-space: nowrap;
-}
-
-body.french-casual-theme #home-birthday-banner .bday-ribbon-avatar {
-    width: 28px;
-    height: 28px;
-    border-color: var(--fc-accent);
-}
-
-body.french-casual-theme #home-birthday-banner .bday-today-ribbon-player {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-}
-
-body.french-casual-theme #home-birthday-banner .bday-today-ribbon-name {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: var(--fc-primary);
-    line-height: 1.25;
-}
-
-body.french-casual-theme #home-birthday-banner .bday-today-ribbon-team {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--fc-ink-sub);
-    line-height: 1.25;
-}
-
-body.french-casual-theme #home-birthday-banner .bday-today-ribbon-right {
-    margin-left: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-    flex-shrink: 0;
-}
-
-body.french-casual-theme #home-birthday-banner .bday-today-ribbon-script {
-    font-family: var(--fc-font-en-script);
-    font-style: italic;
-    font-size: 16.5px;
-    font-weight: 700;
-    color: #B02537;
-    letter-spacing: 0.03em;
-    line-height: 1;
-    white-space: nowrap;
-}
-
-@media (max-width: 640px) {
-    body.french-casual-theme #home-birthday-banner .bday-today-ribbon-right {
-        order: -1;
-        flex-basis: 100%;
-        margin-left: 0;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 4px 8px;
-    }
 }
 
 body.french-casual-theme #home-birthday-banner .bday-chip {
@@ -1947,17 +1797,6 @@ body.french-casual-theme .news-x-pill {
 body.french-casual-theme .news-x-pill:hover {
     background: var(--fc-primary);
     color: #FFFFFF;
-    border-color: var(--fc-primary);
-}
-
-body.french-casual-theme .matchup-more-btn {
-    background: #FDFAF6;
-    color: var(--fc-primary);
-    border: 1px solid var(--fc-primary-border);
-}
-
-body.french-casual-theme .matchup-more-btn:hover {
-    background: var(--fc-primary-soft);
     border-color: var(--fc-primary);
 }
 
@@ -2513,12 +2352,6 @@ body.french-casual-theme .modal-header-glossary-btn:hover {
     background: var(--fc-primary);
     border-color: var(--fc-primary);
     color: #FFFFFF;
-}
-
-body.french-casual-theme .wimpact-lead-box {
-    background: var(--fc-primary-soft);
-    border-color: var(--fc-primary-border);
-    border-left-color: var(--fc-primary);
 }
 
 body.french-casual-theme .wimpact-pill-badge,
@@ -4082,17 +3915,6 @@ body.french-casual-theme .wr-seg.wr-onoff {
 
 body.french-casual-theme .wr-seg.wr-clutch {
     background: var(--fc-accent);
-}
-
-body.french-casual-theme .wimpact-card-detail-btn {
-    background: #FDFAF6;
-    color: var(--fc-primary);
-    border: 1.5px solid var(--fc-primary);
-}
-
-body.french-casual-theme .wimpact-card-detail-btn:hover {
-    background: var(--fc-primary);
-    color: #FFFFFF;
 }
 
 /* =========================================================================

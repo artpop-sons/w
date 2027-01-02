@@ -81,3 +81,6 @@ js/team_profiles.js
 js/temp_columns.js
 js/test_spotlight.js
 note.html
+
+# アーカイブ退避ディレクトリ（Web公開・Git追跡不要）
+_archive/

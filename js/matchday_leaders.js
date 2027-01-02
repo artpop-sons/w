@@ -544,12 +544,6 @@
         }
     }
 
-    function getSingleTeam(winners) {
-        if (!winners || !winners.length) return '';
-        const teams = Array.from(new Set(winners.map(w => w.team_short).filter(Boolean)));
-        return teams.length === 1 ? teams[0] : '';
-    }
-
     function formatNonZeroBreakdown(items, prefix = '') {
         const parts = (Array.isArray(items) ? items : [])
             .filter(it => Number(it && it.value) > 0)
@@ -1048,80 +1042,6 @@
             return rawFact;
         }
         return fga > 0 ? `FG ${fgm}/${fga}で${pts}得点を記録` : `${pts}得点を記録`;
-    }
-
-    function resolveMvpDonuts(mvp, role, ctx, accentCol, tealCol) {
-        if (!mvp) return [];
-        const pts = Number(mvp.pts) || 0;
-        const reb = Number(mvp.reb) || 0;
-        const ast = Number(mvp.ast) || 0;
-        const fgDonut = (col) => ({
-            kind: 'fg',
-            pct: Number(mvp.fg_pct) || 0,
-            val: `${mvp.fgm ?? 0} / ${mvp.fga ?? 0}本`,
-            lbl: 'FG成功率',
-            col
-        });
-        const ptsShareDonut = (col) => ({
-            kind: 'pts_share',
-            pct: Number(mvp.pts_share) || 0,
-            val: `${pts} / ${mvp.team_pts ?? pts}点`,
-            lbl: 'チーム得点シェア',
-            col
-        });
-
-        if (role === 'playmaker') {
-            const first = (ctx && ctx.teamAst > 0 && ctx.astSharePct !== null && ctx.astSharePct !== undefined)
-                ? {
-                    kind: 'ast_share',
-                    pct: ctx.astSharePct,
-                    val: `${ast} / ${ctx.teamAst}本`,
-                    lbl: 'チームASTシェア',
-                    col: accentCol
-                }
-                : fgDonut(accentCol);
-
-            let second;
-            if (ctx && ctx.teamReb > 0 && ctx.rebSharePct !== null && ctx.rebSharePct !== undefined) {
-                second = {
-                    kind: 'reb_share',
-                    pct: ctx.rebSharePct,
-                    val: `${reb} / ${ctx.teamReb}本`,
-                    lbl: 'チームREBシェア',
-                    col: tealCol
-                };
-            } else {
-                second = first.kind === 'fg' ? ptsShareDonut(tealCol) : fgDonut(tealCol);
-            }
-            return [first, second];
-        }
-
-        if (role === 'rebounder') {
-            let first;
-            if (ctx && ctx.teamReb > 0 && ctx.rebSharePct !== null && ctx.rebSharePct !== undefined) {
-                first = {
-                    kind: 'reb_share',
-                    pct: ctx.rebSharePct,
-                    val: `${reb} / ${ctx.teamReb}本`,
-                    lbl: 'チームREBシェア',
-                    col: accentCol
-                };
-            } else if (ctx && ctx.orb > 0 && reb > 0) {
-                first = {
-                    kind: 'orb_share',
-                    pct: Math.max(0, Math.min(100, Math.round((ctx.orb / reb) * 100))),
-                    val: `${ctx.orb} / ${reb}本`,
-                    lbl: 'OR割合',
-                    col: accentCol
-                };
-            } else {
-                first = fgDonut(accentCol);
-            }
-            const second = first.kind === 'fg' ? ptsShareDonut(tealCol) : fgDonut(tealCol);
-            return [first, second];
-        }
-
-        return [fgDonut(accentCol), ptsShareDonut(tealCol)];
     }
 
     function shouldStackPair(leftItems, rightItems) {
