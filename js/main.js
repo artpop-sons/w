@@ -2498,7 +2498,7 @@ function bindGlobalEvents() {
 
     // 言語切替 (JP / EN・EN押下時のみ辞書＆Google翻訳をオンデマンド読込)
     const LANG_KEY = 'w_league_lang';
-    const I18N_SCRIPT_VER = '7c4c3bec';
+    const I18N_SCRIPT_VER = 'c20c1793';
     window.APP_STATE = APP_STATE;
     const syncLangRadios = (lang) => {
         document.querySelectorAll('input[name="site_lang"]').forEach(r => {
@@ -3339,10 +3339,49 @@ function updateSingleTableScrollHint(container) {
     }
 }
 
+function updateEarlyEntryScrollArrows(grid) {
+    if (!grid) return;
+    const container = grid.closest('.ee-scroll-container');
+    if (!container) return;
+    const prevBtn = container.querySelector('.ee-nav-btn.is-prev');
+    const nextBtn = container.querySelector('.ee-nav-btn.is-next');
+    if (!prevBtn || !nextBtn) return;
+    if (grid.clientWidth === 0) return;
+
+    const isScrollable = grid.scrollWidth > grid.clientWidth + 1;
+    if (!isScrollable) {
+        prevBtn.classList.add('is-hidden');
+        nextBtn.classList.add('is-hidden');
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        prevBtn.setAttribute('aria-hidden', 'true');
+        nextBtn.setAttribute('aria-hidden', 'true');
+        return;
+    }
+
+    const hidePrev = grid.scrollLeft <= 1;
+    const hideNext = (grid.scrollLeft + grid.clientWidth) >= (grid.scrollWidth - 1);
+
+    prevBtn.classList.toggle('is-hidden', hidePrev);
+    prevBtn.disabled = hidePrev;
+    prevBtn.setAttribute('aria-hidden', hidePrev ? 'true' : 'false');
+
+    nextBtn.classList.toggle('is-hidden', hideNext);
+    nextBtn.disabled = hideNext;
+    nextBtn.setAttribute('aria-hidden', hideNext ? 'true' : 'false');
+}
+
+function updateAllEarlyEntryScrollArrows() {
+    document.querySelectorAll('#home-early-entry-banner .ee-quick-grid, #tp-early-entry-banner .ee-quick-grid').forEach(grid => {
+        updateEarlyEntryScrollArrows(grid);
+    });
+}
+
 function updateAllTableScrollHints() {
     document.querySelectorAll('.stats-table-container, .glossary-table-wrap').forEach(el => {
         updateSingleTableScrollHint(el);
     });
+    updateAllEarlyEntryScrollArrows();
 }
 
 function scheduleTableScrollHintsUpdate() {
@@ -10309,6 +10348,7 @@ if (typeof window !== 'undefined') {
 // =========================================================================
 let _earlyEntryLoadPromise = null;
 const _eeActiveTournamentByPlayer = new Map();
+let _eeActiveGroup = 'high_school';
 
 function normalizeEeIdentityKey(str) {
     return String(str || '')
@@ -10330,6 +10370,7 @@ function hydrateEarlyEntryPlayer(raw) {
     const careerParts = [
         raw.junior_high,
         raw.high_school,
+        raw.university,
         normalizeTeamDisplayText(teamName)
     ].filter(Boolean);
 
@@ -10352,7 +10393,7 @@ function hydrateEarlyEntryPlayer(raw) {
         '生年月日': raw.birth_date ? String(raw.birth_date).trim() : '-',
         '出身地': raw.from_pref ? String(raw.from_pref).trim() : '-',
         '出身高校': raw.high_school ? String(raw.high_school).trim() : '-',
-        '出身大学': '-',
+        '出身大学': String(raw.university || '').trim() || '-',
         'プレイ歴': careerParts.length > 0 ? careerParts.join(' → ') : '-',
         '古巣チーム': []
     };
@@ -10497,8 +10538,40 @@ function getEarlyEntryTeamAccent(teamName) {
     return TEAM_COLORS[teamName] || '#1B2742';
 }
 
+let _eeScrollResizeObserver = null;
+let _eeScrollWindowResizeBound = false;
+
+function ensureEarlyEntryScrollResizeObserver(bannerEl) {
+    if (!bannerEl) return;
+    if (typeof ResizeObserver !== 'undefined') {
+        if (!_eeScrollResizeObserver) {
+            _eeScrollResizeObserver = new ResizeObserver(() => {
+                scheduleTableScrollHintsUpdate();
+            });
+        }
+        if (bannerEl.dataset.eeResizeObserved !== '1') {
+            _eeScrollResizeObserver.observe(bannerEl);
+            bannerEl.dataset.eeResizeObserved = '1';
+        }
+    } else if (!_eeScrollWindowResizeBound) {
+        _eeScrollWindowResizeBound = true;
+        window.addEventListener('resize', () => scheduleTableScrollHintsUpdate(), { passive: true });
+    }
+}
+
 function renderEarlyEntryQuickBanners() {
     const list = APP_STATE.earlyEntryPlayers || [];
+    const univList = list.filter(p => p.entry_group === 'university');
+    const hsList = list.filter(p => p.entry_group !== 'university');
+
+    if (_eeActiveGroup === 'university' && univList.length === 0 && hsList.length > 0) {
+        _eeActiveGroup = 'high_school';
+    } else if (_eeActiveGroup === 'high_school' && hsList.length === 0 && univList.length > 0) {
+        _eeActiveGroup = 'university';
+    }
+    const activeGroup = _eeActiveGroup === 'university' ? 'university' : 'high_school';
+    const filteredList = activeGroup === 'university' ? univList : hsList;
+
     const targets = [
         { id: 'home-early-entry-banner', compact: false },
         { id: 'tp-early-entry-banner', compact: true }
@@ -10513,13 +10586,14 @@ function renderEarlyEntryQuickBanners() {
             return;
         }
 
-        const cardsHtml = list.map(p => {
+        const cardsHtml = filteredList.map(p => {
             const accent = getEarlyEntryTeamAccent(p.team_name);
             const safeNum = getSafePlayerNum(p);
             const numBadge = safeNum ? `<span class="ee-qc-num notranslate" translate="no">#${escapeHtmlStr(safeNum)}</span>` : '';
             const teamNick = getTeamNickname(p.team_name);
             const posHeight = [p.pos, p.height_cm ? `${p.height_cm}cm` : ''].filter(Boolean).join(' / ');
             const isActive = APP_STATE.activeTab === 'tab-player' && APP_STATE.detailPlayerName === p['選手名'];
+            const schoolBadge = p.university || p.high_school || '';
 
             return `
                 <button type="button" class="ee-quick-card${isActive ? ' is-current' : ''}" data-ee-jump="${escapeHtmlStr(p['選手名'])}" style="--ee-accent:${escapeHtmlStr(accent)};" title="${escapeHtmlStr(p['選手名'])} (${escapeHtmlStr(normalizeTeamDisplayText(p.team_name))}) の特別プロフィールを見る">
@@ -10533,7 +10607,7 @@ function renderEarlyEntryQuickBanners() {
                     </div>
                     <div class="ee-qc-mid">
                         <span class="ee-qc-name">${escapeHtmlStr(p['選手名'])}</span>
-                        <span class="ee-qc-school">${escapeHtmlStr(p.high_school || '')}</span>
+                        <span class="ee-qc-school">${escapeHtmlStr(schoolBadge)}</span>
                     </div>
                     <div class="ee-qc-bottom">
                         <span class="ee-qc-tagline">${escapeHtmlStr(p.tagline_ja || '')}</span>
@@ -10543,17 +10617,73 @@ function renderEarlyEntryQuickBanners() {
             `;
         }).join('');
 
+        const groupTabsHtml = (univList.length > 0 && hsList.length > 0) ? `
+            <div class="ee-group-tabs" role="tablist" aria-label="アーリーエントリー区分">
+                <button type="button" class="ee-group-tab${activeGroup === 'high_school' ? ' is-active' : ''}" role="tab" aria-selected="${activeGroup === 'high_school' ? 'true' : 'false'}" data-ee-group-tab="high_school">高卒 (${hsList.length})</button>
+                <button type="button" class="ee-group-tab${activeGroup === 'university' ? ' is-active' : ''}" role="tab" aria-selected="${activeGroup === 'university' ? 'true' : 'false'}" data-ee-group-tab="university">大卒 (${univList.length})</button>
+            </div>
+        ` : '';
+
         el.hidden = false;
         el.innerHTML = `
             <div class="ee-qb-head">
                 <div class="ee-qb-title-wrap">
                     <span class="ee-kicker-badge notranslate" translate="no">EARLY ENTRY 2026-27</span>
-                    <h2 class="ee-qb-title">${compact ? '高卒アーリーエントリー3選手 特別プロフィール' : '2026-27 アーリーエントリー 高卒3選手 特別プロフィール'}</h2>
+                    <h2 class="ee-qb-title">2026-27 アーリーエントリー 特別プロフィール</h2>
                 </div>
-                <span class="ee-qb-sub">高校・世代別代表スタッツ＆在籍選手比較を先行公開</span>
+                <div class="ee-qb-head-actions">
+                    <span class="ee-qb-sub">${compact ? '高校・大学・世代別代表プロフィール＆在籍選手比較を先行公開' : '高校・大学・世代別代表プロフィール＆在籍選手比較を先行公開'}</span>
+                    ${groupTabsHtml}
+                </div>
             </div>
-            <div class="ee-quick-grid">${cardsHtml}</div>
+            <div class="ee-scroll-container">
+                <button type="button" class="ee-nav-btn is-prev is-hidden" aria-label="前の選手カードへ" aria-hidden="true" disabled>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="ee-quick-grid" data-ee-group="${escapeHtmlStr(activeGroup)}">${cardsHtml}</div>
+                <button type="button" class="ee-nav-btn is-next is-hidden" aria-label="次の選手カードへ" aria-hidden="true" disabled>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
         `;
+
+        const gridEl = el.querySelector('.ee-quick-grid');
+        const prevBtn = el.querySelector('.ee-nav-btn.is-prev');
+        const nextBtn = el.querySelector('.ee-nav-btn.is-next');
+        if (gridEl) {
+            gridEl.scrollLeft = 0;
+            let eeScrollRaf = 0;
+            gridEl.addEventListener('scroll', () => {
+                if (eeScrollRaf) return;
+                eeScrollRaf = requestAnimationFrame(() => {
+                    eeScrollRaf = 0;
+                    updateEarlyEntryScrollArrows(gridEl);
+                });
+            }, { passive: true });
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    const step = Math.max(268, Math.round(gridEl.clientWidth * 0.75));
+                    gridEl.scrollBy({ left: -step, behavior: 'smooth' });
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    const step = Math.max(268, Math.round(gridEl.clientWidth * 0.75));
+                    gridEl.scrollBy({ left: step, behavior: 'smooth' });
+                });
+            }
+        }
+        ensureEarlyEntryScrollResizeObserver(el);
+
+        el.querySelectorAll('[data-ee-group-tab]').forEach(tabBtn => {
+            tabBtn.addEventListener('click', () => {
+                const nextGroup = tabBtn.getAttribute('data-ee-group-tab');
+                if (nextGroup && nextGroup !== _eeActiveGroup) {
+                    _eeActiveGroup = nextGroup;
+                    renderEarlyEntryQuickBanners();
+                }
+            });
+        });
 
         el.querySelectorAll('[data-ee-jump]').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -10564,6 +10694,11 @@ function renderEarlyEntryQuickBanners() {
 
         if (window.W_LEAGUE_EN_I18N && document.body && document.body.classList.contains('lang-en') && typeof window.W_LEAGUE_EN_I18N.applyToSubtree === 'function') {
             window.W_LEAGUE_EN_I18N.applyToSubtree(el);
+        }
+
+        if (gridEl) {
+            updateEarlyEntryScrollArrows(gridEl);
+            requestAnimationFrame(() => updateEarlyEntryScrollArrows(gridEl));
         }
     });
 }
@@ -11107,11 +11242,13 @@ function buildEeHeightDotPlotSvgHtml(player, teamRoster) {
         </g>
     `;
 
+    const rangeLabel = player.entry_group === 'university' ? '大学・代表表記幅' : '高校・代表表記幅';
+
     return `
         <div class="ee-height-plot-wrap">
             <div class="ee-chart-legend">
                 <span class="ee-leg-item"><span class="ee-leg-dot is-self"></span><span>Wリーグ登録身長 (${L.eeHeight}cm)</span></span>
-                ${L.rangeBar ? `<span class="ee-leg-item"><span class="ee-leg-range"></span><span>高校・代表表記幅 (${L.minRange}〜${L.maxRange}cm)</span></span>` : ''}
+                ${L.rangeBar ? `<span class="ee-leg-item"><span class="ee-leg-range"></span><span>${rangeLabel} (${L.minRange}〜${L.maxRange}cm)</span></span>` : ''}
                 <span class="ee-leg-item"><span class="ee-leg-dot is-roster"></span><span>加入先在籍選手 (${L.rosterNodes.length}名・平均${L.teamAvgH.toFixed(1)}cm)</span></span>
             </div>
             <div class="ee-height-svg-scroll">
@@ -11723,13 +11860,37 @@ function buildEeTournamentPanelHtml(player, activeTourId) {
 }
 
 function buildEeGraphicalComparisonHtml(player) {
-    const teamRoster = (APP_STATE.bundle?.premier?.players || []).filter(p => p['チーム名'] === player.team_name);
+    const divKey = player.division === 'future' ? 'future' : 'premier';
+    const teamRoster = (APP_STATE.bundle?.[divKey]?.players || []).filter(p => p['チーム名'] === player.team_name);
     const posGroupSpec = getEePositionGroupSpec(player.pos);
     const posPeers = teamRoster.filter(p => posGroupSpec.positions.includes(p['ポジション']));
     const peerAgg = aggregateWLeagueGroupStats(posPeers.length > 0 ? posPeers : teamRoster);
     const teamAgg = aggregateWLeagueGroupStats(teamRoster);
 
-    const baseTour = (player.tournaments || {})[player.default_tournament_id] || {};
+    const baseTour = player.default_tournament_id
+        ? ((player.tournaments || {})[player.default_tournament_id] || null)
+        : null;
+    const hasTotals = Boolean(baseTour && baseTour.totals && typeof baseTour.totals === 'object');
+
+    if (!hasTotals) {
+        return `
+        <section class="card-section ee-comp-section">
+            <div class="section-header">
+                <div>
+                    <span class="french-kicker notranslate" translate="no">Roster Context &amp; Style Comparison</span>
+                    <h2 class="section-title">${escapeHtmlStr(normalizeTeamDisplayText(player.team_name))} 在籍選手とのグラフィカル比較</h2>
+                    <p class="section-desc">2026-27 在籍ロスター（${teamRoster.length}名）のサイズ分布とポジション帯の比較です。</p>
+                </div>
+            </div>
+
+            <div class="ee-comp-block">
+                <h3 class="ee-comp-subtitle">① 身長＆ポジション帯プロット（加入先ロスター分布）</h3>
+                ${buildEeHeightDotPlotSvgHtml(player, teamRoster)}
+            </div>
+        </section>
+    `;
+    }
+
     const t = baseTour.totals || {};
     const gCnt = Math.max(1, Number(baseTour.games_count || player.sample_games || 1));
     const selfShares = computeEeScoringShares(t.p2m, t.p3m, t.ftm);
@@ -11899,7 +12060,11 @@ function renderEarlyEntryPlayerDetail(player) {
     const bloodDisp = player.blood_type ? `${player.blood_type}型` : '未公表';
     const courtDisp = player.court_name ? player.court_name : '未発表';
     const isLimited = player.stats_tier === 'limited';
+    const isUniv = player.entry_group === 'university';
     const accent = getEarlyEntryTeamAccent(player.team_name);
+    if (player.entry_group === 'university' || player.entry_group === 'high_school') {
+        _eeActiveGroup = player.entry_group;
+    }
 
     const awardsHtml = Array.isArray(player.awards_ja) && player.awards_ja.length > 0
         ? `<div class="ee-awards-row">${player.awards_ja.map(a => `<span class="ee-award-chip">${escapeHtmlStr(a)}</span>`).join('')}</div>`
@@ -11927,7 +12092,7 @@ function renderEarlyEntryPlayerDetail(player) {
             <div class="ee-hero-banner-left">
                 <span class="ee-kicker-badge is-teal notranslate" translate="no">EARLY ENTRY 2026-27</span>
             </div>
-            ${isLimited ? `<span class="ee-limited-pill is-header">参考データ（公式ボックス確認：${player.sample_games}試合）</span>` : `<span class="ee-hero-season-tag notranslate" translate="no">HIGH SCHOOL → W LEAGUE</span>`}
+            ${isLimited ? `<span class="ee-limited-pill is-header">参考データ（公式ボックス確認：${player.sample_games}試合）</span>` : `<span class="ee-hero-season-tag notranslate" translate="no">${isUniv ? 'UNIVERSITY → W LEAGUE' : 'HIGH SCHOOL → W LEAGUE'}</span>`}
         </div>
 
         <div class="profile-top ee-profile-top">
@@ -11993,7 +12158,7 @@ function renderEarlyEntryPlayerDetail(player) {
                         </div>
 
                         <div class="ee-reg-diff-box">
-                            <div class="ee-reg-diff-title">登録情報の推移・表記差分（高校 / 年代別代表 / Wリーグ）</div>
+                            <div class="ee-reg-diff-title">${isUniv ? '登録情報の推移・表記差分（大学 / 年代別代表 / Wリーグ）' : '登録情報の推移・表記差分（高校 / 年代別代表 / Wリーグ）'}</div>
                             <dl class="ee-reg-diff-list">
                                 <div class="ee-reg-diff-row">
                                     <dt>身長表記</dt>
@@ -12040,6 +12205,11 @@ function renderEarlyEntryPlayerDetail(player) {
         });
     }
 
+    const hasTournaments = Boolean(
+        player.tournaments &&
+        typeof player.tournaments === 'object' &&
+        Object.keys(player.tournaments).length > 0
+    );
     const activeTourId = _eeActiveTournamentByPlayer.get(player.id) || player.default_tournament_id;
     const limitedBannerHtml = isLimited && player.stats_disclaimer_ja ? `
         <div class="ee-limited-disclaimer-box">
@@ -12048,8 +12218,7 @@ function renderEarlyEntryPlayerDetail(player) {
         </div>
     ` : '';
 
-    eeHost.hidden = false;
-    eeHost.innerHTML = `
+    const statsArchiveSectionHtml = hasTournaments ? `
         <section class="card-section ee-stats-section">
             <div class="section-header">
                 <div>
@@ -12061,6 +12230,11 @@ function renderEarlyEntryPlayerDetail(player) {
             ${limitedBannerHtml}
             <div id="ee-tournament-panel-host">${buildEeTournamentPanelHtml(player, activeTourId)}</div>
         </section>
+    ` : '';
+
+    eeHost.hidden = false;
+    eeHost.innerHTML = `
+        ${statsArchiveSectionHtml}
         ${buildEeGraphicalComparisonHtml(player)}
     `;
 

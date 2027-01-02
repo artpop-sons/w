@@ -380,9 +380,144 @@
 
         // 2026-27 アーリーエントリー 特別プロフィール＆グラフィカル比較
         'EARLY ENTRY 2026-27': 'EARLY ENTRY 2026-27',
+        '2026-27 アーリーエントリー 特別プロフィール': '2026-27 Early Entry: Special Profiles',
         '2026-27 アーリーエントリー 高卒3選手 特別プロフィール': '2026-27 Early Entry: Special Profiles (3 High School Signees)',
         '高卒アーリーエントリー3選手 特別プロフィール': '2026-27 Early Entry: 3 High School Signees',
+        '高校・大学・世代別代表プロフィール＆在籍選手比較を先行公開': 'Early Entry Profiles & Roster Context Preview',
         '高校・世代別代表スタッツ＆在籍選手比較を先行公開': 'High School / Youth NT Stats & Roster Context Preview',
+        '大卒 (4)': 'University (4)',
+        '大卒 (8)': 'University (8)',
+        '大卒 (12)': 'University (12)',
+        '大卒 (16)': 'University (16)',
+        '大卒 (19)': 'University (19)',
+        '大卒 (23)': 'University (23)',
+        '大卒 (27)': 'University (27)',
+        '大卒 (31)': 'University (31)',
+        '高卒 (3)': 'High School (3)',
+        '東京医療保健大学': 'Tokyo Healthcare Univ.',
+        '筑波大学': 'University of Tsukuba',
+        '白鷗大学': 'Hakuoh University',
+        '大阪人間科学大学': 'Osaka Univ. of Human Sciences',
+        '拓殖大学': 'Takushoku University',
+        '早稲田大学': 'Waseda University',
+        '日本体育大学': 'Nippon Sport Science University',
+        '日本経済大学': 'Japan University of Economics',
+        '日本女子体育大学': 'Japan Women\'s College of Physical Education',
+        '江戸川大学': 'Edogawa University',
+        '福岡大学': 'Fukuoka University',
+        '大阪体育大学': 'Osaka University of Health and Sport Sciences',
+        '武庫川女子大学': "Mukogawa Women's University",
+        '松蔭大学': 'Shoin University',
+        '登録情報の推移・表記差分（大学 / 年代別代表 / Wリーグ）': 'Registration & Measurement Notes (Univ. / Youth NT / W-League)',
+        '大学・代表表記幅': 'Univ. / NT Range',
+        '大会別平均得点（PTS）': 'Tournament Avg PTS',
+        '大会別平均得点（PTS・3×3）': 'Tournament Avg PTS (3×3)',
+        '主要国際大会・インカレ 平均得点（PTS）': 'Major Youth NT & Intercollegiate Avg PTS',
+        '主要全国大会・皇后杯 平均得点（PTS）': 'Major National Collegiate & Empress\'s Cup Avg PTS',
+        '主要全国大会 平均得点（PTS）': 'Major National Collegiate Tournaments Avg PTS',
+        '主要全国大会 平均得点（PTS）推移': 'Major National Collegiate Tournaments Avg PTS Trend',
+        '主要大会・国際大会 平均得点（PTS）': 'Major Domestic & Youth NT Avg PTS',
+        '主要全国大会・国際大会 平均得点（PTS）': 'Major National & Youth NT Avg PTS',
+        'JUBF主要全国大会 平均得点（PTS）': 'Major JUBF National Tournaments Avg PTS',
+        '公式確認済み主要大会 平均得点（PTS）': 'Verified Major Tournaments Avg PTS',
+        '公式確認済み主要大会・国際大会 平均得点（PTS）': 'Verified Major Domestic & Youth NT Avg PTS',
+        '公式主要大会・皇后杯 平均得点（PTS）': "Major Official Tournaments & Empress's Cup Avg PTS",
+        '公式主要大会 平均得点（PTS）': 'Major Official Tournaments Avg PTS',
+        '全国大学公式戦 平均得点推移（PTS）': 'National Collegiate Avg PTS Trend',
+        'インカレ公式戦 平均得点推移（PTS）': 'Intercollegiate Avg PTS Trend',
+        'インカレ 平均得点（PTS）推移': 'Intercollegiate Avg PTS Trend',
+        '皇后杯・インカレ公式戦 平均得点推移（PTS）': 'Empress\'s Cup & Intercollegiate Avg PTS Trend',
+        '全国大会（WC・インカレ）平均得点推移（PTS）': 'National Tournaments (WC & Intercol.) Avg PTS Trend',
+        '国内大会': 'Domestic',
+        '3×3国際大会': '3×3 Intl.',
+        '第92回皇后杯': '92nd Empress\'s Cup',
+        '第91回皇后杯 2024-25': '91st Empress\'s Cup \'24-25',
+        '第92回皇后杯 2025-26': '92nd Empress\'s Cup \'25-26',
+        '第77回インカレ 2025': '77th Intercol. 2025',
+        '第78回インカレ 2026': '78th Intercol. 2026',
+        'FIBA U18アジア杯 2022': 'FIBA U18 Asia 2022',
+        'FIBA U19W杯 2023': 'FIBA U19 WC 2023',
+        'FIBA U17女子W杯2022': 'FIBA U17 WC 2022',
+        'FIBA 3x3 U18 W杯2022': 'FIBA 3x3 U18 WC 2022',
+        '3×3 U21アジア2': '3×3 U21 Asia 2',
+        'U16アジア2021': 'U16 Asia 2021',
+        'U17W杯2022': 'U17 WC 2022',
+        '2022 U16アジア': 'U16 Asia 2022',
+        '2022 U17W杯': 'U17 WC 2022',
+        '新人インカレ2023': 'Rookie Intercol. \'23',
+        '新人インカレ2024': 'Rookie Intercol. \'24',
+        'インカレ2023': 'Intercol. 2023',
+        'インカレ2024': 'Intercol. 2024',
+        'インカレ2025': 'Intercol. 2025',
+        'インカレ2026': 'Intercol. 2026',
+        '皇后杯2023-24': 'Empress\'s Cup \'23-24',
+        '皇后杯2024-25': 'Empress\'s Cup \'24-25',
+        'ウインターカップ2022': 'Winter Cup 2022',
+        'U18トップリーグ2022': 'U18 Top League 2022',
+        'ハードな守備とリムラン、主将の統率力が光る169cmガード': '169cm guard bringing tenacious defense, relentless rim runs & captain\'s leadership',
+        'ハードな守備と献身的なリムラン、主将の統率力が持ち味の169cmガード': '169cm guard known for tenacious defense, relentless rim runs & captain\'s leadership',
+        '第78回インカレMIP賞・皇后杯でも先発起用された166cmガード': '78th Intercollegiate MIP — 166cm guard who started vs. W-League opposition at the Empress\'s Cup',
+        '第78回インカレMIP賞、皇后杯でもWリーグ勢相手に先発起用された166cmガード': '78th Intercollegiate MIP — 166cm guard who started against W-League teams at the Empress\'s Cup',
+        '174cmのサイズにハンドリングとシュート力を兼備するGF': '174cm guard-forward combining size, ball-handling & shooting touch',
+        '174cmのサイズにハンドリングとシュート力を兼備するガード・フォワード': '174cm guard-forward combining size with strong ball-handling and shooting touch',
+        '3Pシュートと国際舞台で示したフィジカル・勝負強さが武器のPF': '176cm forward armed with 3-point range, international physicality & clutch shot-making',
+        '3Pシュートと国際舞台で示したフィジカル・勝負強さを併せ持つ176cmフォワード': '176cm forward combining 3-point range with physicality and clutch play proven on the international stage',
+        '177cmのサイズと力強い1対1・5人制＆3x3兼用の大型SG': '177cm big guard with physical 1-on-1 drives across 5x5 & 3x3',
+        '177cmのサイズと力強い1対1のドライブで局面を打開する、5人制・3x3兼用の大型スコアラーSG': '177cm scoring guard who breaks defenses open with physical 1-on-1 drives across 5x5 & 3x3',
+        '関東新人戦3P王のシュート力と脚力が光るクラッチSG': 'Kanto Rookie 3P Leader — clutch shooting guard with tireless legs',
+        '関東新人戦3P王のシュート力と抜群の脚力で勝負どころを射抜く、クラッチ性能の高いシューターSG': 'Clutch shooting guard pairing Kanto Rookie 3P-leading accuracy with relentless leg strength',
+        '178cmの強度と3Pレンジ・泥臭く戦うストレッチC/PF': '178cm stretch big combining inside toughness, 3-point range & hustle',
+        '178cmのインサイド強度と3Pレンジを兼備し、リバウンド・ルーズボールで流れを生むストレッチ型C/PF': '178cm stretch C/PF combining interior physicality and 3P range with momentum-shifting hustle on rebounds & loose balls',
+        '3度のACL断裂を越えた不屈の筑波大主将・内外兼用のSF': 'Resilient Tsukuba captain overcoming 3 ACL tears — inside-out SF',
+        '3度のACL断裂を乗り越えた不屈の筑波大主将、内外で得点・リバウンドに絡むオールラウンダーSF': 'Indomitable Tsukuba captain who overcame three ACL tears — an all-around SF contributing inside and out in scoring & rebounding',
+        '177cmのサイズと3x3仕込みの万能性で流れを変える大型PG': '177cm tall point guard shifting momentum with size & 3x3-honed versatility',
+        '177cmのサイズと3x3仕込みの万能性で攻守の流れを変える大型ポイントガード': '177cm tall point guard who shifts two-way momentum with size and 3x3-honed versatility',
+        '思い切りの良い3Pと鋭いドライブで流れを引き寄せるSF': 'Aggressive SF sparking runs with decisive 3-point shooting & sharp drives',
+        '思い切りの良い3Pシュートと鋭いドライブで流れを引き寄せるアグレッシブなSF': 'Aggressive small forward who swings momentum with decisive 3-point shooting and slashing drives',
+        '195cmの高さで大学リバウンド王を総なめにしたインサイドC': '195cm interior center who swept collegiate rebounding titles',
+        '195cmの圧倒的高さで大学界のリバウンドタイトルを総なめにしたインサイドの支配者': '195cm paint presence whose towering size swept collegiate rebounding titles',
+        '卓越したスピードと勝負強さで白鷗大を牽引した司令塔PG': 'Floor general PG who led Hakuoh Univ. with elite speed & clutch play',
+        '卓越したスピードと勝負強さで白鷗大を牽引した大学屈指の司令塔': 'Premier collegiate floor general who led Hakuoh University with elite speed and clutch shot-making',
+        '勝負所の3Pと冷静な配球で関西王者を牽引した159cmPG': '159cm scoring PG who led Kansai champions with clutch 3s & poised playmaking',
+        '勝負所の3Pと冷静なゲームメイクで関西王者を牽引した159cmのスコアリングPG': '159cm scoring PG who led the Kansai champions with clutch 3-pointers and poised game management',
+        '強靭なフィジカルと鋭いドライブが武器の西日本得点王SF': 'West Japan scoring champ SF slicing defenses with power & sharp drives',
+        '強靭なフィジカルと鋭いドライブで守備を切り裂く、西日本得点王の万能SF': 'Versatile SF and West Japan scoring champion who slashes through defenses with physicality and sharp drives',
+        '機動力と3P、身体を張るリバウンドが武器の177cmPF': '177cm stretch PF pairing mobility & 3P range with gritty rebounding',
+        '機動力と3Pシュート、身体を張るリバウンドを兼ね備えた177cmのストレッチPF': '177cm stretch PF combining mobility, 3-point shooting, and gritty interior rebounding',
+        '内外をこなす多彩な得点力と攻め気が光る172cm大型SG': '172cm big SG flashing inside-out scoring versatility & aggressive mentality',
+        '内外をこなす多彩な得点パターンと攻め気を持つ、172cmの大型SG': '172cm big SG armed with inside-out scoring versatility and an aggressive attacking mindset',
+        '178cmのサイズと高精度ミドル＆外角が武器のインカレ優秀選手': '178cm Intercollegiate Best Player PF with sharp midrange & outside touch',
+        '178cmのサイズに高精度ミドル＆外角シュートを兼備するインカレ優秀選手賞フォワード': '178cm Intercollegiate Best Player forward pairing size with accurate midrange & outside shooting',
+        'エース封じの守備と内外の得点力が光る3x3世界銅メダルPF': '3x3 World Cup bronze-medalist PF with lockdown defense & inside-out scoring',
+        'エース封じの守備力と内外の得点力・リバウンドを兼備する3x3世界銅メダルの万能PF': 'Versatile 3x3 World Cup bronze-medalist PF combining lockdown defense, inside-out scoring & rebounding',
+        '声出しと泥くさい守備・速攻の走力で勢いづけるエナジー系SF': 'High-energy SF sparking momentum with vocal hustle, gritty defense & transition speed',
+        '声出しと泥くさい守備・リバウンド、速攻の走力でチームを勢いづけるエナジー系SF': 'High-energy SF lifting her team with vocal leadership, gritty defense, rebounding & fast-break speed',
+        '正確な3Pと強靭なドライブで内外から量産する万能スコアラー': 'Versatile inside-out scorer with accurate 3s & physical drives',
+        '正確な3Pと強靭なフィジカルのドライブで内外から量産する大学女子界屈指の万能スコアラー': 'Premier collegiate versatile scorer producing inside and out with accurate 3s & physical drives',
+        '鋭いドライブと体を張るリバウンド・繋ぎが光る機動力型PF': 'Mobile PF shining with sharp drives, gritty rebounding & connective play',
+        'フィジカルを活かした鋭いドライブと体を張ったリバウンド・繋ぎで貢献する機動力型PF': 'Mobile PF contributing through physical drives, gritty rebounding & selfless connective play',
+        '卓越した空間把握と得点力・タフさを兼備する司令塔PG': 'Floor general PG combining elite court vision, scoring & toughness',
+        '卓越した空間把握とゲームメイクに高い得点力・タフさを兼備する九州最強の司令塔PG': 'Kyushu\'s premier floor general PG blending elite spatial vision, playmaking, scoring & toughness',
+        '内外不問の得点力と鋭いスティールが光る機動型万能SF': 'Mobile all-around SF flashing inside-out scoring & sharp steals',
+        '内外どこからでも得点できる攻撃力と鋭いスティールを併せ持つ機動型オールラウンドフォワード': 'Mobile all-around forward combining inside-out scoring versatility with sharp steal instincts',
+        '綺麗なシュートフォームと3PでSFへ挑む175cmウイング': '175cm wing stepping into SF with textbook form & 3P range',
+        '綺麗なシュートフォームと3Pを備え、C/PF経験からSFへ挑む175cmウイング': '175cm wing bringing textbook shooting form, 3-point range & C/PF experience to the SF spot',
+        '鋭いドライブとアシストで攻撃を牽引する九州屈指の司令塔': 'Premier Kyushu floor general driving offense with sharp slashes & assists',
+        '鋭いドライブとアシストで攻撃を牽引する、九州屈指の積極果敢な司令塔': 'Aggressive premier Kyushu floor general leading the offense with sharp drives and playmaking',
+        '3×3世界銅＆関西3P王、ドライブと外角砲の万能SF': '3×3 World bronze medalist & Kansai 3P leader — versatile slashing SF',
+        '3×3世界銅メダル優秀選手＆関西3P王の実績を誇る、スピードドライブと外角砲の万能SF': 'Versatile SF pairing 3×3 World bronze All-Tournament honors & Kansai 3P title with speed drives and outside shooting',
+        '関東春＆インカレ得点王、多彩な得点力とタフな万能SG': 'Kanto Spring & Intercollegiate scoring champ — versatile, tireless SG',
+        '関東春＆インカレ2冠の得点王、多彩な得点力と40分間のタフネスを誇る万能SG': 'Two-time scoring champion (Kanto Spring & Intercollegiate) — versatile SG with 40-minute toughness',
+        '177cmで内外をこなす、リバウンド力に長けたストレッチPF': '177cm inside-out stretch PF with strong rebounding',
+        '177cmのサイズと身体能力で内外をこなす、リバウンド力に長けたストレッチPF': '177cm stretch PF combining athleticism, inside-out scoring & strong rebounding',
+        '体勢不問のジャンプシュートと攻守の推進力が光る得点型SG': 'Scoring SG with off-balance jump shots & two-way tempo',
+        '体勢を問わず決め切るジャンプシュートと攻守の推進力を兼備した得点型SG': 'Scoring SG combining off-balance jump shooting with two-way driving energy',
+        '関東1部3P王の柔らかいタッチと万能な繋ぎの大型シューター': 'Kanto Div. 1 3P leader — tall shooter with soft touch & connective play',
+        '関東1部3P王の柔らかいシュートタッチとオールラウンドな繋ぎが光る大型シューター': 'Tall shooter combining Kanto Div. 1 3P-leading soft touch with all-around connective play',
+        'スピードドライブと高確率3Pで流れを変える地元出身PG': 'Hometown PG shifting momentum with speed drives & crisp 3s',
+        'スピードを活かしたドライブインと高確率の3Pで流れを変える地元出身PG': 'Hometown PG who shifts momentum with speedy drives and high-percentage 3-point shooting',
+        '第77回全日本大学バスケットボール選手権大会（2025年インカレ） MIP賞': '77th All-Japan Intercollegiate Championship (2025) MIP',
+        '第78回全日本大学バスケットボール選手権大会（2026年インカレ） MIP賞': '78th All-Japan Intercollegiate Championship (2026) MIP',
         '参考データ': 'Reference Data',
         '参考データ（公式公開ボックススコア確認：3試合）': 'Reference Data (3 verified official box scores)',
         '主軸': 'Primary',
@@ -601,6 +736,8 @@
         '検索候補': 'Search suggestions',
         'パンくずリスト': 'Breadcrumb',
         '試合スコアボード': 'Game Scoreboard',
+        '⇄ 横にスクロールできます': '⇄ Scroll horizontally',
+        '横にスクロールできます': 'Scroll horizontally',
         '2026-27 アーリーエントリー': '2026-27 Early Entry',
         '比較基準大会': 'Primary reference tournament',
         '大会スタッツ切替': 'Switch tournament stats',
@@ -665,6 +802,8 @@
         '試合日切り替え': 'Switch game date',
         '前の試合カードへ': 'Previous games',
         '次の試合カードへ': 'Next games',
+        '前の選手カードへ': 'Previous player cards',
+        '次の選手カードへ': 'Next player cards',
         '試合カード一覧': 'Games list',
         '主要部門切り替え': 'Switch stat category',
         'Boxスコア チーム切り替え': 'Switch box score team',
@@ -714,7 +853,22 @@
         'エミリー マデリーン カタリナ ポッター': 'Emily Madeleine Catharina Potter',
         'オシュリン シャリー ブラウン': 'Oshlynn Sharee Brown',
         'ニコル マーガレット フランソン': 'Nicole Margaret Fransson',
-        'プレッチェル レイン アシュテン': 'Ashten Layne Prechtel'
+        'プレッチェル レイン アシュテン': 'Ashten Layne Prechtel',
+        '佐々木 凜': 'Rin Sasaki',
+        '高木 美波': 'Minami Takaki',
+        '池田 凜': 'Rin Ikeda',
+        '仲江 穂果': 'Honoka Nakae',
+        '細川 未菜弥': 'Minami Hosokawa',
+        '佐々木 杏花': 'Kyoka Sasaki',
+        '菊地 実蘭': 'Miran Kikuchi',
+        '原 英未': 'Emi Hara',
+        '梶西 未知': 'Michi Kajinishi',
+        '岡井 遥香': 'Haruka Okai',
+        '上岡 こころ': 'Kokoro Kamioka',
+        '三次 真歩': 'Maho Mitsugi',
+        '衣川 璃来': 'Rico Kinugawa',
+        '美浪 ひかる': 'Hikaru Minami',
+        '梅村 成理': 'Nari Umemura'
     };
     const DEFAULT_MATCHDAY_SHORT_NAMES = {
         'エミリー マデリーン カタリナ ポッター': 'エミリー・ポッター',
@@ -782,9 +936,10 @@
         if (!clean) return '';
         const parts = clean.split(' ').map(toTitleCaseWord);
         // 中黒（・/･）区切りの外国籍選手は元データが First [Middle] Last 順、
-        // スペース区切り（日本人・ハーフ・外国籍の「姓 名」登録）は SURNAME GIVEN... 順のため First [Middle] Last へ変換
+        // スペース区切り（日本人・ハーフ・外国籍の「姓 名」登録）は SURNAME GIVEN... 順のため First [Middle] Last へ変換（既に小文字混じりの First Last 登録は順序維持）
         const hasMiddleDot = /[・･]/.test(normJp);
-        if (parts.length >= 2 && !hasMiddleDot) {
+        const isAllCaps = !/[a-z]/.test(clean);
+        if (parts.length >= 2 && !hasMiddleDot && isAllCaps) {
             return [...parts.slice(1), parts[0]].join(' ');
         }
         return parts.join(' ');
@@ -1403,11 +1558,23 @@
         if ((m = text.match(/^2026-27 在籍ロスター（(\d+)名）のサイズ分布およびポジション帯・チーム平均との得点構造・傾向比較です。$/))) {
             return `Height distribution and scoring/style tendencies vs. the 2026-27 active roster (${m[1]} players).`;
         }
+        if ((m = text.match(/^2026-27 在籍ロスター（(\d+)名）のサイズ分布とポジション帯の比較です。$/))) {
+            return `Height & position distribution vs. the 2026-27 active roster (${m[1]} players).`;
+        }
+        if ((m = text.match(/^大卒 \((\d+)\)$/))) {
+            return `University (${m[1]})`;
+        }
+        if ((m = text.match(/^高卒 \((\d+)\)$/))) {
+            return `High School (${m[1]})`;
+        }
         if ((m = text.match(/^Wリーグ登録身長 \((\d+)cm\)$/))) {
             return `W-League Listed (${m[1]}cm)`;
         }
         if ((m = text.match(/^高校・代表表記幅 \((\d+)〜(\d+)cm\)$/))) {
             return `HS / FIBA Range (${m[1]}–${m[2]}cm)`;
+        }
+        if ((m = text.match(/^大学・代表表記幅 \((\d+)〜(\d+)cm\)$/))) {
+            return `Univ. / NT Range (${m[1]}–${m[2]}cm)`;
         }
         if ((m = text.match(/^加入先在籍選手 \((\d+)名・平均([\d.]+)cm\)$/))) {
             return `Current Roster (${m[1]} players, avg ${m[2]}cm)`;

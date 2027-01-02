@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-29",
+  "updated_at": "2027-01-01",
   "players": [
     {
       "id": "takeuchi_miya",
@@ -12,9 +12,13 @@
       "division": "premier",
       "背番号": "15",
       "is_early_entry": true,
+      "entry_group": "high_school",
       "pos": "PG",
       "height_cm": 161,
-      "height_range_cm": [161, 163],
+      "height_range_cm": [
+        161,
+        163
+      ],
       "height_note_ja": "高校・富士通161cm / FIBA 2026は163cm",
       "pos_history_ja": "高校:PG / U16:G / U17・U18:PG → Wリーグ:PG",
       "birth_date": "2009/01/22",
@@ -53,16 +57,58 @@
         "type": "vbars",
         "max_val": 24,
         "items": [
-          { "label_ja": "U16アジア", "sub_ja": "2025", "val": 19.4, "val_text": "19.4", "group": "intl" },
-          { "label_ja": "U17 W杯", "sub_ja": "2026", "val": 18.1, "val_text": "18.1", "group": "intl" },
-          { "label_ja": "U18アジア", "sub_ja": "2026", "val": 14.8, "val_text": "14.8", "group": "intl" },
-          { "label_ja": "U18 TL", "sub_ja": "2026", "val": 10.3, "val_text": "10.3", "group": "dom" },
-          { "label_ja": "IH", "sub_ja": "2026", "val": 9.8, "val_text": "9.8", "group": "dom" },
-          { "label_ja": "WC", "sub_ja": "2026", "val": 8.6, "val_text": "8.6", "group": "dom" }
+          {
+            "label_ja": "U16アジア",
+            "sub_ja": "2025",
+            "val": 19.4,
+            "val_text": "19.4",
+            "group": "intl"
+          },
+          {
+            "label_ja": "U17 W杯",
+            "sub_ja": "2026",
+            "val": 18.1,
+            "val_text": "18.1",
+            "group": "intl"
+          },
+          {
+            "label_ja": "U18アジア",
+            "sub_ja": "2026",
+            "val": 14.8,
+            "val_text": "14.8",
+            "group": "intl"
+          },
+          {
+            "label_ja": "U18 TL",
+            "sub_ja": "2026",
+            "val": 10.3,
+            "val_text": "10.3",
+            "group": "dom"
+          },
+          {
+            "label_ja": "IH",
+            "sub_ja": "2026",
+            "val": 9.8,
+            "val_text": "9.8",
+            "group": "dom"
+          },
+          {
+            "label_ja": "WC",
+            "sub_ja": "2026",
+            "val": 8.6,
+            "val_text": "8.6",
+            "group": "dom"
+          }
         ],
         "legend_ja": [
-          { "group": "intl", "label_ja": "国際大会" },
-          { "group": "dom", "label_ja": "国内高校大会" }
+          {
+            "group": "intl",
+            "label_ja": "国際大会"
+          },
+          {
+            "group": "dom",
+            "label_ja": "国内高校大会"
+          }
         ]
       },
       "scouting_source_ja": "出典：FIBA公式 / JBA公式 / BaskePlus / 各種専門メディア報道",
@@ -139,23 +185,191 @@
               "3P%: 24.2%"
             ],
             "games": [
-              { "label": "8/23 岐阜女子", "pts": 8, "extra_ja": "MIN 19:44 / AST 3 / 3P 2/4" },
-              { "label": "9/19 精華女子※", "pts": 2, "extra_ja": "MIN 27:59 / AST 7 / STL 2" },
-              { "label": "9/20 四日市メリノール※", "pts": 2, "extra_ja": "MIN 23:09 / AST 9 / TR 6" },
-              { "label": "9/26 京都精華学園", "pts": 23, "extra_ja": "MIN 35:58 / 3P 2/2 / FT 5/5" },
-              { "label": "11/07 福井工大附福井", "pts": 19, "extra_ja": "MIN 25:45 / TR 5 / AST 5" },
-              { "label": "11/08 東海大付福岡", "pts": 6, "extra_ja": "MIN 34:53 / 3P 0/7 / AST 4" },
-              { "label": "11/14 大阪薫英女学院", "pts": 12, "extra_ja": "MIN 31:17 / TO 0 / FG 5/13" }
+              {
+                "label": "8/23 岐阜女子",
+                "pts": 8,
+                "extra_ja": "MIN 19:44 / AST 3 / 3P 2/4"
+              },
+              {
+                "label": "9/19 精華女子※",
+                "pts": 2,
+                "extra_ja": "MIN 27:59 / AST 7 / STL 2"
+              },
+              {
+                "label": "9/20 四日市メリノール※",
+                "pts": 2,
+                "extra_ja": "MIN 23:09 / AST 9 / TR 6"
+              },
+              {
+                "label": "9/26 京都精華学園",
+                "pts": 23,
+                "extra_ja": "MIN 35:58 / 3P 2/2 / FT 5/5"
+              },
+              {
+                "label": "11/07 福井工大附福井",
+                "pts": 19,
+                "extra_ja": "MIN 25:45 / TR 5 / AST 5"
+              },
+              {
+                "label": "11/08 東海大付福岡",
+                "pts": 6,
+                "extra_ja": "MIN 34:53 / 3P 0/7 / AST 4"
+              },
+              {
+                "label": "11/14 大阪薫英女学院",
+                "pts": 12,
+                "extra_ja": "MIN 31:17 / TO 0 / FG 5/13"
+              }
             ]
           },
           "games": [
-            { "date": "2026/08/23", "opponent": "岐阜女子", "score": "78-33", "result": "W", "min": "19:44", "pts": 8, "p2m": 1, "p2a": 3, "p3m": 2, "p3a": 4, "ftm": 0, "fta": 0, "orb": 2, "drb": 1, "trb": 3, "ast": 3, "stl": 1, "blk": 0, "tov": 1 },
-            { "date": "2026/09/19", "opponent": "精華女子※", "score": "68-65", "result": "W", "min": "27:59", "pts": 2, "p2m": 1, "p2a": 5, "p3m": 0, "p3a": 4, "ftm": 0, "fta": 0, "orb": 0, "drb": 2, "trb": 2, "ast": 7, "stl": 2, "blk": 0, "tov": 1 },
-            { "date": "2026/09/20", "opponent": "四日市メリノール学院※", "score": "70-60", "result": "W", "min": "23:09", "pts": 2, "p2m": 1, "p2a": 8, "p3m": 0, "p3a": 2, "ftm": 0, "fta": 0, "orb": 4, "drb": 2, "trb": 6, "ast": 9, "stl": 2, "blk": 1, "tov": 3 },
-            { "date": "2026/09/26", "opponent": "京都精華学園", "score": "78-67", "result": "W", "min": "35:58", "pts": 23, "p2m": 6, "p2a": 13, "p3m": 2, "p3a": 2, "ftm": 5, "fta": 5, "orb": 1, "drb": 3, "trb": 4, "ast": 4, "stl": 3, "blk": 0, "tov": 3 },
-            { "date": "2026/11/07", "opponent": "福井工大附福井", "score": "83-84", "result": "L", "min": "25:45", "pts": 19, "p2m": 4, "p2a": 14, "p3m": 3, "p3a": 9, "ftm": 2, "fta": 3, "orb": 1, "drb": 4, "trb": 5, "ast": 5, "stl": 1, "blk": 0, "tov": 1 },
-            { "date": "2026/11/08", "opponent": "東海大付福岡", "score": "50-72", "result": "L", "min": "34:53", "pts": 6, "p2m": 3, "p2a": 4, "p3m": 0, "p3a": 7, "ftm": 0, "fta": 2, "orb": 0, "drb": 1, "trb": 1, "ast": 4, "stl": 1, "blk": 0, "tov": 3 },
-            { "date": "2026/11/14", "opponent": "大阪薫英女学院", "score": "51-60", "result": "L", "min": "31:17", "pts": 12, "p2m": 4, "p2a": 8, "p3m": 1, "p3a": 5, "ftm": 1, "fta": 2, "orb": 1, "drb": 2, "trb": 3, "ast": 1, "stl": 0, "blk": 0, "tov": 0 }
+            {
+              "date": "2026/08/23",
+              "opponent": "岐阜女子",
+              "score": "78-33",
+              "result": "W",
+              "min": "19:44",
+              "pts": 8,
+              "p2m": 1,
+              "p2a": 3,
+              "p3m": 2,
+              "p3a": 4,
+              "ftm": 0,
+              "fta": 0,
+              "orb": 2,
+              "drb": 1,
+              "trb": 3,
+              "ast": 3,
+              "stl": 1,
+              "blk": 0,
+              "tov": 1
+            },
+            {
+              "date": "2026/09/19",
+              "opponent": "精華女子※",
+              "score": "68-65",
+              "result": "W",
+              "min": "27:59",
+              "pts": 2,
+              "p2m": 1,
+              "p2a": 5,
+              "p3m": 0,
+              "p3a": 4,
+              "ftm": 0,
+              "fta": 0,
+              "orb": 0,
+              "drb": 2,
+              "trb": 2,
+              "ast": 7,
+              "stl": 2,
+              "blk": 0,
+              "tov": 1
+            },
+            {
+              "date": "2026/09/20",
+              "opponent": "四日市メリノール学院※",
+              "score": "70-60",
+              "result": "W",
+              "min": "23:09",
+              "pts": 2,
+              "p2m": 1,
+              "p2a": 8,
+              "p3m": 0,
+              "p3a": 2,
+              "ftm": 0,
+              "fta": 0,
+              "orb": 4,
+              "drb": 2,
+              "trb": 6,
+              "ast": 9,
+              "stl": 2,
+              "blk": 1,
+              "tov": 3
+            },
+            {
+              "date": "2026/09/26",
+              "opponent": "京都精華学園",
+              "score": "78-67",
+              "result": "W",
+              "min": "35:58",
+              "pts": 23,
+              "p2m": 6,
+              "p2a": 13,
+              "p3m": 2,
+              "p3a": 2,
+              "ftm": 5,
+              "fta": 5,
+              "orb": 1,
+              "drb": 3,
+              "trb": 4,
+              "ast": 4,
+              "stl": 3,
+              "blk": 0,
+              "tov": 3
+            },
+            {
+              "date": "2026/11/07",
+              "opponent": "福井工大附福井",
+              "score": "83-84",
+              "result": "L",
+              "min": "25:45",
+              "pts": 19,
+              "p2m": 4,
+              "p2a": 14,
+              "p3m": 3,
+              "p3a": 9,
+              "ftm": 2,
+              "fta": 3,
+              "orb": 1,
+              "drb": 4,
+              "trb": 5,
+              "ast": 5,
+              "stl": 1,
+              "blk": 0,
+              "tov": 1
+            },
+            {
+              "date": "2026/11/08",
+              "opponent": "東海大付福岡",
+              "score": "50-72",
+              "result": "L",
+              "min": "34:53",
+              "pts": 6,
+              "p2m": 3,
+              "p2a": 4,
+              "p3m": 0,
+              "p3a": 7,
+              "ftm": 0,
+              "fta": 2,
+              "orb": 0,
+              "drb": 1,
+              "trb": 1,
+              "ast": 4,
+              "stl": 1,
+              "blk": 0,
+              "tov": 3
+            },
+            {
+              "date": "2026/11/14",
+              "opponent": "大阪薫英女学院",
+              "score": "51-60",
+              "result": "L",
+              "min": "31:17",
+              "pts": 12,
+              "p2m": 4,
+              "p2a": 8,
+              "p3m": 1,
+              "p3a": 5,
+              "ftm": 1,
+              "fta": 2,
+              "orb": 1,
+              "drb": 2,
+              "trb": 3,
+              "ast": 1,
+              "stl": 0,
+              "blk": 0,
+              "tov": 0
+            }
           ]
         },
         "ih_2026": {
@@ -195,10 +409,26 @@
               "3P%: 11.1%"
             ],
             "games": [
-              { "label": "7/29 松江商業", "pts": 6, "extra_ja": "MIN 10:07 / FG 3/4 / TO 0" },
-              { "label": "7/30 作新学院", "pts": 10, "extra_ja": "MIN 25:05 / FT 4/6 / AST 4" },
-              { "label": "7/31 福井工大福井", "pts": 21, "extra_ja": "MIN 29:31 / FT 4/4 / AST 6" },
-              { "label": "8/01 東海大福岡", "pts": 2, "extra_ja": "MIN 35:51 / FG 1/8 / BLK 3" }
+              {
+                "label": "7/29 松江商業",
+                "pts": 6,
+                "extra_ja": "MIN 10:07 / FG 3/4 / TO 0"
+              },
+              {
+                "label": "7/30 作新学院",
+                "pts": 10,
+                "extra_ja": "MIN 25:05 / FT 4/6 / AST 4"
+              },
+              {
+                "label": "7/31 福井工大福井",
+                "pts": 21,
+                "extra_ja": "MIN 29:31 / FT 4/4 / AST 6"
+              },
+              {
+                "label": "8/01 東海大福岡",
+                "pts": 2,
+                "extra_ja": "MIN 35:51 / FG 1/8 / BLK 3"
+              }
             ]
           },
           "games": null
@@ -228,11 +458,31 @@
               "決勝FT: 5/5"
             ],
             "games": [
-              { "label": "12/24 福大若葉", "pts": 3, "extra_ja": "約17分 / AST 6 / STL 3" },
-              { "label": "12/25 宇都宮文星女子", "pts": 6, "extra_ja": "得点のみ報道確認" },
-              { "label": "12/26 岐阜女子", "pts": 16, "extra_ja": "TR 7（非公式EFF 7）" },
-              { "label": "12/27 京都精華学園", "pts": 10, "extra_ja": "AST 5 / TO 0 / TR 3" },
-              { "label": "12/28 東海大福岡", "pts": 8, "extra_ja": "FT 5/5 / TR 3 / AST 2" }
+              {
+                "label": "12/24 福大若葉",
+                "pts": 3,
+                "extra_ja": "約17分 / AST 6 / STL 3"
+              },
+              {
+                "label": "12/25 宇都宮文星女子",
+                "pts": 6,
+                "extra_ja": "得点のみ報道確認"
+              },
+              {
+                "label": "12/26 岐阜女子",
+                "pts": 16,
+                "extra_ja": "TR 7（非公式EFF 7）"
+              },
+              {
+                "label": "12/27 京都精華学園",
+                "pts": 10,
+                "extra_ja": "AST 5 / TO 0 / TR 3"
+              },
+              {
+                "label": "12/28 東海大福岡",
+                "pts": 8,
+                "extra_ja": "FT 5/5 / TR 3 / AST 2"
+              }
             ]
           },
           "games": null
@@ -278,11 +528,31 @@
               "平均STL: 2.8"
             ],
             "games": [
-              { "label": "10/04 チャイニーズタイペイ", "pts": 14, "extra_ja": "MIN 17:55 / FG 5/6 / FT 4/4" },
-              { "label": "10/05 マレーシア", "pts": 17, "extra_ja": "MIN 17分 / STL 8 / EFF 26" },
-              { "label": "10/06 中国", "pts": 16, "extra_ja": "MIN 28分 / TR 5 / AST 5 / STL 5" },
-              { "label": "10/09 準決勝 韓国", "pts": 2, "extra_ja": "MIN 23分 / EFF -1" },
-              { "label": "10/10 決勝 豪州", "pts": 25, "extra_ja": "MIN 31:29 / 3P 3/5 / FT 6/6 / AST 6" }
+              {
+                "label": "10/04 チャイニーズタイペイ",
+                "pts": 14,
+                "extra_ja": "MIN 17:55 / FG 5/6 / FT 4/4"
+              },
+              {
+                "label": "10/05 マレーシア",
+                "pts": 17,
+                "extra_ja": "MIN 17分 / STL 8 / EFF 26"
+              },
+              {
+                "label": "10/06 中国",
+                "pts": 16,
+                "extra_ja": "MIN 28分 / TR 5 / AST 5 / STL 5"
+              },
+              {
+                "label": "10/09 準決勝 韓国",
+                "pts": 2,
+                "extra_ja": "MIN 23分 / EFF -1"
+              },
+              {
+                "label": "10/10 決勝 豪州",
+                "pts": 25,
+                "extra_ja": "MIN 31:29 / 3P 3/5 / FT 6/6 / AST 6"
+              }
             ]
           },
           "games": null
@@ -316,13 +586,41 @@
               "豪州戦: 32得点"
             ],
             "games": [
-              { "label": "7/11 コロンビア", "pts": 16, "extra_ja": "MIN 28:56 / AST 7 / FG 50%" },
-              { "label": "7/12 スロベニア", "pts": 17, "extra_ja": "MIN 23:20 / FT 11/11 / AST 5" },
-              { "label": "7/14 チェコ", "pts": 13, "extra_ja": "MIN 17分 / +/- +13" },
-              { "label": "7/15 エジプト", "pts": 18, "extra_ja": "MIN 17分 / EFF 23" },
-              { "label": "7/17 準々決勝 豪州", "pts": 32, "extra_ja": "MIN 33:14 / FG 14/25 / 3P 2/5" },
-              { "label": "7/18 NZ（未確認）", "pts": null, "extra_ja": "試合別PTS未確認（EFF 16）" },
-              { "label": "7/19 スロベニア（未確認）", "pts": null, "extra_ja": "試合別PTS未確認（7位確定）" }
+              {
+                "label": "7/11 コロンビア",
+                "pts": 16,
+                "extra_ja": "MIN 28:56 / AST 7 / FG 50%"
+              },
+              {
+                "label": "7/12 スロベニア",
+                "pts": 17,
+                "extra_ja": "MIN 23:20 / FT 11/11 / AST 5"
+              },
+              {
+                "label": "7/14 チェコ",
+                "pts": 13,
+                "extra_ja": "MIN 17分 / +/- +13"
+              },
+              {
+                "label": "7/15 エジプト",
+                "pts": 18,
+                "extra_ja": "MIN 17分 / EFF 23"
+              },
+              {
+                "label": "7/17 準々決勝 豪州",
+                "pts": 32,
+                "extra_ja": "MIN 33:14 / FG 14/25 / 3P 2/5"
+              },
+              {
+                "label": "7/18 NZ（未確認）",
+                "pts": null,
+                "extra_ja": "試合別PTS未確認（EFF 16）"
+              },
+              {
+                "label": "7/19 スロベニア（未確認）",
+                "pts": null,
+                "extra_ja": "試合別PTS未確認（7位確定）"
+              }
             ]
           },
           "games": null
@@ -349,9 +647,13 @@
       "division": "premier",
       "背番号": "17",
       "is_early_entry": true,
+      "entry_group": "high_school",
       "pos": "SG",
       "height_cm": 179,
-      "height_range_cm": [177, 182],
+      "height_range_cm": [
+        177,
+        182
+      ],
       "height_note_ja": "高校177cm / トヨタ公式179cm / JBA合宿180〜182cm / FIBA 182cm",
       "pos_history_ja": "高校:PF / U18代表:C → Wリーグ:SG",
       "birth_date": "2008/08/01",
@@ -373,10 +675,30 @@
         "FIBA U18アジア杯2026 準優勝"
       ],
       "p3_evolution": [
-        { "label": "IH 2026", "pct": 23.5, "made": 4, "att": 17 },
-        { "label": "FIBA U18", "pct": 42.9, "made": 9, "att": 21 },
-        { "label": "U18 TL", "pct": 43.6, "made": 17, "att": 39 },
-        { "label": "WC 2026", "pct": 48.1, "made": 13, "att": 27 }
+        {
+          "label": "IH 2026",
+          "pct": 23.5,
+          "made": 4,
+          "att": 17
+        },
+        {
+          "label": "FIBA U18",
+          "pct": 42.9,
+          "made": 9,
+          "att": 21
+        },
+        {
+          "label": "U18 TL",
+          "pct": 43.6,
+          "made": 17,
+          "att": 39
+        },
+        {
+          "label": "WC 2026",
+          "pct": 48.1,
+          "made": 13,
+          "att": 27
+        }
       ],
       "style_summary_ja": "179cm（FIBA182cm）のサイズと高い身体能力を活かし、内外角から得点を量産する万能スコアラー。2026年秋から冬にかけて3P成功率が42%超〜48.1%へ急伸し、リバウンド貢献も高い大型SG。",
       "style_headline_ja": "半年で3P成功率+24.6pt急伸──179cm×高確率3Pの希少な大型SG",
@@ -392,14 +714,44 @@
         "type": "vbars",
         "max_val": 20,
         "items": [
-          { "label_ja": "IH", "sub_ja": "2026", "val": 15.8, "val_text": "15.8※", "group": "dom" },
-          { "label_ja": "U18アジア", "sub_ja": "2026", "val": 13.4, "val_text": "13.4", "group": "intl" },
-          { "label_ja": "U18 TL", "sub_ja": "2026", "val": 16.9, "val_text": "16.9", "group": "dom" },
-          { "label_ja": "WC", "sub_ja": "2026", "val": 14.6, "val_text": "14.6", "group": "dom" }
+          {
+            "label_ja": "IH",
+            "sub_ja": "2026",
+            "val": 15.8,
+            "val_text": "15.8※",
+            "group": "dom"
+          },
+          {
+            "label_ja": "U18アジア",
+            "sub_ja": "2026",
+            "val": 13.4,
+            "val_text": "13.4",
+            "group": "intl"
+          },
+          {
+            "label_ja": "U18 TL",
+            "sub_ja": "2026",
+            "val": 16.9,
+            "val_text": "16.9",
+            "group": "dom"
+          },
+          {
+            "label_ja": "WC",
+            "sub_ja": "2026",
+            "val": 14.6,
+            "val_text": "14.6",
+            "group": "dom"
+          }
         ],
         "legend_ja": [
-          { "group": "dom", "label_ja": "国内高校大会" },
-          { "group": "intl", "label_ja": "国際大会" }
+          {
+            "group": "dom",
+            "label_ja": "国内高校大会"
+          },
+          {
+            "group": "intl",
+            "label_ja": "国際大会"
+          }
         ]
       },
       "scouting_source_ja": "出典：FIBA公式 / JBA公式 / BaskePlus / 各種専門メディア報道",
@@ -468,23 +820,191 @@
               "FG%: 47.3%"
             ],
             "games": [
-              { "label": "8/23 岐阜女子", "pts": 13, "extra_ja": "MIN 25:59 / AST 6 / STL 3 / BLK 2" },
-              { "label": "9/19 精華女子※", "pts": 22, "extra_ja": "MIN 30:46 / FT 8/8 / TR 6" },
-              { "label": "9/20 四日市メリノール※", "pts": 21, "extra_ja": "MIN 30:17 / 3P 5/7 (71.4%)" },
-              { "label": "9/26 京都精華学園", "pts": 16, "extra_ja": "MIN 30:39 / FG 7/14 / TO 0" },
-              { "label": "11/07 福井工大附福井", "pts": 16, "extra_ja": "MIN 28:30 / STL 3 / 3P 2/5" },
-              { "label": "11/08 東海大付福岡", "pts": 22, "extra_ja": "MIN 36:49 / FG 9/17 / TR 6" },
-              { "label": "11/14 大阪薫英女学院", "pts": 8, "extra_ja": "MIN 38:54 / TR 13 / FG 3/16" }
+              {
+                "label": "8/23 岐阜女子",
+                "pts": 13,
+                "extra_ja": "MIN 25:59 / AST 6 / STL 3 / BLK 2"
+              },
+              {
+                "label": "9/19 精華女子※",
+                "pts": 22,
+                "extra_ja": "MIN 30:46 / FT 8/8 / TR 6"
+              },
+              {
+                "label": "9/20 四日市メリノール※",
+                "pts": 21,
+                "extra_ja": "MIN 30:17 / 3P 5/7 (71.4%)"
+              },
+              {
+                "label": "9/26 京都精華学園",
+                "pts": 16,
+                "extra_ja": "MIN 30:39 / FG 7/14 / TO 0"
+              },
+              {
+                "label": "11/07 福井工大附福井",
+                "pts": 16,
+                "extra_ja": "MIN 28:30 / STL 3 / 3P 2/5"
+              },
+              {
+                "label": "11/08 東海大付福岡",
+                "pts": 22,
+                "extra_ja": "MIN 36:49 / FG 9/17 / TR 6"
+              },
+              {
+                "label": "11/14 大阪薫英女学院",
+                "pts": 8,
+                "extra_ja": "MIN 38:54 / TR 13 / FG 3/16"
+              }
             ]
           },
           "games": [
-            { "date": "2026/08/23", "opponent": "岐阜女子", "score": "78-33", "result": "W", "min": "25:59", "pts": 13, "p2m": 2, "p2a": 5, "p3m": 2, "p3a": 3, "ftm": 3, "fta": 4, "orb": 1, "drb": 2, "trb": 3, "ast": 6, "stl": 3, "blk": 2, "tov": 1 },
-            { "date": "2026/09/19", "opponent": "精華女子※", "score": "68-65", "result": "W", "min": "30:46", "pts": 22, "p2m": 4, "p2a": 6, "p3m": 2, "p3a": 5, "ftm": 8, "fta": 8, "orb": 4, "drb": 2, "trb": 6, "ast": 2, "stl": 2, "blk": 1, "tov": 2 },
-            { "date": "2026/09/20", "opponent": "四日市メリノール学院※", "score": "70-60", "result": "W", "min": "30:17", "pts": 21, "p2m": 3, "p2a": 5, "p3m": 5, "p3a": 7, "ftm": 0, "fta": 0, "orb": 0, "drb": 3, "trb": 3, "ast": 1, "stl": 1, "blk": 1, "tov": 1 },
-            { "date": "2026/09/26", "opponent": "京都精華学園", "score": "78-67", "result": "W", "min": "30:39", "pts": 16, "p2m": 5, "p2a": 8, "p3m": 2, "p3a": 6, "ftm": 0, "fta": 0, "orb": 0, "drb": 2, "trb": 2, "ast": 3, "stl": 0, "blk": 0, "tov": 0 },
-            { "date": "2026/11/07", "opponent": "福井工大附福井", "score": "83-84", "result": "L", "min": "28:30", "pts": 16, "p2m": 4, "p2a": 8, "p3m": 2, "p3a": 5, "ftm": 2, "fta": 2, "orb": 0, "drb": 3, "trb": 3, "ast": 2, "stl": 3, "blk": 0, "tov": 2 },
-            { "date": "2026/11/08", "opponent": "東海大付福岡", "score": "50-72", "result": "L", "min": "36:49", "pts": 22, "p2m": 6, "p2a": 9, "p3m": 3, "p3a": 8, "ftm": 1, "fta": 2, "orb": 0, "drb": 6, "trb": 6, "ast": 0, "stl": 0, "blk": 0, "tov": 2 },
-            { "date": "2026/11/14", "opponent": "大阪薫英女学院", "score": "51-60", "result": "L", "min": "38:54", "pts": 8, "p2m": 2, "p2a": 11, "p3m": 1, "p3a": 5, "ftm": 1, "fta": 2, "orb": 2, "drb": 11, "trb": 13, "ast": 2, "stl": 2, "blk": 0, "tov": 4 }
+            {
+              "date": "2026/08/23",
+              "opponent": "岐阜女子",
+              "score": "78-33",
+              "result": "W",
+              "min": "25:59",
+              "pts": 13,
+              "p2m": 2,
+              "p2a": 5,
+              "p3m": 2,
+              "p3a": 3,
+              "ftm": 3,
+              "fta": 4,
+              "orb": 1,
+              "drb": 2,
+              "trb": 3,
+              "ast": 6,
+              "stl": 3,
+              "blk": 2,
+              "tov": 1
+            },
+            {
+              "date": "2026/09/19",
+              "opponent": "精華女子※",
+              "score": "68-65",
+              "result": "W",
+              "min": "30:46",
+              "pts": 22,
+              "p2m": 4,
+              "p2a": 6,
+              "p3m": 2,
+              "p3a": 5,
+              "ftm": 8,
+              "fta": 8,
+              "orb": 4,
+              "drb": 2,
+              "trb": 6,
+              "ast": 2,
+              "stl": 2,
+              "blk": 1,
+              "tov": 2
+            },
+            {
+              "date": "2026/09/20",
+              "opponent": "四日市メリノール学院※",
+              "score": "70-60",
+              "result": "W",
+              "min": "30:17",
+              "pts": 21,
+              "p2m": 3,
+              "p2a": 5,
+              "p3m": 5,
+              "p3a": 7,
+              "ftm": 0,
+              "fta": 0,
+              "orb": 0,
+              "drb": 3,
+              "trb": 3,
+              "ast": 1,
+              "stl": 1,
+              "blk": 1,
+              "tov": 1
+            },
+            {
+              "date": "2026/09/26",
+              "opponent": "京都精華学園",
+              "score": "78-67",
+              "result": "W",
+              "min": "30:39",
+              "pts": 16,
+              "p2m": 5,
+              "p2a": 8,
+              "p3m": 2,
+              "p3a": 6,
+              "ftm": 0,
+              "fta": 0,
+              "orb": 0,
+              "drb": 2,
+              "trb": 2,
+              "ast": 3,
+              "stl": 0,
+              "blk": 0,
+              "tov": 0
+            },
+            {
+              "date": "2026/11/07",
+              "opponent": "福井工大附福井",
+              "score": "83-84",
+              "result": "L",
+              "min": "28:30",
+              "pts": 16,
+              "p2m": 4,
+              "p2a": 8,
+              "p3m": 2,
+              "p3a": 5,
+              "ftm": 2,
+              "fta": 2,
+              "orb": 0,
+              "drb": 3,
+              "trb": 3,
+              "ast": 2,
+              "stl": 3,
+              "blk": 0,
+              "tov": 2
+            },
+            {
+              "date": "2026/11/08",
+              "opponent": "東海大付福岡",
+              "score": "50-72",
+              "result": "L",
+              "min": "36:49",
+              "pts": 22,
+              "p2m": 6,
+              "p2a": 9,
+              "p3m": 3,
+              "p3a": 8,
+              "ftm": 1,
+              "fta": 2,
+              "orb": 0,
+              "drb": 6,
+              "trb": 6,
+              "ast": 0,
+              "stl": 0,
+              "blk": 0,
+              "tov": 2
+            },
+            {
+              "date": "2026/11/14",
+              "opponent": "大阪薫英女学院",
+              "score": "51-60",
+              "result": "L",
+              "min": "38:54",
+              "pts": 8,
+              "p2m": 2,
+              "p2a": 11,
+              "p3m": 1,
+              "p3a": 5,
+              "ftm": 1,
+              "fta": 2,
+              "orb": 2,
+              "drb": 11,
+              "trb": 13,
+              "ast": 2,
+              "stl": 2,
+              "blk": 0,
+              "tov": 4
+            }
           ]
         },
         "ih_2026": {
@@ -525,10 +1045,26 @@
               "FT%: 66.7%"
             ],
             "games": [
-              { "label": "7/29 松江商業", "pts": 11, "extra_ja": "MIN 13:34 / FG 5/7 / TR 3" },
-              { "label": "7/30 作新学院", "pts": 13, "extra_ja": "MIN 25:45 / 2P 6/9 / STL 2" },
-              { "label": "7/31 準々決勝 福井工大福井", "pts": 29, "extra_ja": "MIN 38:34 / FG 11/27 / TR 7" },
-              { "label": "8/01 準決勝 東海大福岡", "pts": 10, "extra_ja": "MIN 38:33 / TR 10（※内訳和9点）" }
+              {
+                "label": "7/29 松江商業",
+                "pts": 11,
+                "extra_ja": "MIN 13:34 / FG 5/7 / TR 3"
+              },
+              {
+                "label": "7/30 作新学院",
+                "pts": 13,
+                "extra_ja": "MIN 25:45 / 2P 6/9 / STL 2"
+              },
+              {
+                "label": "7/31 準々決勝 福井工大福井",
+                "pts": 29,
+                "extra_ja": "MIN 38:34 / FG 11/27 / TR 7"
+              },
+              {
+                "label": "8/01 準決勝 東海大福岡",
+                "pts": 10,
+                "extra_ja": "MIN 38:33 / TR 10（※内訳和9点）"
+              }
             ]
           },
           "games": null
@@ -559,11 +1095,31 @@
               "大会ベスト5"
             ],
             "games": [
-              { "label": "12/24 福大若葉", "pts": 12, "extra_ja": "先発（22分以下）" },
-              { "label": "12/25 宇都宮文星女子", "pts": 8, "extra_ja": "得点のみ報道確認" },
-              { "label": "12/26 岐阜女子", "pts": 11, "extra_ja": "TR 8（非公式EFF 13）" },
-              { "label": "12/27 京都精華学園", "pts": 27, "extra_ja": "3P 7/11 (63.6%) / TR 6 / AST 2" },
-              { "label": "12/28 東海大福岡", "pts": 15, "extra_ja": "3P 3/9 / FT 4/4 / TR 9" }
+              {
+                "label": "12/24 福大若葉",
+                "pts": 12,
+                "extra_ja": "先発（22分以下）"
+              },
+              {
+                "label": "12/25 宇都宮文星女子",
+                "pts": 8,
+                "extra_ja": "得点のみ報道確認"
+              },
+              {
+                "label": "12/26 岐阜女子",
+                "pts": 11,
+                "extra_ja": "TR 8（非公式EFF 13）"
+              },
+              {
+                "label": "12/27 京都精華学園",
+                "pts": 27,
+                "extra_ja": "3P 7/11 (63.6%) / TR 6 / AST 2"
+              },
+              {
+                "label": "12/28 東海大福岡",
+                "pts": 15,
+                "extra_ja": "3P 3/9 / FT 4/4 / TR 9"
+              }
             ]
           },
           "games": null
@@ -608,11 +1164,31 @@
               "決勝豪州戦: 21点"
             ],
             "games": [
-              { "label": "10/04 チャイニーズタイペイ", "pts": 10, "extra_ja": "MIN 18:48 / TR 6 / FT 5/6" },
-              { "label": "10/05 マレーシア", "pts": 9, "extra_ja": "MIN 14分 / EFF 16" },
-              { "label": "10/06 中国", "pts": 14, "extra_ja": "MIN 27分 / 重要勝戦" },
-              { "label": "10/09 準決勝 韓国", "pts": 13, "extra_ja": "MIN 19分 / EFF 14" },
-              { "label": "10/10 決勝 豪州", "pts": 21, "extra_ja": "MIN 30:07 / 3P 4/8 / FT 5/5" }
+              {
+                "label": "10/04 チャイニーズタイペイ",
+                "pts": 10,
+                "extra_ja": "MIN 18:48 / TR 6 / FT 5/6"
+              },
+              {
+                "label": "10/05 マレーシア",
+                "pts": 9,
+                "extra_ja": "MIN 14分 / EFF 16"
+              },
+              {
+                "label": "10/06 中国",
+                "pts": 14,
+                "extra_ja": "MIN 27分 / 重要勝戦"
+              },
+              {
+                "label": "10/09 準決勝 韓国",
+                "pts": 13,
+                "extra_ja": "MIN 19分 / EFF 14"
+              },
+              {
+                "label": "10/10 決勝 豪州",
+                "pts": 21,
+                "extra_ja": "MIN 30:07 / 3P 4/8 / FT 5/5"
+              }
             ]
           },
           "games": null
@@ -630,9 +1206,13 @@
       "division": "premier",
       "背番号": "21",
       "is_early_entry": true,
+      "entry_group": "high_school",
       "pos": "SF",
       "height_cm": 169,
-      "height_range_cm": [169, 172],
+      "height_range_cm": [
+        169,
+        172
+      ],
       "height_note_ja": "高校・シャンソン169cm / 2026年6月JBA合宿172cm",
       "pos_history_ja": "高校配信:PF / U18候補:F → Wリーグ:SF",
       "birth_date": "2008/05/16",
@@ -666,13 +1246,37 @@
         "note_ja": "TL2026の2P・FG全体値は公式PDF段ずれのため未確認（合算なし）",
         "type": "pair_hbars",
         "legend_ja": [
-          { "group": "ih", "label_ja": "IH2026 完全3G" },
-          { "group": "tl", "label_ja": "TL2026 確認4G部分" }
+          {
+            "group": "ih",
+            "label_ja": "IH2026 完全3G"
+          },
+          {
+            "group": "tl",
+            "label_ja": "TL2026 確認4G部分"
+          }
         ],
         "rows": [
-          { "label_ja": "2P%", "a": 52.9, "a_text": "52.9% (18/34)", "b": null, "b_text": "未確認" },
-          { "label_ja": "3P%", "a": 25.0, "a_text": "25.0% (1/4)", "b": 14.3, "b_text": "14.3% (1/7)" },
-          { "label_ja": "FT%", "a": 42.9, "a_text": "42.9% (3/7)", "b": 57.1, "b_text": "57.1% (8/14)" }
+          {
+            "label_ja": "2P%",
+            "a": 52.9,
+            "a_text": "52.9% (18/34)",
+            "b": null,
+            "b_text": "未確認"
+          },
+          {
+            "label_ja": "3P%",
+            "a": 25.0,
+            "a_text": "25.0% (1/4)",
+            "b": 14.3,
+            "b_text": "14.3% (1/7)"
+          },
+          {
+            "label_ja": "FT%",
+            "a": 42.9,
+            "a_text": "42.9% (3/7)",
+            "b": 57.1,
+            "b_text": "57.1% (8/14)"
+          }
         ]
       },
       "scouting_source_ja": "出典：JBA公式 / BaskePlus / 各種専門メディア報道",
@@ -756,15 +1360,87 @@
               "桜花戦: 19得点"
             ],
             "games": [
-              { "label": "7/29 大阪桐蔭", "pts": 13, "extra_ja": "控 / MIN 26:48 / TR 7 / STL 4 / TO 5" },
-              { "label": "7/30 富岡東", "pts": 10, "extra_ja": "控 / MIN 13:25 / 2P 5/8 / TO 4" },
-              { "label": "7/31 準々決勝 桜花学園", "pts": 19, "extra_ja": "控 / MIN 34:38 / 2P 9/16 / TR 6 / TO 1" }
+              {
+                "label": "7/29 大阪桐蔭",
+                "pts": 13,
+                "extra_ja": "控 / MIN 26:48 / TR 7 / STL 4 / TO 5"
+              },
+              {
+                "label": "7/30 富岡東",
+                "pts": 10,
+                "extra_ja": "控 / MIN 13:25 / 2P 5/8 / TO 4"
+              },
+              {
+                "label": "7/31 準々決勝 桜花学園",
+                "pts": 19,
+                "extra_ja": "控 / MIN 34:38 / 2P 9/16 / TR 6 / TO 1"
+              }
             ]
           },
           "games": [
-            { "date": "2026/07/29", "opponent": "大阪桐蔭", "score": "83-64", "result": "W", "min": "26:48", "pts": 13, "p2m": 4, "p2a": 10, "p3m": 1, "p3a": 2, "ftm": 2, "fta": 2, "orb": 3, "drb": 4, "trb": 7, "ast": 1, "stl": 4, "blk": 0, "tov": 5 },
-            { "date": "2026/07/30", "opponent": "富岡東", "score": "98-63", "result": "W", "min": "13:25", "pts": 10, "p2m": 5, "p2a": 8, "p3m": 0, "p3a": 2, "ftm": 0, "fta": 0, "orb": 1, "drb": 1, "trb": 2, "ast": 1, "stl": 0, "blk": 0, "tov": 4 },
-            { "date": "2026/07/31", "opponent": "桜花学園", "score": "73-80", "result": "L", "min": "34:38", "pts": 19, "p2m": 9, "p2a": 16, "p3m": 0, "p3a": 0, "ftm": 1, "fta": 5, "orb": 3, "drb": 3, "trb": 6, "ast": 2, "stl": 0, "blk": 0, "tov": 1 }
+            {
+              "date": "2026/07/29",
+              "opponent": "大阪桐蔭",
+              "score": "83-64",
+              "result": "W",
+              "min": "26:48",
+              "pts": 13,
+              "p2m": 4,
+              "p2a": 10,
+              "p3m": 1,
+              "p3a": 2,
+              "ftm": 2,
+              "fta": 2,
+              "orb": 3,
+              "drb": 4,
+              "trb": 7,
+              "ast": 1,
+              "stl": 4,
+              "blk": 0,
+              "tov": 5
+            },
+            {
+              "date": "2026/07/30",
+              "opponent": "富岡東",
+              "score": "98-63",
+              "result": "W",
+              "min": "13:25",
+              "pts": 10,
+              "p2m": 5,
+              "p2a": 8,
+              "p3m": 0,
+              "p3a": 2,
+              "ftm": 0,
+              "fta": 0,
+              "orb": 1,
+              "drb": 1,
+              "trb": 2,
+              "ast": 1,
+              "stl": 0,
+              "blk": 0,
+              "tov": 4
+            },
+            {
+              "date": "2026/07/31",
+              "opponent": "桜花学園",
+              "score": "73-80",
+              "result": "L",
+              "min": "34:38",
+              "pts": 19,
+              "p2m": 9,
+              "p2a": 16,
+              "p3m": 0,
+              "p3a": 0,
+              "ftm": 1,
+              "fta": 5,
+              "orb": 3,
+              "drb": 3,
+              "trb": 6,
+              "ast": 2,
+              "stl": 0,
+              "blk": 0,
+              "tov": 1
+            }
           ]
         },
         "u18_tl_2026": {
@@ -790,13 +1466,41 @@
               "確認4G 3P: 1/7"
             ],
             "games": [
-              { "label": "8/29 大阪薫英女学院", "pts": 3, "extra_ja": "控 / MIN 13:19 / TR 2 / TO 2" },
-              { "label": "9/27 岐阜女子", "pts": 4, "extra_ja": "PDF得点のみ確認" },
-              { "label": "10/10 東海大付福岡", "pts": 10, "extra_ja": "FG 3/11 / FT 4/6 / TR 3" },
-              { "label": "10/11 京都精華学園", "pts": 8, "extra_ja": "控 / MIN 28:16 / TR 5 / AST 3 / TO 5" },
-              { "label": "11/07 桜花学園", "pts": 0, "extra_ja": "控 / PBP前半DR1・AST1経過確認" },
-              { "label": "11/08 精華女子", "pts": 4, "extra_ja": "控 / MIN 17:13 / TR 4 / FT 2/2" },
-              { "label": "11/14 四日市メリノール", "pts": 2, "extra_ja": "控 / PDF得点のみ確認" }
+              {
+                "label": "8/29 大阪薫英女学院",
+                "pts": 3,
+                "extra_ja": "控 / MIN 13:19 / TR 2 / TO 2"
+              },
+              {
+                "label": "9/27 岐阜女子",
+                "pts": 4,
+                "extra_ja": "PDF得点のみ確認"
+              },
+              {
+                "label": "10/10 東海大付福岡",
+                "pts": 10,
+                "extra_ja": "FG 3/11 / FT 4/6 / TR 3"
+              },
+              {
+                "label": "10/11 京都精華学園",
+                "pts": 8,
+                "extra_ja": "控 / MIN 28:16 / TR 5 / AST 3 / TO 5"
+              },
+              {
+                "label": "11/07 桜花学園",
+                "pts": 0,
+                "extra_ja": "控 / PBP前半DR1・AST1経過確認"
+              },
+              {
+                "label": "11/08 精華女子",
+                "pts": 4,
+                "extra_ja": "控 / MIN 17:13 / TR 4 / FT 2/2"
+              },
+              {
+                "label": "11/14 四日市メリノール",
+                "pts": 2,
+                "extra_ja": "控 / PDF得点のみ確認"
+              }
             ]
           },
           "games": null
@@ -823,15 +1527,3346 @@
               "大会平均: 算出保留"
             ],
             "games": [
-              { "label": "12/23 1回戦 倉吉北（未確認）", "pts": null, "extra_ja": "全選手得点報道・個人数値未確認" },
-              { "label": "12/24 2回戦 慶誠", "pts": 11, "extra_ja": "控 / 3P 1/1 / TR 5 / AST 3" },
-              { "label": "12/25 3回戦 八雲学園", "pts": 6, "extra_ja": "得点のみメディア報道確認" },
-              { "label": "12/26 準々決勝 東海大福岡※", "pts": 2, "extra_ja": "※非公式ブログ値（TR 5 / AST 2）" }
+              {
+                "label": "12/23 1回戦 倉吉北（未確認）",
+                "pts": null,
+                "extra_ja": "全選手得点報道・個人数値未確認"
+              },
+              {
+                "label": "12/24 2回戦 慶誠",
+                "pts": 11,
+                "extra_ja": "控 / 3P 1/1 / TR 5 / AST 3"
+              },
+              {
+                "label": "12/25 3回戦 八雲学園",
+                "pts": 6,
+                "extra_ja": "得点のみメディア報道確認"
+              },
+              {
+                "label": "12/26 準々決勝 東海大福岡※",
+                "pts": 2,
+                "extra_ja": "※非公式ブログ値（TR 5 / AST 2）"
+              }
             ]
           },
           "games": null
         }
       },
+      "intl_archive": null
+    },
+    {
+      "id": "igarashi_haru",
+      "name_ja": "五十嵐 羽琉",
+      "name_en": "Haru Igarashi",
+      "kana": "イガラシ ハル",
+      "court_name": null,
+      "team_name": "東京羽田ヴィッキーズ",
+      "division": "future",
+      "背番号": "14",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PG",
+      "height_cm": 169,
+      "height_range_cm": null,
+      "height_note_ja": "身長169cm・生年月日は公式間で一致",
+      "pos_history_ja": "2022年度U18代表候補・2025年インカレ:PG / 2026年インカレ:SG → Wリーグ:PG（WJBL・東京羽田公式）",
+      "birth_date": "2004/05/14",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "山形県立山形中央高等学校",
+      "university": "東京医療保健大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "join_note_ja": "2026年12月16日 アーリーエントリー登録発表（東京羽田公式: https://vickies.jp/vickies-news/news-detail.php?id=46 ）",
+      "tagline_ja": "ハードな守備とリムラン、主将の統率力が光る169cmガード",
+      "awards_ja": [
+        "第77回全日本大学バスケットボール選手権大会（2025年インカレ） MIP賞"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "ハードな守備と献身的なリムラン、主将の統率力が持ち味の169cmガード。",
+      "style_headline_ja": "ハードな守備と献身的なリムラン、主将の統率力が持ち味の169cmガード",
+      "style_points_ja": [
+        "ガードとしての強み：身長169cmのガード（Wリーグ登録PG／2026年インカレ登録SG）。ハードに足を動かすディフェンスと献身的なリムラン、主将としてのリーダーシップを強みとする。",
+        "大ケガからの復帰：2025年インカレ準々決勝（愛知学泉大戦）で右膝前十字靭帯断裂等の大ケガを負うも同大会MIP賞を受賞し、2026年10月の関東大学女子リーグ戦2巡目で実戦復帰。同リーグ戦1部最終日では2Qに絈野夏海とともに立て続けに3Pシュートを沈めてリードを作った。",
+        "インカレ2連覇の主将：主将として臨んだ2026年インカレ決勝（白鷗大戦・77-66）では約27分間出場し、残り57秒でリードを4点差から6点差へ広げるフリースロー2本を含む2得点・4リバウンドで2連覇に貢献した。"
+      ],
+      "style_snapshot": null,
+      "scouting_source_ja": "WJBL公式 / 東京羽田公式 / JBA公式 / JUBF公式 / 東京医療保健大公式 / 月刊バスケットボール",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 東京羽田ヴィッキーズ アーリーエントリー登録発表時",
+          "quote_ja": "「東京羽田ヴィッキーズでプレーすることになりました、五十嵐羽琉です。コートの中でも外でもたくさんのことを学び成長に繋げ、チームに少しでも貢献できるよう精一杯頑張ります！よろしくお願いいたします！」",
+          "source_ja": "東京羽田ヴィッキーズ公式",
+          "source_url": "https://vickies.jp/vickies-news/news-detail.php?id=46"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月 第78回インカレ女子決勝（優勝後）",
+          "quote_ja": "「4年間を振り返ると、苦しいことの方が多かったと思います。でも、それを乗り越えて積み上げてきたからこそ、今日の優勝があったと思うので、本当にやってきてよかったと思います」",
+          "source_ja": "月刊バスケットボール",
+          "source_url": "https://www.basketball-zine.com/article/detail/118144"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年10月 関東大学女子リーグ戦1部最終日（インカレに向けたコメント）",
+          "quote_ja": "「実力ある下級生が多い中で、当たり前のことを誰よりも率先してやり、強い気持ちをコートで示したい。タフなやり合いの中で、40分間やり抜けるかが鍵になります」",
+          "source_ja": "月刊バスケットボール",
+          "source_url": "https://www.basketball-zine.com/article/detail/118078"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "hasegawa_hotaru",
+      "name_ja": "長谷川 蛍",
+      "name_en": "Hotaru Hasegawa",
+      "kana": "ハセガワ ホタル",
+      "court_name": null,
+      "team_name": "山梨クィーンビーズ",
+      "division": "future",
+      "背番号": "12",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SG",
+      "height_cm": 166,
+      "height_range_cm": [
+        165,
+        166
+      ],
+      "height_note_ja": "JUBF公式（2026年インカレ・2024年新人戦）166cm / JBA公式（第92回皇后杯2025-26・2022年度U18代表候補）165cm（山梨公式リリースは身長・生年月日未記載）",
+      "pos_history_ja": "2022年度U18代表候補:PG / JUBF公式・第92回皇后杯:SG → Wリーグ:SG（WJBL・山梨公式）",
+      "birth_date": "2004/08/02",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "明秀学園日立高等学校",
+      "university": "東京医療保健大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "join_note_ja": "2026年12月16日 アーリーエントリー入団発表（山梨公式: https://www.yamanashi-queenbees.com/2026/12/16/35165/ ）",
+      "tagline_ja": "第78回インカレMIP賞・皇后杯でも先発起用された166cmガード",
+      "awards_ja": [
+        "第78回全日本大学バスケットボール選手権大会（2026年インカレ） MIP賞"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "第78回インカレMIP賞、皇后杯でもWリーグ勢相手に先発起用された166cmガード。",
+      "style_headline_ja": "第78回インカレMIP賞、皇后杯でもWリーグ勢相手に先発起用された166cmガード",
+      "style_points_ja": [
+        "インカレMIPの実績：第78回インカレ（2026年）で大会MIP賞を受賞し、東京医療保健大のインカレ2連覇に貢献。Wリーグ・大学公式および第92回皇后杯の登録はSG（高校時の2022年度U18日本代表候補時はPG登録）。",
+        "皇后杯での先発活躍：第92回皇后杯ファイナルラウンド（2025-26／2026年1月開催）では全2試合に先発出場し、平均30分35秒・8.5得点・4.5リバウンド・1.5アシストを記録した。",
+        "Wリーグ勢相手の精度：同皇后杯2回戦のデンソー アイリス戦では先発で36分間出場し、フィールドゴール3本中3本成功（100.0%）を含む8得点・4リバウンドを記録。2026年関東大学女子リーグ戦でもスターターを務めた。"
+      ],
+      "style_snapshot": {
+        "title_ja": "大会別平均得点（PTS）",
+        "note_ja": "JBA公式大会ページ記載の2試合平均値・全2試合先発、平均30分35秒・4.5R・1.5A",
+        "type": "vbars",
+        "max_val": 12,
+        "items": [
+          {
+            "label_ja": "第92回皇后杯",
+            "sub_ja": "2025-26",
+            "val": 8.5,
+            "val_text": "8.5",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / 山梨公式 / JBA公式 / JUBF公式 / 関東大学女子連盟公式",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 山梨クィーンビーズ アーリーエントリー入団発表時",
+          "quote_ja": "「自分にできることを常に考え、チームの勝利に貢献していきます！コートで戦う姿を通して、皆さんに少しでも勇気やエネルギー、感動を届けられるように頑張ります！」",
+          "source_ja": "山梨クィーンビーズ公式",
+          "source_url": "https://www.yamanashi-queenbees.com/2026/12/16/35165/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "tsuchiya_rina",
+      "name_ja": "土家 梨愛",
+      "name_en": null,
+      "kana": "ツチヤ リナ",
+      "court_name": null,
+      "team_name": "広島イーグレッツ",
+      "division": "future",
+      "背番号": "3",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SF",
+      "height_cm": 174,
+      "height_range_cm": [
+        173,
+        174
+      ],
+      "height_note_ja": "広島公式・JBA公式（第92回皇后杯2025-26）174cm / JUBF公式（2025・2026年インカレ）173cm",
+      "pos_history_ja": "第92回皇后杯:SG / 2026年インカレ:SF → Wリーグ:SF（WJBL・広島公式、クラブコメント内「ガード・フォワード」）",
+      "birth_date": "2004/09/17",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "倉敷翠松高等学校",
+      "university": "東京医療保健大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "join_note_ja": "2026年12月16日 アーリーエントリー契約合意発表（広島公式: https://egrets.jp/news/2420/ ）",
+      "tagline_ja": "174cmのサイズにハンドリングとシュート力を兼備するGF",
+      "awards_ja": [],
+      "p3_evolution": null,
+      "style_summary_ja": "174cmのサイズにハンドリングとシュート力を兼備するガード・フォワード。",
+      "style_headline_ja": "174cmのサイズにハンドリングとシュート力を兼備するガード・フォワード",
+      "style_points_ja": [
+        "サイズと汎用性：Wリーグ・広島公式および2026年インカレ登録はSF、第92回皇后杯登録はSG。広島公式発表では174cm（大学公式173cm）のサイズを兼ね備えた「ガード・フォワード」として紹介されている。",
+        "攻守のスキルとIQ：広島公式コメントでは、高いハンドリングスキルと精度の高いシュート力を武器に攻守両面でチームに貢献できる点、および東京医療保健大で培った勝負強さとバスケットボールIQが挙げられている。",
+        "インカレ2連覇メンバー：インカレ2連覇（2025・2026年）を達成した東京医療保健大に在籍し、第78回インカレ（2026年）にも出場した。"
+      ],
+      "style_snapshot": null,
+      "scouting_source_ja": "WJBL公式 / 広島公式 / JBA公式 / JUBF公式",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 広島イーグレッツ アーリーエントリー契約合意発表時",
+          "quote_ja": "「この度、広島イーグレッツに加入することになりました、土家梨愛です。広島でプレーできることをとても嬉しく思います。これまで支えてくださった方々への感謝を忘れず、プロ選手としての自覚と責任を持ち、チームの勝利に貢献できるよう全力で頑張ります。応援よろしくお願いいたします！」",
+          "source_ja": "広島イーグレッツ公式",
+          "source_url": "https://egrets.jp/news/2420/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "kadowaki_kohane",
+      "name_ja": "門脇 瑚羽",
+      "name_en": "Kohane Kadowaki",
+      "kana": "カドワキ コハネ",
+      "court_name": null,
+      "team_name": "新潟アルビレックスBBラビッツ",
+      "division": "future",
+      "背番号": "17",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PF",
+      "height_cm": 176,
+      "height_range_cm": [
+        175,
+        177
+      ],
+      "height_note_ja": "新潟公式・JUBF公式（2026年インカレ）・JBA公式（第92回皇后杯2025-26）176cm / JBA公式（2025・2026年3×3女子U21/U23日本代表）175cm / JBA公式（2021年度U16/U17代表候補）177cm",
+      "pos_history_ja": "2021年度U16/U17代表候補:F / 第92回皇后杯:SF / 2026年インカレ:PF → Wリーグ:PF（WJBL・新潟公式）",
+      "birth_date": "2005/01/07",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "北越高等学校",
+      "university": "東京医療保健大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "join_note_ja": "2026年12月16日 アーリーエントリー加入発表（新潟公式: https://www.albirexbb-rabbits.com/?p=31740 ）",
+      "tagline_ja": "3Pシュートと国際舞台で示したフィジカル・勝負強さが武器のPF",
+      "awards_ja": [],
+      "p3_evolution": null,
+      "style_summary_ja": "3Pシュートと国際舞台で示したフィジカル・勝負強さを併せ持つ176cmフォワード。",
+      "style_headline_ja": "3Pシュートと国際舞台で示したフィジカル・勝負強さを併せ持つ176cmフォワード",
+      "style_points_ja": [
+        "5人制での強み：5人制では3ポイントシュートとエネルギー溢れるプレーを自身の強みに挙げ、Wリーグおよび2026年インカレ登録はPF（第92回皇后杯登録はSF）。",
+        "3×3国際舞台での活躍：3×3女子U21日本代表として総合優勝した「FIBA 3×3ユース・ネーションズリーグ 2026 -U21 アジア2-」では、2Pシュート7本成功・平均4.8得点（チーム2位）を記録。ドライブでの攻撃に加え、JBA公式レポートでは国際大会でもフィジカルで負けていない点が挙げられた。",
+        "勝負強さと外角シュート：3×3女子U21日本代表の前田有香HCからトランジションの切り返しでの外角シュート（3×3の2P）を持ち味と評され、3×3女子U24日本代表として出場した「FIBA 3×3ウィメンズシリーズ 2026」高崎STOP予備予選シンガポール戦では延長戦の決勝2Pシュート（21-20）を沈めた。"
+      ],
+      "style_snapshot": {
+        "title_ja": "大会別平均得点（PTS・3×3）",
+        "note_ja": "JBA公式レポート記載の3×3国際大会平均値・2Pシュート7本成功、チーム2位",
+        "type": "vbars",
+        "max_val": 8,
+        "items": [
+          {
+            "label_ja": "3×3 U21アジア2",
+            "sub_ja": "2026",
+            "val": 4.8,
+            "val_text": "4.8",
+            "group": "intl"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "intl",
+            "label_ja": "3×3国際大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / 新潟公式 / JBA公式 / JUBF公式 / BB Spirits",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 新潟アルビレックスBBラビッツ アーリーエントリー加入発表時",
+          "quote_ja": "「自分の強みである3ポイントシュートと、エネルギー溢れるプレーでチームの勝利に貢献できるように頑張ります。自然が大好きなので、お散歩したり海へ行ったりすることが楽しみです！よろしくお願いいたします。」",
+          "source_ja": "新潟アルビレックスBBラビッツ公式",
+          "source_url": "https://www.albirexbb-rabbits.com/?p=31740"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "前田 有香（3×3女子U21日本代表HC）",
+          "context_ja": "2026年7月 FIBA 3×3ユース・ネーションズリーグ2026直前合宿時",
+          "quote_ja": "「3×3ならではのトランジションの切り返しで2ポイントを打つのは彼女の持ち味。それがQ.O.Qも今回の合宿も一貫して出てますし、そこに対して周りが徐々についてきてる」",
+          "source_ja": "BB Spirits",
+          "source_url": "https://bbspirits.com/school/3x26071601khn/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年8月 FIBA 3×3ウィメンズシリーズ2026 高崎STOP 予備予選シンガポール戦（延長戦の決勝2Pシュートについて）",
+          "quote_ja": "「最後に勝ちたいという気持ちがあの一本に出たのかなと思います」",
+          "source_ja": "JBA公式",
+          "source_url": "https://www.japanbasketball.jp/japan/89443"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "ueno_kokone",
+      "name_ja": "上野 心音",
+      "name_en": "Kokone Ueno",
+      "kana": "ウエノ ココネ",
+      "court_name": null,
+      "team_name": "トヨタ自動車 アンテロープス",
+      "division": "premier",
+      "背番号": "24",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SG",
+      "height_cm": 177,
+      "height_range_cm": [
+        176,
+        177
+      ],
+      "height_note_ja": "Wリーグ公式・トヨタ自動車公式および2026年JBA/JUBF代表登録は177cm、インカレ（JUBF）2023〜2026およびFIBA公式は176cm表記（1cm差）。",
+      "pos_history_ja": "高校:SF（U16/U17代表:SG/GF、FIBA公式:PG、3x3 U18:F） → 大学:SG → Wリーグ:SG",
+      "birth_date": "2005/01/24",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "聖和学園高等学校",
+      "university": "筑波大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://toyotatimes-sports.toyota/articles/article-1309/",
+      "join_note_ja": "2026年12月16日WJBL公式発表・トヨタタイムズスポーツ『アンテロープスに新戦力！ アーリーエントリー選手のお知らせ！』（掲載日未確認・https://toyotatimes-sports.toyota/articles/article-1309/）。",
+      "tagline_ja": "177cmのサイズと力強い1対1・5人制＆3x3兼用の大型SG",
+      "awards_ja": [
+        "FIBA U16女子アジア選手権2021（2022年開催） 準優勝（女子U16日本代表／FT成功率1位・80.0%、3P成功率4位・42.9%）",
+        "FIBA U17女子ワールドカップ2022 8位（女子U17日本代表）",
+        "FIBA 3x3 U18ワールドカップ2022 5位（3x3女子U18日本代表）",
+        "FIBA 3x3 U18ワールドカップ2023 銅メダル（3x3女子U18日本代表）",
+        "第57回関東大学女子バスケットボール選手権大会（2023年） 新人賞",
+        "第1回全日本大学バスケットボール新人戦（2023年） 準優勝",
+        "第14回関東大学女子バスケットボール新人戦（2024年） 敢闘賞（準優勝）",
+        "李相佰盃日・韓大学代表競技大会 日本女子学生選抜（U22日本代表） 3年連続選出（2024年第47回・2025年第48回・2026年第49回／3大会連続優勝）",
+        "2024年度 女子ユニバ日本代表候補（FISUワールドユニバーシティゲームズ2025選考合宿メンバー）",
+        "FIBA 3x3 ユース・ネーションズリーグ2025 総合優勝（3x3女子U23日本代表）",
+        "第77回全日本大学バスケットボール選手権大会（2025年インカレ） 3位",
+        "2025年度 3x3女子日本代表 強化合宿メンバー（2026年2月）",
+        "FIBA 3x3 ユース・ネーションズリーグ2026（U21アジア2） 総合優勝（3x3女子U21日本代表・主将）"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "177cmのサイズと力強い1対1のドライブで局面を打開する、5人制・3x3兼用の大型スコアラーSG。",
+      "style_headline_ja": "177cmのサイズと力強い1対1のドライブで局面を打開する、5人制・3x3兼用の大型スコアラーSG",
+      "style_points_ja": [
+        "1対1の突破力とフィジカル：アンテロープス公式でも強みに挙げる1on1と力強いドライブが最大の武器。オフェンス停滞時の「困った時の一手」として信頼を集め、李相佰盃や3x3の激しいコンタクトにも当たり負けしない。",
+        "5人制・3x3を股にかける国際実績と万能性：U16アジア選手権（FT成功率80.0%で1位、3P成功率42.9%で4位）やU17W杯に加え、3x3ではU18W杯銅メダルおよびU23・U21ネーションズリーグ総合優勝を達成。大学4年次はシステム内で周囲を生かす判断力やインサイドでの献身性も磨いた。",
+        "チームを明るく牽引するリーダーシップ：緊迫した展開でも笑顔を絶やさないムードメーカーで、3x3 U21日本代表では主将としてWリーグ所属の後輩らを声かけとメンタルケアで束ねた。"
+      ],
+      "style_snapshot": {
+        "title_ja": "主要国際大会・インカレ 平均得点（PTS）",
+        "note_ja": "FIBA公式スタッツ（U16アジア・U17W杯）およびJUBF公式大会個人成績（総得点÷出場試合数、小数第2位四捨五入）より算出。",
+        "type": "vbars",
+        "max_val": 18,
+        "items": [
+          {
+            "label_ja": "U16アジア2021",
+            "sub_ja": "6試合（2022年開催・準優勝）",
+            "val": 11.5,
+            "val_text": "11.5",
+            "group": "intl"
+          },
+          {
+            "label_ja": "U17W杯2022",
+            "sub_ja": "7試合（8位）",
+            "val": 8.3,
+            "val_text": "8.3",
+            "group": "intl"
+          },
+          {
+            "label_ja": "新人インカレ2023",
+            "sub_ja": "4試合・59得点（準優勝）",
+            "val": 14.8,
+            "val_text": "14.8",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "4試合・33得点（3位）",
+            "val": 8.3,
+            "val_text": "8.3",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "2試合・16得点（ベスト8）",
+            "val": 8.0,
+            "val_text": "8.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "intl",
+            "label_ja": "国際大会"
+          },
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / トヨタ自動車アンテロープス公式 / トヨタタイムズスポーツ / JBA公式 / FIBA公式 / JUBF公式 / 関東大学女子バスケットボール連盟公式 / 筑波大学体育スポーツ局（TSUKUBA OWLS） / 月刊バスケットボール（Basketball-zine） / バスケット・カウント",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "トヨタ自動車アンテロープス アーリーエントリー発表時",
+          "quote_ja": "「素晴らしい環境でバスケットができることに感謝しながら、楽しみたいです。物怖じせず、チームの勝利に貢献したいです。」",
+          "source_ja": "トヨタタイムズスポーツ",
+          "source_url": "https://toyotatimes-sports.toyota/articles/article-1309/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "トヨタ自動車アンテロープス公式選手プロフィール（ファンへのメッセージ）",
+          "quote_ja": "「これからアンテロープスの一員として、皆さんと一緒に戦えることを楽しみにしています！皆さんに応援したいと思っていただけるような選手になれるよう、日々成長していきます。応援よろしくお願いします！」",
+          "source_ja": "トヨタ自動車アンテロープス公式サイト",
+          "source_url": "https://antelopes.toyotatimes-sports.toyota/players/1771/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年7月・FIBA 3x3 ユース・ネーションズリーグ2026（U21アジア2）総合優勝後",
+          "quote_ja": "「メンタル面でも体力的にもきつい部分はありましたが、チーム一丸となって支え合って戦えたことがこの結果につながったと思います」",
+          "source_ja": "公益財団法人日本バスケットボール協会（JBA）公式",
+          "source_url": "https://www.japanbasketball.jp/japan/87786"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "藤永 真悠子（筑波大学 ヘッドコーチ）",
+          "context_ja": "2026年5月・大学4年次の新体制における上野心音の適応と成長について",
+          "quote_ja": "「システムがある中で、上野も判断がしやすくなっているはずです」",
+          "source_ja": "月刊バスケットボール（Basketball-zine）",
+          "source_url": "https://www.basketball-zine.com/article/detail/117611"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "前田 有香（3x3女子U21日本代表 ヘッドコーチ）",
+          "context_ja": "2026年7月・FIBA 3x3 ユース・ネーションズリーグ2026開幕前（上野心音・門脇瑚羽への期待）",
+          "quote_ja": "「経験者である門脇選手と上野選手がチームを引っ張り、チームを一つにして戦っていくことが大事」",
+          "source_ja": "バスケット・カウント",
+          "source_url": "https://basket-count.com/article/detail/267554"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "kawaida_kazane",
+      "name_ja": "川井田 風寧",
+      "name_en": "Kazane Kawaida",
+      "kana": "カワイダ カザネ",
+      "court_name": null,
+      "team_name": "日立ハイテク クーガーズ",
+      "division": "premier",
+      "背番号": "17",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SG",
+      "height_cm": 170,
+      "height_range_cm": [
+        169,
+        170
+      ],
+      "height_note_ja": "Wリーグ公式・日立ハイテク公式および高校〜U19日本代表候補登録は170cm、大学時代（JUBFインカレ・新人戦・皇后杯2023-24）は169cm表記（1cm差）。",
+      "pos_history_ja": "高校:SF（U19代表候補:SG） → 大学:SG → Wリーグ:SG",
+      "birth_date": "2004/10/09",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "千葉経済大学附属高等学校",
+      "university": "筑波大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": null,
+      "join_note_ja": "2026年12月16日WJBL公式発表『Wリーグ2026-27 アーリーエントリー選手のご案内』（https://www.wjbl.org/topics/detail?id=ebf0e7e8-731e-49c1-8a48-85a8b388330a）。日立ハイテク公式選手ページ掲載済・クラブ単体発表URL未確認。",
+      "tagline_ja": "関東新人戦3P王のシュート力と脚力が光るクラッチSG",
+      "awards_ja": [
+        "ウインターカップ2022 ベスト8（千葉経済大学附属高／3P成功数10本・大会5位タイ）",
+        "2022年度・2023年度 女子U19日本代表候補（Wリーグ SUPERGAMES 2023選出）",
+        "第13回関東大学女子バスケットボール新人戦（2023年） 3P王（15本・同率1位／3位）",
+        "第1回全日本大学バスケットボール新人戦（2023年） 優秀選手賞（準優勝）",
+        "第47回李相佰盃日・韓大学代表競技大会（2024年） 日本女子学生選抜（メンバー変更により選出・優勝）",
+        "第14回関東大学女子バスケットボール新人戦（2024年） ベスト8賞（準優勝）",
+        "第77回全日本大学バスケットボール選手権大会（2025年インカレ） 3位",
+        "第60回関東大学女子バスケットボール選手権大会（2026年） ベスト8賞"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "関東新人戦3P王のシュート力と抜群の脚力で勝負どころを射抜く、クラッチ性能の高いシューターSG。",
+      "style_headline_ja": "関東新人戦3P王のシュート力と抜群の脚力で勝負どころを射抜く、クラッチ性能の高いシューターSG",
+      "style_points_ja": [
+        "高確率の3Pシュートと得点爆発力：日立ハイテク公式でも得意プレーに挙げる3Pシュートが最大の武器。1年次に関東新人戦3P王（15本）と全日本新人戦優秀選手賞を獲得し、3年次の2025年インカレでは3P成功率50.0%（8/16）・平均14.7得点を記録した。",
+        "勝負どころで決め切るクラッチ力と脚力：ウインターカップ2022では浜松開誠館戦で第4Q逆転3Pを含むゲームハイ24得点、福岡大附若葉戦で16得点を挙げて同校初のベスト8進出を牽引。豊富な走り込みに裏打ちされた脚力とドライブを織り交ぜた終盤の決定力に優れる。",
+        "副主将としてチームを支える統率力と献身性：筑波大4年次は副主将（VICE CAP）を務め、主将・鈴木杜和の離脱期にも最上級生としてコート上でチームを牽引。2026年関東選手権ベスト8賞に加え、インカレ2試合でも計64分26秒出場し平均12.0得点をマークした。"
+      ],
+      "style_snapshot": {
+        "title_ja": "主要全国大会・皇后杯 平均得点（PTS）",
+        "note_ja": "JUBF公式大会個人成績（総得点÷出場試合数、小数第2位四捨五入）およびJBA皇后杯公式スタッツより算出。",
+        "type": "vbars",
+        "max_val": 20,
+        "items": [
+          {
+            "label_ja": "新人インカレ2023",
+            "sub_ja": "4試合・67得点（準優勝・優秀選手賞）",
+            "val": 16.8,
+            "val_text": "16.8",
+            "group": "dom"
+          },
+          {
+            "label_ja": "皇后杯2023-24",
+            "sub_ja": "1試合（2次ラウンド）",
+            "val": 7.0,
+            "val_text": "7.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "2試合・5得点",
+            "val": 2.5,
+            "val_text": "2.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "3試合・44得点（3位・3P 50.0%）",
+            "val": 14.7,
+            "val_text": "14.7",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "2試合・24得点（ベスト8）",
+            "val": 12.0,
+            "val_text": "12.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / 日立ハイテククーガーズ公式 / JBA公式 / JUBF公式 / 関東大学女子バスケットボール連盟公式 / 筑波大学体育スポーツ局（TSUKUBA OWLS） / バスケット・カウント / バスケットボールキング / 月刊バスケットボール（Basketball-zine）",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "日立ハイテククーガーズ公式選手プロフィール（今シーズンの意気込み！）",
+          "quote_ja": "「ルーキーらしくフレッシュに、そして勝利に貪欲に頑張ります！」",
+          "source_ja": "日立ハイテククーガーズ公式サイト",
+          "source_url": "https://cougars.hitachi-hightech.com/players/17_kazane/index.html"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "日立ハイテククーガーズ公式選手プロフィール（ファンの皆さんへ一言）",
+          "quote_ja": "「これから自分の強みを活かしてチームに貢献できるように頑張ります！応援よろしくお願いします！」",
+          "source_ja": "日立ハイテククーガーズ公式サイト",
+          "source_url": "https://cougars.hitachi-hightech.com/players/17_kazane/index.html"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "ウインターカップ2022 女子3回戦（福岡大附若葉戦）勝利後・次戦への意気込み",
+          "quote_ja": "「自分はスコアラーとして点数を取ることも仕事なので、大事な場面でシュートを決めきることを意識して頑張りたいです」",
+          "source_ja": "バスケット・カウント",
+          "source_url": "https://basket-count.com/article/detail/134023"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "池端 直樹（千葉経済大学附属高等学校 コーチ）",
+          "context_ja": "ウインターカップ2022 女子2回戦（浜松開誠館戦）勝利後・第4Qの起用について",
+          "quote_ja": "「3クォーターの終わりぐらいからボールの周りが良くなってきたなと感じていました。相手のディフェンスもちょっとゆるくなってきたと思い、第4クォーターは川井田で勝負でした」",
+          "source_ja": "バスケットボールキング",
+          "source_url": "https://basketballking.jp/news/japan/highschool/20221224/408559.html"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "mitsui_yuuna",
+      "name_ja": "三井 優和",
+      "name_en": "Yuuna Mitsui",
+      "kana": "ミツイ ユウナ",
+      "court_name": null,
+      "team_name": "SMBC TOKYO SOLUA",
+      "division": "future",
+      "背番号": "26",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "C",
+      "height_cm": 178,
+      "height_range_cm": null,
+      "height_note_ja": "SMBC TOKYO SOLUA公式発表、JUBFインカレ・新人戦、JBA皇后杯およびU18エントリーキャンプの全公式媒体で178cmと一致している。",
+      "pos_history_ja": "高校:C(1年)/PF(2〜3年) → 大学:PF（2025年インカレJUBF登録のみSG表記） → Wリーグ:C",
+      "birth_date": "2004/08/24",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "山形県立山形中央高等学校",
+      "university": "筑波大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://solua.smbc.co.jp/news/20261216/",
+      "join_note_ja": "2026年12月16日SMBC TOKYO SOLUA公式発表『アーリーエントリーのお知らせ』（https://solua.smbc.co.jp/news/20261216/）。",
+      "tagline_ja": "178cmの強度と3Pレンジ・泥臭く戦うストレッチC/PF",
+      "awards_ja": [
+        "2019年度 JBAジュニアユースアカデミーキャンプ 参加メンバー",
+        "2022年度 女子U18日本代表チーム エントリーキャンプ参加メンバー",
+        "第1回全日本大学バスケットボール新人戦（2023年） 準優勝",
+        "第77回全日本大学バスケットボール選手権大会（2025年インカレ） 3位",
+        "2025年度 関東学生女子選抜（第7回関東社会人・関東大学バスケットボールオールスターゲーム〜クリスマスカップ〜 選出）"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "178cmのインサイド強度と3Pレンジを兼備し、リバウンド・ルーズボールで流れを生むストレッチ型C/PF。",
+      "style_headline_ja": "178cmのインサイド強度と3Pレンジを兼備し、リバウンド・ルーズボールで流れを生むストレッチ型C/PF",
+      "style_points_ja": [
+        "ストレッチ可能なポジションレス性能：高校時代から「シュートレンジの広いポジションレスプレーヤー」と評され、インサイドの力強さに加えて外角3Pシュートも武器とする。2025年インカレ準決勝の白鷗大戦でも2Qの反撃局面に3Pを沈めてリードに貢献した。",
+        "泥臭いハッスルとハードワーク：本人が強みに掲げるリバウンドやルーズボールへの執着心と、プレッシャーディフェンスを遂行する献身性が持ち味。2023年全日本新人戦では4試合で14リバウンド・2ブロックを記録し、筑波大の準優勝を支えた。",
+        "高い基礎ポテンシャルとWリーグでのC登録：高校1年時から「身体能力、スキル共に高い即戦力」と指揮官に評価され、2022年U18代表エントリーキャンプや2025年関東学生女子選抜にも選出。SOLUAでは高校1年次以来のC登録となった。"
+      ],
+      "style_snapshot": {
+        "title_ja": "主要全国大会 平均得点（PTS）",
+        "note_ja": "JUBF公式大会個人成績（総得点÷出場試合数、小数第2位四捨五入）より算出。皇后杯2023-24は登録のみ出場なし。",
+        "type": "vbars",
+        "max_val": 8,
+        "items": [
+          {
+            "label_ja": "新人インカレ2023",
+            "sub_ja": "4試合・16得点（76分38秒・準優勝）",
+            "val": 4.0,
+            "val_text": "4.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "新人インカレ2024",
+            "sub_ja": "1試合・6得点（30分36秒）",
+            "val": 6.0,
+            "val_text": "6.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "1試合・0得点（1分03秒）",
+            "val": 0.0,
+            "val_text": "0.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "4試合・5得点（40分59秒・3位）",
+            "val": 1.3,
+            "val_text": "1.3",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "2試合・0得点（6分20秒・ベスト8）",
+            "val": 0.0,
+            "val_text": "0.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / SMBC TOKYO SOLUA公式 / JBA公式 / JUBF公式 / 関東大学女子バスケットボール連盟公式 / 筑波大学体育スポーツ局（TSUKUBA OWLS） / 山形県立山形中央高等学校公式 / J SPORTS / 月刊バスケットボール（Basketball-zine） / バスケットボールキング",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "SMBC TOKYO SOLUA アーリーエントリー発表時",
+          "quote_ja": "「チームのために自分ができることを全力でやり抜き、常に向上心を持って挑戦し続ける姿勢を大切に、見ている人の心に残るような熱いプレーを届けます。」",
+          "source_ja": "SMBC TOKYO SOLUA公式サイト",
+          "source_url": "https://solua.smbc.co.jp/news/20261216/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "筑波大学女子バスケットボール部4年次公式プロフィール（応援者へのメッセージ）",
+          "quote_ja": "「昨シーズンまでの悔しさや課題を胸に今シーズンの目標に向かって全力で頑張ります。energy溢れる筑波らしいプレーで見ている人を魅了し、感動できるようなバスケをお届けします。筑波大学の応援よろしくお願いします。」",
+          "source_ja": "筑波大学体育スポーツ局（TSUKUBA OWLS）公式サイト",
+          "source_url": "https://www.tsukubaowls.com/member/basketball-w/mitsui-yuna"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "茂木 卓矢（山形県立山形中央高等学校 コーチ）",
+          "context_ja": "ウインターカップ2020 チーム紹介（下級生の中で最も成長した選手として五十嵐羽琉・三井優和に言及）",
+          "quote_ja": "「成長したというより、入学時から即戦力の2名。身体能力、スキル共に高いものを持っている。」",
+          "source_ja": "J SPORTS（ウインターカップ2020 選手名鑑）",
+          "source_url": "https://www.jsports.co.jp/basketball/wintercup/players_2020/l_yamagata/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "suzuki_towa",
+      "name_ja": "鈴木 杜和",
+      "name_en": "Towa Suzuki",
+      "kana": "スズキ トワ",
+      "court_name": null,
+      "team_name": "SMBC TOKYO SOLUA",
+      "division": "future",
+      "背番号": "71",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SF",
+      "height_cm": 174,
+      "height_range_cm": null,
+      "height_note_ja": "SMBC TOKYO SOLUA公式発表、JUBFインカレ・新人戦、JBA皇后杯およびU18代表候補、高校時代（桜花学園）の全公式媒体で174cmと一致している。",
+      "pos_history_ja": "高校:PF（U18代表候補:F） → 大学:PF/F(1〜2年)・G(4年) → Wリーグ:SF",
+      "birth_date": "2004/05/10",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "桜花学園高等学校",
+      "university": "筑波大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://solua.smbc.co.jp/news/20261216/",
+      "join_note_ja": "2026年12月16日SMBC TOKYO SOLUA公式発表『アーリーエントリーのお知らせ』（https://solua.smbc.co.jp/news/20261216/）。",
+      "tagline_ja": "3度のACL断裂を越えた不屈の筑波大主将・内外兼用のSF",
+      "awards_ja": [
+        "第32回都道府県対抗ジュニアバスケットボール大会（2019年ジュニアオールスター） 優秀選手賞（愛知県・3位）",
+        "ウインターカップ2021 優勝（桜花学園高）",
+        "U18日清食品トップリーグ2022 優勝（桜花学園高）",
+        "2022年度 女子U18日本代表候補（エントリーキャンプ・強化合宿メンバー）",
+        "第1回全日本大学バスケットボール新人戦（2023年） 準優勝"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "3度のACL断裂を乗り越えた不屈の筑波大主将、内外で得点・リバウンドに絡むオールラウンダーSF。",
+      "style_headline_ja": "3度のACL断裂を乗り越えた不屈の筑波大主将、内外で得点・リバウンドに絡むオールラウンダーSF",
+      "style_points_ja": [
+        "内外兼用のオールラウンド性能とシュート力：桜花学園時代から「オールラウンドなプレーが持ち味」と評価され、東海大会決勝（18得点）やU18トップリーグ（12得点12リバウンド）で活躍。PFからG・SFへと幅を広げ、2026年インカレ1回戦・大阪体育大戦では19得点（2P 4/5・FT 5/5・3P 2/7）を挙げた。",
+        "3度のACL断裂から復帰した不屈のメンタルと統率力：前十字靭帯（ACL）断裂を3度経験しながらも競技を貫き、4年次は筑波大主将（CAP）としてチームを牽引。長期リハビリを経て公式戦へ復帰し、2026年インカレ2試合で平均12.0得点（計24得点）をマークした。",
+        "強豪校仕込みのリバウンド意識とポジティブなエナジー：174cmながら1年次の全日本新人戦で4試合26リバウンド（うちオフェンスリバウンド10本）を記録するなど球際への反応に優れる。SMBC加入時も「楽しむ気持ちとチャレンジマインド」を掲げ、笑顔と運動量でチームに勢いをもたらす。"
+      ],
+      "style_snapshot": {
+        "title_ja": "主要全国大会・皇后杯 平均得点（PTS）",
+        "note_ja": "JUBF公式大会個人成績（総得点÷出場試合数）およびJBA皇后杯公式スタッツより算出。2025年インカレは未登録（ACLリハビリ期）。",
+        "type": "vbars",
+        "max_val": 15,
+        "items": [
+          {
+            "label_ja": "新人インカレ2023",
+            "sub_ja": "4試合・32得点（準優勝・26リバウンド）",
+            "val": 8.0,
+            "val_text": "8.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2023",
+            "sub_ja": "2試合・12得点",
+            "val": 6.0,
+            "val_text": "6.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "皇后杯2023-24",
+            "sub_ja": "1試合（2次ラウンド・先発）",
+            "val": 2.0,
+            "val_text": "2.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "2試合・15得点（3P 3/4）",
+            "val": 7.5,
+            "val_text": "7.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "2試合・24得点（復帰後・ベスト8）",
+            "val": 12.0,
+            "val_text": "12.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / SMBC TOKYO SOLUA公式 / JBA公式 / JUBF公式 / 関東大学女子バスケットボール連盟公式 / 筑波大学体育スポーツ局（TSUKUBA OWLS） / 筑波大学女子バスケットボール部公式note / J SPORTS / 月刊バスケットボール（Basketball-zine） / バスケットボールキング",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "SMBC TOKYO SOLUA アーリーエントリー発表時",
+          "quote_ja": "「楽しむ気持ちとチャレンジマインドを大切に全力でプレーし、チームに貢献できるように頑張ります。笑顔でコートを駆け回る姿にもぜひ注目してください！」",
+          "source_ja": "SMBC TOKYO SOLUA公式サイト",
+          "source_url": "https://solua.smbc.co.jp/news/20261216/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "筑波大学女子バスケットボール部4年次公式プロフィール（主将として応援者へのメッセージ）",
+          "quote_ja": "「3度のACLを乗り越えたメンタルの強さは誰にも負けません。主将としてエネルギー全開でチームに貢献します！チームスローガンのBREAKを全員で体現し日本1という目標を達成できるよう頑張りますので、応援のほどよろしくお願いします！」",
+          "source_ja": "筑波大学体育スポーツ局（TSUKUBA OWLS）公式サイト",
+          "source_url": "https://www.tsukubaowls.com/member/basketball-w/suzuki-towa"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "筑波大学女子バスケットボール部4年次・3度目のACL断裂後リハビリ期ブログ寄稿",
+          "quote_ja": "「現在、３度目の前十字靭帯断裂後（以後 ACL）のリハビリを行っています。 ACL は復帰するために再建手術と約８～１０か月のリハビリを必要とする膝のケガです。 実は２回目の受傷後も３回目の受傷後も本気でバスケットボールをやめようと思っていました。」",
+          "source_ja": "筑波大学女子バスケットボール部公式note",
+          "source_url": "https://note.com/298koho/n/n65f15de03835"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "sasaki_rin",
+      "name_ja": "佐々木 凜",
+      "name_en": "Rin Sasaki",
+      "kana": "ササキ リン",
+      "court_name": null,
+      "team_name": "富士通 レッドウェーブ",
+      "division": "premier",
+      "背番号": "28",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PG",
+      "height_cm": 177,
+      "height_range_cm": [
+        176,
+        177
+      ],
+      "height_note_ja": "富士通レッドウェーブ公式プロフィール（2026-27）およびJUBF（インカレ2023・2025・2026）・JBA（第92回皇后杯・2026年3x3代表合宿）では177cmだが、WJBL公式選手ページ（旧登録データ）および2022〜2024年のJBA 3x3代表発表では176cmとなっており1cmの差がある。",
+      "pos_history_ja": "高校:PF→3年次PG（代表:SF/3x3はF） → 大学:G/PG → Wリーグ:PG",
+      "birth_date": "2005/02/28",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "秋田県立湯沢翔北高等学校",
+      "university": "白鷗大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://sports.jp.fujitsu.com/redwave/news/950002262",
+      "join_note_ja": "2026/12/16発表『2026-27シーズン アーリーエントリー選手のお知らせ』（2027年1月中旬合流予定） https://sports.jp.fujitsu.com/redwave/news/950002262",
+      "tagline_ja": "177cmのサイズと3x3仕込みの万能性で流れを変える大型PG",
+      "awards_ja": [
+        "2022年 FIBA 3x3 U17アジアカップ 優勝（3x3 U17女子日本代表）",
+        "2023年 第1回全日本大学バスケットボール新人戦（新人インカレ） アシスト王（6本）",
+        "2023年 FIBA 3x3 U18ワールドカップ 女子日本代表",
+        "2024年 FIBA 3x3 U23ワールドカップ 女子日本代表",
+        "2024年度 女子ユニバ日本代表候補（候補選手選考合宿参加）",
+        "2025年 第48回李相佰盃日・韓大学代表バスケットボール競技大会 女子日本学生選抜",
+        "2026年 3x3女子日本代表 第1次強化合宿 参加（3x3ディベロップメントキャンプ2026より追加招集）",
+        "2026年 第49回李相佰盃日・韓大学代表バスケットボール競技大会 女子日本学生選抜",
+        "2026年 第60回関東大学女子バスケットボール選手権大会 最優秀選手賞（MVP）",
+        "2026年 第78回全日本大学バスケットボール選手権大会（インカレ） 優秀選手賞"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "177cmのサイズと3x3仕込みの万能性で攻守の流れを変える大型ポイントガード。",
+      "style_headline_ja": "177cmのサイズと3x3仕込みの万能性で攻守の流れを変える大型ポイントガード",
+      "style_points_ja": [
+        "サイズを活かした万能ガード：177cmの長身を誇りながらPGを務め、ドライブ、ジャンプシュート、3P、アシストまでこなすオールラウンダー。富士通公式プロフィールでも今季の注力ポイントに「ドライブ」を挙げている。",
+        "複数ポジション対応の守備と流れを変える力：2026年関東選手権でMVP、第78回インカレで優秀選手賞を受賞。白鷗大・佐藤智信監督から「大きい選手も小さい選手もうまくディフェンスしてくれました」と評され、セカンドユニットからオフェンスリバウンドや守備で試合の流れを変える。",
+        "3x3国際舞台で磨いた判断力と実績：2022年FIBA 3x3 U17アジアカップ優勝をはじめU18・U23の3x3ワールドカップや李相佰盃（2025・2026年）を経験。第92回皇后杯1回戦（対福井工大附福井高）では11得点・9アシスト・3スティール・4ブロックのオールラウンドなスタッツを残した。"
+      ],
+      "style_snapshot": {
+        "title_ja": "主要全国大会 平均得点（PTS）推移",
+        "note_ja": "皇后杯はJBA公式チーム成績の掲載平均値、インカレはJUBF公式スタッツ表の総得点÷出場試合数（4試合）より算出。",
+        "type": "vbars",
+        "max_val": 12,
+        "items": [
+          {
+            "label_ja": "第91回皇后杯 2024-25",
+            "sub_ja": "2試合 / 1.5REB 1.5AST",
+            "val": 3.5,
+            "val_text": "3.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "第77回インカレ 2025",
+            "sub_ja": "4試合 / 3.5REB 2.5AST",
+            "val": 4.8,
+            "val_text": "4.8",
+            "group": "dom"
+          },
+          {
+            "label_ja": "第92回皇后杯 2025-26",
+            "sub_ja": "2試合先発 / 4.5REB 5.0AST",
+            "val": 7.5,
+            "val_text": "7.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "第78回インカレ 2026",
+            "sub_ja": "4試合 / 優秀選手賞・2P 66.7%",
+            "val": 9.0,
+            "val_text": "9.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "富士通レッドウェーブ公式 / Wリーグ（WJBL）公式 / 日本バスケットボール協会（JBA）公式 / 全日本大学バスケットボール連盟（JUBF）公式 / 関東大学女子バスケットボール連盟公式 / 白鷗大学女子バスケットボール部公式 / 月刊バスケットボールWEB / バスケットボールキング / バスケット・カウント",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 富士通レッドウェーブ アーリーエントリー加入発表時",
+          "quote_ja": "「新たな環境でプレーできることに感謝し、自分の持ち味である粘り強いプレーと積極的な姿勢を大切にしながら、少しでもチームの力になれるよう全力で取り組んでいきます。ファンの皆さまに応援していただけるよう、コートで自分らしさを発揮していきます。応援よろしくお願いします！」",
+          "source_ja": "富士通レッドウェーブ公式",
+          "source_url": "https://sports.jp.fujitsu.com/redwave/news/950002262"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月 第78回インカレ女子準決勝（対拓殖大）後、セカンドユニットとしての役割について",
+          "quote_ja": "「この2年間、先発メンバーが出ている間に相手の隙を見る力が伸びました。セカンドユニットとして流れを変える責任があると思ってプレーしました」",
+          "source_ja": "月刊バスケットボールWEB",
+          "source_url": "https://www.basketball-zine.com/article/detail/118133"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "佐藤 智信（白鷗大学 監督）",
+          "context_ja": "2026年5月 第60回関東大学女子バスケットボール選手権大会優勝後、MVP受賞の佐々木選手への評価",
+          "quote_ja": "「大きい選手も小さい選手もうまくディフェンスしてくれました。(ベンチからの出場で)うまくつないでくれたと思います」",
+          "source_ja": "月刊バスケットボールWEB",
+          "source_url": "https://www.basketball-zine.com/article/detail/117600"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "樋渡 真（湯沢翔北高校 コーチ）",
+          "context_ja": "2022年7月 四国インターハイ2022、ポイントガードへのコンバート理由について",
+          "quote_ja": "「このチームの中では彼女が（PGに）適任だと思いました。ドリブルができるし、3Pも打ててもパスもさばけます。サイズもあるので、その力を生かせると感じました」",
+          "source_ja": "月刊バスケットボールWEB",
+          "source_url": "https://www.basketball-zine.com/article/detail/103903"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "takaki_minami",
+      "name_ja": "高木 美波",
+      "name_en": "Minami Takaki",
+      "kana": "タカキ ミナミ",
+      "court_name": null,
+      "team_name": "東京羽田ヴィッキーズ",
+      "division": "future",
+      "背番号": "16",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SF",
+      "height_cm": 175,
+      "height_range_cm": [
+        174,
+        175
+      ],
+      "height_note_ja": "東京羽田ヴィッキーズ公式発表（2026-27）およびJUBF（2023年新人インカレ・インカレ2025・2026）・JBA（第92回皇后杯）では175cmだが、WJBL公式選手ページ（桜花学園高時代登録データ）およびFIBA公式（2022年U18アジア杯・2023年U19W杯）では174cmとなっており1cmの差がある。",
+      "pos_history_ja": "高校:SF（U18/U19代表・WJBL旧登録:F） → 大学:F/SF → Wリーグ:SF",
+      "birth_date": "2004/04/16",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "桜花学園高等学校",
+      "university": "白鷗大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://vickies.jp/vickies-news/news-detail.php?id=46",
+      "join_note_ja": "2026/12/16発表『2026-27 Wリーグ アーリーエントリー選手のおしらせ』（試合登録は2027年2月13日〜） https://vickies.jp/vickies-news/news-detail.php?id=46",
+      "tagline_ja": "思い切りの良い3Pと鋭いドライブで流れを引き寄せるSF",
+      "awards_ja": [
+        "2022年 FIBA U18女子アジア選手権大会 日本代表（3位）",
+        "2023年 FIBA U19女子バスケットボールワールドカップ 日本代表",
+        "2025年 第77回全日本大学バスケットボール選手権大会（インカレ） 3ポイント王（7本）",
+        "2026年 第49回李相佰盃日・韓大学代表バスケットボール競技大会 女子日本学生選抜"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "思い切りの良い3Pシュートと鋭いドライブで流れを引き寄せるアグレッシブなSF。",
+      "style_headline_ja": "思い切りの良い3Pシュートと鋭いドライブで流れを引き寄せるアグレッシブなSF",
+      "style_points_ja": [
+        "勝負どころで沈める3Pシュート力：2025年（第77回）インカレで3ポイント王（7本・試投18本で成功率38.9%）を獲得。2026年関東選手権決勝や同年の関東リーグ最終戦、インカレ準決勝でも要所で立て続けに3Pを沈め、逆転や反撃の口火を切った。",
+        "果敢なドライブと多彩な得点パターン：桜花学園高時代から「鋭いフェイクからのドライブで果敢にゴールに向かうプレー」を持ち味とし、大学でも3Pだけでなくレイアップやプットバック、速攻、バスケットカウントなど積極的にリングへアタックする。",
+        "世代別代表・強豪校で培った実戦経験：名門・桜花学園高でスターターを務め、FIBA U18女子アジア選手権2022（3位）・FIBA U19女子W杯2023日本代表、2026年李相佰盃日本学生選抜に選出。白鷗大では3年時から主軸となり攻守でチームを支えた。"
+      ],
+      "style_snapshot": {
+        "title_ja": "主要大会・国際大会 平均得点（PTS）",
+        "note_ja": "FIBA大会はFIBA公式、皇后杯はJBA公式、インカレはJUBF公式スタッツ表（総得点÷4試合）より算出。ほかFIBA U19W杯2023は7試合0.7PTS、第91回皇后杯は1試合5.0PTS。",
+        "type": "vbars",
+        "max_val": 12,
+        "items": [
+          {
+            "label_ja": "FIBA U18アジア杯 2022",
+            "sub_ja": "5試合 / 日本代表3位",
+            "val": 4.4,
+            "val_text": "4.4",
+            "group": "intl"
+          },
+          {
+            "label_ja": "第77回インカレ 2025",
+            "sub_ja": "4試合 / 3ポイント王（7/18）",
+            "val": 9.0,
+            "val_text": "9.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "第92回皇后杯 2025-26",
+            "sub_ja": "2試合先発 / 対福井・富士通",
+            "val": 4.5,
+            "val_text": "4.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "第78回インカレ 2026",
+            "sub_ja": "4試合 / 準優勝（初戦〜準決勝9PTS）",
+            "val": 6.8,
+            "val_text": "6.8",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "intl",
+            "label_ja": "国際大会"
+          },
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "東京羽田ヴィッキーズ公式 / Wリーグ（WJBL）公式 / 日本バスケットボール協会（JBA）公式 / FIBA公式 / 全日本大学バスケットボール連盟（JUBF）公式 / 白鷗大学女子バスケットボール部公式 / 月刊バスケットボールWEB / バスケットボールキング / J SPORTS / FLY Magazine",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 東京羽田ヴィッキーズ アーリーエントリー加入発表時",
+          "quote_ja": "「東京羽田ヴィッキーズでプレーすることになりました、高木美波です！アグレッシブにプレーしてチームの勝利に貢献できるように頑張ります。応援よろしくお願いします！」",
+          "source_ja": "東京羽田ヴィッキーズ公式",
+          "source_url": "https://vickies.jp/vickies-news/news-detail.php?id=46"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2025年12月 第77回インカレ女子準決勝（対筑波大）後、3Qの連続得点での猛追を振り返って",
+          "quote_ja": "「(監督から)『迷わず打て』と言ってもらっていたので、自分はパスもらったらしっかりゴールに向かって攻めること意識してやりました」",
+          "source_ja": "月刊バスケットボールWEB",
+          "source_url": "https://www.basketball-zine.com/article/detail/117009"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2022年9月 第1回 3×3 Marvelous∞（桜花学園高3年時）、OGの馬瓜姉妹とのエキシビション共演後",
+          "quote_ja": "「コートの中で的確な指示をくれたり、自分たちのことを引っ張ってくれて貴重な経験になりました」",
+          "source_ja": "FLY Magazine",
+          "source_url": "https://flymag.jp/column/3x3marvelous8/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "adamu_afodiya",
+      "name_ja": "アダム アフォディヤ",
+      "name_en": null,
+      "kana": "アダム アフォディヤ",
+      "court_name": null,
+      "team_name": "三菱電機 コアラーズ",
+      "division": "future",
+      "背番号": "4",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "C",
+      "height_cm": 195,
+      "height_range_cm": [
+        195,
+        196
+      ],
+      "height_note_ja": "三菱電機コアラーズ公式発表（2026-27）では195cmだが、JUBF（インカレ2025・2026公式ロスター）およびJBA（第92回皇后杯記事）では196cmと表記されており1cmの差がある（WJBL公式の個別選手ページは未確認）。",
+      "pos_history_ja": "高校:C → 大学:C → Wリーグ:C（一貫してセンター登録）",
+      "birth_date": "2004/01/18",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "明星学園高等学校",
+      "university": "白鷗大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://www.mitsubishielectric.co.jp/basket/koalas/news/20261216_1.html",
+      "join_note_ja": "2026/12/16発表『アーリーエントリー選手のお知らせ（アダム選手）』 https://www.mitsubishielectric.co.jp/basket/koalas/news/20261216_1.html",
+      "tagline_ja": "195cmの高さで大学リバウンド王を総なめにしたインサイドC",
+      "awards_ja": [
+        "2023年 第13回関東大学女子バスケットボール新人戦 ベスト8賞・得点王（113点）",
+        "2023年 第1回全日本大学バスケットボール新人戦（新人インカレ） リバウンド王（45本）",
+        "2025年 第59回関東大学女子バスケットボール選手権大会 敢闘賞・リバウンド王（48本：OF14 / DF34）",
+        "2025年 第75回関東大学女子バスケットボールリーグ戦 リバウンド王（182本：OF54 / DF128）",
+        "2025年 第77回全日本大学バスケットボール選手権大会（インカレ） リバウンド王（39本：OF10 / DF29）",
+        "2026年 第60回関東大学女子バスケットボール選手権大会 ベスト8賞",
+        "2026年 第76回関東大学女子バスケットボールリーグ戦 優秀選手賞・リバウンド王（154本：OF59 / DF95）"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "195cmの圧倒的高さで大学界のリバウンドタイトルを総なめにしたインサイドの支配者。",
+      "style_headline_ja": "195cmの圧倒的高さで大学界のリバウンドタイトルを総なめにしたインサイドの支配者",
+      "style_points_ja": [
+        "大学屈指のリバウンド支配力：関東大学リーグ2年連続（2025年182本・2026年154本）に加え、2023年新人インカレ、2025年関東選手権・第77回インカレと主要大会でリバウンド王を次々獲得。第92回皇后杯1回戦では35得点・20リバウンドとゴール下を支配した。",
+        "高確率のインサイドフィニッシュ：第78回インカレ（2026年）では2Pシュート29/45（成功率64.4%）、第77回インカレ（2025年）でも29/49（成功率59.2%）とペイントエリア内で高効率に得点を量産。富士通レッドウェーブと対戦した第91回皇后杯でも約18分で15得点・13リバウンドを記録した。",
+        "高校からの盟友・池田凜との同時加入：明星学園高から白鷗大まで7年間チームメイトとしてプレーした司令塔・池田凜と同時に三菱電機 コアラーズへ加入。ペイントエリアの強みと熟知した連携面で即戦力としての活躍が期待される。"
+      ],
+      "style_snapshot": {
+        "title_ja": "主要全国大会・皇后杯 平均得点（PTS）",
+        "note_ja": "皇后杯はJBA公式チーム成績・個人ランキング掲載値、インカレはJUBF公式スタッツ表の総得点÷出場試合数（4試合）より算出。",
+        "type": "vbars",
+        "max_val": 26,
+        "items": [
+          {
+            "label_ja": "第91回皇后杯 2024-25",
+            "sub_ja": "2試合 / 13.5REB・対富士通15PTS",
+            "val": 17.0,
+            "val_text": "17.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "第77回インカレ 2025",
+            "sub_ja": "4試合 / 16.5REB・リバウンド王",
+            "val": 15.5,
+            "val_text": "15.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "第92回皇后杯 2025-26",
+            "sub_ja": "2試合先発 / 大会平均得点1位・13.0REB",
+            "val": 22.5,
+            "val_text": "22.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "第78回インカレ 2026",
+            "sub_ja": "4試合 / 8.3REB・2P 64.4%",
+            "val": 15.5,
+            "val_text": "15.5",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "三菱電機コアラーズ公式 / Wリーグ（WJBL）公式 / 日本バスケットボール協会（JBA）公式 / 全日本大学バスケットボール連盟（JUBF）公式 / 関東大学女子バスケットボール連盟公式 / 白鷗大学女子バスケットボール部公式 / 月刊バスケットボールWEB / バスケットボールキング / J SPORTS",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 三菱電機コアラーズ アーリーエントリー加入発表時",
+          "quote_ja": "「この度、三菱電機コアラーズに加入することになりました。新しい挑戦にワクワクしています！一日一日を大切にしながら成長し、自分の強みを活かしながらチームの勝利に貢献できるよう全力で頑張ります。応援よろしくお願いします！」",
+          "source_ja": "三菱電機コアラーズ公式",
+          "source_url": "https://www.mitsubishielectric.co.jp/basket/koalas/news/20261216_1.html"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "ikeda_rin",
+      "name_ja": "池田 凜",
+      "name_en": "Rin Ikeda",
+      "kana": "イケダ リン",
+      "court_name": null,
+      "team_name": "三菱電機 コアラーズ",
+      "division": "future",
+      "背番号": "9",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PG",
+      "height_cm": 165,
+      "height_range_cm": null,
+      "height_note_ja": "三菱電機コアラーズ公式、WJBL公式、FIBA公式、JUBF（インカレ2025・2026）、JBA（第92回皇后杯・ユニバ代表候補）の主要公式媒体すべてで165cmと一致している（高校時代の2021年WC・2022年12月時点のU19代表登録時のみ164cm表記あり）。",
+      "pos_history_ja": "高校:PG → 大学:G/PG（代表・皇后杯:PG） → Wリーグ:PG（一貫してポイントガード）",
+      "birth_date": "2004/12/18",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "明星学園高等学校",
+      "university": "白鷗大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://www.mitsubishielectric.co.jp/basket/koalas/news/20261216_2.html",
+      "join_note_ja": "2026/12/16発表『アーリーエントリー選手のお知らせ（池田選手）』 https://www.mitsubishielectric.co.jp/basket/koalas/news/20261216_2.html",
+      "tagline_ja": "卓越したスピードと勝負強さで白鷗大を牽引した司令塔PG",
+      "awards_ja": [
+        "2023年 第13回関東大学女子バスケットボール新人戦 アシスト王（20本）",
+        "2023年 FIBA U19女子バスケットボールワールドカップ 日本代表",
+        "2024年 第58回関東大学女子バスケットボール選手権大会 アシスト王（11本）",
+        "2024年 第14回関東大学女子バスケットボール新人戦 ベスト8賞",
+        "2024年 第2回全日本大学バスケットボール新人戦（新人インカレ） 優秀選手賞・アシスト王（10本）",
+        "2024年度 女子ユニバ日本代表候補（強化合宿参加）",
+        "2025年 第48回李相佰盃日・韓大学代表バスケットボール競技大会 女子日本学生選抜",
+        "2025年 第77回全日本大学バスケットボール選手権大会（インカレ） 敢闘賞・アシスト王（19本）",
+        "2026年 第49回李相佰盃日・韓大学代表バスケットボール競技大会 女子日本学生選抜",
+        "2026年 第76回関東大学女子バスケットボールリーグ戦 最優秀選手賞（MVP）・MIP賞（48票）",
+        "2026年 第78回全日本大学バスケットボール選手権大会（インカレ） 敢闘賞"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "卓越したスピードと勝負強さで白鷗大を牽引した大学屈指の司令塔。",
+      "style_headline_ja": "卓越したスピードと勝負強さで白鷗大を牽引した大学屈指の司令塔",
+      "style_points_ja": [
+        "スピードとハンドリングで切り裂くゲームメイク：新人戦・関東選手権・新人インカレ・第77回インカレと各カテゴリーでアシスト王を獲得した司令塔。鋭いドライブと巧みなハンドリングで相手を抜き去り、味方を生かすパスと自らのフィニッシュを高次元で使い分ける。",
+        "土壇場で決め切るクラッチ力と主将のリーダーシップ：2026年関東選手権決勝では残り9.9秒で決勝レイアップを沈め（17得点8リバウンド4アシスト）、同年の関東リーグでは白鷗大の14戦全勝優勝を牽引してMVPとMIP賞をダブル受賞。インカレでも2年連続（第77・78回）で敢闘賞に輝いた。",
+        "強度の高い守備と国際経験：2023年FIBA U19女子W杯日本代表、2025・2026年李相佰盃日本学生選抜を経験。相手エースへの粘り強いプレッシャーやハードショウなど守備の要としても機能し、高校・大学を共にしたアダム アフォディヤとの同時加入で即戦力の活躍が期待される。"
+      ],
+      "style_snapshot": {
+        "title_ja": "主要全国大会・国際大会 平均得点（PTS）",
+        "note_ja": "FIBA大会はFIBA公式、第91回皇后杯はJBA公式、インカレはJUBF公式スタッツ表の総得点÷出場試合数（4試合）より算出。",
+        "type": "vbars",
+        "max_val": 15,
+        "items": [
+          {
+            "label_ja": "FIBA U19W杯 2023",
+            "sub_ja": "7試合 / 2.1REB",
+            "val": 3.1,
+            "val_text": "3.1",
+            "group": "intl"
+          },
+          {
+            "label_ja": "第91回皇后杯 2024-25",
+            "sub_ja": "2試合先発 / 2.5AST",
+            "val": 2.0,
+            "val_text": "2.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "第77回インカレ 2025",
+            "sub_ja": "4試合 / 敢闘賞・アシスト王",
+            "val": 8.0,
+            "val_text": "8.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "第78回インカレ 2026",
+            "sub_ja": "4試合 / 敢闘賞・決勝19PTS",
+            "val": 11.5,
+            "val_text": "11.5",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "intl",
+            "label_ja": "国際大会"
+          },
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "三菱電機コアラーズ公式 / Wリーグ（WJBL）公式 / 日本バスケットボール協会（JBA）公式 / FIBA公式 / 全日本大学バスケットボール連盟（JUBF）公式 / 関東大学女子バスケットボール連盟公式 / 白鷗大学女子バスケットボール部公式 / 月刊バスケットボールWEB / バスケットボールキング / バスケット・カウント / J SPORTS",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 三菱電機コアラーズ アーリーエントリー加入発表時",
+          "quote_ja": "「この度、三菱電機コアラーズに加入することになりました、白鷗大学出身の池田凜です。たくさんの方々に支えていただき、Wリーグでプレーできることに感謝しています。自分の持ち味であるスピードを活かしたバスケットで、チームに貢献できるよう精一杯頑張ります！応援よろしくお願いします！」",
+          "source_ja": "三菱電機コアラーズ公式",
+          "source_url": "https://www.mitsubishielectric.co.jp/basket/koalas/news/20261216_2.html"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年10月 第76回関東大学女子リーグ戦全勝優勝・MVP受賞後、司令塔としての意識について",
+          "quote_ja": "「いつでも落ち着いたプレーをすることと、周りを生かすプレー、そして周りがうまくいかないときに自分が点を取る役割を意識していました」",
+          "source_ja": "月刊バスケットボールWEB",
+          "source_url": "https://www.basketball-zine.com/article/detail/118078"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年5月 第60回関東大学女子選手権大会決勝（対東京医療保健大）後、残り9.9秒の決勝レイアップについて",
+          "quote_ja": "「自分がキャプテンでチームのトップでやり続けているうちは、しっかり攻めて自分で終わろうと思っていました」",
+          "source_ja": "月刊バスケットボールWEB",
+          "source_url": "https://www.basketball-zine.com/article/detail/117600"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月 第78回インカレ女子準決勝（対拓殖大）後、決勝へ向けた意気込み",
+          "quote_ja": "「相手に関係なく自分たちらしいバスケットを展開し、学生最後の大会なので全力で楽しんで絶対に優勝します」",
+          "source_ja": "月刊バスケットボールWEB",
+          "source_url": "https://www.basketball-zine.com/article/detail/118133"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "kumagai_nodoka",
+      "name_ja": "熊谷 のどか",
+      "name_en": null,
+      "kana": "クマガイ ノドカ",
+      "court_name": null,
+      "team_name": "シャンソン化粧品 シャンソンVマジック",
+      "division": "premier",
+      "背番号": "37",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PG",
+      "height_cm": 159,
+      "height_range_cm": null,
+      "height_note_ja": "シャンソン公式（2026年12月）、JUBF公式（インカレ2023〜2026・第49回李相佰盃第1次合宿）、第92回皇后杯近畿ブロック公式、2025年大阪府国スポ公式のいずれも159cmで一致（高校時代は158cm表記）。",
+      "pos_history_ja": "高校:PG（シューター役も兼務） → 大学:PG（1〜4年一貫） → Wリーグ:PG",
+      "birth_date": "2004/09/20",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "大阪薫英女学院高等学校",
+      "university": "大阪人間科学大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://chansoncosmetics.jp/vmagic/ee_20261216/",
+      "join_note_ja": "2026年12月18日発表『アーリーエントリーのお知らせ』（Wリーグ公式発表は12月16日、2027年1月29日以降の公式戦出場可能） https://chansoncosmetics.jp/vmagic/ee_20261216/",
+      "tagline_ja": "勝負所の3Pと冷静な配球で関西王者を牽引した159cmPG",
+      "awards_ja": [
+        "2026年度全関西大学女子バスケットボールリーグ戦（1部）最優秀選手賞（MVP／優勝）",
+        "2025年度全関西大学女子バスケットボールリーグ戦（1部）優秀選手賞（優勝）",
+        "第46回全関西大学女子バスケットボール選手権大会（2025年）敢闘賞（準優勝）",
+        "第45回全関西大学女子バスケットボール選手権大会（2024年）優秀選手賞（3位）",
+        "第44回全関西大学女子バスケットボール選手権大会（2023年）新人賞（準優勝）",
+        "2026年度第49回李相佰盃 女子第1次強化合宿招集メンバー",
+        "女子第75回西日本学生バスケットボール選手権大会（2026年）優勝（主将）",
+        "第47回全関西大学女子バスケットボール選手権大会（2026年）優勝",
+        "第78回全日本大学バスケットボール選手権大会（2026年）ベスト8",
+        "第2回全日本大学バスケットボール新人戦（2024年）準優勝",
+        "全国中学校大会ベスト4／インターハイ準優勝（2021・2022年）／ウインターカップベスト4（2021年）"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "勝負所の3Pと冷静なゲームメイクで関西王者を牽引した159cmのスコアリングPG。",
+      "style_headline_ja": "勝負所の3Pと冷静なゲームメイクで関西王者を牽引した159cmのスコアリングPG",
+      "style_points_ja": [
+        "クラッチ3Pと安定した得点力：159cmと小柄ながら外角シュートを最大の武器とし、長渡由子監督が「苦しいとき、困ったときに決めてくれる」と評する勝負強さを備える。インカレでは4大会すべてで平均二桁得点を記録した（通算8試合106得点、平均13.25得点）。",
+        "高い判断力とゲームコントロール：高校・大学で主将を務め、速い展開のコントロールと味方を生かす配球で攻撃を統率。2026年インカレ・山梨学院大戦では14得点・7アシスト（3P 3/4）を挙げてベスト8進出を牽引した。",
+        "激しい守備と主将としての統率力：オールコートプレスや前から当たる激しいディフェンスを厭わず、2026年度は春季全関西・西日本インカレ・秋季関西リーグの3冠とリーグMVPを獲得した。"
+      ],
+      "style_snapshot": {
+        "title_ja": "JUBF主要全国大会 平均得点（PTS）",
+        "note_ja": "JUBF公式ボックススコアおよび大会個人成績集計より出場試合ベースで算出。",
+        "type": "vbars",
+        "max_val": 20,
+        "items": [
+          {
+            "label_ja": "新人インカレ2024",
+            "sub_ja": "第2回・5試合（準優勝）",
+            "val": 7.4,
+            "val_text": "7.4",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "第76回・2試合",
+            "val": 15.5,
+            "val_text": "15.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "第77回・2試合",
+            "val": 13.0,
+            "val_text": "13.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "第78回・3試合（ベスト8）",
+            "val": 13.0,
+            "val_text": "13.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / シャンソンVマジック公式 / JUBF公式 / 関西女子学生バスケットボール連盟公式 / 第92回皇后杯近畿ブロック公式 / 大阪府バスケットボール協会公式 / デイリースポーツ / バスケットボールキング / BASKET COUNT / J SPORTS",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026-27シーズン アーリーエントリー加入発表コメント（2026年12月18日）",
+          "quote_ja": "「周りの方々への感謝を忘れず、全力で頑張ります。ゲームコントロールと得点力でチームに貢献できる選手になります！」",
+          "source_ja": "シャンソン化粧品 シャンソンVマジック公式",
+          "source_url": "https://chansoncosmetics.jp/vmagic/ee_20261216/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "第75回西日本学生バスケットボール選手権大会 優勝後インタビュー（2026年6月）",
+          "quote_ja": "「高校からずっとキャプテンだったので最後に自分が決めるといい聞かせて、練習から決めることにこだわってやっています」",
+          "source_ja": "デイリースポーツ",
+          "source_url": "https://www.daily.co.jp/general/2026/06/08/0020449779.shtml"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "長渡由子（大阪人間科学大学 監督）",
+          "context_ja": "第75回西日本学生バスケットボール選手権大会 優勝後の評価コメント（2026年6月）",
+          "quote_ja": "「苦しいとき、困ったときに決めてくれる」",
+          "source_ja": "デイリースポーツ",
+          "source_url": "https://www.daily.co.jp/general/2026/06/08/0020449779.shtml"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "第49回李相佰盃 女子第1次強化合宿インタビュー（2026年1月31日）",
+          "quote_ja": "「身長は小さいが、みんなと連携を取りながらゲームをコントロールしていきたい」",
+          "source_ja": "JUBF公式",
+          "source_url": "https://jubf.jp/column/detail/id/86"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "dixon_michelle",
+      "name_ja": "ディクソン ミッシェル",
+      "name_en": null,
+      "kana": "ディクソン ミッシェル",
+      "court_name": null,
+      "team_name": "アイシン ウィングス",
+      "division": "premier",
+      "背番号": "6",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SF",
+      "height_cm": 173,
+      "height_range_cm": [
+        172,
+        173
+      ],
+      "height_note_ja": "Wリーグ・アイシン公式の身長は未確認。大学・公式大会ではJUBF公式（インカレ2023〜2026）および2025年大阪府国スポ公式が173cm、第92回皇后杯近畿ブロック公式（2025年11月）が172cmと1cmの差分あり（高校時代も172cm表記）。",
+      "pos_history_ja": "大学1〜3年:PF（2025年国スポはF） → 大学4年:SF → Wリーグ:SF（高校時代の公式ポジション表記は未確認、インサイド中心に起用）",
+      "birth_date": null,
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "名古屋経済大学高蔵高等学校",
+      "university": "大阪人間科学大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": null,
+      "join_note_ja": "2026年12月16日Wリーグ公式発表：2026-27シーズンWリーグアーリーエントリー選手決定（2027年1月29日以降の公式戦出場可能／アイシンは2026年5月以降、入退団情報を公式Instagramで発信） https://www.wjbl.org/topics/detail?id=ebf0e7e8-731e-49c1-8a48-85a8b388330a",
+      "tagline_ja": "強靭なフィジカルと鋭いドライブが武器の西日本得点王SF",
+      "awards_ja": [
+        "女子第74回西日本学生バスケットボール選手権大会（2025年）得点王・優秀選手賞（3位）",
+        "2026年度全関西大学女子バスケットボールリーグ戦（1部）優秀選手賞（優勝）",
+        "2025年度全関西大学女子バスケットボールリーグ戦（1部）優秀選手賞（優勝）",
+        "女子第75回西日本学生バスケットボール選手権大会（2026年）優勝",
+        "第47回全関西大学女子バスケットボール選手権大会（2026年）優勝",
+        "第78回全日本大学バスケットボール選手権大会（2026年）ベスト8",
+        "第2回全日本大学バスケットボール新人戦（2024年）準優勝"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "強靭なフィジカルと鋭いドライブで守備を切り裂く、西日本得点王の万能SF。",
+      "style_headline_ja": "強靭なフィジカルと鋭いドライブで守備を切り裂く、西日本得点王の万能SF",
+      "style_points_ja": [
+        "フィジカルを活かしたドライブと得点力：高い身体能力と体の強さを武器に、ドライブやゴール下シュートで力強く得点を奪う。3年次の第74回西日本学生選手権（2025年）で得点王・優秀選手賞を獲得し、全関西リーグ1部でも2年連続優秀選手賞に輝いた。",
+        "PFからSFへの転向とハンドリング力：大学1〜3年はPFとしてインサイドを担い、2024年新人インカレで5試合平均13.8得点・8.6リバウンドをマーク。4年次はSFへ転向し、2026年西日本決勝ではボールさばきで相手守備を切り裂くなどウイング適性を示した。",
+        "高いリバウンド関与と攻守の強度：2025年インカレで平均7.0リバウンド、2026年インカレで3試合全先発・平均4.7リバウンドを記録。第92回皇后杯近畿ブロック準決勝（紀陽銀行戦）でも3P2本を含む12得点と社会人相手に対応力を示した。"
+      ],
+      "style_snapshot": {
+        "title_ja": "JUBF主要全国大会 平均得点（PTS）",
+        "note_ja": "JUBF公式ボックススコアおよび大会個人成績集計より出場試合ベースで算出。",
+        "type": "vbars",
+        "max_val": 18,
+        "items": [
+          {
+            "label_ja": "新人インカレ2024",
+            "sub_ja": "第2回・5試合（準優勝）",
+            "val": 13.8,
+            "val_text": "13.8",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "第76回・2試合",
+            "val": 5.5,
+            "val_text": "5.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "第77回・2試合",
+            "val": 4.0,
+            "val_text": "4.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "第78回・3試合（ベスト8）",
+            "val": 5.7,
+            "val_text": "5.7",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / JUBF公式 / 関西女子学生バスケットボール連盟公式 / 関西学生バスケットボール連盟公式 / 第92回皇后杯近畿ブロック公式 / 大阪府バスケットボール協会公式 / デイリースポーツ / 月刊バスケットボールWEB（Basketball-Zine）",
+      "comments": [
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "福井崇人（名古屋経済大高蔵高校 コーチ）",
+          "context_ja": "高校3年時・月刊バスケットボールWEB取材時の評価コメント（2022年4月6日掲載）",
+          "quote_ja": "「彼女は高い身体能力や体の強さを持っている。それを生かせる心や視野の広さを身に付けてくれればエースになれると思います」",
+          "source_ja": "月刊バスケットボールWEB（Basketball-Zine）",
+          "source_url": "https://www.basketball-zine.com/article/detail/97848"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "nakae_honoka",
+      "name_ja": "仲江 穂果",
+      "name_en": "Honoka Nakae",
+      "kana": "ナカエ ホノカ",
+      "court_name": null,
+      "team_name": "山梨クィーンビーズ",
+      "division": "future",
+      "背番号": "7",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PF",
+      "height_cm": 177,
+      "height_range_cm": null,
+      "height_note_ja": "Wリーグ・山梨クィーンビーズ公式の身長は未発表。JUBF公式（インカレ2023〜2026・Wリーグサマーキャンプ2025学生選抜・第47/49回李相佰盃第1次合宿）、第92回皇后杯近畿ブロック公式、国体大阪府代表公式のいずれも177cmで一致（高校2年時は176cm表記）。",
+      "pos_history_ja": "高校:PF/C → 大学1〜3年:C（Wリーグサマーキャンプ2025学生選抜はPF、第47・49回李相佰盃第1次合宿はC） → 大学4年:PF → Wリーグ:PF",
+      "birth_date": "2004/12/07",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "大阪薫英女学院高等学校",
+      "university": "大阪人間科学大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://www.yamanashi-queenbees.com/2026/12/16/35165/",
+      "join_note_ja": "2026年12月16日発表『2026-27シーズン アーリーエントリー選手発表』（2027年1月29日以降の公式戦出場可能） https://www.yamanashi-queenbees.com/2026/12/16/35165/",
+      "tagline_ja": "機動力と3P、身体を張るリバウンドが武器の177cmPF",
+      "awards_ja": [
+        "2026年度全関西大学女子バスケットボールリーグ戦（1部）優秀選手賞（優勝）",
+        "Wリーグサマーキャンプ2025 全日本大学バスケットボール選抜チーム選出",
+        "第47回（2024年度）・第49回（2026年度）李相佰盃 女子第1次強化合宿招集メンバー",
+        "第77回（2022年）・特別（2023年）国民体育大会 大阪府代表（成年女子）",
+        "女子第75回西日本学生バスケットボール選手権大会（2026年）優勝",
+        "第47回全関西大学女子バスケットボール選手権大会（2026年）優勝",
+        "第78回全日本大学バスケットボール選手権大会（2026年）ベスト8",
+        "第2回全日本大学バスケットボール新人戦（2024年）準優勝",
+        "2019年度U15ナショナル育成センター（NDC）第1回キャンプ参加メンバー",
+        "インターハイ準優勝（2021・2022年）／ウインターカップベスト4（2021年）"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "機動力と3Pシュート、身体を張るリバウンドを兼ね備えた177cmのストレッチPF。",
+      "style_headline_ja": "機動力と3Pシュート、身体を張るリバウンドを兼ね備えた177cmのストレッチPF",
+      "style_points_ja": [
+        "内外で得点できるストレッチ性能：高校・大学3年次までセンターを担いながらアウトサイドシュートを武器とし、4年次はPFへ移行。2026年インカレ初戦（日本経済大戦）で3P2本を含む14得点、2024年新人インカレでは5試合で3P10本成功・平均11.6得点を挙げた。",
+        "走力とハードなリバウンド：177cmのインサイドながら高い機動力を持ち、守備からの速攻に参加できるのが特長。2026年インカレ準々決勝（拓殖大戦）でも終盤に身体を張ったリバウンドで追い上げに貢献した。",
+        "学生選抜でのWリーグ対戦経験：Wリーグサマーキャンプ2025の全日本大学選抜にPFとして選出され、ENEOSや富士通などWリーグ勢との実戦を経験。2026年度全関西リーグ1部では優秀選手賞を受賞した。"
+      ],
+      "style_snapshot": {
+        "title_ja": "JUBF主要全国大会 平均得点（PTS）",
+        "note_ja": "JUBF公式ボックススコアおよび大会個人成績集計より出場試合ベースで算出。",
+        "type": "vbars",
+        "max_val": 15,
+        "items": [
+          {
+            "label_ja": "新人インカレ2024",
+            "sub_ja": "第2回・5試合（準優勝）",
+            "val": 11.6,
+            "val_text": "11.6",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "第76回・2試合",
+            "val": 10.0,
+            "val_text": "10.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "第77回・2試合",
+            "val": 7.5,
+            "val_text": "7.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "第78回・3試合（ベスト8）",
+            "val": 8.7,
+            "val_text": "8.7",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / 山梨クィーンビーズ公式 / JUBF公式 / JBA公式 / 関西女子学生バスケットボール連盟公式 / 第92回皇后杯近畿ブロック公式 / 大阪府バスケットボール協会公式 / バスケットボールキング / BASKET COUNT / J SPORTS",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026-27シーズン アーリーエントリー選手発表コメント（2026年12月16日）",
+          "quote_ja": "「このたび、山梨クィーンビーズに入団することになりました、仲江穂果です。 Wリーグでの舞台でプレーできることに感謝し、1年目らしくフレッシュな気持ちと全力プレーでチームの勝利に貢献できるように精一杯頑張ります！ ファンの皆さんの前でプレーできる日を楽しみにしています。 熱い応援をよろしくお願いいたします！」",
+          "source_ja": "山梨クィーンビーズ公式",
+          "source_url": "https://www.yamanashi-queenbees.com/2026/12/16/35165/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "ウインターカップ2022前・大阪薫英女学院高3年時インタビュー",
+          "quote_ja": "「自分たちはいつでもチャレンジャーという気持ちでやっていかないといけないと思うし、相手に留学生がいたとしても自分たちのバスケは変わらないと思います。インターハイでは留学生を相手に引いて守って何点も取られてしまったので、そこはディフェンスでハードに当たって、自分たちの持ち味であるブレイクからの速攻を徹底してやり続けたいです。」",
+          "source_ja": "BASKET COUNT",
+          "source_url": "https://basket-count.com/article/detail/130343"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "hosokawa_minami",
+      "name_ja": "細川 未菜弥",
+      "name_en": "Minami Hosokawa",
+      "kana": "ホソカワ ミナミ",
+      "court_name": null,
+      "team_name": "プレステージインターナショナル アランマーレ",
+      "division": "future",
+      "背番号": "7",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SG",
+      "height_cm": 172,
+      "height_range_cm": [
+        171,
+        172
+      ],
+      "height_note_ja": "Wリーグ・アランマーレ公式の身長は未確認。大学・公式大会ではJUBF公式（インカレ2023〜2026・第47回李相佰盃第1次合宿）および2023年特別国体大阪府代表公式が172cm、第92回皇后杯近畿ブロック公式（2025年11月）が171cmと1cmの差分あり（高校2年時は170cm、3年時は172cm表記）。",
+      "pos_history_ja": "高校:SF/PF → 大学1年:SF → 大学2〜3年:PF → 大学4年:SF → Wリーグ:SG",
+      "birth_date": "2004/10/27",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "大阪薫英女学院高等学校",
+      "university": "大阪人間科学大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": null,
+      "join_note_ja": "2026年12月16日Wリーグ公式発表：2026-27シーズンWリーグアーリーエントリー選手決定（2027年1月29日以降の公式戦出場可能／クラブ公式個別発表URLは未確認） https://www.wjbl.org/topics/detail?id=ebf0e7e8-731e-49c1-8a48-85a8b388330a",
+      "tagline_ja": "内外をこなす多彩な得点力と攻め気が光る172cm大型SG",
+      "awards_ja": [
+        "2023年度関西女子学生バスケットボールリーグ戦（1部）新人王・優秀選手賞（優勝）",
+        "2024年度第47回李相佰盃 女子第1次強化合宿招集メンバー",
+        "特別国民体育大会（2023年）大阪府代表（成年女子）",
+        "女子第75回西日本学生バスケットボール選手権大会（2026年）優勝",
+        "第47回全関西大学女子バスケットボール選手権大会（2026年）優勝",
+        "第78回全日本大学バスケットボール選手権大会（2026年）ベスト8",
+        "第2回全日本大学バスケットボール新人戦（2024年）準優勝",
+        "インターハイ準優勝（2021・2022年）／ウインターカップベスト4（2021年）"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "内外をこなす多彩な得点パターンと攻め気を持つ、172cmの大型SG。",
+      "style_headline_ja": "内外をこなす多彩な得点パターンと攻め気を持つ、172cmの大型SG",
+      "style_points_ja": [
+        "1年次から発揮した即戦力スコアラー資質：高校時代から「多彩なプレーで中からでも外からでも得点を量産」と評され、大阪人間科学大1年次の2023年度関西女子学生リーグ1部で新人王と優秀選手賞をW受賞。同年末には第47回李相佰盃第1次強化合宿にも招集された。",
+        "2Pの高効率な決定力と攻め気：2024年インカレでは2試合平均14.5得点（2P 10/13・成功率76.9%、FT 6/7）と高い決定力を発揮。2025年インカレ初戦（福岡大戦）でも18分53秒で11得点を挙げるなど、途中出場から得点を奪う積極性が光る。",
+        "フロントコート経験を備えた大型ウイングガード：高校・大学で172cmの体格を活かしSFとPFを歴任したうえで、WリーグではSG登録となる。インサイドでのコンタクトやリバウンド経験を持つサイズ優位なバックコート戦力。"
+      ],
+      "style_snapshot": {
+        "title_ja": "JUBF主要全国大会 平均得点（PTS）",
+        "note_ja": "JUBF公式ボックススコアおよび大会個人成績集計より出場試合ベースで算出（2026年インカレは3試合中2試合出場、準々決勝はDNP）。",
+        "type": "vbars",
+        "max_val": 18,
+        "items": [
+          {
+            "label_ja": "新人インカレ2024",
+            "sub_ja": "第2回・5試合（準優勝）",
+            "val": 2.2,
+            "val_text": "2.2",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "第76回・2試合",
+            "val": 14.5,
+            "val_text": "14.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "第77回・2試合",
+            "val": 5.5,
+            "val_text": "5.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "第78回・2試合出場（ベスト8）",
+            "val": 2.5,
+            "val_text": "2.5",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / JUBF公式 / 関西女子学生バスケットボール連盟公式 / 第92回皇后杯近畿ブロック公式 / 大阪府バスケットボール協会公式 / バスケットボールキング / 月刊バスケットボールWEB（Basketball-Zine） / J SPORTS",
+      "comments": [],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "tanja_maro_naomi",
+      "name_ja": "タンジャ マロ ナオミ",
+      "name_en": null,
+      "kana": "タンジャ マロ ナオミ",
+      "court_name": null,
+      "team_name": "シャンソン化粧品 シャンソンVマジック",
+      "division": "premier",
+      "背番号": "73",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PF",
+      "height_cm": 178,
+      "height_range_cm": [
+        178,
+        179
+      ],
+      "height_note_ja": "シャンソンVマジック公式・全日本大学連盟（JUBF・2023〜2026年）・関東大学女子連盟では178cmで一致しているが、高校時代（ウインターカップ2021・2022登録時）は179cm表記がある。",
+      "pos_history_ja": "高校:C → 大学:F（関東大学選抜2025ではC表記） → Wリーグ:PF",
+      "birth_date": "2005/03/12",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "八雲学園高等学校",
+      "university": "拓殖大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://chansoncosmetics.jp/vmagic/ee_20261216/",
+      "join_note_ja": "2026年12月18日「アーリーエントリーのお知らせ」（4選手加入発表／Wリーグ一斉発表は12月16日） https://chansoncosmetics.jp/vmagic/ee_20261216/",
+      "tagline_ja": "178cmのサイズと高精度ミドル＆外角が武器のインカレ優秀選手",
+      "awards_ja": [
+        "第78回全日本大学バスケットボール選手権大会（インカレ2026）優秀選手賞",
+        "第76回全日本大学バスケットボール選手権大会（インカレ2024）第3位",
+        "第7回関東社会人・関東大学バスケットボールオールスターゲーム（2025年）関東大学選抜",
+        "令和4年度全国高等学校総合体育大会（インターハイ2022）第3位"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "178cmのサイズに高精度ミドル＆外角シュートを兼備するインカレ優秀選手賞フォワード。",
+      "style_headline_ja": "178cmのサイズに高精度ミドル＆外角シュートを兼備するインカレ優秀選手賞フォワード",
+      "style_points_ja": [
+        "高精度の外角・ミドルシュート：インカレ2026では4試合計61得点（平均15.25点・大会得点8位）、2P成功率60.0％（21/35）・FT成功率100％（10/10）を記録。白鷗大との準決勝では3Pを3/5で沈め23得点8リバウンドを挙げた。",
+        "サイズと機動力による多彩な攻撃：178cmの長身を活かしたインサイドやリバウンドに加え、関東リーグ2026（144得点・1部24位）やインカレ準々決勝・大阪人間科学大戦（18得点・2P 7/8）で見せたジャンパーと巧みなドライブで得点幅を広げる。",
+        "守備の対応力と大舞台での実績：関東大学女子選手権2026では主将・佐々木杏花のベンチ休息時に相手エースのマークを担って失点を最小限に抑えるなど守備面でも貢献。拓殖大の主力としてインカレ2026で優秀選手賞を受賞した。"
+      ],
+      "style_snapshot": {
+        "title_ja": "公式確認済み主要大会 平均得点（PTS）",
+        "note_ja": "全日本大学バスケットボール連盟（JUBF）公式BOXスコア・個人成績より算出（小数第2位四捨五入）。インカレ2026は61得点/4試合（15.25点）。関東リーグ2026は総得点144点（1部24位）だが個人出場試合数未確認のため対象外。",
+        "type": "vbars",
+        "max_val": 18,
+        "items": [
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "2試合・計4得点（3年時）",
+            "val": 2.0,
+            "val_text": "2.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "4試合・計61得点（15.25点／優秀選手賞）",
+            "val": 15.3,
+            "val_text": "15.3",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "Wリーグ公式 / シャンソン化粧品 シャンソンVマジック公式 / JBA公式 / 全日本大学バスケットボール連盟（JUBF） / 関東大学女子バスケットボール連盟 / 月刊バスケットボールWEB / バスケットボールキング / J SPORTS",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月18日 シャンソン化粧品 シャンソンVマジック アーリーエントリー加入発表時コメント",
+          "quote_ja": "得意な外角のシュートを武器に、明るく元気にフレッシュマンらしい姿を届けていきます。新しい環境でも自分らしく精一杯頑張ります。",
+          "source_ja": "シャンソン化粧品 シャンソンVマジック公式サイト",
+          "source_url": "https://chansoncosmetics.jp/vmagic/ee_20261216/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "sasaki_kyoka",
+      "name_ja": "佐々木 杏花",
+      "name_en": "Kyoka Sasaki",
+      "kana": "ササキ キョウカ",
+      "court_name": null,
+      "team_name": "アイシン ウィングス",
+      "division": "premier",
+      "背番号": "39",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PF",
+      "height_cm": 178,
+      "height_range_cm": null,
+      "height_note_ja": "Wリーグ公式、JBA公式、FIBA公式、全日本大学連盟（JUBF）および高校時代の大会登録まで、確認できたすべての公式媒体で178cmに一致している。",
+      "pos_history_ja": "高校:SF（1年時）→ PF（2・3年時・U17代表） → 大学/3x3代表:F → Wリーグ:PF",
+      "birth_date": "2005/03/09",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "柴田学園大学附属柴田学園高等学校",
+      "university": "拓殖大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": null,
+      "join_note_ja": "2026年12月16日 Wリーグ公式「Wリーグ2026-27 アーリーエントリー選手のご案内」（アイシン公式は入退団発信をInstagramへ移行済み・個別投稿URL未確認） https://www.wjbl.org/topics/detail?id=ebf0e7e8-731e-49c1-8a48-85a8b388330a",
+      "tagline_ja": "エース封じの守備と内外の得点力が光る3x3世界銅メダルPF",
+      "awards_ja": [
+        "FIBA 3x3 U18ワールドカップ2023 日本代表（銅メダル・3位）",
+        "FIBA 3x3 U23ワールドカップ2024 日本代表（9位）",
+        "FIBA 3x3 U18ワールドカップ2022 日本代表（5位）",
+        "FIBA U17女子バスケットボールワールドカップ2022 日本代表",
+        "2026年 3x3女子日本代表ディベロップメントキャンプ参加",
+        "第76回全日本大学バスケットボール選手権大会（インカレ2024）第3位",
+        "インターハイ2021・2022 ベスト8（柴田学園高）"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "エース封じの守備力と内外の得点力・リバウンドを兼備する3x3世界銅メダルの万能PF。",
+      "style_headline_ja": "エース封じの守備力と内外の得点力・リバウンドを兼備する3x3世界銅メダルの万能PF",
+      "style_points_ja": [
+        "エースを封じる高強度ディフェンス：世代別代表で培った機動力と守備力が持ち味。関東大学女子選手権2026では主将として早稲田大のエース・菊地実蘭に徹底したフェイスガードを遂行し、マッチアップ中のFGを0本に抑え込んだ。",
+        "内外こなす攻撃とリバウンド・繋ぎの貢献：身体を張ったインサイド得点に加え3Pシュートも武器（U17女子W杯2022メキシコ戦で3P4本含む14得点9リバウンド）。インカレ2026では4試合で30得点・24リバウンド・16アシスト（平均6.0REB・4.0AST）と多面的に貢献した。",
+        "豊富な国際経験と主将のリーダーシップ：5人制（U17 W杯2022）と3x3（U18 W杯2022・2023、U23 W杯2024）の世界大会を歴任し、U18 3x3世界大会では銅メダルを獲得。拓殖大では4年時に主将としてチームをインカレ4強へ牽引した。"
+      ],
+      "style_snapshot": {
+        "title_ja": "公式確認済み主要大会・国際大会 平均得点（PTS）",
+        "note_ja": "JUBF公式・FIBA公式・FIBA 3x3公式記録に基づく平均得点（3x3は1点/2点制・21点先取ルール）。皇后杯2023-24および3x3 U18 W杯2023・U23 W杯2024の個人平均得点は未確認。",
+        "type": "vbars",
+        "max_val": 10,
+        "items": [
+          {
+            "label_ja": "FIBA U17女子W杯2022",
+            "sub_ja": "7試合出場（5人制・日本代表）",
+            "val": 3.1,
+            "val_text": "3.1",
+            "group": "intl"
+          },
+          {
+            "label_ja": "FIBA 3x3 U18 W杯2022",
+            "sub_ja": "5試合・計18得点（3x3・5位）",
+            "val": 3.6,
+            "val_text": "3.6",
+            "group": "intl"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "4試合・計30得点（5人制・主将）",
+            "val": 7.5,
+            "val_text": "7.5",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "intl",
+            "label_ja": "国際大会"
+          },
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "Wリーグ公式 / JBA公式 / FIBA公式 / FIBA 3x3公式 / 全日本大学バスケットボール連盟（JUBF） / 関東大学女子バスケットボール連盟 / 拓殖大学公式 / 月刊バスケットボールWEB / バスケットボールキング / Jbasket / J SPORTS",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "第60回関東大学女子バスケットボール選手権大会（2026年）3位決定戦・早稲田大戦後の守備振り返り",
+          "quote_ja": "オンボールオフボール関係なく、スクリーンが来ても絶対にボールを持たせないと考えていました",
+          "source_ja": "月刊バスケットボールWEB",
+          "source_url": "https://www.basketball-zine.com/article/detail/117597"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "FIBA 3x3 U18ワールドカップ2023 出発時コメント",
+          "quote_ja": "昨年は試合の数をこなして行くにつれて、その精度が低くなってしまっていきました。今回は最初から最後の試合まで精度を保ちつつ、得意とする外のシュートとリバウンドに飛び込む自分のプレーが世界でどのくらい通用するかを試していきたいです",
+          "source_ja": "公益財団法人日本バスケットボール協会（JBA）公式サイト",
+          "source_url": "https://www.japanbasketball.jp/japan/71445"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "FIBA 3x3 U23ワールドカップ2024 大会終了後コメント",
+          "quote_ja": "今大会を終え、世界の強さを改めて体感しました。納得出来る結果ではなく悔しい気持ちが大きいですが、自分の強みや課題を改めて考える事ができ、大変貴重な経験となりました。この経験を無駄にせず、さらにレベルアップしチームに貢献できるよう精進していきたいと思います。ご声援ありがとうございました。",
+          "source_ja": "拓殖大学公式サイト（スポーツ・部活情報）",
+          "source_url": "https://act.takushoku-u.ac.jp/news/nid00004288.html"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "佐藤森王（拓殖大学 監督）",
+          "context_ja": "第60回関東大学女子バスケットボール選手権大会（2026年）3位決定戦・早稲田大戦でのフェイスガード指示",
+          "quote_ja": "杏花、もっと前に行け",
+          "source_ja": "月刊バスケットボールWEB",
+          "source_url": "https://www.basketball-zine.com/article/detail/117597"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "小野尚樹（柴田学園高等学校 監督）",
+          "context_ja": "ウインターカップ2020 チーム紹介「下級生の中で最も成長した選手」評価コメント",
+          "quote_ja": "佐々木杏花（1年）：178cmと長身でインサイドプレーが売りの選手です。高校でもう1度ファンダメンタルを学び直し、フィジカル的にも強くなってきました。",
+          "source_ja": "J SPORTS（高校バスケ ウインターカップ2020 チーム紹介）",
+          "source_url": "https://www.jsports.co.jp/basketball/wintercup/players_2020/l_aomori/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "kosaka_minami",
+      "name_ja": "古坂 みなみ",
+      "name_en": null,
+      "kana": "コサカ ミナミ",
+      "court_name": null,
+      "team_name": "新潟アルビレックスBBラビッツ",
+      "division": "future",
+      "背番号": "37",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SF",
+      "height_cm": 168,
+      "height_range_cm": null,
+      "height_note_ja": "新潟アルビレックスBBラビッツ公式、全日本大学連盟（JUBF・2024〜2026年）および高校時代（ウインターカップ2022）の登録まで、確認できた全媒体で168cmに一致している。",
+      "pos_history_ja": "高校:SG → 大学:F → Wリーグ:SF",
+      "birth_date": "2004/10/12",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "柴田学園大学附属柴田学園高等学校",
+      "university": "拓殖大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://www.albirexbb-rabbits.com/?p=31740",
+      "join_note_ja": "2026年12月16日「【アーリーエントリー選手加入のお知らせ】」（3選手加入発表） https://www.albirexbb-rabbits.com/?p=31740",
+      "tagline_ja": "声出しと泥くさい守備・速攻の走力で勢いづけるエナジー系SF",
+      "awards_ja": [
+        "第76回全日本大学バスケットボール選手権大会（インカレ2024）第3位",
+        "令和4年度全国高等学校総合体育大会（インターハイ2022）ベスト8（柴田学園高）"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "声出しと泥くさい守備・リバウンド、速攻の走力でチームを勢いづけるエナジー系SF。",
+      "style_headline_ja": "声出しと泥くさい守備・リバウンド、速攻の走力でチームを勢いづけるエナジー系SF",
+      "style_points_ja": [
+        "泥くさいハッスルプレーとディフェンス強度：加入コメントで「声を出し、ディフェンスをし、リバウンドを取ったり、泥くさいところを一生懸命頑張ります」と掲げるハードワーカー。関東リーグ2026の山梨学院大戦では12分37秒の出場で5リバウンド（うちOR3本）・1スティール・1ブロックを記録するなど、球際と守備で存在感を発揮する。",
+        "隙を突く速攻とコート上のエナジー：関東リーグ2026・山梨学院大戦で相手の隙を突いた速攻を決めて2点差に迫るなど、走力を活かしたトランジションが持ち味。高校1年時から小野尚樹監督に「コートでもしっかりと声を出して盛り上げています」と評された明るさと発信力でチームを鼓舞する。",
+        "高校主将のリーダーシップと大学でのロール経験：柴田学園大附柴田学園高では3年時に背番号4としてインターハイ2022ベスト8に貢献し、ウインターカップ2022では主将として3回戦進出を牽引。拓殖大ではベンチからのロールプレーヤーとして関東1部・インカレの舞台で経験を積み、新潟でのさらなる成長を期す。"
+      ],
+      "style_snapshot": null,
+      "scouting_source_ja": "Wリーグ公式 / 新潟アルビレックスBBラビッツ公式 / 全日本大学バスケットボール連盟（JUBF） / 関東大学女子バスケットボール連盟 / 月刊バスケットボールWEB / バスケットボールキング / J SPORTS",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 新潟アルビレックスBBラビッツ アーリーエントリー加入発表時コメント",
+          "quote_ja": "青森県出身の古坂みなみです。この度は、新潟アルビレックスBBラビッツの一員として受け入れていただきありがとうございます。また、Wリーグという舞台でプレーできることに感謝しています。声を出し、ディフェンスをし、リバウンドを取ったり、泥くさいところを一生懸命頑張ります。また、技術面や戦術面の部分でもしっかり学んでレベルアップしていきます。「元気があればなんでもできる」をモットーに、元気と迫力あるプレーをお見せしたいと思っています。色々な人のおかげでこのような場所でバスケットができることに感謝をして、沢山の人に応援されるよう、人として良い選手になりたいです。また、高校の先輩であるカノさんと一緒にプレーできるのが楽しみです。そして、ご飯をご馳走して貰いたいと思っています。 よろしくお願いいたします。",
+          "source_ja": "新潟アルビレックスBBラビッツ公式サイト",
+          "source_url": "https://www.albirexbb-rabbits.com/?p=31740"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "小野尚樹（柴田学園高等学校 監督）",
+          "context_ja": "ウインターカップ2020 チーム紹介「最もチームを盛り上げる選手」評価コメント",
+          "quote_ja": "古坂みなみ（1年）：日常生活では常に明るく元気であり、コートでもしっかりと声を出して盛り上げています。",
+          "source_ja": "J SPORTS（高校バスケ ウインターカップ2020 チーム紹介）",
+          "source_url": "https://www.jsports.co.jp/basketball/wintercup/players_2020/l_aomori/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "kikuchi_miran",
+      "name_ja": "菊地 実蘭",
+      "name_en": "Miran Kikuchi",
+      "kana": "キクチ ミラン",
+      "court_name": null,
+      "team_name": "トヨタ自動車 アンテロープス",
+      "division": "premier",
+      "背番号": "1",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SG",
+      "height_cm": 176,
+      "height_range_cm": [
+        174,
+        176
+      ],
+      "height_note_ja": "公式媒体間で174〜176cmの2cm差あり（トヨタ自動車アンテロープス公式最新値は176cm、JUBFインカレ2024〜2026・JBA 3x3代表公式PDFは175cm、WJBL公式選手詳細ページ・JBAユニバ代表候補PDF・桜花学園高時代は174cm）。",
+      "pos_history_ja": "高校(桜花学園高):SF / 大学(早稲田大)・大学代表:F（3x3 U21代表:G） → Wリーグ:SG（トヨタ自動車公式・Wリーグアーリーエントリー発表はSG、WJBL公式選手詳細ページのみSF表記）",
+      "birth_date": "2004/11/05",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "桜花学園高等学校",
+      "university": "早稲田大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://toyotatimes-sports.toyota/articles/article-1309/",
+      "join_note_ja": "Wリーグ公式発表2026/12/16・クラブ公式記事「アンテロープスに新戦力！ アーリーエントリー選手のお知らせ！」にて菊地・勝部・上野の3名加入を発表（1/29ユナイテッドカップより出場可能） https://toyotatimes-sports.toyota/articles/article-1309/",
+      "tagline_ja": "正確な3Pと強靭なドライブで内外から量産する万能スコアラー",
+      "awards_ja": [
+        "2024年 新人インカレ 優勝・最優秀選手賞（MVP）・得点王・MIP",
+        "2024年 関東大学女子バスケットボールリーグ戦 1部 3ポイント王（41本）",
+        "2024年 3x3 U21女子日本代表（FIBA 3x3ネーションズリーグ関連メンバー）",
+        "2025年 関東大学女子バスケットボール選手権大会 得点王・ベスト8賞",
+        "2025年 FISUワールドユニバーシティゲームズ 女子日本代表候補（第2次強化合宿選出）",
+        "2025年 3x3 U23女子日本代表活動メンバー（JBA 2025年5月公式名簿）",
+        "2025年 インカレ 優秀選手賞",
+        "2026年 第49回李相佰盃日・韓大学代表バスケットボール競技大会 女子日本学生代表",
+        "2026年 関東大学女子バスケットボールリーグ戦 1部 優秀選手賞・得点王（340点）",
+        "2026年 インカレ 3位・優秀選手賞",
+        "U22日本代表"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "正確な3Pと強靭なフィジカルのドライブで内外から量産する大学女子界屈指の万能スコアラー。",
+      "style_headline_ja": "正確な3Pと強靭なフィジカルのドライブで内外から量産する大学女子界屈指の万能スコアラー",
+      "style_points_ja": [
+        "圧倒的な得点力：2026年関東大学1部リーグで2位に70点以上の大差をつける総得点340点で得点王を獲得し、続く2026年インカレでも4試合100得点（平均25.0点・大会1位、2P成功率65.3%）を記録した世代トップ級のスコアラー。",
+        "内外自在のオールラウンド性：正確な3ポイントシュート（2024年関東1部リーグ41本）に加え、体の強さを活かした力強いドライブやローポストでのミスマッチ攻略までこなし、大学では1番から5番まで担える万能性を持つ。",
+        "勝負強さと徹底した自己管理：相手から厳しいフェイスガード包囲網を敷かれても工夫して得点を重ねる適応力を持ち、ルーズボールなど泥臭いプレーやケアの徹底による故障の少なさも強み。"
+      ],
+      "style_snapshot": {
+        "title_ja": "全国大学公式戦 平均得点推移（PTS）",
+        "note_ja": "JUBF公式大会通算スタッツ（総得点÷出場試合数、小数第2位四捨五入）。2026年関東大学1部リーグも総得点340点で得点王。",
+        "type": "vbars",
+        "max_val": 30,
+        "items": [
+          {
+            "label_ja": "新人インカレ2024",
+            "sub_ja": "5試合・123得点（優勝・MVP・得点王）",
+            "val": 24.6,
+            "val_text": "24.6",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "4試合・79得点（優秀選手賞）",
+            "val": 19.8,
+            "val_text": "19.8",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "4試合・100得点（3位・優秀選手賞・大会1位）",
+            "val": 25.0,
+            "val_text": "25.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / トヨタ自動車アンテロープス公式 / トヨタタイムズスポーツ / JBA公式 / JUBF公式 / 関東大学女子バスケットボール連盟公式 / 早稲田スポーツ / 月刊バスケットボールWEB / バスケットボールキング",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "トヨタ自動車アンテロープス公式選手プロフィール（2026-27アーリーエントリー加入時）",
+          "quote_ja": "ルーキーとして、チームに勢いを与えられるように全力で努力します。 応援よろしくお願いいたします！",
+          "source_ja": "トヨタ自動車アンテロープス公式",
+          "source_url": "https://antelopes.toyotatimes-sports.toyota/players/1769/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月 インカレ2026 3位決定戦終了後インタビュー（将来の目標について）",
+          "quote_ja": "将来はＷリーグで活躍して、五輪に出るような選手になりたいと思っています。",
+          "source_ja": "早稲田スポーツ",
+          "source_url": "https://wasedasports-sousupo.com/news/basketball/women-basketball/302989/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月 インカレ直前対談（関東1部リーグ得点王・フェイスガード対策を振り返って）",
+          "quote_ja": "トーナメントでは、拓大戦とかもフェイスガードをされて何もできなくなってしまって、点も取れずに終わって、結果的にも負けてしまったので悔しかったです。リーグ戦が始まってからは、１つの負けが順位に関わってくるので、その気持ちを前面に出しつつ、フェイスガードをされても点を取っていかなければいけないので、いろいろと工夫しながら成長できたと思います。",
+          "source_ja": "早稲田スポーツ",
+          "source_url": "https://wasedasports-sousupo.com/infeature/302494/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "hara_emi",
+      "name_ja": "原 英未",
+      "name_en": "Emi Hara",
+      "kana": "ハラ エミ",
+      "court_name": null,
+      "team_name": "シャンソン化粧品 シャンソンVマジック",
+      "division": "premier",
+      "背番号": "39",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PF",
+      "height_cm": 171,
+      "height_range_cm": [
+        170,
+        171
+      ],
+      "height_note_ja": "シャンソンVマジック公式・JUBF公式（インカレ2023〜2026）・関東大学オールスター公式PDF・ウインターカップ2021（J SPORTS）はいずれも171cmで一致しているが、ウインターカップ2022および大学1〜2年時の専門誌掲載ロスター（月刊バスケットボールWEB）では170cm表記もあり、1cmの差がある。",
+      "pos_history_ja": "高校(八雲学園高):SF(2年)→PF(3年) / 大学(日本体育大):F → Wリーグ:PF（WJBL公式・シャンソン公式ともにPFで一致）",
+      "birth_date": "2005/02/27",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "八雲学園高等学校",
+      "university": "日本体育大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://chansoncosmetics.jp/vmagic/ee_20261216/",
+      "join_note_ja": "2026/12/18発表「アーリーエントリーのお知らせ」（タンジャ マロ ナオミ・熊谷のどか・原英未・姫路莉緒の4名加入を発表、Wリーグ公式発表は2026/12/16） https://chansoncosmetics.jp/vmagic/ee_20261216/",
+      "tagline_ja": "鋭いドライブと体を張るリバウンド・繋ぎが光る機動力型PF",
+      "awards_ja": [
+        "2022年 インターハイ 3位（八雲学園高）",
+        "2025年度 第7回関東社会人・関東大学バスケットボールオールスター対抗戦 関東大学選抜",
+        "インカレ ベスト8（日本体育大）"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "フィジカルを活かした鋭いドライブと体を張ったリバウンド・繋ぎで貢献する機動力型PF。",
+      "style_headline_ja": "フィジカルを活かした鋭いドライブと体を張ったリバウンド・繋ぎで貢献する機動力型PF",
+      "style_points_ja": [
+        "力強いドライブと高効率の2P決定力：高校時代から抜群のスピードと鋭いドライブを武器とし、2026年関東大学1部リーグでは総得点177点（1部12位）、2026年インカレでも2P成功率62.5%（10/16）・平均11.5得点をマーク。",
+        "171cmで体を張るリバウンド力とゲームメイク貢献：サイズで上回る相手に対してもフィジカルを活かして競り合い、2026年インカレでは2試合平均8.0リバウンド（攻撃リバウンド計5本）に加え平均5.0アシストと周囲を活かすプレーも光る。",
+        "高校時代の盟友と再合流する即戦力適性：八雲学園高でインターハイ3位を共にしたタンジャ マロ ナオミと同期アーリーエントリーで再タッグを組み、体を張ったアグレッシブなプレーでシャンソンの前線を活性化する。"
+      ],
+      "style_snapshot": {
+        "title_ja": "インカレ公式戦 平均得点推移（PTS）",
+        "note_ja": "JUBF公式インカレ通算スタッツ（総得点÷出場試合数、小数第2位四捨五入）。2026年関東大学1部リーグは総得点177点（1部12位）。",
+        "type": "vbars",
+        "max_val": 15,
+        "items": [
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "2試合・0得点（2年）",
+            "val": 0.0,
+            "val_text": "0.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "2試合・10得点（3年・ベスト8）",
+            "val": 5.0,
+            "val_text": "5.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "2試合・23得点（4年・ベスト8・平均8.0REB/5.0AST）",
+            "val": 11.5,
+            "val_text": "11.5",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / シャンソン化粧品 シャンソンVマジック公式 / JUBF公式 / 関東大学女子バスケットボール連盟公式 / FIBA 3x3公式 / J SPORTS / 月刊バスケットボールWEB / バスケットボールキング",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月18日 シャンソン化粧品 シャンソンVマジック 2026-27アーリーエントリー加入発表コメント",
+          "quote_ja": "フィジカルを活かした力強いドライブと、体を張ったアグレッシブなプレーで自分の持ち味を発揮していきます。新しい環境でも前向きに挑戦し、常に全力で取り組んでいきます。",
+          "source_ja": "シャンソン化粧品 シャンソンVマジック公式",
+          "source_url": "https://chansoncosmetics.jp/vmagic/ee_20261216/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "kajinishi_michi",
+      "name_ja": "梶西 未知",
+      "name_en": "Michi Kajinishi",
+      "kana": "カジニシ ミチ",
+      "court_name": null,
+      "team_name": "日立ハイテク クーガーズ",
+      "division": "premier",
+      "背番号": "16",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PG",
+      "height_cm": 164,
+      "height_range_cm": [
+        163,
+        164
+      ],
+      "height_note_ja": "Wリーグおよび日立ハイテク公式での登録身長は未確認。JBA公式（皇后杯2023-24）・JUBF公式（2023〜2026年）・ウインターカップ2022（高3）では164cmで一致している一方、ウインターカップ2021（高2・J SPORTS）等では163cm表記で1cmの差がある。",
+      "pos_history_ja": "高校(大分高):PG / 大学(日本経済大):PG → Wリーグ:PG（全年代・全公式媒体でPG一貫）",
+      "birth_date": "2004/06/29",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "大分高等学校",
+      "university": "日本経済大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": null,
+      "join_note_ja": "Wリーグ公式発表2026/12/16（#16 PG）・日本経済大公式発表2026/12/18「女子バスケットボール部の梶西未知選手が『日立ハイテク クーガーズ』にアーリーエントリー」（クラブ公式発表記事URLは未確認） https://www.jue.ac.jp/information/20261218_w-league-early-entry/",
+      "tagline_ja": "卓越した空間把握と得点力・タフさを兼備する司令塔PG",
+      "awards_ja": [
+        "2025年 西日本学生バスケットボール選手権大会 優勝・最優秀選手賞（MVP）・アシスト王（20本）",
+        "2025年 九州大学バスケットボールリーグ戦（九州リーグ）最優秀選手賞（MVP）",
+        "2026年 全九州大学春季バスケットボール選手権大会 優勝・最優秀選手賞（MVP）",
+        "2026年 西日本学生バスケットボール選手権大会 アシスト王（17本）",
+        "2026年 九州大学バスケットボールリーグ戦（九州リーグ）アシスト王"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "卓越した空間把握とゲームメイクに高い得点力・タフさを兼備する九州最強の司令塔PG。",
+      "style_headline_ja": "卓越した空間把握とゲームメイクに高い得点力・タフさを兼備する九州最強の司令塔PG",
+      "style_points_ja": [
+        "視野の広さとゲームコントロール力：高校時代から「コート上の監督」と評される卓越した空間把握能力と緩急ある試合運びを武器に、2025・2026年西日本学生選手権で2年連続アシスト王、2026年九州リーグでもアシスト王を獲得。",
+        "勝負どころで自ら決め切る得点力：司令塔でありながら2025年インカレでは1試合26得点・9アシスト（2P 9/12）、2026年インカレでも3試合平均13.7得点（FT 6/7）を記録。2025年西日本学生選手権では準々決勝からの3試合で43得点を挙げMVPに輝いた。",
+        "Wリーグ勢との実戦経験と強靭なメンタリティ：皇后杯では1年時から出場し、2024-25年大会3回戦の加入先・日立ハイテク戦でも先発11得点（FG 4/8）をマーク。顔面6針の負傷を押して西日本連覇を牽引したタフさも際立つ。"
+      ],
+      "style_snapshot": {
+        "title_ja": "皇后杯・インカレ公式戦 平均得点推移（PTS）",
+        "note_ja": "JBA皇后杯公式およびJUBFインカレ公式スタッツ（総得点÷出場試合数、小数第2位四捨五入）。2024年新人インカレも5試合49得点（平均9.8点・平均3.8AST）。",
+        "type": "vbars",
+        "max_val": 30,
+        "items": [
+          {
+            "label_ja": "皇后杯2023-24",
+            "sub_ja": "2試合・平均5.0アシスト（JBA公式）",
+            "val": 8.5,
+            "val_text": "8.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "皇后杯2024-25",
+            "sub_ja": "1試合・3回戦vs日立ハイテク（FG 50.0%）",
+            "val": 11.0,
+            "val_text": "11.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "1試合・26得点・9アシスト",
+            "val": 26.0,
+            "val_text": "26.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "3試合・41得点・平均3.0アシスト",
+            "val": 13.7,
+            "val_text": "13.7",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / 日立ハイテク クーガーズ公式 / 日本経済大学公式 / JBA皇后杯公式 / JUBF公式 / 九州学生バスケットボール連盟公式 / 関西女子学生バスケットボール連盟公式 / デイリースポーツ / J SPORTS / 月刊バスケットボールWEB / オー！エス！",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月18日 日本経済大学公式 日立ハイテク クーガーズへのアーリーエントリー決定コメント",
+          "quote_ja": "これまでの経験と周りの方々への感謝を忘れず、新たなステージでも自分らしく挑戦し続けます。 さらに成長した姿を見せられるよう頑張ります。",
+          "source_ja": "日本経済大学公式",
+          "source_url": "https://www.jue.ac.jp/information/20261218_w-league-early-entry/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2025年6月 西日本学生バスケットボール選手権大会 2連覇・MVP受賞時コメント",
+          "quote_ja": "今年のチームは高さがないので泥くさいことをやり切る。練習から最後までやり切ることを心がけてきました",
+          "source_ja": "デイリースポーツ",
+          "source_url": "https://www.daily.co.jp/general/2025/06/09/0019084486.shtml"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "楠本哲二（大分高等学校 監督）",
+          "context_ja": "2022年12月 ウインターカップ2022直前取材（大分高3年時の司令塔評価）",
+          "quote_ja": "梶西がいるといないとでは全く別のチームになる。コート上の監督",
+          "source_ja": "オー！エス！（OITA SPORTS）",
+          "source_url": "https://os-oita.com/article/2655/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "okai_haruka",
+      "name_ja": "岡井 遥香",
+      "name_en": "Haruka Okai",
+      "kana": "オカイ ハルカ",
+      "court_name": null,
+      "team_name": "山梨クィーンビーズ",
+      "division": "future",
+      "背番号": "2",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SF",
+      "height_cm": 173,
+      "height_range_cm": [
+        172,
+        173
+      ],
+      "height_note_ja": "Wリーグおよび山梨クィーンビーズ公式での登録身長は未発表。公式競技団体間では172〜173cmの1cm差あり（JUBF公式インカレ2025・2026およびウインターカップ2022は173cm、JBA公式の2026年3x3ディベロップメントキャンプおよびウインターカップ2021は172cm）。",
+      "pos_history_ja": "高校(札幌山の手高):C / 大学(日本女子体育大):C → Wリーグ:SF（WJBL公式はSF、山梨クィーンビーズ公式発表はF表記）",
+      "birth_date": "2004/04/02",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "札幌山の手高等学校",
+      "university": "日本女子体育大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://www.yamanashi-queenbees.com/2026/12/16/35165/",
+      "join_note_ja": "2026/12/16発表「2026-27シーズン アーリーエントリー選手発表」（岡井遥香ほか計5名加入を発表、Wリーグ公式発表と同日） https://www.yamanashi-queenbees.com/2026/12/16/35165/",
+      "tagline_ja": "内外不問の得点力と鋭いスティールが光る機動型万能SF",
+      "awards_ja": [
+        "2022年 ウインターカップ 準優勝・大会ベスト5（スティール部門1位・16本）",
+        "2026年 3x3バスケットボール女子日本代表 3x3ディベロップメントキャンプ2026 選出"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "内外どこからでも得点できる攻撃力と鋭いスティールを併せ持つ機動型オールラウンドフォワード。",
+      "style_headline_ja": "内外どこからでも得点できる攻撃力と鋭いスティールを併せ持つ機動型オールラウンドフォワード",
+      "style_points_ja": [
+        "内外不問の得点力と高いフィニッシュ効率：高校・大学では173cmでC登録を務めつつ外角シュートも沈め、ウインターカップ2022では6試合123得点（平均20.5点・3P成功率39.3%）で準優勝・ベスト5入り。関東大学女子2部リーグでも2025年304点（2位）・2026年303点（3位）と2年連続300点超を達成。",
+        "全国舞台で実証済みのスコア＆リバウンド貢献：インカレ2025では3試合平均17.3得点・7.7リバウンド（2P成功率60.6%）、インカレ2026でも3試合平均14.7得点・7.0リバウンド（3P 4/9・44.4%）をマークし、2年連続2勝を挙げた日女体大の柱として躍動。",
+        "優れたディフェンス嗅覚と3x3選出の機動力：ウインターカップ2022で1試合最多8本・通算16本の大会1位スティールを記録した守備力を備え、2026年には3x3女子日本代表ディベロップメントキャンプにも選出。WリーグではSF（F）として機動力を発揮する。"
+      ],
+      "style_snapshot": {
+        "title_ja": "全国大会（WC・インカレ）平均得点推移（PTS）",
+        "note_ja": "JUBF公式インカレ通算スタッツおよびウインターカップ2022全試合集計（バスケットボールキング掲載）より算出（総得点÷出場試合数、小数第2位四捨五入）。関東大学女子2部リーグは2025年304点（2位）・2026年303点（3位）。",
+        "type": "vbars",
+        "max_val": 25,
+        "items": [
+          {
+            "label_ja": "ウインターカップ2022",
+            "sub_ja": "6試合・123得点（準優勝・ベスト5・16STL）",
+            "val": 20.5,
+            "val_text": "20.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "3試合・52得点（平均7.7REB・2P 60.6%）",
+            "val": 17.3,
+            "val_text": "17.3",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "3試合・44得点（平均7.0REB・3P 44.4%）",
+            "val": 14.7,
+            "val_text": "14.7",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / 山梨クィーンビーズ公式 / JBA公式 / JUBF公式 / 関東大学女子バスケットボール連盟公式 / FIBA 3x3公式 / バスケットボールキング / J SPORTS / 月刊バスケットボールWEB / アンダーアーマー公式コラム",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 山梨クィーンビーズ 2026-27アーリーエントリー選手発表コメント",
+          "quote_ja": "新人らしくフレッシュに頑張ります！",
+          "source_ja": "山梨クィーンビーズ公式",
+          "source_url": "https://www.yamanashi-queenbees.com/2026/12/16/35165/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2025年3月 日本女子体育大学チームサポート取材（新3年進級時の手応えについて）",
+          "quote_ja": "昨シーズンと比べて、試合で一歩強く出られるようになった",
+          "source_ja": "アンダーアーマー公式コラム",
+          "source_url": "https://www.underarmour.co.jp/feature/ua-columns/columns-20250310-2/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "kamioka_kokoro",
+      "name_ja": "上岡 こころ",
+      "name_en": "Kokoro Kamioka",
+      "kana": "カミオカ ココロ",
+      "court_name": null,
+      "team_name": "山梨クィーンビーズ",
+      "division": "future",
+      "背番号": "13",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SF",
+      "height_cm": 175,
+      "height_range_cm": [
+        173,
+        175
+      ],
+      "height_note_ja": "Wリーグ・山梨クィーンビーズ公式では未公表。JUBF公式（2024新人戦・2024/2025インカレ）は175cm、JBA皇后杯2025-26公式は173cmと公式媒体間で2cmの差分あり（高校ウインターカップ2022時は174cm表記）。",
+      "pos_history_ja": "高校:C → 大学1〜2年:F → 大学3年:PF → Wリーグ:SF",
+      "birth_date": null,
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "矢板中央高等学校",
+      "university": "江戸川大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://www.yamanashi-queenbees.com/2026/12/16/35165/",
+      "join_note_ja": "2026/12/16 山梨クィーンビーズ公式「2026-27シーズン アーリーエントリー選手発表」（https://www.yamanashi-queenbees.com/2026/12/16/35165/）",
+      "tagline_ja": "綺麗なシュートフォームと3PでSFへ挑む175cmウイング",
+      "awards_ja": [],
+      "p3_evolution": null,
+      "style_summary_ja": "綺麗なシュートフォームと3Pを備え、C/PF経験からSFへ挑む175cmウイング。",
+      "style_headline_ja": "綺麗なシュートフォームと3Pを備え、C/PF経験からSFへ挑む175cmウイング",
+      "style_points_ja": [
+        "シュート技術とサイズ：専門メディア『ダブドリ』で「誰にも負けない綺麗なシュートフォーム」と評されたシュート技術と3Pシュートを備え、高校C・大学F/PFで培った175cmのサイズを生かしてWリーグではSF登録でプレーする。",
+        "4年次の飛躍と先発定着：2026年は第76回関東大学女子リーグ戦2部Aブロック初優勝（13勝1敗）の主力となり、第78回インカレでは北陸大戦・東京医療保健大戦の2試合とも30分超の先発出場で2年連続ベスト16進出に貢献した。",
+        "献身的なつなぎ役：2026年インカレでは2試合連続で3Pを沈めつつ平均2.5リバウンド・2.5アシストを記録し、攻守両面でチームをつなぐバランス型の貢献を見せた。"
+      ],
+      "style_snapshot": {
+        "title_ja": "インカレ 平均得点（PTS）推移",
+        "note_ja": "JUBF公式ボックススコア・個人累積成績より算出（各大会全出場試合ベース）",
+        "type": "vbars",
+        "max_val": 8,
+        "items": [
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "3試合・計2点（2年）",
+            "val": 0.7,
+            "val_text": "0.7",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "4試合・計14点（3年）",
+            "val": 3.5,
+            "val_text": "3.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "2試合・計10点（4年）",
+            "val": 5.0,
+            "val_text": "5.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "山梨クィーンビーズ公式 / Wリーグ公式 / 全日本大学バスケットボール連盟(JUBF)公式 / JBA皇后杯公式 / FIBA 3×3公式 / 江戸川大学公式 / 関東大学女子バスケットボール連盟公式 / 月刊バスケットボール / ダブドリ",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 山梨クィーンビーズ アーリーエントリー入団発表コメント",
+          "quote_ja": "山梨クィーンビーズでプレーすることになりました、上岡こころです。常に笑顔と感謝の気持ちを忘れず、新人らしく何事にも全力で取り組み、チームの勝利に貢献できるよう頑張ります！応援よろしくお願いします！",
+          "source_ja": "山梨クィーンビーズ公式サイト",
+          "source_url": "https://www.yamanashi-queenbees.com/2026/12/16/35165/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年10月3日 第76回関東大学女子リーグ戦2部Aブロック 第9戦・日本女子体育大学戦後コメント",
+          "quote_ja": "ホームゲームということで、たくさんの方に会場まで足を運んでいただき、素晴らしい環境で試合をすることができました。応援してくださった皆さんに感謝しています。接戦の中でも最後まで勝ち切ることができたことが一番良かったところだと思います。苦しい時間帯も多くありましたが、コートに出ている選手だけでなく、ベンチや応援してくれているメンバーも含め、チーム全員がつながって取れた勝利だと思います。リバウンドや細かいミスから相手に流れを持っていかれてしまう場面もあったので、そこはしっかり修正したいです。今日の反省を生かして、明日もチーム全員で勝ちにいきます。",
+          "source_ja": "江戸川大学公式サイト",
+          "source_url": "https://www.edogawa-u.ac.jp/news/20261005_4.html"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2023年12月5日 第75回インカレ（1年時）グループステージ鹿屋体育大学戦後コメント",
+          "quote_ja": "鹿屋体育大学戦では、流れにのれず苦しい時間帯も多くありましたが、コートの中も外も全員で一つになって勝つことが出来ました。このチームで出来るバスケを楽しみながら、明日も頑張ります。",
+          "source_ja": "江戸川大学公式サイト",
+          "source_url": "https://www.edogawa-u.ac.jp/news/20231206_1.html"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "kamata_maria",
+      "name_ja": "鎌田 まりあ",
+      "name_en": null,
+      "kana": "カマタ マリア",
+      "court_name": null,
+      "team_name": "山梨クィーンビーズ",
+      "division": "future",
+      "背番号": "88",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PG",
+      "height_cm": 163,
+      "height_range_cm": null,
+      "height_note_ja": "Wリーグ・山梨クィーンビーズ公式では未公表。確認できた公式媒体（JUBF公式：2023新人戦および2024〜2026インカレ）はすべて163cmで一致（なお専門誌の高校ウインターカップ2022・2024インカレ掲載時は162cm表記あり）。",
+      "pos_history_ja": "高校/大学:PG → Wリーグ:PG",
+      "birth_date": null,
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "鹿児島高等学校",
+      "university": "福岡大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://www.yamanashi-queenbees.com/2026/12/16/35165/",
+      "join_note_ja": "2026/12/16 山梨クィーンビーズ公式「2026-27シーズン アーリーエントリー選手発表」（https://www.yamanashi-queenbees.com/2026/12/16/35165/）",
+      "tagline_ja": "鋭いドライブとアシストで攻撃を牽引する九州屈指の司令塔",
+      "awards_ja": [
+        "2024年 第31回全九州大学バスケットボールリーグ戦 アシスト王",
+        "2026年 第31回全九州大学春季バスケットボール選手権大会 敢闘賞",
+        "2026年 第33回全九州大学バスケットボールリーグ戦 優秀選手賞"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "鋭いドライブとアシストで攻撃を牽引する、九州屈指の積極果敢な司令塔。",
+      "style_headline_ja": "鋭いドライブとアシストで攻撃を牽引する、九州屈指の積極果敢な司令塔",
+      "style_points_ja": [
+        "ペイントアタックと得点力：本人も最大の武器に挙げる鋭いドライブを軸に、インカレ3大会（2024〜2026年）通算で2P成功率51.4%（37/72）を記録し、平均得点も9.3→11.7→14.0点と毎年向上させた。",
+        "九州トップクラスのゲームメイク：2年次に全九州リーグ「アシスト王」、4年次は春季全九州「敢闘賞」・秋季全九州リーグ「優秀選手賞」を獲得するなど、味方の得点を引き出すパスセンスとリーダーシップが光る。",
+        "サイズ以上のリバウンド＆守備貢献：163cmながら2024〜2026年のインカレで3年連続平均5.0リバウンド以上（5.0〜6.3本）かつ平均2.0スティール以上（2.0〜3.3本）をマークする球際の強さを持つ。"
+      ],
+      "style_snapshot": {
+        "title_ja": "インカレ 平均得点（PTS）推移",
+        "note_ja": "JUBF公式個人累積成績より算出（各大会全出場試合ベース）",
+        "type": "vbars",
+        "max_val": 18,
+        "items": [
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "3試合・計28点（2年）",
+            "val": 9.3,
+            "val_text": "9.3",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "3試合・計35点（3年）",
+            "val": 11.7,
+            "val_text": "11.7",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "2試合・計28点（4年）",
+            "val": 14.0,
+            "val_text": "14.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "山梨クィーンビーズ公式 / Wリーグ公式 / 全日本大学バスケットボール連盟(JUBF)公式 / 九州学生バスケットボール連盟公式 / 鹿児島高等学校公式 / 月刊バスケットボール",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 山梨クィーンビーズ アーリーエントリー入団発表コメント",
+          "quote_ja": "ドライブやアシストで、チームの得点につなげるプレーに注目してほしいです。積極的なプレーでチームに勢いを与え、勝利に貢献できるよう頑張ります。見てくださる方々に元気や笑顔を届けられるよう、感謝の気持ちを忘れず、全力でプレーします。応援よろしくお願いします！",
+          "source_ja": "山梨クィーンビーズ公式サイト",
+          "source_url": "https://www.yamanashi-queenbees.com/2026/12/16/35165/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "mitsugi_maho",
+      "name_ja": "三次 真歩",
+      "name_en": "MITSUGI MAHO",
+      "kana": "ミツギ マホ",
+      "court_name": null,
+      "team_name": "三菱電機 コアラーズ",
+      "division": "future",
+      "背番号": "15",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SF",
+      "height_cm": 170,
+      "height_range_cm": [
+        169,
+        171
+      ],
+      "height_note_ja": "WJBL公式・大阪体育大学公式（AE発表記事）・JUBF公式（2024〜2026インカレ等）・JBA 2026年3×3合宿は170cmで一致。一方、FIBA公式およびJBA 2022〜2023年代表資料では171cm、JBA 2025年3×3 U21代表資料では169cmと公式媒体間で169〜171cmの差分あり。",
+      "pos_history_ja": "高校/U17代表:PG（3×3代表:G） → 大学2年:PF → WJBL個人ページ(所属空欄):SG → 大学3〜4年:SF → Wリーグ(AE発表):SF",
+      "birth_date": "2005/01/05",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "広島県立広島皆実高等学校",
+      "university": "大阪体育大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": null,
+      "join_note_ja": "2026/12/16 Wリーグ公式「Wリーグ2026-27 アーリーエントリー選手のご案内」（https://www.wjbl.org/topics/detail?id=ebf0e7e8-731e-49c1-8a48-85a8b388330a）／クラブ個別発表URL未確認（大阪体育大公式12/26発表あり）",
+      "tagline_ja": "3×3世界銅＆関西3P王、ドライブと外角砲の万能SF",
+      "awards_ja": [
+        "2022年 FIBA U16女子アジア選手権大会 日本代表（準優勝・副キャプテン）",
+        "2022年 FIBA U17女子バスケットボールワールドカップ 日本代表（キャプテン）",
+        "2022年 FIBA 3×3 U18ワールドカップ2022 日本代表（5位／ベスト8）",
+        "2023年 第44回全関西女子学生バスケットボール選手権大会 新人賞",
+        "2023年 第1回全日本大学バスケットボール新人戦 アシスト王",
+        "2023年 FIBA 3×3 U18ワールドカップ2023 日本代表（銅メダル・大会優秀選手／Team of the Tournament）",
+        "2025年 3×3女子U21日本代表（FIBA 3×3ユース・ネーションズリーグ2025 -U21）",
+        "2025年 5人制日本学生選抜",
+        "2025年 全関西大学女子バスケットボールリーグ戦1部 優秀選手賞・3ポイント王（28本）",
+        "2026年 3×3女子日本代表ディベロップメントキャンプ2026招集",
+        "2026年 第49回李相佰盃日韓学生競技大会 女子第1次強化合宿招集",
+        "2026年 第47回全関西大学女子バスケットボール選手権大会 敢闘賞",
+        "2026年 全関西大学女子バスケットボールリーグ戦1部 優秀選手賞"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "3×3世界銅メダル優秀選手＆関西3P王の実績を誇る、スピードドライブと外角砲の万能SF。",
+      "style_headline_ja": "3×3世界銅メダル優秀選手＆関西3P王の実績を誇る、スピードドライブと外角砲の万能SF",
+      "style_points_ja": [
+        "スピードドライブと3Pの二刀流：スピードを生かした鋭いドライブと3ポイントシュートを武器に、2025年全関西リーグ1部で3ポイント王（28本）を獲得。2026年インカレでは2試合で計33得点（平均16.5点、FT 8/8＝100%）を挙げた。",
+        "5人制・3×3双方での豊富な世界経験と勝負強さ：U17W杯主将や3×3 U18W杯2023銅メダル＆大会ベスト3（3位決定戦リトアニア戦でチーム最多11得点）など国際舞台で結果を残し、大舞台での決定力に長ける。",
+        "PG〜PFをこなす高いバスケットIQ：高校PG・大学1年時の全国新人戦アシスト王から、大学4年時はSF兼ゲームキャプテンとして2026年インカレ平均5.5リバウンド・3.5アシスト・2.0スティールを記録するなど攻守万能。"
+      ],
+      "style_snapshot": {
+        "title_ja": "主要国際大会・インカレ 平均得点（PTS）",
+        "note_ja": "5人制公式大会の平均得点。U16/U17はFIBA公式、インカレはJUBF公式個人累積成績より算出",
+        "type": "vbars",
+        "max_val": 20,
+        "items": [
+          {
+            "label_ja": "2022 U16アジア",
+            "sub_ja": "6試合（FIBA公式）",
+            "val": 5.7,
+            "val_text": "5.7",
+            "group": "intl"
+          },
+          {
+            "label_ja": "2022 U17W杯",
+            "sub_ja": "7試合（FIBA公式）",
+            "val": 3.6,
+            "val_text": "3.6",
+            "group": "intl"
+          },
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "2試合・計22点（2年）",
+            "val": 11.0,
+            "val_text": "11.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "2試合・計21点（3年）",
+            "val": 10.5,
+            "val_text": "10.5",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "2試合・計33点（4年）",
+            "val": 16.5,
+            "val_text": "16.5",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "intl",
+            "label_ja": "国際大会"
+          },
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "Wリーグ公式 / 大阪体育大学公式 / 全日本大学バスケットボール連盟(JUBF)公式 / JBA公式 / FIBA公式 / 全関西大学女子バスケットボール連盟公式 / バスケットボールキング / 月刊バスケットボール",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月26日 大阪体育大学公式ニュース（三菱電機コアラーズへのアーリーエントリー決定に関するインタビュー：入団が決まった感想）",
+          "quote_ja": "夢見てきたプロの世界で自分がプレーできるのが本当にうれしいし、とても楽しみです。",
+          "source_ja": "大阪体育大学公式サイト",
+          "source_url": "https://www.ouhs.jp/news/2026-12-26-56121/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月26日 大阪体育大学公式ニュース（コアラーズではどんな選手を目指すか）",
+          "quote_ja": "素晴らしい環境、チームでバスケットボールができることに感謝を忘れず、たくさんの方から応援してもらえる選手になれるよう頑張りたいです。",
+          "source_ja": "大阪体育大学公式サイト",
+          "source_url": "https://www.ouhs.jp/news/2026-12-26-56121/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2023年8月28日 FIBA 3×3 U18ワールドカップ2023 出発時コメント",
+          "quote_ja": "コミュニケーションもよく取れるし、このメンバーと一緒だとプレーしやすいです。大会まで短い期間ですが、チームを良い方向に作って行って優勝できるようにがんばります",
+          "source_ja": "日本バスケットボール協会(JBA)公式サイト",
+          "source_url": "https://www.japanbasketball.jp/japan/71445"
+        },
+        {
+          "speaker_role": "coach",
+          "speaker_ja": "村井幸太郎（広島皆実高校 コーチ）",
+          "context_ja": "2022年7月29日 令和4年度インターハイ2回戦後、エース・三次選手への期待コメント",
+          "quote_ja": "勝負所で点を取れるだけの決定力をエースとして持ってほしい",
+          "source_ja": "バスケットボールキング",
+          "source_url": "https://basketballking.jp/news/japan/highschool/20220729/384689.html"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "kinugawa_riko",
+      "name_ja": "衣川 璃来",
+      "name_en": "RICO KINUGAWA",
+      "kana": "キヌガワ リコ",
+      "court_name": null,
+      "team_name": "三菱電機 コアラーズ",
+      "division": "future",
+      "背番号": "35",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SG",
+      "height_cm": 173,
+      "height_range_cm": [
+        172,
+        173
+      ],
+      "height_note_ja": "Wリーグ・三菱電機コアラーズ公式では未公表。JUBF公式（2024〜2026インカレ・2026李相佰盃1次合宿）および関東大学女子連盟公式は173cm、早稲田大学バスケットボール部公式プロフィールは172cmと公式媒体間で1cmの差分あり。",
+      "pos_history_ja": "高校:PG → 大学2年:F/SG → 大学3〜4年:F → Wリーグ:SG",
+      "birth_date": "2004/07/06",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "埼玉栄高等学校",
+      "university": "早稲田大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": null,
+      "join_note_ja": "2026/12/16 Wリーグ公式「Wリーグ2026-27 アーリーエントリー選手のご案内」（https://www.wjbl.org/topics/detail?id=ebf0e7e8-731e-49c1-8a48-85a8b388330a）／クラブ個別発表URL未確認",
+      "tagline_ja": "関東春＆インカレ得点王、多彩な得点力とタフな万能SG",
+      "awards_ja": [
+        "2024年 第2回全日本大学バスケットボール新人戦 優秀選手賞",
+        "2026年 第60回関東大学女子バスケットボール選手権大会 得点王（51点）",
+        "2026年 第49回李相佰盃日・韓大学代表バスケットボール競技大会 日本女子学生選抜",
+        "2026年 第78回全日本大学バスケットボール選手権大会（インカレ） 得点王（対象2試合48点／全4試合98点）"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "関東春＆インカレ2冠の得点王、多彩な得点力と40分間のタフネスを誇る万能SG。",
+      "style_headline_ja": "関東春＆インカレ2冠の得点王、多彩な得点力と40分間のタフネスを誇る万能SG",
+      "style_points_ja": [
+        "学生界トップクラスの多彩なスコア力：得意のドライブに大学で磨いた3Pを加えた柔軟な得点パターンが武器。2026年は春の関東選手権（51点・拓大戦34得点）と冬のインカレ（表彰対象2試合48点／全4試合98点・平均24.5点）で得点王に輝いた。",
+        "高効率フィニッシュ＆プレーメイク力：2026年インカレでは2P 54.4%（31/57）・3P 39.1%（9/23）・FT 75.0%（9/12）の高確率に加え、平均5.0リバウンド・4.3アシストを記録。高校PG経験を生かしたキックアウトやピック対応も光る。",
+        "大舞台で輝き続けるスタミナと勝負強さ：2026年インカレ4試合で計158分（平均39.5分）に出場し、準決勝・3位決定戦の2試合連続フル出場でいずれも24得点を挙げ早稲田大学の3位入賞を牽引した。"
+      ],
+      "style_snapshot": {
+        "title_ja": "インカレ 平均得点（PTS）推移",
+        "note_ja": "JUBF公式個人累積成績より算出（各大会全出場試合ベース。2026年インカレ得点王は準決勝・3決の2試合計48点で受賞）",
+        "type": "vbars",
+        "max_val": 30,
+        "items": [
+          {
+            "label_ja": "インカレ2024",
+            "sub_ja": "2試合・計48点（2年）",
+            "val": 24.0,
+            "val_text": "24.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "4試合・計59点（3年）",
+            "val": 14.8,
+            "val_text": "14.8",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "4試合・計98点・得点王（4年）",
+            "val": 24.5,
+            "val_text": "24.5",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "Wリーグ公式 / 全日本大学バスケットボール連盟(JUBF)公式 / 関東大学女子バスケットボール連盟公式 / FIBA 3×3公式 / 早稲田大学バスケットボール部公式 / 早稲田スポーツ / 埼玉栄高校女子バスケットボール部公式 / バスケットボールキング / 月刊バスケットボール",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月14日 第78回インカレ3位決定戦後インタビュー（新たな舞台での目標）",
+          "quote_ja": "またレベルが一段と上がったところでプレーさせていただけるので、今までに経験したことないようなこともたくさんあるだろうし、苦しいこともあると思うんですけどこの早稲田大学でできた４年間を思い出しながら苦しい時も自分で自分自身を鼓舞しながら頑張りたいなと思いますし、また上の舞台で早稲田の選手たちと戦えたら良いなと思います。",
+          "source_ja": "早稲田スポーツ",
+          "source_url": "https://wasedasports-sousupo.com/news/basketball/women-basketball/302989/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月7日 インカレ直前4年生対談（自身の強みについて）",
+          "quote_ja": "プレーは真都が言ってくれたのですが、大学の上のレベルになると、何か１つ武器を持っている選手が多い中で、それが良い悪いということではなく、他の選手よりもいろんな形で得点を取れることが私の強みかなと思っています。シュートは、高校の時はあんまりスリーとかそんなに練習もしていなかったですし、得意ではなかったのですが、大学に入ってすごく練習するようになって、まだ得意とまではいかないですが、そういう分野になってきたと思います。もともとドライブは得意な方だったので、いろんな形で点を取れる柔軟さは私の強みです。また、大学などの上のレベルになると、チームで個人技を教えてもらうことは少なくて、情報をいろんなところから集めて、自分で練習して身につけるっていう方法でないと、なかなか新しいことにチャレンジすることは難しいです。なので、真都と一緒に違うところに行ってバスケを教えてもらったり、共通の人に教えてもらったりしました。常に新しい技や得点の取り方にチャレンジしていく柔軟さも、他の選手よりもできる私の強みだと思っています。",
+          "source_ja": "早稲田スポーツ",
+          "source_url": "https://wasedasports-sousupo.com/infeature/302510/"
+        },
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年5月3日 第60回関東大学女子選手権大会・拓殖大戦後インタビュー（34得点・大会得点王獲得時）",
+          "quote_ja": "菊池がフェイスガードをされていたので、自分のところで崩してキックアウトしていこうと思っていました。個人的には、もっと３ポイントシュートのアテンプトを増やせたかなと思います。",
+          "source_ja": "早稲田スポーツ",
+          "source_url": "https://wasedasports-sousupo.com/news/basketball/women-basketball/290984/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "minami_hikaru",
+      "name_ja": "美浪 ひかる",
+      "name_en": "Hikaru Minami",
+      "kana": "ミナミ ヒカル",
+      "court_name": null,
+      "team_name": "SMBC TOKYO SOLUA",
+      "division": "future",
+      "背番号": "21",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PF",
+      "height_cm": 177,
+      "height_range_cm": null,
+      "height_note_ja": "SMBC TOKYO SOLUA公式・JUBF公式（インカレ2023〜2025）・JBA公式（2022年U18代表キャンプ／2023-24皇后杯）・武庫川女子大バスケ部公式のすべてで177cmと一致している（高校3年時のウインターカップ2022専門誌名鑑のみ178cm表記）。",
+      "pos_history_ja": "高校:SF/PF（U18代表キャンプ:F） → 大学:PF（1年次皇后杯:C） → Wリーグ:PF",
+      "birth_date": "2004/05/21",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "安城学園高等学校",
+      "university": "武庫川女子大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://solua.smbc.co.jp/news/20261216/",
+      "join_note_ja": "2026/12/16発表「アーリーエントリーのお知らせ」（https://solua.smbc.co.jp/news/20261216/）",
+      "tagline_ja": "177cmで内外をこなす、リバウンド力に長けたストレッチPF",
+      "awards_ja": [
+        "2026年度 全関西大学女子バスケットボールリーグ戦 1部 優秀選手賞",
+        "2022年度 バスケットボール女子U18日本代表チーム エントリーキャンプ参加"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "177cmのサイズと身体能力で内外をこなす、リバウンド力に長けたストレッチPF。",
+      "style_headline_ja": "177cmのサイズと身体能力で内外をこなす、リバウンド力に長けたストレッチPF",
+      "style_points_ja": [
+        "内外兼用のオールラウンド攻撃：177cmのPFながら3ポイント・ドライブ・ポストプレーを幅広くこなし、インカレ2025江戸川大戦でも3ポイントで応戦するなど外角から得点できるほか、関西学院大との大学公式戦では2P 8/17・3P 2/8で23得点12リバウンドを記録した。",
+        "強度の高いリバウンド力：高校3年時のU18日清食品トップリーグ2022でリバウンド部門7位（平均8.9本、計62本）に入り、単試合20リバウンドや大学公式戦でのダブルダブルも記録するボードへの強さが光る。",
+        "世代トップ水準の経験値：高校3年次に2022年度女子U18日本代表エントリーキャンプへ招集され、大学4年次には2026年度全関西大学女子1部リーグ優秀選手賞を受賞した実績を持つ。"
+      ],
+      "style_snapshot": {
+        "title_ja": "公式主要大会・皇后杯 平均得点（PTS）",
+        "note_ja": "JUBF・JBA公式記録に基づく出場大会の平均得点（いずれも1試合敗退のため単試合実績）。4年次の2026年度全関西1部リーグは個人平均得点非公開（優秀選手賞受賞）。",
+        "type": "vbars",
+        "max_val": 8,
+        "items": [
+          {
+            "label_ja": "皇后杯2023-24",
+            "sub_ja": "1試合出場・1.0 REB",
+            "val": 2.0,
+            "val_text": "2.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "皇后杯2024-25",
+            "sub_ja": "1試合出場・4.0 REB",
+            "val": 1.0,
+            "val_text": "1.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "1試合先発・6.0 REB・2.0 STL",
+            "val": 5.0,
+            "val_text": "5.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / SMBC TOKYO SOLUA公式 / JBA公式 / JUBF公式 / 関西女子学生バスケットボール連盟公式 / 武庫川女子大学バスケットボール部公式 / 月刊バスケットボール / バスケットボールキング / J SPORTS / BASKET+",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 SMBC TOKYO SOLUA アーリーエントリー加入発表時コメント",
+          "quote_ja": "チームに少しでも貢献できるように、ルーキーらしくフレッシュに頑張ります。",
+          "source_ja": "SMBC TOKYO SOLUA 公式サイト",
+          "source_url": "https://solua.smbc.co.jp/news/20261216/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "umemura_nari",
+      "name_ja": "梅村 成理",
+      "name_en": "Nari Umemura",
+      "kana": "ウメムラ ナリ",
+      "court_name": null,
+      "team_name": "プレステージインターナショナル アランマーレ",
+      "division": "future",
+      "背番号": "24",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SG",
+      "height_cm": 164,
+      "height_range_cm": [
+        163,
+        164
+      ],
+      "height_note_ja": "Wリーグ・アランマーレ公式の身長は未確認のため、JUBF公式（インカレ2025・2026）および関東ブロックリーグ公式・WC2022名鑑の164cmを採用。JBA公式（2022年U18代表キャンプ）およびWC2021（J SPORTS）では163cm表記で1cmの差がある。",
+      "pos_history_ja": "高校:SG/SF（U18代表キャンプ:SG） → 大学:F → Wリーグ:SG",
+      "birth_date": "2004/08/09",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "明星学園高等学校",
+      "university": "日本女子体育大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": null,
+      "join_note_ja": "2026/12/16 WJBL公式発表「Wリーグ2026-27 アーリーエントリー選手のご案内」（https://www.wjbl.org/topics/detail?id=ebf0e7e8-731e-49c1-8a48-85a8b388330a ／クラブ公式発表URL未確認）",
+      "tagline_ja": "体勢不問のジャンプシュートと攻守の推進力が光る得点型SG",
+      "awards_ja": [
+        "2026年 第60回関東大学女子バスケットボール選手権大会 ベスト8賞",
+        "2022年度 バスケットボール女子U18日本代表チーム エントリーキャンプ参加"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "体勢を問わず決め切るジャンプシュートと攻守の推進力を兼備した得点型SG。",
+      "style_headline_ja": "体勢を問わず決め切るジャンプシュートと攻守の推進力を兼備した得点型SG",
+      "style_points_ja": [
+        "多彩なシュートとエース級の得点力：164cmながらあらゆる体勢から沈めるジャンプシュートを武器に、2026年関東大学女子選手権でベスト8賞（計31得点・7位）、同年の関東リーグ2部Aでも計186得点（9位）と日本女子体育大の攻撃を牽引した。",
+        "全国大会の接戦で光る勝負強さ：第78回インカレ（2026年）では全3試合に先発出場して平均12.0得点を記録し、園田学園大戦16得点、大阪体育大戦15得点と堅守速攻の起点として存在感を示した。",
+        "アシストとスティールも稼ぐ総合力：明星学園高3年時のU18日清食品トップリーグ2022では平均17.7得点（8位）に加え、アシスト4.7本（9位）・スティール2.3本（5位）と主要3部門でトップ10入りし、同年度の女子U18日本代表エントリーキャンプにも選出された。"
+      ],
+      "style_snapshot": {
+        "title_ja": "公式主要大会 平均得点（PTS）",
+        "note_ja": "JUBF公式ボックススコア全試合集計（2025・2026年インカレ各3試合）およびJBA公表集計（U18トップリーグ2022）に基づく平均得点。関東リーグ2部A（2025年計184点・2026年計186点）は出場試合数未確認のため未収録。",
+        "type": "vbars",
+        "max_val": 20,
+        "items": [
+          {
+            "label_ja": "U18トップリーグ2022",
+            "sub_ja": "3試合・計53点・大会得点8位",
+            "val": 17.7,
+            "val_text": "17.7",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "3試合全先発・計36点・2.3 AST",
+            "val": 12.0,
+            "val_text": "12.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "3試合全先発・計36点・4.0 REB",
+            "val": 12.0,
+            "val_text": "12.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / JBA公式 / JUBF公式 / 関東大学女子バスケットボール連盟公式 / 月刊バスケットボール / バスケットボールキング / J SPORTS",
+      "comments": [],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "okuhara_shiki",
+      "name_ja": "奥原 心希",
+      "name_en": null,
+      "kana": "オクハラ シキ",
+      "court_name": null,
+      "team_name": "広島イーグレッツ",
+      "division": "future",
+      "背番号": "5",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "SG",
+      "height_cm": 170,
+      "height_range_cm": [
+        168,
+        170
+      ],
+      "height_note_ja": "広島イーグレッツ公式では170cm（高校3年時のウインターカップ2022名鑑も170cm）。一方、JUBF公式のインカレ（2023・2025・2026年）は169cm、2026年1月の第49回李相佰盃第1次強化合宿招集リストでは168cmと公式媒体間で最大2cmの差がある。",
+      "pos_history_ja": "高校:PF（高3時一部PG表記あり） → 大学:F（李相佰盃強化合宿:F） → Wリーグ:SG",
+      "birth_date": "2004/09/14",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "東海大学付属諏訪高等学校",
+      "university": "日本体育大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://egrets.jp/news/2425/",
+      "join_note_ja": "2026/12/16発表「#5 奥原心希選手 契約合意(アーリーエントリー)のお知らせ」（https://egrets.jp/news/2425/）",
+      "tagline_ja": "関東1部3P王の柔らかいタッチと万能な繋ぎの大型シューター",
+      "awards_ja": [
+        "2026年 第76回関東大学女子バスケットボールリーグ戦 1部 3ポイント王（42本）",
+        "2026年度 第49回李相佰盃日韓学生バスケットボール競技大会 女子第1次強化合宿招集"
+      ],
+      "p3_evolution": null,
+      "style_summary_ja": "関東1部3P王の柔らかいシュートタッチとオールラウンドな繋ぎが光る大型シューター。",
+      "style_headline_ja": "関東1部3P王の柔らかいシュートタッチとオールラウンドな繋ぎが光る大型シューター",
+      "style_points_ja": [
+        "世代屈指の3ポイントシュート力：2026年関東大学女子1部リーグで42本を沈めて3ポイント王（得点ランキングも計196点で7位）に輝き、第78回インカレ白鷗大戦でも3P 6/11（22得点）と強豪相手に高確率で決め切った。",
+        "大舞台で安定する得点力とゲームメイク：インカレでは3年次（2025年）に平均16.0得点、4年次（2026年）に平均18.0得点と2年連続で日体大の主軸を担い、2026年桐蔭横浜大戦の7リバウンド7アシストなどパス・リバウンドでも貢献度が高い。",
+        "高い守備意識とリーダーシップ：東海大付諏訪高3年次には主将としてウインターカップ2022でチーム史上最高のベスト8入りを牽引し、12月26日時点の大会集計で合計スティール9本（3位タイ）を記録。大学でも2026年李相佰盃第1次強化合宿に招集された。"
+      ],
+      "style_snapshot": {
+        "title_ja": "公式主要大会 平均得点（PTS）",
+        "note_ja": "JUBF公式ボックススコア全試合集計（2025・2026年インカレ各2試合）に基づく平均得点。2026年関東1部リーグ（計196点・3P 42本）は個人出場試合数未確認のため未収録。",
+        "type": "vbars",
+        "max_val": 20,
+        "items": [
+          {
+            "label_ja": "インカレ2025",
+            "sub_ja": "2試合全先発・3P 37.5%・5.5 REB",
+            "val": 16.0,
+            "val_text": "16.0",
+            "group": "dom"
+          },
+          {
+            "label_ja": "インカレ2026",
+            "sub_ja": "2試合全先発・3P 47.1%・5.5 AST",
+            "val": 18.0,
+            "val_text": "18.0",
+            "group": "dom"
+          }
+        ],
+        "legend_ja": [
+          {
+            "group": "dom",
+            "label_ja": "国内大会"
+          }
+        ]
+      },
+      "scouting_source_ja": "WJBL公式 / 広島イーグレッツ公式 / JUBF公式 / 関東大学女子バスケットボール連盟公式 / 月刊バスケットボール / バスケットボールキング / J SPORTS",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 広島イーグレッツ 契約合意（アーリーエントリー）発表時コメント",
+          "quote_ja": "この度、広島イーグレッツに加入することになりました、奥原心希です。憧れであるWリーグでの第一歩を、広島でスタートできることをとても嬉しく思います。自分の持ち味を最大限に発揮し、どんなときもチームの勝利のために、自分にできることを全力でやり抜きます。これまで支えてくださったすべての方々への感謝を忘れず、広島イーグレッツの一員として戦えることに誇りと責任を持ち、精一杯頑張ります。応援よろしくお願いいたします！",
+          "source_ja": "広島イーグレッツ 公式サイト",
+          "source_url": "https://egrets.jp/news/2425/"
+        }
+      ],
+      "tournaments": {},
+      "intl_archive": null
+    },
+    {
+      "id": "kumakura_niko",
+      "name_ja": "熊倉 日向",
+      "name_en": null,
+      "kana": "クマクラ ニコ",
+      "court_name": null,
+      "team_name": "新潟アルビレックスBBラビッツ",
+      "division": "future",
+      "背番号": "90",
+      "is_early_entry": true,
+      "entry_group": "university",
+      "pos": "PG",
+      "height_cm": 165,
+      "height_range_cm": [
+        164,
+        165
+      ],
+      "height_note_ja": "新潟アルビレックスBBラビッツ公式では165cm（JUBFインカレ2023・新人インカレ2023も165cm）。一方、JUBFインカレ2025・2026公式ロスターでは164cmと1cmの差がある（高校2年時のWC2021・J SPORTS掲載は163cm）。",
+      "pos_history_ja": "高校:SG → 大学:G（4年次インカレ:F） → Wリーグ:PG",
+      "birth_date": "2004/12/03",
+      "birth_date_note_ja": "",
+      "blood_type": null,
+      "from_pref": null,
+      "junior_high": null,
+      "high_school": "新潟県立新潟中央高等学校",
+      "university": "松蔭大学",
+      "stats_tier": "profile_only",
+      "sample_games": 0,
+      "default_tournament_id": null,
+      "stats_note_ja": null,
+      "stats_disclaimer_ja": null,
+      "release_url": "https://www.albirexbb-rabbits.com/?p=31740",
+      "join_note_ja": "2026/12/16発表「【アーリーエントリー選手加入のお知らせ】」（https://www.albirexbb-rabbits.com/?p=31740）",
+      "tagline_ja": "スピードドライブと高確率3Pで流れを変える地元出身PG",
+      "awards_ja": [],
+      "p3_evolution": null,
+      "style_summary_ja": "スピードを活かしたドライブインと高確率の3Pで流れを変える地元出身PG。",
+      "style_headline_ja": "スピードを活かしたドライブインと高確率の3Pで流れを変える地元出身PG",
+      "style_points_ja": [
+        "スピードに乗ったドライブと爆発力：新潟中央高時代から「スピードを生かしたドライブイン」を武器とし、2026年関東大学女子リーグ2部Aではベンチ出場から28分28秒で27得点（3P 3/4・2P 7/11・FT 4/6）、別試合でも17分50秒で11得点（3P 3/4）を挙げるなど、短時間で得点を量産するパンチ力を持つ。",
+        "複数ポジションの対応経験：高校時代はSG、松蔭大では1〜3年次にG、4年次インカレではF登録とウイング〜ガードを幅広く経験し、WリーグではPGとして新境地を担う。",
+        "地元・新潟での再出発と粘り強い守備意識：新潟中央高3年次にはインターハイ県予選決勝で強豪・開志国際を粘り強いディフェンスで2点差（53-55）まで追い詰めたチームの一員として名を連ね、故郷・新潟のクラブで高校2年次と同じ背番号90を背負う。"
+      ],
+      "style_snapshot": null,
+      "scouting_source_ja": "WJBL公式 / 新潟アルビレックスBBラビッツ公式 / JUBF公式 / 関東大学女子バスケットボール連盟公式 / 月刊バスケットボール / J SPORTS / スポーツナビ",
+      "comments": [
+        {
+          "speaker_role": "player",
+          "speaker_ja": "本人",
+          "context_ja": "2026年12月16日 新潟アルビレックスBBラビッツ アーリーエントリー選手加入発表時コメント",
+          "quote_ja": "この度、新潟アルビレックスBBラビッツでプレーさせていただくことになりました、熊倉 日向（くまくら にこ）です。地元新潟でプレーできることに感謝し、これまで支えてくださった方々に恩返しができるよう、日々努力をしていきたいと思います。自分らしく笑顔でバスケットを楽しみながら、常に挑戦する気持ちを忘れず、たくさん成長した姿をお見せできるよう全力で頑張ります！応援よろしくお願いします！",
+          "source_ja": "新潟アルビレックスBBラビッツ 公式サイト",
+          "source_url": "https://www.albirexbb-rabbits.com/?p=31740"
+        }
+      ],
+      "tournaments": {},
       "intl_archive": null
     }
   ]
