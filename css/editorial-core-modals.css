@@ -1,0 +1,2796 @@
+/* === [EDITORIAL] shared-tokens-and-utilities (v1) === */
+:root {
+/*     紙面・背景 */
+    --ed-bg-body: var(--fc-bg-body, #EFECE6);
+    --ed-surface-bg: var(--paper-surface-bg, #F6F4EF);
+    --ed-card-bg: #FFFFFF;
+    --ed-card-bg-hover: #F2F0EB;
+    --ed-card-bg-hover-strong: #ECEAE3;
+    --ed-card-bg-elevated: #FFFFFF;
+    --ed-mvp-bg: #FBF9F5;
+    --ed-input-bg: rgba(255, 255, 255, 0.56);
+
+/*     文字・インク・装飾 */
+    --ed-ink: #182936;
+    --ed-ink-eyebrow: #263844;
+    --ed-ink-sub: rgba(24, 41, 54, 0.78);
+    --ed-ink-muted: #3E4756;
+    --ed-vbar-bg: rgba(24, 41, 54, 0.35);
+    --ed-eyebrow-font: var(--fc-font-en-script, 'Cormorant Garamond', Georgia, serif);
+
+/*     アクセント */
+    --ed-accent-red: #8C343A;
+    --ed-accent-red-border: #72282D;
+    --ed-accent-navy: #182936;
+    --ed-accent-green: #2E5E4E;
+
+/*     線・デボス・枠・角丸・影・フォーカス・バックドロップ */
+    --ed-hairline: rgba(64, 60, 52, 0.22);
+    --ed-hairline-light: #FFFFFF;
+    --ed-border-subtle: rgba(72, 66, 56, 0.18);
+    --ed-border-track: rgba(72, 66, 56, 0.24);
+    --ed-border-control: rgba(24, 41, 54, 0.30);
+    --ed-border-control-hover: rgba(24, 41, 54, 0.52);
+    --ed-radius: 0;
+    --ed-shadow-none: none;
+    --ed-shadow-elevated: 0 2px 10px rgba(38, 34, 28, 0.07), 0 1px 2px rgba(38, 34, 28, 0.04);
+    --ed-shadow-elevated-hover: 0 4px 14px rgba(38, 34, 28, 0.10), 0 1px 3px rgba(38, 34, 28, 0.05);
+    --ed-heading-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+    --ed-heading-sub-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    --ed-focus-color: #182936;
+    --ed-backdrop-bg: rgba(30, 34, 38, 0.28);
+    --ed-deboss-shadow-bottom: 0 1px 0 var(--ed-hairline-light);
+    --ed-deboss-shadow-top: inset 0 1px 0 var(--ed-hairline-light);
+    --ed-tex-opacity: 1;
+}
+
+html[data-theme="dark"] {
+    /* 紙面・背景（dark-mode.css の --dm-* に整合） */
+    --ed-bg-body: var(--dm-bg-body, #0D1117);
+    --ed-surface-bg: var(--dm-bg-card, #161B22);
+    --ed-card-bg: var(--dm-bg-subtle, #1E242C);
+    --ed-card-bg-hover: #252C35;
+    --ed-card-bg-hover-strong: rgba(255, 255, 255, 0.06);
+    --ed-card-bg-elevated: var(--dm-bg-card, #161B22);
+    --ed-mvp-bg: var(--dm-bg-card, #161B22);
+    --ed-input-bg: var(--dm-bg-subtle, #1E242C);
+
+    /* 文字・インク・装飾 */
+    --ed-ink: var(--text-primary, #E6EDF3);
+    --ed-ink-eyebrow: var(--text-secondary, #A5B1BF);
+    --ed-ink-sub: var(--text-secondary, #A5B1BF);
+    --ed-ink-muted: var(--text-muted, #8F9AA8);
+    --ed-vbar-bg: rgba(230, 237, 243, 0.35);
+
+    /* 線・デボス・枠・影・フォーカス・バックドロップ */
+    --ed-hairline: var(--dm-border-subtle, #30363D);
+    --ed-hairline-light: transparent;
+    --ed-border-subtle: var(--dm-border-subtle, #30363D);
+    --ed-border-track: var(--dm-border-subtle, #30363D);
+    --ed-border-control: var(--dm-border-subtle, #30363D);
+    --ed-border-control-hover: #484F58;
+    --ed-shadow-elevated: none;
+    --ed-shadow-elevated-hover: none;
+    --ed-heading-shadow: none;
+    --ed-heading-sub-shadow: none;
+    --ed-focus-color: #E6EDF3;
+    --ed-backdrop-bg: rgba(0, 0, 0, 0.52);
+    --ed-deboss-shadow-bottom: none;
+    --ed-deboss-shadow-top: none;
+    --ed-tex-opacity: 0;
+}
+
+/* --- 再利用共通クラス（他タブ・モーダル展開用／現時点ではHTML未付与） --- */
+.ed-section {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--ed-surface-bg);
+    background-image: none;
+    border-radius: var(--ed-radius);
+    box-shadow: var(--ed-shadow-none);
+}
+
+.ed-section::before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: var(--ed-radius);
+    background-color: transparent;
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    opacity: var(--ed-tex-opacity);
+    pointer-events: none;
+    z-index: 0;
+}
+
+html[data-theme="dark"] .ed-section::before {
+    display: none;
+}
+
+.ed-section--bg-direct {
+    background-color: var(--ed-surface-bg);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border-radius: var(--ed-radius);
+    box-shadow: var(--ed-shadow-none);
+}
+
+html[data-theme="dark"] .ed-section--bg-direct {
+    background-color: var(--ed-surface-bg);
+    background-image: none;
+}
+
+.ed-card {
+    background-color: var(--ed-card-bg);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid var(--ed-border-subtle);
+    border-radius: var(--ed-radius);
+    box-shadow: var(--ed-shadow-none);
+}
+
+html[data-theme="dark"] .ed-card {
+    background-color: var(--ed-card-bg);
+    background-image: none;
+}
+
+.ed-card--elevated {
+    background-color: var(--ed-card-bg-elevated);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid var(--ed-border-subtle);
+    border-radius: var(--ed-radius);
+    box-shadow: var(--ed-shadow-elevated);
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ed-card--elevated:hover {
+    box-shadow: var(--ed-shadow-elevated-hover);
+}
+
+html[data-theme="dark"] .ed-card--elevated {
+    background-color: var(--ed-card-bg-elevated);
+    background-image: none;
+}
+
+.ed-eyebrow {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(11.5px * var(--w-font-scale, 1));
+    letter-spacing: 0.09em;
+    color: var(--ed-ink-eyebrow);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+.ed-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ed-ink);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+.ed-title::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg);
+    border-radius: var(--ed-radius);
+    box-shadow: var(--ed-shadow-none);
+    flex-shrink: 0;
+}
+
+.ed-deboss-bottom {
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+.ed-deboss-top {
+    border-top: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-top);
+}
+
+.ed-deboss-hr {
+    border: none;
+    height: 1px;
+    background-color: var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+.ed-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background-color: var(--ed-card-bg);
+    color: var(--ed-ink);
+    border: 1px solid var(--ed-border-control);
+    border-radius: var(--ed-radius);
+    box-shadow: var(--ed-shadow-none);
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ed-btn:hover {
+    background-color: var(--ed-card-bg-hover);
+    border-color: var(--ed-border-control-hover);
+}
+
+.ed-btn:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius);
+}
+
+.ed-btn--danger {
+    background-color: var(--ed-accent-red);
+    border-color: var(--ed-accent-red-border);
+    color: #FFFFFF;
+}
+
+.ed-btn--danger:hover {
+    background-color: var(--ed-accent-red-border);
+    border-color: var(--ed-accent-red-border);
+    color: #FFFFFF;
+}
+
+.ed-btn--navy {
+    background-color: var(--ed-accent-navy);
+    border-color: var(--ed-accent-navy);
+    color: #FFFFFF;
+}
+
+.ed-btn--green {
+    background-color: var(--ed-accent-green);
+    border-color: var(--ed-accent-green);
+    color: #FFFFFF;
+}
+
+.ed-tab-track {
+    display: inline-flex;
+    padding: 0;
+    gap: 0;
+    background-color: var(--ed-card-bg);
+    border: 1px solid var(--ed-border-track);
+    border-radius: var(--ed-radius);
+    box-shadow: var(--ed-shadow-none);
+}
+
+.ed-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    background-color: transparent;
+    color: var(--ed-ink-eyebrow);
+    border: 1px solid var(--ed-border-control);
+    border-radius: var(--ed-radius);
+    box-shadow: var(--ed-shadow-none);
+}
+
+.ed-input {
+    background-color: var(--ed-input-bg);
+    color: var(--ed-ink);
+    border: 1px solid var(--ed-border-control);
+    border-radius: var(--ed-radius);
+    box-shadow: var(--ed-shadow-none);
+}
+
+.ed-input:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color);
+    outline-offset: 0;
+    border-color: var(--ed-border-control-hover);
+    border-radius: var(--ed-radius);
+}
+
+.ed-link-underline {
+    position: relative;
+    color: var(--ed-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--ed-ink);
+}
+
+.ed-link-underline:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius);
+}
+/* === [/EDITORIAL] shared-tokens-and-utilities (v1) === */
+
+/* === [EDITORIAL] home-card-tone-adjust === */
+/* HOME タブ（#tab-home）各カードの背景色を FUN Section と同じ #FAF9F5（--ed-card-bg-elevated）へ統一 */
+:root {
+    --ed-card-bg-bright: var(--ed-card-bg-elevated, #FFFFFF);
+}
+
+html[data-theme="dark"] {
+    --ed-card-bg-bright: var(--dm-bg-card, #161B22);
+}
+
+/* 1. 試合スコアボード：各試合カード（紙テクスチャ直接重ね・既存枠線 1px solid rgba(72,66,56,0.14) 維持） */
+body.french-casual-theme #tab-home #home-match-center .mc-game-card,
+body.french-casual-theme #tab-home #home-match-center .mc-game-card.is-future {
+    background-color: var(--ed-card-bg-bright);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* 2. 高卒3選手クイックカード（.ee-quick-card：::before 紙テクスチャ opacity 0.85 維持＋境界溶け防止の極薄枠線） */
+body.french-casual-theme #tab-home .ee-quick-card {
+    background-color: var(--ed-card-bg-bright);
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-home .ee-quick-card:hover,
+body.french-casual-theme #tab-home .ee-quick-card.is-current {
+    border: 1px solid rgba(72, 66, 56, 0.22);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* 3. MATCHDAY LEADERS 大枠カード（W PREMIER / W FUTURE：紙テクスチャ直接重ね維持＋境界溶け防止の極薄枠線） */
+body.french-casual-theme #tab-home #home-awards-section .ma-capture-area,
+body.french-casual-theme #tab-home #home-awards-section .is-premier .ma-capture-area,
+body.french-casual-theme #tab-home #home-awards-section .is-future .ma-capture-area {
+    background-color: var(--ed-card-bg-bright);
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* 4. 公式動画ピックアップ：各動画カード（紙テクスチャ直接重ね・既存枠線 1px solid rgba(72,66,56,0.14) 維持） */
+body.french-casual-theme #tab-home section#home-video-section .hv-main-card,
+body.french-casual-theme #tab-home section#home-video-section .hv-sub-card {
+    background-color: var(--ed-card-bg-bright);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* 5. 部門リーダー TOP 5：各ランキングカード（紙テクスチャ直接重ね・既存枠線 1px solid rgba(72,66,56,0.14) 維持） */
+body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card,
+body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card.is-original,
+body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card.is-metric-original,
+body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card.is-emerald-original,
+body.french-casual-theme #tab-home div.card-section.home-leaders-section > .home-top5-grid > .home-top5-card.leaders-top5-card {
+    background-color: var(--ed-card-bg-bright);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* 6. 最新ニュース：各記事行（#FAF9F5＋::before 紙テクスチャ層＋エンブレム/画像保護＋極薄枠線） */
+body.french-casual-theme #tab-home div#home-news-section .home-news-item {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--ed-card-bg-bright);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.14);
+    border-radius: 0;
+    box-shadow: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+body.french-casual-theme #tab-home div#home-news-section .home-news-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    background-position: 96px 40px;
+    opacity: var(--paper-texture-card-opacity, 0.85);
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 0;
+}
+
+body.french-casual-theme #tab-home div#home-news-section .home-news-item:nth-child(2n)::before {
+    background-position: 244px 128px;
+}
+
+body.french-casual-theme #tab-home div#home-news-section .home-news-item > * {
+    position: relative;
+    z-index: 1;
+}
+
+body.french-casual-theme #tab-home div#home-news-section .home-news-item:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: rgba(72, 66, 56, 0.24);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ダークモード安全処理（全対象カードの既存ダーク配色・境界線を維持しライト色・テクスチャ漏れを遮断） */
+html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .home-news-item {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .home-news-item::before {
+    display: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .home-news-item:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: transparent;
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+}
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-game-card,
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-game-card.is-future {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .ee-quick-card {
+    background-color: #0D1117;
+    border: none;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .ee-quick-card:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-home .ee-quick-card.is-current {
+    background-color: #1D323E;
+    border: none;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-awards-section .ma-capture-area,
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-awards-section .is-premier .ma-capture-area,
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-awards-section .is-future .ma-capture-area {
+    background-color: var(--fc-bg-card, #161B22);
+    background-image: none;
+    border: none;
+    border-top: none;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home section#home-video-section .hv-main-card,
+html[data-theme="dark"] body.french-casual-theme #tab-home section#home-video-section .hv-sub-card {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card,
+html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card.is-original,
+html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card.is-metric-original,
+html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-card.is-emerald-original,
+html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section > .home-top5-grid > .home-top5-card.leaders-top5-card {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+/* === [/EDITORIAL] home-card-tone-adjust === */
+
+/* === [EDITORIAL] home-stats-cta-banner === */
+/* HOME タブ「Standings & Stats」バナー（.home-stats-cta-banner）の新エディトリアルデザイン統一 */
+body.french-casual-theme #tab-home .home-stats-cta-banner {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    background-position: 210px 48px;
+    border: none;
+    border-top: none;
+    border-left: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 26px 28px;
+    color: var(--ed-ink, #182936);
+    transform: none;
+}
+
+body.french-casual-theme #tab-home .home-stats-cta-banner:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: none;
+    border-top: none;
+    border-left: none;
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-home .home-stats-cta-banner:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: 0;
+}
+
+body.french-casual-theme #tab-home .home-stats-cta-banner .home-stats-cta-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 6px;
+}
+
+body.french-casual-theme #tab-home .home-stats-cta-banner .french-kicker {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(11.5px * var(--w-font-scale, 1));
+    letter-spacing: 0.09em;
+    color: var(--ed-ink-eyebrow, #263844);
+    text-shadow: none;
+}
+
+body.french-casual-theme #tab-home .home-stats-cta-banner .home-stats-cta-kicker {
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    color: var(--ed-ink, #182936);
+    font-weight: 600;
+    padding: 2px 9px;
+}
+
+body.french-casual-theme #tab-home .home-stats-cta-banner .home-stats-cta-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+    padding-bottom: 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+body.french-casual-theme #tab-home .home-stats-cta-banner .home-stats-cta-title::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    border-radius: 0;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme #tab-home .home-stats-cta-banner .home-stats-cta-desc {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    text-shadow: none;
+}
+
+body.french-casual-theme #tab-home .home-stats-cta-banner .home-stats-cta-action {
+    border-radius: 0;
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+    padding: 8px 16px;
+    font-weight: 600;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+body.french-casual-theme #tab-home .home-stats-cta-banner:hover .home-stats-cta-action {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+@media (max-width: 768px) {
+    body.french-casual-theme #tab-home .home-stats-cta-banner {
+        padding: 20px 16px 22px;
+    }
+}
+
+/* ダークモード安全処理（ライト色・白ハイライト・紙テクスチャ漏れを完全遮断） */
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    border-top: 1px solid var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner:hover {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border-color: #484F58;
+    border-top-color: #484F58;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner:focus-visible {
+    outline-color: var(--ed-focus-color, #E6EDF3);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner .french-kicker {
+    color: var(--text-secondary, #A5B1BF);
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner .home-stats-cta-kicker {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner .home-stats-cta-title {
+    color: var(--text-primary, #E6EDF3);
+    text-shadow: none;
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner .home-stats-cta-title::before {
+    background-color: rgba(230, 237, 243, 0.35);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner .home-stats-cta-desc {
+    color: var(--text-secondary, #A5B1BF);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner .home-stats-cta-action {
+    background-color: transparent;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-stats-cta-banner:hover .home-stats-cta-action {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: #484F58;
+    color: #F0F6FC;
+}
+/* === [/EDITORIAL] home-stats-cta-banner === */
+
+/* === [EDITORIAL] home-arrows-and-hover === */
+/* 1. アローボタン2種の角丸ゼロ・フラット化（案A-1）＋青系ホバー統一＋EEクイックカードホバー復活 */
+
+/* 1A. スコアボード横送りボタン（< / >）：match-center.css 後読みを上回る詳細度 */
+body.french-casual-theme #tab-home #home-match-center .mc-nav-btn {
+    width: 28px;
+    height: 36px;
+    border-radius: 0;
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.15s ease;
+}
+
+body.french-casual-theme #tab-home #home-match-center .mc-nav-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+
+body.french-casual-theme #tab-home #home-match-center .mc-nav-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-home #home-match-center .mc-nav-btn:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: 0;
+}
+
+/* 1B. ページトップへ戻るボタン（^）：全タブ共通パーツ */
+body.french-casual-theme #back-to-top-btn.back-to-top-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 0;
+    background-color: var(--ed-accent-navy, #182936);
+    background-image: none;
+    border: none;
+    color: #FFFFFF;
+    box-shadow: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background-color 0.16s ease;
+}
+
+body.french-casual-theme #back-to-top-btn.back-to-top-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.6;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+
+body.french-casual-theme #back-to-top-btn.back-to-top-btn:hover {
+    background-color: #243B4E;
+    background-image: none;
+    border: none;
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+body.french-casual-theme #back-to-top-btn.back-to-top-btn:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: 0;
+}
+
+/* 2. #tab-home 内の青系ホバーをエディトリアル紙面トーンへ統一 */
+/* 2A. 部門リーダー TOP 5：通常行・1位強調行（旧 #eff6ff / #93c5fd / 青影を撤去） */
+body.french-casual-theme #tab-home div.card-section.home-leaders-section .home-top5-row {
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+body.french-casual-theme #tab-home div.card-section.home-leaders-section .home-top5-row:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    background-image: none;
+    border-color: rgba(24, 41, 54, 0.36);
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-hero-row {
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-hero-row:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    background-image: none;
+    border-color: rgba(24, 41, 54, 0.36);
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-toggle-btn:hover,
+body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-close-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+/* 2B. 最新ニュース：残存していた青系リンク・ピル・フィルターホバー */
+body.french-casual-theme #tab-home div#home-news-section .news-filter-btn:not(.active):hover,
+body.french-casual-theme #tab-home div#home-news-section .news-official-all-link:hover,
+body.french-casual-theme #tab-home div#home-news-section .news-player-pill:hover,
+body.french-casual-theme #tab-home div#home-news-section .matchup-more-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-home div#home-news-section .home-news-link:hover .home-news-headline {
+    color: var(--ed-ink, #182936);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* 3. アーリーエントリー高卒3選手カード（.ee-quick-card）のホバー効果復活 */
+body.french-casual-theme #tab-home .ee-quick-card {
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+body.french-casual-theme #tab-home .ee-quick-card:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: rgba(24, 41, 54, 0.42);
+    border-radius: 0;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+body.french-casual-theme #tab-home .ee-quick-card:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: 0;
+}
+
+/* 4. ダークモード安全処理（ライト色・紙テクスチャの漏れを遮断） */
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-nav-btn {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-nav-btn:hover {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    border-color: #484F58;
+    color: #F0F6FC;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-match-center .mc-nav-btn:focus-visible {
+    outline-color: var(--ed-focus-color, #E6EDF3);
+}
+
+html[data-theme="dark"] body.french-casual-theme #back-to-top-btn.back-to-top-btn {
+    background-color: #2D3947;
+    background-image: none;
+    border: 1px solid rgba(230, 237, 243, 0.28);
+    color: #E6EDF3;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #back-to-top-btn.back-to-top-btn:hover {
+    background-color: #3A495B;
+    border-color: rgba(230, 237, 243, 0.44);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #back-to-top-btn.back-to-top-btn:focus-visible {
+    outline-color: var(--ed-focus-color, #E6EDF3);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .home-top5-row:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-hero-row:hover {
+    background-color: #242C36;
+    background-image: none;
+    border-color: rgba(230, 237, 243, 0.28);
+    box-shadow: none;
+    transform: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-toggle-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-home div.card-section.home-leaders-section .leaders-top5-close-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .news-filter-btn:not(.active):hover,
+html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .news-official-all-link:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .news-player-pill:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .matchup-more-btn:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.28);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home div#home-news-section .home-news-link:hover .home-news-headline {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .ee-quick-card:hover {
+    background-color: #1D323E;
+    background-image: none;
+    border: 1px solid rgba(230, 237, 243, 0.28);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .ee-quick-card:focus-visible {
+    outline-color: var(--ed-focus-color, #E6EDF3);
+}
+/* === [/EDITORIAL] home-arrows-and-hover === */
+
+/* === [EDITORIAL] footer-surface-sync === */
+/* フッター帯のライトモード背景色をヘッダー・HOME Section 大枠と統一（紙テクスチャ直接重ね・border-top・角丸ゼロ・影なし維持） */
+body.french-casual-theme .app-footer {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+}
+
+/* ダークモード安全確認（dark-mode.css 後読みの background 指定に干渉せず紙テクスチャ漏れを防止） */
+html[data-theme="dark"] body.french-casual-theme .app-footer {
+    background-image: none;
+}
+/* === [/EDITORIAL] footer-surface-sync === */
+
+/* === [EDITORIAL] modals === */
+/* サイト内モーダルウィンドウ群のエディトリアルデザイン（紙面フラット調・--ed-* / .ed-*）適用
+   - 除外・保護対象: ルールクイズモーダル内部のコート図解・ボール・O/D円・進捗円・ゲームUI丸み装飾、
+     動画プレーヤー本体（.vt-modal-player-wrap / #vt-modal-iframe）、星取表テーブル本体（紙テクスチャ非適用・sticky/横スクロール/勝敗色/盾SVG）、
+     正円アバター（.birthday-avatar 等）、ユニフォームSVG、エンブレムSVG、グラフSVG、公式素材 */
+
+/* 1. バックドロップ（共通 + 専用モーダル + 星取表 + ルールクイズ外枠） */
+body.french-casual-theme .modal-overlay,
+body.french-casual-theme #mc-detail-backdrop.mc-modal-backdrop,
+body.french-casual-theme #mc-matrix-backdrop.mc-mx-backdrop,
+body.french-casual-theme #vt-player-modal .vt-modal-backdrop,
+body.french-casual-theme #app-promo-modal-backdrop.ap-modal-backdrop,
+body.french-casual-theme #rq-modal-backdrop.rule-modal-backdrop,
+body.french-casual-theme #rq-master-backdrop.rule-modal-backdrop,
+body.french-casual-theme #rq-rewards-info-backdrop.rule-modal-backdrop {
+    background-color: var(--ed-backdrop-bg, rgba(30, 34, 38, 0.28));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* 2. モーダル本体パネル（直接重ね方式でスクロール・stickyヘッダー・上部ストライプを保護） */
+body.french-casual-theme .modal-overlay .modal-content,
+body.french-casual-theme #update-history-modal .modal-content.uh-modal-content,
+body.french-casual-theme #mc-detail-backdrop .mc-modal-dialog,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-dialog,
+body.french-casual-theme #vt-player-modal .vt-modal-dialog,
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-dialog,
+body.french-casual-theme #rq-modal-backdrop .rule-modal-dialog,
+body.french-casual-theme #rq-master-backdrop .rule-modal-dialog,
+body.french-casual-theme #rq-rewards-info-backdrop .rule-modal-dialog {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: 0 12px 32px rgba(24, 30, 36, 0.14);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #update-history-modal .modal-content.uh-modal-content .uh-modal-body {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+}
+
+/* 3. モーダルヘッダー・見出し・アイブロウ・デボス2段ヘアライン */
+body.french-casual-theme .modal-overlay .modal-header,
+body.french-casual-theme #update-history-modal .uh-modal-header,
+body.french-casual-theme #mc-detail-backdrop .mc-modal-topbar,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-head,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-toolbar,
+body.french-casual-theme #vt-player-modal .vt-modal-header,
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-header,
+body.french-casual-theme #rq-modal-backdrop .rule-modal-header,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-head {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border-bottom: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-bottom, 0 1px 0 #FFFFFF);
+}
+
+body.french-casual-theme .modal-overlay .modal-header .french-kicker,
+body.french-casual-theme #update-history-modal .uh-kicker,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-kicker,
+body.french-casual-theme #rq-rewards-info-backdrop .french-kicker {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.09em;
+    color: var(--ed-ink-eyebrow, #263844);
+    text-shadow: none;
+}
+
+body.french-casual-theme .modal-overlay .modal-header h2,
+body.french-casual-theme #update-history-modal .uh-title,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-title,
+body.french-casual-theme .glossary-cat-title,
+body.french-casual-theme #notice-modal .notice-section-title,
+body.french-casual-theme #notice-modal .notice-contact-form-title,
+body.french-casual-theme #vt-player-modal .vt-modal-title,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-title {
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+/* 旧ダブル縦ラインを単一 2px 左縦細線へ統一 */
+body.french-casual-theme .modal-overlay .modal-header h2::before,
+body.french-casual-theme .glossary-cat-title::before {
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    background-image: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #update-history-modal .uh-title,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 0;
+}
+
+body.french-casual-theme #update-history-modal .uh-title::before,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-title::before {
+    content: "";
+    position: static;
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    background-image: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme .glossary-cat-title,
+body.french-casual-theme #notice-modal .notice-section-title {
+    border-bottom: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-bottom, 0 1px 0 #FFFFFF);
+    padding-bottom: 6px;
+}
+
+/* 4. 閉じるボタン（×）の角丸ゼロ・フラット正方形統一 */
+body.french-casual-theme .modal-overlay .modal-close-btn,
+body.french-casual-theme #mc-detail-backdrop .mc-modal-close-btn,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-close-btn,
+body.french-casual-theme #vt-player-modal .vt-modal-close,
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close,
+body.french-casual-theme #twp-modal .twp-modal-close,
+body.french-casual-theme #rq-modal-backdrop .rm-close-btn,
+body.french-casual-theme #rq-master-backdrop .rm-close-btn,
+body.french-casual-theme #rq-rewards-info-backdrop .rm-close-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: var(--ed-radius, 0);
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+body.french-casual-theme .modal-overlay .modal-close-btn:hover,
+body.french-casual-theme #mc-detail-backdrop .mc-modal-close-btn:hover,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-close-btn:hover,
+body.french-casual-theme #vt-player-modal .vt-modal-close:hover,
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close:hover,
+body.french-casual-theme #twp-modal .twp-modal-close:hover,
+body.french-casual-theme #rq-modal-backdrop .rm-close-btn:hover,
+body.french-casual-theme #rq-master-backdrop .rm-close-btn:hover,
+body.french-casual-theme #rq-rewards-info-backdrop .rm-close-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme .modal-overlay .modal-close-btn:focus-visible,
+body.french-casual-theme #mc-detail-backdrop .mc-modal-close-btn:focus-visible,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-close-btn:focus-visible,
+body.french-casual-theme #vt-player-modal .vt-modal-close:focus-visible,
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close:focus-visible,
+body.french-casual-theme #twp-modal .twp-modal-close:focus-visible,
+body.french-casual-theme #rq-modal-backdrop .rm-close-btn:focus-visible,
+body.french-casual-theme #rq-master-backdrop .rm-close-btn:focus-visible,
+body.french-casual-theme #rq-rewards-info-backdrop .rm-close-btn:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* W+ PRESS 本紙モーダル（既存紙面調を保ちつつ操作ボタン角丸ゼロ整合） */
+body.french-casual-theme #wplus-newspaper-modal .hn-nav-btn,
+body.french-casual-theme #wplus-newspaper-modal .hn-close-btn {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+/* 5. YouTube 再生用モーダル（#vt-player-modal）内バッジ・ピル（動画埋め込み本体は保護） */
+body.french-casual-theme #vt-player-modal .vt-badge-cat,
+body.french-casual-theme #vt-player-modal .vt-badge-close,
+body.french-casual-theme #vt-player-modal .vt-badge-score,
+body.french-casual-theme #vt-player-modal .vt-chip-team,
+body.french-casual-theme #vt-player-modal .vt-chip-player {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #vt-player-modal .vt-badge-cat.is-highlight,
+body.french-casual-theme #vt-player-modal .vt-badge-close {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border-color: rgba(140, 52, 58, 0.36);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #vt-player-modal .vt-badge-cat.is-fullgame {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border-color: rgba(46, 94, 78, 0.36);
+    color: var(--ed-accent-green, #2E5E4E);
+}
+
+body.french-casual-theme #vt-player-modal .vt-chip-player {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border-color: rgba(140, 52, 58, 0.34);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #vt-player-modal .vt-chip-team:hover,
+body.french-casual-theme #vt-player-modal .vt-chip-player:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #vt-player-modal .vt-chip-team:focus-visible,
+body.french-casual-theme #vt-player-modal .vt-chip-player:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* 6. モーダル内汎用カード・ボタン・タグ・入力欄・ホバー統一（WIA+ / 用語集 / ご利用ガイド / 更新履歴） */
+body.french-casual-theme .modal-overlay .glossary-item-card,
+body.french-casual-theme .modal-overlay .wimpact-lead-box,
+body.french-casual-theme .modal-overlay .wimpact-glossary-card,
+body.french-casual-theme #wimpact-modal .wimpact-respect-note,
+body.french-casual-theme .modal-overlay .notice-lead-card,
+body.french-casual-theme .modal-overlay .notice-card,
+body.french-casual-theme #notice-modal .notice-contact-form-wrap,
+body.french-casual-theme #update-history-modal .uh-kpi-card,
+body.french-casual-theme #update-history-modal .uh-toolbar,
+body.french-casual-theme #update-history-modal .uh-entry-card,
+body.french-casual-theme #mc-detail-backdrop .mc-detail-hero,
+body.french-casual-theme #mc-detail-backdrop .mc-detail-section,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-progress-card,
+body.french-casual-theme #rq-master-backdrop .rq-ex-hero-card {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+/* WIA+ モーダル内部（比率バー・ルール枠・テーブル外枠・バッジ） */
+body.french-casual-theme #wimpact-modal .wimpact-ratio-bar {
+    border-radius: var(--ed-radius, 0);
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    box-shadow: none;
+}
+
+body.french-casual-theme #wimpact-modal .wimpact-ratio-bar .wr-seg {
+    border-radius: var(--ed-radius, 0);
+    text-shadow: none;
+}
+
+body.french-casual-theme #wimpact-modal .wimpact-rules-list {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #wimpact-modal .wimpact-respect-note {
+    border: 1px solid rgba(24, 41, 54, 0.24);
+}
+
+/* 用語集・WIA+ 共通テーブル外枠・数式枠・タグ（テーブルセル本体には紙テクスチャ非適用） */
+body.french-casual-theme #glossary-modal .glossary-table-wrap,
+body.french-casual-theme #wimpact-modal .glossary-table-wrap {
+    border-radius: var(--ed-radius, 0);
+    border: 1px solid rgba(72, 66, 56, 0.20);
+    box-shadow: none;
+    background-image: none;
+}
+
+body.french-casual-theme #glossary-modal .glossary-table thead th,
+body.french-casual-theme #wimpact-modal .glossary-table thead th {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    color: var(--ed-ink, #182936);
+    border-bottom: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    text-shadow: none;
+}
+
+body.french-casual-theme #glossary-modal .g-formula {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+body.french-casual-theme .modal-overlay .wimpact-pill-badge,
+body.french-casual-theme .modal-overlay .g-tag {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme .modal-overlay .g-tag.accent,
+body.french-casual-theme .modal-overlay .g-tag.wimpact,
+body.french-casual-theme .modal-overlay .wimpact-pill-badge {
+    border-color: rgba(140, 52, 58, 0.34);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme .modal-overlay .g-tag.green {
+    border-color: rgba(46, 94, 78, 0.36);
+    color: var(--ed-accent-green, #2E5E4E);
+}
+
+/* 更新履歴モーダル内部（カード4辺均一1px細枠・区切り・ディビジョン切替・バッジ・もっと見るボタン） */
+body.french-casual-theme #update-history-modal .uh-kpi-card,
+body.french-casual-theme #update-history-modal .uh-kpi-card--accent,
+body.french-casual-theme #update-history-modal .uh-kpi-card--gold {
+    border: 1px solid rgba(72, 66, 56, 0.16);
+}
+
+body.french-casual-theme #update-history-modal .uh-entry-card,
+body.french-casual-theme #update-history-modal .uh-entry-card.is-revision-only {
+    border: 1px solid rgba(72, 66, 56, 0.16);
+}
+
+body.french-casual-theme #update-history-modal .uh-entry-head {
+    border-bottom: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-bottom, 0 1px 0 #FFFFFF);
+}
+
+body.french-casual-theme #update-history-modal .uh-div-filter {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid var(--ed-border-track, rgba(72, 66, 56, 0.24));
+    border-radius: var(--ed-radius, 0);
+    padding: 2px;
+}
+
+body.french-casual-theme #update-history-modal .uh-div-btn {
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    box-shadow: none;
+}
+
+body.french-casual-theme #update-history-modal .uh-div-btn:hover:not(.is-active) {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #update-history-modal .uh-div-btn.is-active {
+    background-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #update-history-modal .uh-div-btn[data-div="future"].is-active {
+    background-color: var(--ed-accent-green, #2E5E4E);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #update-history-modal .uh-badge,
+body.french-casual-theme #update-history-modal .uh-sample-pill {
+    border-radius: var(--ed-radius, 0);
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #update-history-modal .uh-badge--new {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(24, 41, 54, 0.28);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #update-history-modal .uh-badge--revised {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border: 1px solid rgba(140, 52, 58, 0.34);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #update-history-modal .uh-badge--links {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border: 1px solid rgba(46, 94, 78, 0.34);
+    color: var(--ed-accent-green, #2E5E4E);
+}
+
+body.french-casual-theme #update-history-modal .uh-load-more-btn {
+    border-radius: var(--ed-radius, 0);
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+body.french-casual-theme #update-history-modal .uh-load-more-btn:hover:not(:disabled) {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+}
+
+/* ご利用ガイド（#notice-modal）内部（番号バッジ・入力欄・送信ボタン・リンク） */
+body.french-casual-theme #notice-modal .notice-num {
+    border-radius: var(--ed-radius, 0);
+    background-color: var(--ed-accent-navy, #182936);
+    background-image: none;
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+body.french-casual-theme #notice-modal .notice-num.danger {
+    background-color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #notice-modal .notice-num.green {
+    background-color: var(--ed-accent-green, #2E5E4E);
+}
+
+body.french-casual-theme #notice-modal .notice-form-input,
+body.french-casual-theme #notice-modal .notice-form-textarea {
+    border-radius: var(--ed-radius, 0);
+    background-color: var(--ed-input-bg, rgba(255, 255, 255, 0.56));
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+body.french-casual-theme #notice-modal .notice-form-input:focus-visible,
+body.french-casual-theme #notice-modal .notice-form-textarea:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 0;
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    box-shadow: none;
+}
+
+body.french-casual-theme #notice-modal .notice-form-submit {
+    border-radius: var(--ed-radius, 0);
+    background-color: var(--ed-accent-navy, #182936);
+    border: 1px solid var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+body.french-casual-theme #notice-modal .notice-form-submit:hover:not(:disabled) {
+    background-color: var(--ed-accent-red, #8C343A);
+    border-color: var(--ed-accent-red-border, #72282D);
+    color: #FFFFFF;
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #notice-modal .notice-ext-link {
+    color: var(--ed-ink, #182936);
+    border-radius: 0;
+}
+
+/* 星取表モーダル（#mc-matrix-backdrop）外枠・凡例・テーブル外枠（テーブル本体・sticky・勝敗色・盾SVGは保護） */
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-body {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+}
+
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-legend,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-legend-hint {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    border-left-color: var(--ed-hairline, rgba(64, 60, 52, 0.22));
+}
+
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-table-wrap {
+    border-radius: var(--ed-radius, 0);
+    border: 1px solid rgba(72, 66, 56, 0.22);
+    background-image: none;
+    box-shadow: none;
+}
+
+/* ルールクイズモーダル（外枠・汎用アクションボタンのみ統一／コート図解・ボール・O/D円・進捗円・丸みゲームUIは保護） */
+body.french-casual-theme #rq-modal-backdrop .rm-btn-primary,
+body.french-casual-theme #rq-modal-backdrop .rm-ctrl-btn,
+body.french-casual-theme #rq-modal-backdrop .rm-report-btn,
+body.french-casual-theme #rq-master-backdrop .rq-btn-gold,
+body.french-casual-theme #rq-master-backdrop .rq-btn-subtle,
+body.french-casual-theme #rq-master-backdrop .rq-btn-x,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-btn-subtle {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-ctrl-btn,
+body.french-casual-theme #rq-modal-backdrop .rm-report-btn,
+body.french-casual-theme #rq-master-backdrop .rq-btn-subtle,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-btn-subtle {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-ctrl-btn:hover,
+body.french-casual-theme #rq-modal-backdrop .rm-report-btn:hover,
+body.french-casual-theme #rq-master-backdrop .rq-btn-subtle:hover,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-btn-subtle:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme .modal-overlay .modal-header-glossary-btn,
+body.french-casual-theme .modal-overlay .notice-header-back-btn,
+body.french-casual-theme .modal-overlay .notice-bottom-back-btn,
+body.french-casual-theme .modal-overlay .notice-support-btn,
+body.french-casual-theme #mc-detail-backdrop .mc-back-btn,
+body.french-casual-theme #vt-player-modal .vt-modal-yt-link,
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text,
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-site-btn {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme .modal-overlay .modal-header-glossary-btn,
+body.french-casual-theme .modal-overlay .notice-header-back-btn,
+body.french-casual-theme .modal-overlay .notice-bottom-back-btn,
+body.french-casual-theme #mc-detail-backdrop .mc-back-btn,
+body.french-casual-theme #vt-player-modal .vt-modal-yt-link,
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme .modal-overlay .modal-header-glossary-btn:hover,
+body.french-casual-theme .modal-overlay .notice-header-back-btn:hover,
+body.french-casual-theme .modal-overlay .notice-bottom-back-btn:hover,
+body.french-casual-theme #mc-detail-backdrop .mc-back-btn:hover,
+body.french-casual-theme #vt-player-modal .vt-modal-yt-link:hover,
+body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+}
+
+/* モーダル内スクロールバー（WebKit系：角丸ゼロ・フラットツマミ） */
+body.french-casual-theme .modal-overlay .modal-body::-webkit-scrollbar,
+body.french-casual-theme #update-history-modal .uh-modal-body::-webkit-scrollbar,
+body.french-casual-theme #mc-detail-backdrop .mc-modal-body::-webkit-scrollbar,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-table-wrap::-webkit-scrollbar,
+body.french-casual-theme #vt-player-modal .vt-modal-dialog::-webkit-scrollbar,
+body.french-casual-theme #rq-modal-backdrop .rule-modal-body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+body.french-casual-theme .modal-overlay .modal-body::-webkit-scrollbar-thumb,
+body.french-casual-theme #update-history-modal .uh-modal-body::-webkit-scrollbar-thumb,
+body.french-casual-theme #mc-detail-backdrop .mc-modal-body::-webkit-scrollbar-thumb,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-table-wrap::-webkit-scrollbar-thumb,
+body.french-casual-theme #vt-player-modal .vt-modal-dialog::-webkit-scrollbar-thumb,
+body.french-casual-theme #rq-modal-backdrop .rule-modal-body::-webkit-scrollbar-thumb {
+    background-color: rgba(24, 41, 54, 0.24);
+    border-radius: 0;
+}
+
+/* 7. 「今週のバースデー選手一覧」（#birthday-list-modal）個別仕上げ */
+body.french-casual-theme #birthday-list-modal .bday-modal-group-head {
+    border-bottom: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-bottom, 0 1px 0 #FFFFFF);
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-group-title {
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-group-title::before {
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    background-image: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-group.is-today-group .bday-modal-group-title {
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-group.is-today-group .bday-modal-group-title::before {
+    background-color: rgba(140, 52, 58, 0.55);
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-group-count {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-group.is-today-group .bday-modal-group-count {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border: 1px solid rgba(140, 52, 58, 0.35);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-card {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-card:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: rgba(24, 41, 54, 0.42);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-card.is-today {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(140, 52, 58, 0.34);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-card.is-today:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border: 1px solid rgba(140, 52, 58, 0.56);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-card:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-card .bday-status-badge {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-card .bday-status-badge.is-today {
+    background-color: var(--ed-accent-red, #8C343A);
+    background-image: none;
+    border: 1px solid var(--ed-accent-red-border, #72282D);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-card .bday-status-badge.is-upcoming {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #birthday-list-modal .bday-modal-card .bday-status-badge.is-recent {
+    background-color: transparent;
+    border: 1px solid var(--ed-border-subtle, rgba(72, 66, 56, 0.18));
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+/* 保護確認: 背番号正円アバター（.birthday-avatar）は正円・紙テクスチャ非適用を維持 */
+body.french-casual-theme #birthday-list-modal .bday-modal-card .birthday-avatar {
+    border-radius: 50%;
+    background-image: none;
+}
+
+/* 8. ダークモード安全処理（ライト色・紙テクスチャ・#FFFFFFハイライト線・text-shadowの漏れを遮断） */
+html[data-theme="dark"] body.french-casual-theme .modal-overlay,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop.mc-modal-backdrop,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop.mc-mx-backdrop,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-modal-backdrop,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop.ap-modal-backdrop,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop.rule-modal-backdrop,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop.rule-modal-backdrop,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop.rule-modal-backdrop {
+    background-color: var(--ed-backdrop-bg, rgba(0, 0, 0, 0.52));
+}
+
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-content,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .modal-content.uh-modal-content,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .modal-content.uh-modal-content .uh-modal-body,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-modal-dialog,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-dialog,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-body,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-modal-dialog,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-dialog,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rule-modal-dialog,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rule-modal-dialog,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rule-modal-dialog {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-header,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-modal-header,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-modal-topbar,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-head,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-toolbar,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-modal-header,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-header,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rule-modal-header,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-head {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border-bottom: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-header .french-kicker,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-kicker,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-kicker,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .french-kicker {
+    color: var(--text-secondary, #A5B1BF);
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-header h2,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-title,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-title,
+html[data-theme="dark"] body.french-casual-theme .glossary-cat-title,
+html[data-theme="dark"] body.french-casual-theme #notice-modal .notice-section-title,
+html[data-theme="dark"] body.french-casual-theme #notice-modal .notice-contact-form-title,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-modal-title,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-title,
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-group-title {
+    color: var(--text-primary, #E6EDF3);
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-header h2::before,
+html[data-theme="dark"] body.french-casual-theme .glossary-cat-title::before,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-title::before,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-title::before,
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-group-title::before {
+    background-color: rgba(230, 237, 243, 0.35);
+}
+
+html[data-theme="dark"] body.french-casual-theme .glossary-cat-title,
+html[data-theme="dark"] body.french-casual-theme #notice-modal .notice-section-title,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-entry-head,
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-group-head {
+    border-bottom: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-close-btn,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-modal-close-btn,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-close-btn,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-modal-close,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close,
+html[data-theme="dark"] body.french-casual-theme #twp-modal .twp-modal-close,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-close-btn,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rm-close-btn,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rm-close-btn {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-close-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-modal-close-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-close-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-modal-close:hover,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close:hover,
+html[data-theme="dark"] body.french-casual-theme #twp-modal .twp-modal-close:hover,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-close-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rm-close-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rm-close-btn:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.28);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-close-btn:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-modal-close-btn:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-close-btn:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-modal-close:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-chip-team:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-chip-player:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #twp-modal .twp-modal-close:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-close-btn:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rm-close-btn:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rm-close-btn:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-card:focus-visible {
+    outline-color: var(--ed-focus-color, #E6EDF3);
+}
+
+/* ダーク: #vt-player-modal バッジ・ピル */
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-badge-cat,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-badge-close,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-badge-score,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-chip-team,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-chip-player {
+    background-color: #1E242C;
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-badge-cat.is-highlight,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-badge-close,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-chip-player {
+    border-color: rgba(212, 106, 113, 0.45);
+    color: #E58C92;
+}
+
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-badge-cat.is-fullgame {
+    border-color: rgba(52, 211, 153, 0.35);
+    color: #6EE7B7;
+}
+
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-chip-team:hover,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-chip-player:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.28);
+    color: #FFFFFF;
+}
+
+/* ダーク: 内側カード・テーブル外枠・フォーム・ボタン */
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .glossary-item-card,
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .wimpact-lead-box,
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .wimpact-glossary-card,
+html[data-theme="dark"] body.french-casual-theme #wimpact-modal .wimpact-respect-note,
+html[data-theme="dark"] body.french-casual-theme #wimpact-modal .wimpact-rules-list,
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .notice-lead-card,
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .notice-card,
+html[data-theme="dark"] body.french-casual-theme #notice-modal .notice-contact-form-wrap,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-kpi-card,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-toolbar,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-entry-card,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-hero,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-section,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-progress-card,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-ex-hero-card,
+html[data-theme="dark"] body.french-casual-theme #glossary-modal .g-formula {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #glossary-modal .glossary-table-wrap,
+html[data-theme="dark"] body.french-casual-theme #wimpact-modal .glossary-table-wrap,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-table-wrap {
+    border-color: var(--dm-border-subtle, #30363D);
+    background-image: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #glossary-modal .glossary-table thead th,
+html[data-theme="dark"] body.french-casual-theme #wimpact-modal .glossary-table thead th {
+    background-color: var(--dm-bg-card, #161B22);
+    color: var(--text-primary, #E6EDF3);
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .wimpact-pill-badge,
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .g-tag,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-badge--new,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-badge--revised,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-badge--links {
+    background-color: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+}
+
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-div-filter {
+    background-color: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-div-btn {
+    color: var(--text-secondary, #A5B1BF);
+}
+
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-div-btn:hover:not(.is-active) {
+    background-color: #242C36;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-load-more-btn,
+html[data-theme="dark"] body.french-casual-theme #notice-modal .notice-form-input,
+html[data-theme="dark"] body.french-casual-theme #notice-modal .notice-form-textarea,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-ctrl-btn,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-report-btn,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-btn-subtle,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-btn-subtle {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+}
+
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-load-more-btn:hover:not(:disabled),
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-ctrl-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-report-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-btn-subtle:hover,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-btn-subtle:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.28);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #notice-modal .notice-form-input:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #notice-modal .notice-form-textarea:focus-visible {
+    outline-color: var(--ed-focus-color, #E6EDF3);
+}
+
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-header-glossary-btn,
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .notice-header-back-btn,
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .notice-bottom-back-btn,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-back-btn,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-modal-yt-link,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+}
+
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .modal-header-glossary-btn:hover,
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .notice-header-back-btn:hover,
+html[data-theme="dark"] body.french-casual-theme .modal-overlay .notice-bottom-back-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-back-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #vt-player-modal .vt-modal-yt-link:hover,
+html[data-theme="dark"] body.french-casual-theme #app-promo-modal-backdrop .ap-modal-close-text:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.28);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-legend,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-legend-hint {
+    color: var(--text-secondary, #A5B1BF);
+    border-left-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-group.is-today-group .bday-modal-group-title {
+    color: #D46A71;
+}
+
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-group.is-today-group .bday-modal-group-title::before {
+    background-color: rgba(212, 106, 113, 0.65);
+}
+
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-group-count {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-secondary, #A5B1BF);
+}
+
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-group.is-today-group .bday-modal-group-count {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    border-color: rgba(212, 106, 113, 0.45);
+    color: #D46A71;
+}
+
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-card {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+}
+
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-card:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.28);
+}
+
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-card.is-today {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border: 1px solid rgba(212, 106, 113, 0.45);
+}
+
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-card.is-today:hover {
+    background-color: #242C36;
+    border: 1px solid rgba(212, 106, 113, 0.68);
+}
+
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-card .bday-status-badge.is-today {
+    background-color: #8C343A;
+    border-color: rgba(212, 106, 113, 0.55);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-card .bday-status-badge.is-upcoming {
+    background-color: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-secondary, #A5B1BF);
+}
+
+html[data-theme="dark"] body.french-casual-theme #birthday-list-modal .bday-modal-card .bday-status-badge.is-recent {
+    background-color: transparent;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-muted, #8F9AA8);
+}
+/* === [/EDITORIAL] modals === */
+
+/* === [EDITORIAL] global-card-border-and-brighter-paper === */
+/* 1. 更新履歴モーダル内側の試合結果枠・タグ群の角丸ゼロ統一（左色線廃止→4辺均一1px細枠） */
+body.french-casual-theme #update-history-modal .uh-game-row,
+body.french-casual-theme #update-history-modal .uh-empty,
+body.french-casual-theme #update-history-modal .uh-loading {
+    border-radius: var(--ed-radius, 0);
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    background-color: var(--ed-card-bg, #F8F7F4);
+    box-shadow: none;
+}
+
+body.french-casual-theme #update-history-modal .uh-div-tag,
+body.french-casual-theme #update-history-modal .uh-action-tag,
+body.french-casual-theme #update-history-modal .uh-artifact-chip,
+body.french-casual-theme #update-history-modal .uh-link-note {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #update-history-modal .uh-link-note {
+    border: 1px solid rgba(46, 94, 78, 0.28);
+}
+
+/* 2. ご利用ガイド（#notice-modal）本文内アイブロウ（Unofficial & Non-Profit 等）を統一アイブロウへ変更・番号バッジのにじみ防止 */
+body.french-casual-theme #notice-modal .modal-body .french-kicker {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(11.5px * var(--w-font-scale, 1));
+    letter-spacing: 0.09em;
+    color: var(--ed-ink-eyebrow, #263844);
+    text-shadow: none;
+}
+
+body.french-casual-theme #notice-modal .notice-num {
+    text-shadow: none;
+}
+
+/* 3. 星取表（#mc-matrix-backdrop）内の角丸ゼロ化（○/●勝敗記号・sticky・横スクロール・勝敗色・盾SVG・テーブル本体紙テクスチャ非適用は保護） */
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-row-rank,
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-col-rank {
+    border-radius: var(--ed-radius, 0);
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(72, 66, 56, 0.20);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-game-btn {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* 4. ダークモード安全処理（明るいライト色・紙テクスチャ・text-shadowの漏れを遮断） */
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-game-row,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-empty,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-loading {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-link-note {
+    border-color: rgba(52, 211, 153, 0.32);
+}
+
+html[data-theme="dark"] body.french-casual-theme #notice-modal .modal-body .french-kicker {
+    color: var(--text-secondary, #A5B1BF);
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-row-rank,
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-col-rank {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-game-btn {
+    border-radius: var(--ed-radius, 0);
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+}
+/* === [/EDITORIAL] global-card-border-and-brighter-paper === */
+
+/* === [EDITORIAL] rule-quiz-modals === */
+/* ルールクイズ3モーダル（#rq-modal-backdrop / #rq-master-backdrop / #rq-rewards-info-backdrop）内部全体
+   - 保護対象: コート図解・作戦ボード（#rq-modal-board-host / .board-2d-frame / .board-2d-svg）、
+     O/D正円マーカー（.rm-dot-o / .rm-dot-d）、ボール、円・弧・矢印、.rq-master-emblem、進捗リングSVG、
+     内部スクロール（overflow-y: auto）・position: sticky・進行アニメーション */
+
+/* 1. 3モーダル共通：本体パネル・ヘッダー・本文・閉じるボタン（最新ライトトーン） */
+body.french-casual-theme #rq-modal-backdrop .rule-modal-dialog,
+body.french-casual-theme #rq-master-backdrop .rule-modal-dialog,
+body.french-casual-theme #rq-rewards-info-backdrop .rule-modal-dialog {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: 0 12px 32px rgba(24, 30, 36, 0.14);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #rq-modal-backdrop .rule-modal-body,
+body.french-casual-theme #rq-master-backdrop .rq-master-body,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-body {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #rq-modal-backdrop .rule-modal-header,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-head {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border-bottom: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-bottom, 0 1px 0 #FFFFFF);
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-close-btn,
+body.french-casual-theme #rq-master-backdrop .rm-close-btn,
+body.french-casual-theme #rq-rewards-info-backdrop .rm-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--ed-radius, 0);
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* 2. #rq-modal-backdrop（クイズ本編・解説） */
+body.french-casual-theme #rq-modal-backdrop .rm-head-meta .french-kicker {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(11.5px * var(--w-font-scale, 1));
+    letter-spacing: 0.09em;
+    color: var(--ed-ink-eyebrow, #263844);
+    text-shadow: none;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-case-title {
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-case-question,
+body.french-casual-theme #rq-modal-backdrop .rm-summary {
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-points,
+body.french-casual-theme #rq-modal-backdrop .rm-report-note,
+body.french-casual-theme #rq-modal-backdrop .rm-legend {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-daily-badge,
+body.french-casual-theme #rq-modal-backdrop .rm-solved-badge,
+body.french-casual-theme #rq-modal-backdrop .rm-bonus-done-note {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink-eyebrow, #263844);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-solved-badge,
+body.french-casual-theme #rq-modal-backdrop .rm-bonus-done-note {
+    border-color: rgba(46, 94, 78, 0.36);
+    color: var(--ed-accent-green, #2E5E4E);
+}
+
+body.french-casual-theme #rq-modal-backdrop.is-ex-mode .rm-daily-badge {
+    background-color: var(--ed-accent-navy, #182936);
+    border-color: #9E7E45;
+    color: #F3E5C2;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-stage-bar {
+    border-top: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-top, inset 0 1px 0 #FFFFFF);
+}
+
+/* 選択肢ボタン（通常 / hover / 正解 / 不正解 / 無効） */
+body.french-casual-theme #rq-modal-backdrop .rm-choice-btn {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-choice-btn:hover:not(:disabled) {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-choice-btn:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-choice-idx {
+    border-radius: var(--ed-radius, 0);
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border: 1px solid rgba(72, 66, 56, 0.28);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-choice-btn.is-correct {
+    background-color: rgba(46, 94, 78, 0.10);
+    border: 1px solid rgba(46, 94, 78, 0.55);
+    color: #1E4438;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-choice-btn.is-correct .rm-choice-idx {
+    background-color: var(--ed-accent-green, #2E5E4E);
+    border-color: var(--ed-accent-green, #2E5E4E);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-choice-btn.is-wrong {
+    background-color: rgba(140, 52, 58, 0.10);
+    border: 1px solid rgba(140, 52, 58, 0.55);
+    color: #6E2429;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-choice-btn.is-wrong .rm-choice-idx {
+    background-color: var(--ed-accent-red, #8C343A);
+    border-color: var(--ed-accent-red-border, #72282D);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-choice-badge,
+body.french-casual-theme #rq-modal-backdrop .rm-verdict-tag {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-choice-badge.is-correct-badge,
+body.french-casual-theme #rq-modal-backdrop .rm-verdict-tag.ok {
+    background-color: var(--ed-accent-green, #2E5E4E);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-choice-badge.is-wrong-badge,
+body.french-casual-theme #rq-modal-backdrop .rm-verdict-tag.ng {
+    background-color: var(--ed-accent-red, #8C343A);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-verdict-text.ok {
+    color: var(--ed-accent-green, #2E5E4E);
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-verdict-text.ng {
+    color: var(--ed-accent-red, #8C343A);
+}
+
+/* 解説カード・観戦ポイント枠（4辺均一1px細枠・左太線アクセント廃止） */
+body.french-casual-theme #rq-modal-backdrop .rm-explanation {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-watch-tip {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(158, 126, 69, 0.36);
+    border-radius: var(--ed-radius, 0);
+    color: #544222;
+    box-shadow: none;
+}
+
+/* アクションボタン */
+body.french-casual-theme #rq-modal-backdrop .rm-btn-primary,
+body.french-casual-theme #rq-modal-backdrop .rm-btn-bonus {
+    background-color: var(--ed-accent-navy, #182936);
+    background-image: none;
+    border: 1px solid var(--ed-accent-navy, #182936);
+    border-radius: var(--ed-radius, 0);
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-btn-primary:hover,
+body.french-casual-theme #rq-modal-backdrop .rm-btn-bonus:hover {
+    background-color: #243B4E;
+    border-color: #243B4E;
+    color: #FFFFFF;
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #rq-modal-backdrop .rm-report-row {
+    border-top: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+    box-shadow: var(--ed-deboss-shadow-top, inset 0 1px 0 #FFFFFF);
+}
+
+/* 3. #rq-master-backdrop（マスター・図鑑／EX） */
+body.french-casual-theme #rq-master-backdrop .rq-master-tabs {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border-bottom: 1px solid var(--ed-hairline, rgba(64, 60, 52, 0.22));
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-master-tab {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    background-color: transparent;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-master-tab:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-master-tab.active {
+    background-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+}
+
+/* 検索・カテゴリ下線タブ */
+body.french-casual-theme #rq-master-backdrop .rq-enc-search {
+    border-radius: var(--ed-radius, 0);
+    background-color: var(--ed-input-bg, rgba(255, 255, 255, 0.56));
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-enc-search:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 0;
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-enc-cat-btn {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+    background-color: transparent;
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-enc-cat-btn:hover {
+    background-color: transparent;
+    color: var(--ed-ink, #182936);
+    border-bottom-color: rgba(24, 41, 54, 0.36);
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-enc-cat-btn.active {
+    background-color: transparent;
+    color: var(--ed-ink, #182936);
+    border-bottom-color: var(--ed-accent-red, #8C343A);
+}
+
+/* 図鑑・EXアイテムカード（4辺均一1px細枠） */
+body.french-casual-theme #rq-master-backdrop .rq-enc-item,
+body.french-casual-theme #rq-master-backdrop .rq-ex-teaser-card,
+body.french-casual-theme #rq-master-backdrop .rq-enc-empty {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-enc-item:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: rgba(24, 41, 54, 0.38);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-ex-item.is-solved {
+    background-color: rgba(46, 94, 78, 0.06);
+    border-color: rgba(46, 94, 78, 0.38);
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-enc-num,
+body.french-casual-theme #rq-master-backdrop .rq-enc-cat,
+body.french-casual-theme #rq-master-backdrop .rq-enc-play-tag,
+body.french-casual-theme #rq-master-backdrop .rq-ex-pill,
+body.french-casual-theme #rq-master-backdrop .rq-ex-status-badge {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-ex-hero-card {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.20);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-ex-progress-track,
+body.french-casual-theme #rq-master-backdrop .rq-ex-progress-bar {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-ex-progress-track {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border: 1px solid rgba(72, 66, 56, 0.20);
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-ex-progress-bar {
+    background-color: #9E7E45;
+    background-image: none;
+}
+
+/* ゴールド／アクションボタン（派手なグラデ・影・大角丸を抑制） */
+body.french-casual-theme #rq-master-backdrop .rq-btn-gold {
+    background-color: #9E7E45;
+    background-image: none;
+    border: 1px solid #7C602D;
+    border-radius: var(--ed-radius, 0);
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-btn-gold:hover {
+    background-color: #7C602D;
+    border-color: #634C22;
+    color: #FFFFFF;
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-btn-x {
+    background-color: var(--ed-accent-navy, #182936);
+    background-image: none;
+    border: 1px solid var(--ed-accent-navy, #182936);
+    border-radius: var(--ed-radius, 0);
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-btn-x:hover {
+    background-color: #243B4E;
+    border-color: #243B4E;
+    box-shadow: none;
+    transform: none;
+}
+
+/* 4. #rq-rewards-info-backdrop（報酬・実績案内） */
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-title {
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+}
+
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-progress-card,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-feature-item {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-progress-text,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-feature-item h3 {
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-feature-item p {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-progress-rem {
+    color: var(--ed-accent-green, #2E5E4E);
+}
+
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-progress-track {
+    border-radius: var(--ed-radius, 0);
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border: 1px solid rgba(72, 66, 56, 0.20);
+    box-shadow: none;
+}
+
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-progress-bar {
+    border-radius: var(--ed-radius, 0);
+    background-color: var(--ed-accent-green, #2E5E4E);
+    background-image: none;
+    box-shadow: none;
+}
+
+/* スクロールバー（3モーダル共通：角丸ゼロ・フラット） */
+body.french-casual-theme #rq-master-backdrop .rq-master-body::-webkit-scrollbar,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-master-body::-webkit-scrollbar-thumb,
+body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-body::-webkit-scrollbar-thumb {
+    background-color: rgba(24, 41, 54, 0.24);
+    border-radius: 0;
+}
+
+/* 5. ダークモード安全処理（ライト色・紙テクスチャ・白ハイライト線・text-shadowの漏れを遮断） */
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rule-modal-dialog,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rule-modal-dialog,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rule-modal-dialog,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rule-modal-body,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-master-body,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-body {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rule-modal-header,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-head {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border-bottom: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-stage-bar,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-report-row {
+    border-top-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-head-meta .french-kicker {
+    color: var(--text-secondary, #A5B1BF);
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-case-title,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-case-question,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-summary,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-info-title,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-progress-text,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-feature-item h3 {
+    color: var(--text-primary, #E6EDF3);
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-points,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-report-note,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-legend,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-feature-item p {
+    color: var(--text-secondary, #A5B1BF);
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-daily-badge,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-solved-badge,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-bonus-done-note,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-choice-btn,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-choice-idx,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-explanation,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-watch-tip,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-enc-search,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-enc-item,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-ex-teaser-card,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-enc-empty,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-ex-hero-card,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-progress-card,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-feature-item {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-primary, #E6EDF3);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-choice-btn:hover:not(:disabled),
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-enc-item:hover,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-master-tab:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.28);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-choice-btn:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-enc-search:focus-visible {
+    outline-color: var(--ed-focus-color, #E6EDF3);
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-choice-btn.is-correct {
+    background-color: rgba(74, 158, 128, 0.16);
+    border-color: rgba(74, 158, 128, 0.55);
+    color: #9CE0C5;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-choice-btn.is-wrong {
+    background-color: rgba(212, 106, 113, 0.16);
+    border-color: rgba(212, 106, 113, 0.55);
+    color: #F2B3B8;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-verdict-text.ok,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-solved-badge,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-bonus-done-note,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-progress-rem {
+    color: #9CE0C5;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-verdict-text.ng {
+    color: #F2B3B8;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-master-tabs {
+    background-color: var(--dm-bg-card, #161B22);
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-master-tab {
+    color: var(--text-secondary, #A5B1BF);
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-master-tab.active {
+    background-color: #2D3947;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-enc-cat-btn {
+    color: var(--text-secondary, #A5B1BF);
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-enc-cat-btn:hover {
+    color: #FFFFFF;
+    border-bottom-color: rgba(230, 237, 243, 0.36);
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-enc-cat-btn.active {
+    color: #FFFFFF;
+    border-bottom-color: #D46A71;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-ex-progress-track,
+html[data-theme="dark"] body.french-casual-theme #rq-rewards-info-backdrop .rq-rewards-progress-track {
+    background-color: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-ex-item.is-solved {
+    background-color: rgba(74, 158, 128, 0.12);
+    border-color: rgba(74, 158, 128, 0.45);
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-btn-primary,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-btn-bonus,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-btn-x {
+    background-color: #2D3947;
+    border-color: rgba(230, 237, 243, 0.28);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-btn-primary:hover,
+html[data-theme="dark"] body.french-casual-theme #rq-modal-backdrop .rm-btn-bonus:hover,
+html[data-theme="dark"] body.french-casual-theme #rq-master-backdrop .rq-btn-x:hover {
+    background-color: #3A495B;
+    border-color: rgba(230, 237, 243, 0.44);
+    color: #FFFFFF;
+}
+
+/* マスターモーダル右上閉じるボタン（濃紺ヒーロー上の視認性確保＋36×36角丸0統一） */
+body.french-casual-theme #rq-master-backdrop .rq-master-close {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--ed-radius, 0);
+    background-color: rgba(255, 255, 255, 0.12);
+    background-image: none;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    color: #F8FAFC;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #rq-master-backdrop .rq-master-close:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.56);
+    color: #FFFFFF;
+    box-shadow: none;
+    transform: none;
+}
+/* === [/EDITORIAL] rule-quiz-modals === */
+
+/* === [EDITORIAL] modals-important-cleanup-sync === */
+/* !important 掃除後に後読み CSS を確実に上回る最小補完 */
+
+/* 1. 星取表タブ（#mc-matrix-backdrop .mc-mx-tab）：枠なしテキスト＋1.5px下線タブ */
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-tabs {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    gap: 14px;
+}
+
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-tab {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-bottom: 1.5px solid transparent;
+    border-radius: var(--ed-radius, 0);
+    padding: 5px 4px 6px;
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-tab:hover {
+    background-color: transparent;
+    color: var(--ed-ink, #182936);
+    border-bottom-color: rgba(24, 41, 54, 0.36);
+}
+
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-tab.is-active {
+    background-color: transparent;
+    color: var(--ed-ink, #182936);
+    border-bottom-color: var(--ed-accent-red, #8C343A);
+    box-shadow: none;
+}
+
+body.french-casual-theme #mc-matrix-backdrop .mc-mx-tab.is-active.is-future {
+    background-color: transparent;
+    color: var(--ed-accent-green, #2E5E4E);
+    border-bottom-color: var(--ed-accent-green, #2E5E4E);
+    box-shadow: none;
+}
+
+/* 2. 更新履歴フィルタタブ（#update-history-modal .uh-filter-btn） */
+body.french-casual-theme #update-history-modal .uh-filter-btn {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-bottom: 1.5px solid transparent;
+    border-radius: var(--ed-radius, 0);
+    padding: 4px 2px 5px;
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #update-history-modal .uh-filter-btn:hover {
+    background-color: transparent;
+    color: var(--ed-ink, #182936);
+    border-bottom-color: rgba(24, 41, 54, 0.36);
+}
+
+body.french-casual-theme #update-history-modal .uh-filter-btn.is-active {
+    background-color: transparent;
+    color: var(--ed-ink, #182936);
+    border-bottom-color: var(--ed-accent-red, #8C343A);
+}
+
+/* 3. ご利用ガイド フォームバッジ（#notice-modal .notice-form-badge） */
+body.french-casual-theme #notice-modal .notice-form-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink-muted, #3E4756);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #notice-modal .notice-form-badge.is-required {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border-color: rgba(140, 52, 58, 0.36);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+/* 4. ダークモード安全処理 */
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-tab,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-filter-btn {
+    color: var(--text-secondary, #A5B1BF);
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-tab:hover,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-filter-btn:hover {
+    color: var(--text-primary, #E6EDF3);
+    border-bottom-color: rgba(230, 237, 243, 0.36);
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-tab.is-active,
+html[data-theme="dark"] body.french-casual-theme #update-history-modal .uh-filter-btn.is-active {
+    color: var(--text-primary, #E6EDF3);
+    border-bottom-color: #D46A71;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-matrix-backdrop .mc-mx-tab.is-active.is-future {
+    color: #6EE7B7;
+    border-bottom-color: #6EE7B7;
+}
+
+html[data-theme="dark"] body.french-casual-theme #notice-modal .notice-form-badge {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: var(--text-secondary, #A5B1BF);
+}
+
+html[data-theme="dark"] body.french-casual-theme #notice-modal .notice-form-badge.is-required {
+    border-color: rgba(212, 106, 113, 0.45);
+    color: #E58C92;
+}
+/* === [/EDITORIAL] modals-important-cleanup-sync === */
+

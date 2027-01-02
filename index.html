@@ -80,7 +80,14 @@
         rel="stylesheet">
     <!-- Plotly.js はグラフ表示時（折りたたみ展開・分析タブ切替時）に js/main.js からオンデマンド遅延読込 -->
     <!-- 外部CSS -->
-    <link rel="stylesheet" href="css/style.css?v=fb250937">
+    <link rel="stylesheet" href="css/style.css?v=af361355">
+    <link rel="stylesheet" href="css/theme-french-casual.css?v=ad0e4d0a">
+    <link rel="stylesheet" href="css/features-common.css?v=ff3485d6">
+    <link rel="stylesheet" href="css/early-entry.css?v=3c050327">
+    <link rel="stylesheet" href="css/editorial-home.css?v=65c70469">
+    <link rel="stylesheet" href="css/editorial-core-modals.css?v=9ce4c115">
+    <link rel="stylesheet" href="css/editorial-tabs-match.css?v=d6f91162">
+    <link rel="stylesheet" href="css/editorial-tabs-player.css?v=2d6361ce">
     <!-- 動画シアター専用CSS -->
     <link rel="stylesheet" href="css/video-theater.css?v=b25fd4d9">
     <!-- 今日のバスケ1分ルール専用CSS -->
@@ -269,10 +276,19 @@
                     <div class="header-font-lang-row">
                         <div class="global-rule-toggle lang-toggle notranslate" translate="no" role="group"
                             aria-label="言語切替" title="表示言語を切り替えます（JP：日本語 / EN：English）">
+                            <svg class="lang-globe-icon" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                                stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <circle cx="12" cy="12" r="9.5"></circle>
+                                <path d="M2.5 12h19"></path>
+                                <path d="M12 2.5a14 14 0 0 1 0 19"></path>
+                                <path d="M12 2.5a14 14 0 0 0 0 19"></path>
+                            </svg>
                             <label class="pill-radio pill-lang" title="日本語 (Japanese)">
                                 <input type="radio" name="site_lang" value="ja" checked>
                                 <span>JP</span>
                             </label>
+                            <span class="lang-toggle-sep" aria-hidden="true">/</span>
                             <label class="pill-radio pill-lang" title="English">
                                 <input type="radio" name="site_lang" value="en">
                                 <span>EN</span>
@@ -280,19 +296,21 @@
                         </div>
                         <div class="global-rule-toggle font-size-toggle notranslate" translate="no" role="group"
                             aria-label="文字サイズ切替" title="サイト全体の文字サイズを切り替えます（S：コンパクト / M：標準 / L：大きめ）">
-                            <span class="toggle-label"><span class="font-label-desktop">文字サイズ:</span><span class="font-label-mobile">フォント:</span></span>
-                            <label class="pill-radio pill-font-size" title="文字サイズ：コンパクト（S）">
-                                <input type="radio" name="font_size" value="small">
-                                <span>S</span>
-                            </label>
-                            <label class="pill-radio pill-font-size" title="文字サイズ：標準（M）">
-                                <input type="radio" name="font_size" value="medium" checked>
-                                <span>M</span>
-                            </label>
-                            <label class="pill-radio pill-font-size" title="文字サイズ：大きめ（L）">
-                                <input type="radio" name="font_size" value="large">
-                                <span>L</span>
-                            </label>
+                            <span class="toggle-label">文字:</span>
+                            <span class="font-size-segmented">
+                                <label class="pill-radio pill-font-size" title="文字サイズ：コンパクト（S）">
+                                    <input type="radio" name="font_size" value="small">
+                                    <span>S</span>
+                                </label>
+                                <label class="pill-radio pill-font-size" title="文字サイズ：標準（M）">
+                                    <input type="radio" name="font_size" value="medium" checked>
+                                    <span>M</span>
+                                </label>
+                                <label class="pill-radio pill-font-size" title="文字サイズ：大きめ（L）">
+                                    <input type="radio" name="font_size" value="large">
+                                    <span>L</span>
+                                </label>
+                            </span>
                         </div>
                     </div>
                     <div class="csv-upload-box">
@@ -3773,7 +3791,7 @@
     <!-- チームマスタ連携（公式SNS・欠場/不帯同X検索） -->
     <script src="js/teams-sns.js?v=e02c716f"></script>
     <!-- 外部JS (メインロジック) -->
-    <script src="js/main.js?v=65785ae9"></script>
+    <script src="js/main.js?v=9fa987b1"></script>
     <!-- 動画シアター専用JS (タブ表示時に遅延フェッチ) -->
     <script src="js/video-theater.js?v=b0924127"></script>
     <!-- 今日のバスケ1分ルール専用JS -->

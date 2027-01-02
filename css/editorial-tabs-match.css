@@ -1,0 +1,3063 @@
+/* === [EDITORIAL] tab-fanzone === */
+/* 対象：試合日程＆見どころタブ（#tab-fanzone）
+   - 他タブ・モーダルへ波及しないよう #tab-fanzone スコープ限定
+   - 既存トークン（--ed-* / --paper-surface-bg / --paper-texture-url）を再利用
+   - 禁止事項：background: ショートハンド / !important / カード上辺・左辺太線アクセント / 青系ホバー / 旧ライト hex
+   - 保護対象：盾・エンブレム・ユニフォームSVG / 選手アバター・写真 / ルール盤面SVG / データテーブルセル・sticky・横スクロール / チーム・リーグ・勝敗意味色 */
+
+/* --- 1. セクション大枠（各 .card-section・直接紙テクスチャ重ね） --- */
+body.french-casual-theme section#tab-fanzone.tab-panel > .card-section,
+body.french-casual-theme section#tab-fanzone.tab-panel > .card-section.fc-nested-section,
+body.french-casual-theme section#tab-fanzone.tab-panel #fanzone-school-rule-row > .card-section,
+body.french-casual-theme section#tab-fanzone.tab-panel #home-rule-teaser.card-section {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.28);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    position: relative;
+}
+
+/* 新ルール：大枠 Top の斜めボーダー撤去（.tab-panel:not(#tab-home) の詳細度に確実に勝つ） */
+body.french-casual-theme section#tab-fanzone.tab-panel > .card-section.fc-nested-section {
+    padding-top: 18px;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel > .card-section.fc-nested-section::before {
+    content: none;
+    display: none;
+    background-image: none;
+    border-bottom: none;
+}
+
+/* --- 2. 見出し・アイブロウ・左縦細線・デボス2段ヘアライン --- */
+body.french-casual-theme section#tab-fanzone.tab-panel .section-header,
+body.french-casual-theme section#tab-fanzone.tab-panel #home-rule-teaser .rt-head {
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .french-kicker,
+body.french-casual-theme section#tab-fanzone.tab-panel #matchup-milestone-box .ms-banner-head::before {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(11.5px * var(--w-font-scale, 1));
+    letter-spacing: 0.09em;
+    color: var(--ed-ink-eyebrow, #263844);
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .section-title,
+body.french-casual-theme section#tab-fanzone.tab-panel #home-rule-teaser .rt-head .section-title,
+body.french-casual-theme section#tab-fanzone.tab-panel #matchup-milestone-box .ms-banner-title,
+body.french-casual-theme section#tab-fanzone.tab-panel #matchup-overview-box .matchup-sub-title {
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* .tab-panel:not(#tab-home) の詳細度 (1,3,2) を上回る section#tab-fanzone.tab-panel で二重線を完全解消 */
+body.french-casual-theme section#tab-fanzone.tab-panel .section-title::before,
+body.french-casual-theme section#tab-fanzone.tab-panel #home-rule-teaser .rt-head .section-title::before,
+body.french-casual-theme section#tab-fanzone.tab-panel #matchup-milestone-box .ms-banner-title::before,
+body.french-casual-theme section#tab-fanzone.tab-panel #matchup-overview-box .matchup-sub-title::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .section-title::after,
+body.french-casual-theme section#tab-fanzone.tab-panel #home-rule-teaser .rt-head .section-title::after,
+body.french-casual-theme section#tab-fanzone.tab-panel #matchup-milestone-box .ms-banner-title::after,
+body.french-casual-theme section#tab-fanzone.tab-panel #matchup-overview-box .matchup-sub-title::after {
+    content: none;
+    display: none;
+}
+
+body.french-casual-theme #tab-fanzone .section-desc {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    text-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone .pbp-subtitle,
+body.french-casual-theme #tab-fanzone .pbp-subcard h3 {
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-sub-shadow);
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+/* 対戦カード予習内のブロック見出し（mc-block-head）：旧左3px太線＋赤inset影を撤去し左寄せ＋単一2px縦細線へ */
+body.french-casual-theme section#tab-fanzone.tab-panel #matchup-overview-box .mc-block-head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    padding-left: 0;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel #matchup-overview-box .mc-block-head > .mc-block-sub {
+    margin-left: auto;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-block-head::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-block-title {
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-sub-shadow);
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-block-sub {
+    color: var(--ed-ink-muted, #3E4756);
+    text-shadow: none;
+}
+
+/* --- 3. コントロール（ディビジョン切替・セレクタ・フィルタ） --- */
+body.french-casual-theme #tab-fanzone .leaders-div-tabs {
+    padding: 0;
+    gap: 0;
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-track, rgba(72, 66, 56, 0.24));
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone .leaders-div-tab {
+    background-color: transparent;
+    background-image: none;
+    color: var(--ed-ink-muted, #3E4756);
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+body.french-casual-theme #tab-fanzone .leaders-div-tab:hover:not(.is-active) {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #tab-fanzone .leaders-div-tab.is-active[data-leaders-div="premier"] {
+    background-color: var(--ed-accent-red, #8C343A);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #tab-fanzone .leaders-div-tab.is-active[data-leaders-div="future"] {
+    background-color: var(--ed-accent-green, #2E5E4E);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #tab-fanzone .matchup-selectors,
+body.french-casual-theme #tab-fanzone .schedule-filters {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone .schedule-filters label,
+body.french-casual-theme #tab-fanzone .ranking-controls label {
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme #tab-fanzone select {
+    background-color: var(--ed-input-bg);
+    color: var(--ed-ink, #182936);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone select:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+}
+
+/* --- 4. 対戦カード予習エリア（#matchup-overview-box ＆ 動的プレビューカード） --- */
+body.french-casual-theme #tab-fanzone #matchup-overview-box {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-hero,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-card-wrap,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-empty-box,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-upcoming-list,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-preview-compare,
+body.french-casual-theme #tab-fanzone .matchup-team-block {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-empty-box {
+    border-style: solid;
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-game-btn,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-upcoming-item {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    transform: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-game-btn:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: rgba(24, 41, 54, 0.42);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-score,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-first-pill,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-upcoming-role,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-cmp-label,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-preview-badge,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-status-badge,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-ht-pill {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-score,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-upcoming-role {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-first-pill,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-cmp-label,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-preview-badge {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(72, 66, 56, 0.22);
+    border-style: solid;
+    color: var(--ed-ink-eyebrow, #263844);
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-status-badge.is-final {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-status-badge.is-final.is-provisional {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    border: 1px solid rgba(140, 108, 52, 0.40);
+    border-style: solid;
+    color: #7A5C22;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-status-badge.is-scheduled,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-status-badge.is-live {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border: 1px solid rgba(140, 52, 58, 0.36);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-status-badge.is-pending,
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-ht-pill {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    border: 1px solid rgba(140, 108, 52, 0.36);
+    color: #7A5C22;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-actions {
+    border-top: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-top);
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-ext-btn {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-ext-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-ext-btn.is-live {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border-color: rgba(140, 52, 58, 0.42);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-ext-btn.is-live:hover {
+    background-color: var(--ed-accent-red, #8C343A);
+    border-color: var(--ed-accent-red-border, #72282D);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-ext-btn.is-preview-jump {
+    background-color: var(--ed-accent-navy, #182936);
+    border-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-win-tag,
+body.french-casual-theme #tab-fanzone .h2h-win-tag {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    color: var(--ed-ink, #182936);
+    border: 1px solid rgba(24, 41, 54, 0.18);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone .matchup-sched-chip {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+/* 公式SNS・公式HP・欠場・不帯同検索ピル（添付2枚目）：角丸ゼロ・フラット化 */
+body.french-casual-theme section#tab-fanzone.tab-panel .team-sns-pill,
+body.french-casual-theme section#tab-fanzone.tab-panel .mc-detail-team-sns .team-sns-pill {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .team-sns-pill:hover,
+body.french-casual-theme section#tab-fanzone.tab-panel .mc-detail-team-sns .team-sns-pill:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: rgba(24, 41, 54, 0.52);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .team-sns-pill.is-absence,
+body.french-casual-theme section#tab-fanzone.tab-panel .mc-detail-team-sns .team-sns-pill.is-absence {
+    background-color: rgba(140, 52, 58, 0.08);
+    border-color: rgba(140, 52, 58, 0.40);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .team-sns-pill.is-absence:hover,
+body.french-casual-theme section#tab-fanzone.tab-panel .mc-detail-team-sns .team-sns-pill.is-absence:hover {
+    background-color: rgba(140, 52, 58, 0.14);
+    border-color: rgba(140, 52, 58, 0.62);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+/* その他バッジ類の角丸ゼロ保証 */
+body.french-casual-theme section#tab-fanzone.tab-panel .vs-badge,
+body.french-casual-theme section#tab-fanzone.tab-panel .wl-badge,
+body.french-casual-theme section#tab-fanzone.tab-panel .tipoff-pill,
+body.french-casual-theme section#tab-fanzone.tab-panel .city-pill,
+body.french-casual-theme section#tab-fanzone.tab-panel .matchup-kpi-pill {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* --- 5. 地元・凱旋 / バースデー / 記録達成カウントダウン（強調サブ枠） --- */
+body.french-casual-theme #tab-fanzone #matchup-highlights-row > .matchup-hometown-box,
+body.french-casual-theme #tab-fanzone #matchup-highlights-row > .matchup-birthday-box,
+body.french-casual-theme #tab-fanzone #matchup-highlights-row > .matchup-milestone-box {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-highlights-row .bday-banner-head,
+body.french-casual-theme #tab-fanzone #matchup-milestone-box .ms-banner-head {
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+body.french-casual-theme #tab-fanzone #matchup-highlights-row .bday-banner-head .pbp-subtitle {
+    border-bottom: none;
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-hometown-box .hometown-chip,
+body.french-casual-theme #tab-fanzone #matchup-birthday-box .bday-chip,
+body.french-casual-theme #tab-fanzone #matchup-milestone-box .ms-chip,
+body.french-casual-theme #tab-fanzone #matchup-milestone-box .ms-achieved-chip {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+body.french-casual-theme #tab-fanzone #matchup-hometown-box .hometown-chip:hover,
+body.french-casual-theme #tab-fanzone #matchup-birthday-box .bday-chip:hover,
+body.french-casual-theme #tab-fanzone #matchup-milestone-box .ms-chip:hover,
+body.french-casual-theme #tab-fanzone #matchup-milestone-box .ms-achieved-chip:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: rgba(24, 41, 54, 0.42);
+    box-shadow: none;
+    transform: none;
+}
+
+/* --- 6. 主力選手 / Hot Players / 注目ストーリー（.pbp-subcard） --- */
+body.french-casual-theme #tab-fanzone .pbp-subcard {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone .matchup-pair-row,
+body.french-casual-theme #tab-fanzone .story-item {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone .storylines-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+body.french-casual-theme #tab-fanzone .storylines-box::-webkit-scrollbar-track {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme #tab-fanzone .storylines-box::-webkit-scrollbar-thumb {
+    background-color: rgba(72, 66, 56, 0.28);
+    border-radius: var(--ed-radius, 0);
+}
+
+/* --- 7. 公式試合日程・学閥テーブル周辺 UI（テーブル本体セル・sticky・横スクロール保護） --- */
+body.french-casual-theme #tab-fanzone .stats-table-container {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.20);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone .stats-table-container table thead th {
+    background-color: var(--ed-accent-navy, #182936);
+    background-image: none;
+    color: #FFFFFF;
+    border-bottom: 1px solid var(--ed-accent-navy, #182936);
+    text-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone .stats-table-container table thead th:hover {
+    background-color: #243B4E;
+}
+
+body.french-casual-theme #tab-fanzone .stats-table-container table tbody tr:nth-child(even) {
+    background-color: var(--ed-card-bg, #F8F7F4);
+}
+
+body.french-casual-theme #tab-fanzone .stats-table-container table tbody tr:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+}
+
+body.french-casual-theme #tab-fanzone .stats-table-container table tbody td {
+    border-bottom-color: rgba(72, 66, 56, 0.14);
+    color: var(--ed-ink, #182936);
+}
+
+/* 対戦予習・結果ボタン */
+body.french-casual-theme #tab-fanzone .btn-matchup-jump {
+    background-color: var(--ed-accent-navy, #182936);
+    background-image: none;
+    color: #FFFFFF;
+    border: 1px solid var(--ed-accent-navy, #182936);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+body.french-casual-theme #tab-fanzone .btn-matchup-jump:hover {
+    background-color: var(--ed-accent-red, #8C343A);
+    border-color: var(--ed-accent-red-border, #72282D);
+    color: #FFFFFF;
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone .btn-matchup-jump.is-result {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    color: var(--ed-ink, #182936);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone .btn-matchup-jump.is-result:hover {
+    background-color: var(--ed-accent-navy, #182936);
+    border-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+/* 観戦・配信外部リンクボタン */
+body.french-casual-theme #tab-fanzone .sched-ext-btn {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+body.french-casual-theme #tab-fanzone .sched-ext-btn.is-ticket {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(140, 52, 58, 0.42);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #tab-fanzone .sched-ext-btn.is-ticket:hover {
+    background-color: var(--ed-accent-red, #8C343A);
+    border-color: var(--ed-accent-red-border, #72282D);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #tab-fanzone .sched-ext-btn.is-live {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(24, 41, 54, 0.34);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #tab-fanzone .sched-ext-btn.is-live:hover {
+    background-color: var(--ed-accent-navy, #182936);
+    border-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #tab-fanzone .sched-ext-btn.is-vod {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(46, 94, 78, 0.42);
+    color: var(--ed-accent-green, #2E5E4E);
+}
+
+body.french-casual-theme #tab-fanzone .sched-ext-btn.is-vod:hover {
+    background-color: var(--ed-accent-green, #2E5E4E);
+    border-color: var(--ed-accent-green, #2E5E4E);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #tab-fanzone .sched-load-more-btn,
+body.french-casual-theme #tab-fanzone .matchup-more-btn {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+body.french-casual-theme #tab-fanzone .sched-load-more-btn:hover,
+body.french-casual-theme #tab-fanzone .matchup-more-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #fanzone-school-table .alumni-chip {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #fanzone-school-table .alumni-chip:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: rgba(24, 41, 54, 0.42);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone .venue-tag {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+}
+
+/* --- 8. 今日のバスケ1分ルール（#tab-fanzone #home-rule-teaser：盤面SVGは保護） --- */
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-daily-tabs {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-track, rgba(72, 66, 56, 0.24));
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-q-tab {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-q-tab.is-active {
+    background-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-stage-trigger {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-stage-hint {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-cta-btn {
+    background-color: var(--ed-accent-navy, #182936);
+    background-image: none;
+    border: 1px solid var(--ed-accent-navy, #182936);
+    border-radius: var(--ed-radius, 0);
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-cta-btn:hover {
+    background-color: #243B4E;
+    border-color: #243B4E;
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-switch-btn,
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-master-action-btn {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-switch-btn:hover,
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-master-action-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-bonus-btn {
+    background-color: var(--ed-accent-red, #8C343A);
+    background-image: none;
+    border: 1px solid var(--ed-accent-red-border, #72282D);
+    border-radius: var(--ed-radius, 0);
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-bonus-btn:hover {
+    background-color: var(--ed-accent-red-border, #72282D);
+    border-color: var(--ed-accent-red-border, #72282D);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-ex-action-btn,
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-master-badge-btn {
+    background-color: var(--ed-accent-navy, #182936);
+    background-image: none;
+    border: 1px solid #9E7E45;
+    border-radius: var(--ed-radius, 0);
+    color: #F7E3AA;
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-ex-action-btn:hover,
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-master-badge-btn:hover {
+    background-color: #243B4E;
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-rewards-info-btn {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    background-image: none;
+    border: 1px solid rgba(158, 126, 69, 0.55);
+    border-radius: var(--ed-radius, 0);
+    color: #5E4314;
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-rewards-info-btn:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: #9E7E45;
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-pc-item {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-pc-item:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-pc-item.is-active {
+    background-color: rgba(140, 52, 58, 0.06);
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-pc-progress-track {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-pc-progress-bar {
+    background-color: var(--ed-accent-navy, #182936);
+    background-image: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-credit-note {
+    border-top: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-top);
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+/* --- 9. フォーカスリング統一 --- */
+body.french-casual-theme #tab-fanzone button:focus-visible,
+body.french-casual-theme #tab-fanzone a:focus-visible,
+body.french-casual-theme #tab-fanzone select:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* --- 10. ダークモード対応（紙テクスチャ・ライト影・text-shadow 完全遮断） --- */
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel > .card-section,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel > .card-section.fc-nested-section,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel #fanzone-school-rule-row > .card-section,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel #home-rule-teaser.card-section {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel > .card-section.fc-nested-section::before {
+    content: none;
+    display: none;
+    background-image: none;
+    border-bottom: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .section-header,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-head,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .pbp-subtitle,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .pbp-subcard h3,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-highlights-row .bday-banner-head,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-milestone-box .ms-banner-head {
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-actions,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-credit-note {
+    border-top-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .french-kicker,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-milestone-box .ms-banner-head::before {
+    color: #A5B1BF;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .section-title,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel #home-rule-teaser .rt-head .section-title,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel #matchup-milestone-box .ms-banner-title,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel #matchup-overview-box .mc-block-title,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel #matchup-overview-box .matchup-sub-title,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .pbp-subtitle,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .pbp-subcard h3 {
+    color: #E6EDF3;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .section-title::before,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel #home-rule-teaser .rt-head .section-title::before,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel #matchup-milestone-box .ms-banner-title::before,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel #matchup-overview-box .mc-block-head::before,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel #matchup-overview-box .matchup-sub-title::before {
+    background-color: rgba(230, 237, 243, 0.35);
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .section-desc,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-block-sub,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .schedule-filters label,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .ranking-controls label,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-credit-note {
+    color: #A5B1BF;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .leaders-div-tabs,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .matchup-selectors,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .schedule-filters,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-daily-tabs,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-stage-trigger {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .leaders-div-tab {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .leaders-div-tab:hover:not(.is-active) {
+    background-color: #242C36;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .leaders-div-tab.is-active[data-leaders-div="premier"] {
+    background-color: var(--ed-accent-red, #8C343A);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .leaders-div-tab.is-active[data-leaders-div="future"] {
+    background-color: var(--ed-accent-green, #2E5E4E);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone select {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone select:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.32);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-hero,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-card-wrap,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-empty-box,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-upcoming-list,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-preview-compare,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .matchup-team-block,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-highlights-row > .matchup-hometown-box,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-highlights-row > .matchup-birthday-box,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-highlights-row > .matchup-milestone-box,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .pbp-subcard,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .matchup-pair-row,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .story-item,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-game-btn,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-upcoming-item {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-game-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-hometown-box .hometown-chip:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-birthday-box .bday-chip:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-milestone-box .ms-chip:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-milestone-box .ms-achieved-chip:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #fanzone-school-table .alumni-chip:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    box-shadow: none;
+    transform: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-score,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-upcoming-role,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-first-pill,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-cmp-label,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-preview-badge,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-status-badge.is-final,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-ext-btn,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-h2h-win-tag,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .h2h-win-tag,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .sched-load-more-btn,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .matchup-more-btn,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .btn-matchup-jump.is-result,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .sched-ext-btn,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-switch-btn,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-master-action-btn,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-rewards-info-btn {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-ext-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .sched-load-more-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .matchup-more-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-switch-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-master-action-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-rewards-info-btn:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-status-badge.is-scheduled,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-status-badge.is-live,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-ext-btn.is-live,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .sched-ext-btn.is-ticket {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    border-color: rgba(212, 106, 113, 0.45);
+    color: #E58C92;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-detail-ext-btn.is-live:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .sched-ext-btn.is-ticket:hover {
+    background-color: var(--ed-accent-red, #8C343A);
+    border-color: var(--ed-accent-red-border, #72282D);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .sched-ext-btn.is-vod {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    border-color: rgba(110, 231, 183, 0.38);
+    color: #6EE7B7;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .sched-ext-btn.is-vod:hover {
+    background-color: var(--ed-accent-green, #2E5E4E);
+    border-color: var(--ed-accent-green, #2E5E4E);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .sched-ext-btn.is-live:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .btn-matchup-jump.is-result:hover {
+    background-color: #2D3947;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-status-badge.is-final.is-provisional,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-status-badge.is-pending,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #matchup-overview-box .mc-ht-pill {
+    background-color: rgba(232, 197, 123, 0.12);
+    border-color: rgba(232, 197, 123, 0.40);
+    color: #F2D28B;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .btn-matchup-jump,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-cta-btn,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-q-tab.is-active {
+    background-color: #2D3947;
+    border-color: rgba(230, 237, 243, 0.28);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .btn-matchup-jump:hover,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-cta-btn:hover {
+    background-color: #3A495B;
+    border-color: rgba(230, 237, 243, 0.42);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .stats-table-container {
+    background-color: var(--dm-bg-card, #161B22);
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .stats-table-container table thead th {
+    background-color: #1E242C;
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .stats-table-container table thead th:hover {
+    background-color: #242C36;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .stats-table-container table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .stats-table-container table tbody tr:hover {
+    background-color: #242C36;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .stats-table-container table tbody td {
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-pc-item:hover {
+    background-color: #242C36;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-pc-item.is-active {
+    background-color: rgba(212, 106, 113, 0.12);
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-pc-progress-track {
+    background-color: #0D1117;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone #home-rule-teaser .rt-pc-progress-bar {
+    background-color: #6E859E;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .storylines-box::-webkit-scrollbar-track {
+    background-color: #161B22;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone .storylines-box::-webkit-scrollbar-thumb {
+    background-color: #30363D;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone button:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone a:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #tab-fanzone select:focus-visible {
+    outline-color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .team-sns-pill,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .mc-detail-team-sns .team-sns-pill {
+    background-color: var(--dm-bg-subtle, #1E242C);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .team-sns-pill:hover,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .mc-detail-team-sns .team-sns-pill:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .team-sns-pill.is-absence,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .mc-detail-team-sns .team-sns-pill.is-absence {
+    background-color: rgba(212, 106, 113, 0.14);
+    border-color: rgba(212, 106, 113, 0.45);
+    color: #E58C92;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .team-sns-pill.is-absence:hover,
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .mc-detail-team-sns .team-sns-pill.is-absence:hover {
+    background-color: rgba(212, 106, 113, 0.22);
+    border-color: rgba(212, 106, 113, 0.68);
+    color: #E58C92;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .wl-badge.wl-w {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .wl-badge.wl-l {
+    color: #E58C92;
+}
+/* === [/EDITORIAL] tab-fanzone === */
+
+/* === [EDITORIAL] stripe-scope-rule === */
+/* 新ルール：大枠 Top の斜めボーダー（--fc-stripe-horiz 等）は許可3箇所のみ維持：
+   1. サイト全体 Top（.app-header / .french-top-stripe）
+   2. モーダルウィンドウ Top（.modal-header::before / .mc-modal-stripe / .mc-mx-stripe / .uh-modal-stripe 等）
+   3. 例外：#tab-home FUN セクション内の DAILY CLIP カード（.twp-bento-header::before）
+   既移行領域（#tab-home）で不要な斜め帯を撤去 */
+body.french-casual-theme #tab-home .home-original-section::before,
+body.french-casual-theme #tab-home #home-birthday-banner.has-today-celebration::before,
+body.french-casual-theme #tab-home #home-birthday-banner.bday-ticker-bar.has-today-celebration::before {
+    content: none;
+    display: none;
+    background-image: none;
+    border-bottom: none;
+}
+
+body.french-casual-theme #tab-home .home-original-section {
+    padding-top: 18px;
+}
+
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-original-section::before,
+html[data-theme="dark"] body.french-casual-theme #tab-home .home-original-section::before,
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-birthday-banner.has-today-celebration::before,
+html[data-theme="dark"] body.french-casual-theme #tab-home #home-birthday-banner.bday-ticker-bar.has-today-celebration::before {
+    content: none;
+    display: none;
+    background-image: none;
+    border-bottom: none;
+}
+/* === [/EDITORIAL] stripe-scope-rule === */
+
+/* === [EDITORIAL] menu-breadcrumb-and-mc-detail === */
+/* 対象：
+   1. メニューパネル（#mobile-nav-accordion）：.app-header 背景色完全統一・右寄せ・テキスト最大長フィット幅・Quick Search 収まり調整
+   2. パンくずリスト（.site-breadcrumb）：角丸ゼロ・紙面トーン統一
+   3. スコアボード詳細モーダル（#mc-detail-backdrop）：内部全体エディトリアル化（.mc-modal-stripe・正円アバター・ドーナツSVG・テーブルセル・意味色は保護） */
+
+/* --- A & B. メニューパネル背景一致・右寄せ・テキスト最大長フィット幅 --- */
+body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner),
+body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner > .nav-accordion-search-row) {
+    width: max-content;
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    background-position: 16px 0;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) > .nav-accordion-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background-color: transparent;
+    background-image: none;
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) .tab-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+    text-align: right;
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) .nav-accordion-extras {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+    text-align: right;
+    border-top: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-top);
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) .tab-nav .tab-btn,
+body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) .tab-nav .nav-extra-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: right;
+    width: auto;
+    max-width: 100%;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) .tab-nav .tab-btn::after,
+body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) .tab-nav .nav-extra-btn::after {
+    left: auto;
+    right: 0;
+}
+
+/* Quick Search 行：max-content 計算を押し広げずパネル幅内に収める */
+body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .home-quick-search {
+    order: 2;
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .hqs-dropdown {
+    left: auto;
+    right: 0;
+    min-width: 100%;
+    max-width: calc(100vw - 48px);
+    box-sizing: border-box;
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .hqs-box {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 6px 8px;
+    gap: 6px;
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .hqs-input-wrap {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .hqs-input {
+    width: 100%;
+    min-width: 0;
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .hqs-kicker {
+    flex: 0 0 auto;
+    font-size: 12px;
+    padding-right: 6px;
+    white-space: nowrap;
+}
+
+body.french-casual-theme .app-header #mobile-nav-accordion .nav-accordion-search-row .global-rule-toggle.theme-toggle {
+    order: 1;
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner),
+    body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner > .nav-accordion-search-row) {
+        right: 0;
+        width: max-content;
+        min-width: 0;
+        max-width: calc(100vw - 24px);
+    }
+}
+
+html[data-theme="dark"] body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner),
+html[data-theme="dark"] body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner > .nav-accordion-search-row) {
+    background-color: var(--bg-header, rgba(13, 17, 23, 0.94));
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+html[data-theme="dark"] body.french-casual-theme .app-header #mobile-nav-accordion.nav-accordion:has(> .nav-accordion-inner) .nav-accordion-extras {
+    border-top-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+/* --- C. パンくずリスト（.site-breadcrumb）：角丸ゼロ・紙面トーン統一 --- */
+body.french-casual-theme .site-breadcrumb {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme .site-breadcrumb .breadcrumb-link {
+    background-color: transparent;
+    color: var(--ed-ink, #182936);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+body.french-casual-theme .site-breadcrumb .breadcrumb-link:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    color: var(--ed-ink, #182936);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body.french-casual-theme .site-breadcrumb .breadcrumb-link:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme .site-breadcrumb .breadcrumb-sep {
+    color: rgba(72, 66, 56, 0.45);
+}
+
+body.french-casual-theme .site-breadcrumb .breadcrumb-current {
+    color: var(--ed-ink-muted, #3E4756);
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme .site-breadcrumb {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme .site-breadcrumb .breadcrumb-link {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme .site-breadcrumb .breadcrumb-link:hover {
+    background-color: #242C36;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme .site-breadcrumb .breadcrumb-link:focus-visible {
+    outline-color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme .site-breadcrumb .breadcrumb-sep {
+    color: rgba(165, 177, 191, 0.45);
+}
+
+html[data-theme="dark"] body.french-casual-theme .site-breadcrumb .breadcrumb-current {
+    color: #A5B1BF;
+}
+
+/* --- D. スコアボード詳細モーダル（#mc-detail-backdrop）内部全体エディトリアル化 --- */
+/* 保護対象：.mc-modal-stripe（許可）/ チーム盾SVG / 正円アバター・ドット / ドーナツSVG / データテーブルセル / 意味色 */
+
+/* 上部バッジ（PREMIER / FUTURE / 試合終了 / HT / 暫定等） */
+body.french-casual-theme #mc-detail-backdrop .mc-div-badge,
+body.french-casual-theme #mc-detail-backdrop .mc-status-badge,
+body.french-casual-theme #mc-detail-backdrop .mc-ht-pill,
+body.french-casual-theme #mc-detail-backdrop .mc-detail-preview-badge,
+body.french-casual-theme #mc-detail-backdrop .mc-empress-pbp-note {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-div-badge.is-premier {
+    background-color: rgba(140, 52, 58, 0.08);
+    border: 1px solid rgba(140, 52, 58, 0.36);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-div-badge.is-future {
+    background-color: rgba(46, 94, 78, 0.08);
+    border: 1px solid rgba(46, 94, 78, 0.36);
+    color: var(--ed-accent-green, #2E5E4E);
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-div-badge.is-empress {
+    background-color: rgba(140, 52, 58, 0.10);
+    border: 1px solid rgba(140, 52, 58, 0.42);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-status-badge.is-final {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    color: var(--ed-ink-muted, #3E4756);
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-status-badge.is-final.is-provisional,
+body.french-casual-theme #mc-detail-backdrop .mc-status-badge.is-pending,
+body.french-casual-theme #mc-detail-backdrop .mc-ht-pill {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    border: 1px solid rgba(158, 126, 69, 0.42);
+    border-style: solid;
+    color: #7A5C22;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-status-badge.is-scheduled,
+body.french-casual-theme #mc-detail-backdrop .mc-status-badge.is-live {
+    background-color: rgba(140, 52, 58, 0.08);
+    border: 1px solid rgba(140, 52, 58, 0.38);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+/* 概要ボックス・SNSピル・見逃し配信ボタン */
+body.french-casual-theme #mc-detail-backdrop .mc-detail-hero {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-detail-actions {
+    border-top: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-top);
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-detail-ext-btn,
+body.french-casual-theme #mc-detail-backdrop .mc-detail-team-sns .team-sns-pill {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-detail-ext-btn:hover,
+body.french-casual-theme #mc-detail-backdrop .mc-detail-team-sns .team-sns-pill:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: rgba(24, 41, 54, 0.52);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-detail-ext-btn.is-live,
+body.french-casual-theme #mc-detail-backdrop .mc-detail-team-sns .team-sns-pill.is-absence {
+    background-color: rgba(140, 52, 58, 0.08);
+    border-color: rgba(140, 52, 58, 0.38);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-detail-ext-btn.is-live:hover,
+body.french-casual-theme #mc-detail-backdrop .mc-detail-team-sns .team-sns-pill.is-absence:hover {
+    background-color: rgba(140, 52, 58, 0.14);
+    border-color: rgba(140, 52, 58, 0.62);
+    color: var(--ed-accent-red, #8C343A);
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-detail-ext-btn.is-preview-jump {
+    background-color: var(--ed-accent-navy, #182936);
+    border-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+}
+
+/* Q別・ボックススコア・テーブル外枠（セル本体には紙テクスチャ非適用） */
+body.french-casual-theme #mc-detail-backdrop .mc-quarter-table-wrap,
+body.french-casual-theme #mc-detail-backdrop .mc-box-table-wrap,
+body.french-casual-theme #mc-detail-backdrop .sp-hl-table-box {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-quarter-table thead th {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    color: var(--ed-ink-muted, #3E4756);
+    border-bottom: 1px solid var(--ed-hairline);
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-moved-top3 {
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-moved-quarter {
+    border-top: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-top);
+}
+
+/* 見出し二重線の完全撤去（.mc-block-head / .sp-head-left）→ 左寄せ＋単一 2px 左縦細線 */
+body.french-casual-theme #mc-detail-backdrop .mc-block-head,
+body.french-casual-theme #mc-detail-backdrop .sp-head-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    padding-left: 0;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-block-head > .mc-block-sub {
+    margin-left: auto;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-block-head::before,
+body.french-casual-theme #mc-detail-backdrop .sp-head-left::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-block-head::after,
+body.french-casual-theme #mc-detail-backdrop .sp-head-left::after {
+    content: none;
+    display: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-block-title {
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-sub-shadow);
+}
+
+/* Pick 1〜3（.sp-rank-btn）・.sp-hl-cat-btn・WIA+とは？（.sp-wia-help-btn）・カテゴリタブ */
+body.french-casual-theme #mc-detail-backdrop .sp-rank-btn,
+body.french-casual-theme #mc-detail-backdrop .sp-hl-cat-btn,
+body.french-casual-theme #mc-detail-backdrop .sp-wia-help-btn {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-rank-btn:hover:not(:disabled):not(.is-active),
+body.french-casual-theme #mc-detail-backdrop .sp-hl-cat-btn:hover,
+body.french-casual-theme #mc-detail-backdrop .sp-wia-help-btn:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: rgba(24, 41, 54, 0.52);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-rank-btn.is-active,
+body.french-casual-theme #mc-detail-backdrop .sp-hl-cat-btn.is-active {
+    background-color: var(--ed-accent-navy, #182936);
+    border-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-cat-tab {
+    border-bottom: 1.5px solid transparent;
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-cat-tab:hover {
+    color: var(--ed-ink, #182936);
+    border-bottom-color: rgba(24, 41, 54, 0.36);
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-cat-tab.is-active {
+    color: var(--ed-ink, #182936);
+    border-bottom-color: var(--ed-accent-red, #8C343A);
+}
+
+/* スポットライトカード本体（上辺ピンク／緑太線撤去 → 4辺均一 1px 細枠＋紙テクスチャ） */
+body.french-casual-theme #mc-detail-backdrop .sp-card,
+body.french-casual-theme #mc-detail-backdrop .sp-card.is-away {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-side-tag,
+body.french-casual-theme #mc-detail-backdrop .sp-wia-badge,
+body.french-casual-theme #mc-detail-backdrop .sp-kpi-row,
+body.french-casual-theme #mc-detail-backdrop .sp-donut-item,
+body.french-casual-theme #mc-detail-backdrop .sp-stat-tile,
+body.french-casual-theme #mc-detail-backdrop .sp-ast-chip,
+body.french-casual-theme #mc-detail-backdrop .sp-ast-bar-track,
+body.french-casual-theme #mc-detail-backdrop .sp-ast-bar-fill,
+body.french-casual-theme #mc-detail-backdrop .sp-half-gauge-track,
+body.french-casual-theme #mc-detail-backdrop .sp-half-gauge-fill,
+body.french-casual-theme #mc-detail-backdrop .sp-def-track,
+body.french-casual-theme #mc-detail-backdrop .sp-def-fill,
+body.french-casual-theme #mc-detail-backdrop .sp-pct-track,
+body.french-casual-theme #mc-detail-backdrop .sp-pct-fill,
+body.french-casual-theme #mc-detail-backdrop .sp-q-col-track,
+body.french-casual-theme #mc-detail-backdrop .sp-q-col-fill,
+body.french-casual-theme #mc-detail-backdrop .sp-def-vtrack,
+body.french-casual-theme #mc-detail-backdrop .sp-def-vfill,
+body.french-casual-theme #mc-detail-backdrop .sp-hl-pill,
+body.french-casual-theme #mc-detail-backdrop .sp-hl-ratio-bar,
+body.french-casual-theme #mc-detail-backdrop .sp-hl-ratio-bar i,
+body.french-casual-theme #mc-detail-backdrop .sp-hl-stack-track,
+body.french-casual-theme #mc-detail-backdrop .sp-ast-divider,
+body.french-casual-theme #mc-detail-backdrop .sp-streak-bracket-line {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-side-tag {
+    text-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-wia-badge {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(72, 66, 56, 0.20);
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-kpi-row,
+body.french-casual-theme #mc-detail-backdrop .sp-donut-item,
+body.french-casual-theme #mc-detail-backdrop .sp-stat-tile {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    border: 1px solid rgba(72, 66, 56, 0.14);
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-override-note {
+    border: 1px solid rgba(72, 66, 56, 0.18);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-viz-subblock,
+body.french-casual-theme #mc-detail-backdrop .sp-card .sp-card-footer {
+    border-top: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-top);
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-card .sp-card-footer .sp-save-img-btn {
+    border-radius: var(--ed-radius, 0);
+    text-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .sp-card .sp-card-footer .sp-save-img-btn:hover:not(:disabled) {
+    color: var(--ed-ink, #182936);
+}
+
+/* スポットライト画像保存モーダル（内部存在時） */
+body.french-casual-theme #mc-detail-backdrop .sp-export-modal,
+body.french-casual-theme #mc-detail-backdrop .sp-export-modal-close,
+body.french-casual-theme #mc-detail-backdrop .sp-export-modal-preview {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+/* その他パネル（ボックススコア・TOP3・比較・H2H・今後の対戦） */
+body.french-casual-theme #mc-detail-backdrop .mc-box-team-tab,
+body.french-casual-theme #mc-detail-backdrop .mc-box-starter,
+body.french-casual-theme #mc-detail-backdrop .mc-box-pct-card,
+body.french-casual-theme #mc-detail-backdrop .mc-box-pct-item,
+body.french-casual-theme #mc-detail-backdrop .mc-box-mix-bar,
+body.french-casual-theme #mc-detail-backdrop .mc-box-mix-item,
+body.french-casual-theme #mc-detail-backdrop .mc-box-reb-chip,
+body.french-casual-theme #mc-detail-backdrop .mc-h2h-card-wrap,
+body.french-casual-theme #mc-detail-backdrop .mc-h2h-game-btn,
+body.french-casual-theme #mc-detail-backdrop .mc-h2h-score,
+body.french-casual-theme #mc-detail-backdrop .mc-h2h-first-pill,
+body.french-casual-theme #mc-detail-backdrop .mc-h2h-empty-box,
+body.french-casual-theme #mc-detail-backdrop .mc-upcoming-list,
+body.french-casual-theme #mc-detail-backdrop .mc-upcoming-item,
+body.french-casual-theme #mc-detail-backdrop .mc-upcoming-role,
+body.french-casual-theme #mc-detail-backdrop .mc-cmp-label,
+body.french-casual-theme #mc-detail-backdrop .mc-preview-compare,
+body.french-casual-theme #mc-detail-backdrop .mc-top3-team-card,
+body.french-casual-theme #mc-detail-backdrop .mc-top3-item {
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-box-pct-card,
+body.french-casual-theme #mc-detail-backdrop .mc-top3-team-card,
+body.french-casual-theme #mc-detail-backdrop .mc-top3-team-card.is-away,
+body.french-casual-theme #mc-detail-backdrop .mc-h2h-card-wrap,
+body.french-casual-theme #mc-detail-backdrop .mc-h2h-empty-box,
+body.french-casual-theme #mc-detail-backdrop .mc-upcoming-list,
+body.french-casual-theme #mc-detail-backdrop .mc-preview-compare {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    border: 1px solid rgba(72, 66, 56, 0.16);
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-box-pct-item,
+body.french-casual-theme #mc-detail-backdrop .mc-box-mix-item,
+body.french-casual-theme #mc-detail-backdrop .mc-h2h-game-btn,
+body.french-casual-theme #mc-detail-backdrop .mc-upcoming-item,
+body.french-casual-theme #mc-detail-backdrop .mc-top3-item {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    transform: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-h2h-game-btn:hover,
+body.french-casual-theme #mc-detail-backdrop .mc-top3-item:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    border-color: rgba(24, 41, 54, 0.42);
+    transform: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-box-mix-block,
+body.french-casual-theme #mc-detail-backdrop .mc-box-substats {
+    border-top: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-top);
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-top3-team-head {
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+body.french-casual-theme #mc-detail-backdrop button:focus-visible,
+body.french-casual-theme #mc-detail-backdrop a:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* --- D. ダークモード（#mc-detail-backdrop：紙テクスチャ・影・text-shadow・青系を完全遮断） --- */
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop {
+    --sp-home-top: #6E859E;
+    --sp-wia-ink: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-div-badge.is-premier,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-div-badge.is-empress,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-status-badge.is-scheduled,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-status-badge.is-live,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-ext-btn.is-live,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-team-sns .team-sns-pill.is-absence {
+    background-color: rgba(212, 106, 113, 0.14);
+    border-color: rgba(212, 106, 113, 0.45);
+    color: #E58C92;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-div-badge.is-future {
+    background-color: rgba(110, 231, 183, 0.12);
+    border-color: rgba(110, 231, 183, 0.38);
+    color: #6EE7B7;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-status-badge.is-final,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-ext-btn,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-team-sns .team-sns-pill,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-rank-btn,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-hl-cat-btn,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-wia-help-btn,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-wia-badge {
+    background-color: #1E242C;
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-ext-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-team-sns .team-sns-pill:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-rank-btn:hover:not(:disabled):not(.is-active),
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-hl-cat-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-wia-help-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-h2h-game-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-top3-item:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-ext-btn.is-live:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-team-sns .team-sns-pill.is-absence:hover {
+    background-color: rgba(212, 106, 113, 0.22);
+    border-color: rgba(212, 106, 113, 0.68);
+    color: #E58C92;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-rank-btn.is-active,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-hl-cat-btn.is-active {
+    background-color: #E6EDF3;
+    border-color: #E6EDF3;
+    color: #0D1117;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-status-badge.is-final.is-provisional,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-status-badge.is-pending,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-ht-pill {
+    background-color: rgba(232, 197, 123, 0.12);
+    border-color: rgba(232, 197, 123, 0.40);
+    color: #F2D28B;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-hero,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-card,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-card.is-away,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-quarter-table-wrap,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-box-table-wrap,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-hl-table-box,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-box-pct-card,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-top3-team-card,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-top3-team-card.is-away,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-h2h-card-wrap,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-h2h-empty-box,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-upcoming-list,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-preview-compare {
+    background-color: #1E242C;
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-kpi-row,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-donut-item,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-stat-tile,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-box-pct-item,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-box-mix-item,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-h2h-game-btn,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-upcoming-item,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-top3-item {
+    background-color: #20262F;
+    background-image: none;
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-quarter-table thead th {
+    background-color: #161B22;
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-block-head::before,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-head-left::before {
+    background-color: rgba(230, 237, 243, 0.35);
+    background-image: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-block-title {
+    color: #E6EDF3;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-detail-actions,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-moved-top3,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-moved-quarter,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-viz-subblock,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-card .sp-card-footer,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-box-mix-block,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-box-substats,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-top3-team-head {
+    border-color: var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-box-player-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-box-pct-title,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-box-reb-title,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-top3-item:hover .mc-player-name,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-h2h-cta {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-hl-pill.is-2p {
+    background-color: #6E859E;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .sp-card .sp-card-footer .sp-save-img-btn:hover:not(:disabled) {
+    color: #E6EDF3;
+}
+
+/* Boxスコア開閉ボタン（.mc-boxscore-toggle-btn）＆ 独自指標WIA+詳細ボタン（.mc-wimpact-link） */
+body.french-casual-theme #mc-detail-backdrop .mc-boxscore-toggle-btn {
+    background-color: var(--ed-accent-navy, #182936);
+    background-image: none;
+    border: 1px solid var(--ed-accent-navy, #182936);
+    border-radius: var(--ed-radius, 0);
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .mc-boxscore-toggle-btn:hover,
+body.french-casual-theme #mc-detail-backdrop .mc-boxscore-toggle-btn.is-open {
+    background-color: #243B4E;
+    border-color: #243B4E;
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .inline-glossary-link.is-wimpact-link.mc-wimpact-link,
+body.french-casual-theme #mc-detail-backdrop .mc-wimpact-link {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme #mc-detail-backdrop .inline-glossary-link.is-wimpact-link.mc-wimpact-link:hover,
+body.french-casual-theme #mc-detail-backdrop .mc-wimpact-link:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-boxscore-toggle-btn {
+    background-color: #2D3947;
+    background-image: none;
+    border: 1px solid rgba(230, 237, 243, 0.28);
+    border-radius: var(--ed-radius, 0);
+    color: #E6EDF3;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-boxscore-toggle-btn:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-boxscore-toggle-btn.is-open {
+    background-color: #3A495B;
+    border-color: rgba(230, 237, 243, 0.42);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .inline-glossary-link.is-wimpact-link.mc-wimpact-link,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-wimpact-link {
+    background-color: #1E242C;
+    background-image: none;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    border-radius: var(--ed-radius, 0);
+    color: #E6EDF3;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .inline-glossary-link.is-wimpact-link.mc-wimpact-link:hover,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop .mc-wimpact-link:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop button:focus-visible,
+html[data-theme="dark"] body.french-casual-theme #mc-detail-backdrop a:focus-visible {
+    outline-color: #E6EDF3;
+}
+/* === [/EDITORIAL] menu-breadcrumb-and-mc-detail === */
+
+/* === [EDITORIAL] tab-highlights === */
+/* 対象：チーム順位＆個人成績タブ（#tab-highlights）
+   - 全セレクタを section#tab-highlights.tab-panel 配下へ完全スコープ化（他タブ・モーダル波及ゼロ）
+   - .tab-panel:not(#tab-home) .section-title::before (1,3,2) を section#tab-highlights.tab-panel (1,4,2) で上書き
+   - 禁止事項：background: ショートハンド / !important / カード上辺・左辺太線アクセント / 大枠 Top 斜め帯 / 青系ホバー / 旧ライト hex
+   - 保護対象：データテーブルセル・sticky・横スクロール・数値整列・意味色・Plotly/グラフ本体・SVG・正円アバター */
+
+/* --- 1. 統合大枠コンテナ＆内部セクション --- */
+body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card {
+    background-color: var(--paper-surface-bg, #FEFEFC);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.28);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    position: relative;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px 14px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-topbar .leaders-div-tabs {
+    margin-left: auto;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .highlights-topbar-note {
+    font-size: calc(12px * var(--w-font-scale, 1));
+    font-weight: 600;
+    color: var(--ed-ink-muted, #3E4756);
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card > .card-section,
+body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card > .card-section.fc-nested-section {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* 新ルール：大枠 Top の斜めボーダーを完全撤去 */
+body.french-casual-theme section#tab-highlights.tab-panel .card-section.fc-nested-section::before,
+body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card > .card-section.fc-nested-section::before {
+    content: none;
+    display: none;
+    background-image: none;
+    border-bottom: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card > .card-section ~ .card-section:not([hidden]) {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-top);
+}
+
+/* --- 2. 見出し・アイブロウ・左縦細線・デボス2段ヘアライン・左寄せ事故防止 --- */
+body.french-casual-theme section#tab-highlights.tab-panel .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: left;
+    gap: 8px 16px;
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+    padding-bottom: 11px;
+    margin-bottom: 16px;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .section-header > div:first-child {
+    min-width: 0;
+    text-align: left;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .section-header .ranking-controls {
+    margin-left: auto;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .french-kicker {
+    font-family: var(--ed-eyebrow-font);
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(11.5px * var(--w-font-scale, 1));
+    letter-spacing: 0.09em;
+    color: var(--ed-ink-eyebrow, #263844);
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .section-title {
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-shadow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 4px 8px;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .section-title::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .section-title::after {
+    content: none;
+    display: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .section-desc {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    text-align: left;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .pbp-subtitle,
+body.french-casual-theme section#tab-highlights.tab-panel .pbp-subcard h3 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 4px 8px;
+    width: 100%;
+    color: var(--ed-ink, #182936);
+    text-shadow: var(--ed-heading-sub-shadow);
+    border: none;
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+    padding: 0 0 8px 0;
+    margin: 0 0 12px 0;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .pbp-subtitle::before,
+body.french-casual-theme section#tab-highlights.tab-panel .pbp-subcard h3::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.92em;
+    background-color: var(--ed-vbar-bg, rgba(24, 41, 54, 0.35));
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+/* --- 3. 内側サブカード・グラフカード外枠（グラフ本体は保護） --- */
+body.french-casual-theme section#tab-highlights.tab-panel .pbp-subcard,
+body.french-casual-theme section#tab-highlights.tab-panel .chart-card {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: var(--paper-texture-url);
+    background-size: var(--paper-texture-size);
+    background-repeat: repeat;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+/* グラフ描画領域は紙テクスチャ非適用でデータ視認性を維持 */
+body.french-casual-theme section#tab-highlights.tab-panel .chart-box,
+body.french-casual-theme section#tab-highlights.tab-panel .chart-box .js-plotly-plot,
+body.french-casual-theme section#tab-highlights.tab-panel .chart-box .plot-container {
+    background-image: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .chart-card-toolbar {
+    justify-content: flex-end;
+    padding: 4px 8px 8px 8px;
+    border-bottom: 1px solid var(--ed-hairline);
+    box-shadow: var(--ed-deboss-shadow-bottom);
+    margin-bottom: 8px;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .chart-card-toolbar label,
+body.french-casual-theme section#tab-highlights.tab-panel .ranking-controls label {
+    color: var(--ed-ink-sub, rgba(24, 41, 54, 0.78));
+    font-weight: 700;
+    text-shadow: none;
+}
+
+/* --- 4. データテーブル外枠＆ヘッダーフラット化（セル・sticky・横スクロール・意味色保護） --- */
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table thead th {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    color: var(--ed-ink, #182936);
+    border-bottom: 1px solid var(--ed-hairline);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table thead th[data-sort]:hover,
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table thead th:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table tbody td {
+    background-image: none;
+    border-bottom: 1px solid rgba(72, 66, 56, 0.14);
+    color: var(--ed-ink, #182936);
+    font-variant-numeric: tabular-nums;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table tbody tr:nth-child(even) {
+    background-color: var(--ed-card-bg, #F8F7F4);
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table tbody tr:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table tbody td.highlight-col {
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container .player-link,
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container .tp-team-trigger {
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container .player-link:hover,
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container .tp-team-trigger:hover {
+    color: var(--ed-accent-red, #8C343A);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* 横スクロールバーツマミ（角丸ゼロ・フラット） */
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container::-webkit-scrollbar-track {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container::-webkit-scrollbar-thumb {
+    background-color: rgba(72, 66, 56, 0.28);
+    border-radius: var(--ed-radius, 0);
+}
+
+/* スクロールヒント表示（角丸ゼロ・フラット・青系除去） */
+body.french-casual-theme section#tab-highlights.tab-panel .table-scroll-hint-pill {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    color: var(--ed-ink-muted, #3E4756);
+    padding: 0;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .table-scroll-hint-arrow {
+    color: var(--ed-ink-eyebrow, #263844);
+}
+
+/* --- 5. ディビジョン切替タブ・ボタン・バッジ・ピル・セレクト --- */
+body.french-casual-theme section#tab-highlights.tab-panel .leaders-div-tabs {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-track, rgba(72, 66, 56, 0.24));
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    padding: 2px;
+    gap: 2px;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .leaders-div-tab {
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid transparent;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    color: var(--ed-ink-muted, #3E4756);
+    text-shadow: none;
+    transform: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .leaders-div-tab:not(.is-active):hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: rgba(24, 41, 54, 0.28);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .leaders-div-tab.is-active[data-leaders-div="premier"] {
+    background-color: var(--ed-accent-red, #8C343A);
+    border-color: var(--ed-accent-red-border, #72282D);
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .leaders-div-tab.is-active[data-leaders-div="future"] {
+    background-color: var(--ed-accent-green, #2E5E4E);
+    border-color: var(--ed-accent-green, #2E5E4E);
+    color: #FFFFFF;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* 分析グラフ開閉バー＆ボタン */
+body.french-casual-theme section#tab-highlights.tab-panel .charts-toggle-bar {
+    background-color: var(--ed-mvp-bg, #FBF9F5);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    padding: 12px 16px;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .btn-toggle-charts {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    color: var(--ed-ink, #182936);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .btn-toggle-charts[aria-expanded="true"] {
+    background-color: var(--ed-accent-navy, #182936);
+    border-color: var(--ed-accent-navy, #182936);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .btn-toggle-charts:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .btn-toggle-charts[aria-expanded="true"]:hover {
+    background-color: #243B4E;
+    border-color: #243B4E;
+    color: #FFFFFF;
+}
+
+/* 動的ピルリンク・ステータスバッジ・ランク系バッジ */
+body.french-casual-theme section#tab-highlights.tab-panel .inline-glossary-link,
+body.french-casual-theme section#tab-highlights.tab-panel .inline-glossary-link.is-wimpact-link {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .inline-glossary-link:hover,
+body.french-casual-theme section#tab-highlights.tab-panel .inline-glossary-link.is-wimpact-link:hover {
+    background-color: var(--ed-card-bg-hover-strong, #ECEAE3);
+    border-color: var(--ed-border-control-hover, rgba(24, 41, 54, 0.52));
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+    transform: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel .player-status-badge,
+body.french-casual-theme section#tab-highlights.tab-panel .player-status-badge.is-compact {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink-muted, #3E4756);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* セレクト・入力欄（ネイティブ操作性・矢印維持） */
+body.french-casual-theme section#tab-highlights.tab-panel select,
+body.french-casual-theme section#tab-highlights.tab-panel .input-search {
+    background-color: var(--ed-input-bg);
+    border: 1px solid var(--ed-border-control, rgba(24, 41, 54, 0.30));
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    box-shadow: none;
+}
+
+body.french-casual-theme section#tab-highlights.tab-panel select:focus,
+body.french-casual-theme section#tab-highlights.tab-panel .input-search:focus {
+    outline: none;
+    border-color: var(--ed-focus-color, #182936);
+    box-shadow: none;
+}
+
+/* フォーカス可視化 */
+body.french-casual-theme section#tab-highlights.tab-panel button:focus-visible,
+body.french-casual-theme section#tab-highlights.tab-panel a:focus-visible,
+body.french-casual-theme section#tab-highlights.tab-panel select:focus-visible,
+body.french-casual-theme section#tab-highlights.tab-panel .tp-team-trigger:focus-visible {
+    outline: 1.5px solid var(--ed-focus-color, #182936);
+    outline-offset: 2px;
+    border-radius: var(--ed-radius, 0);
+}
+
+/* --- 6. ダークモード（紙テクスチャ・ライト影・青系ホバー完全無効化） --- */
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card {
+    --paper-texture-url: none;
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-topbar {
+    border-bottom: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .highlights-topbar-note {
+    color: #A5B1BF;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card > .card-section,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card > .card-section.fc-nested-section {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .card-section.fc-nested-section::before,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card > .card-section.fc-nested-section::before {
+    content: none;
+    display: none;
+    background-image: none;
+    border-bottom: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card > .card-section ~ .card-section:not([hidden]) {
+    border-top: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .section-header {
+    border-bottom: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .french-kicker {
+    color: #A5B1BF;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .section-title,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .pbp-subtitle,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .pbp-subcard h3 {
+    color: #E6EDF3;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .pbp-subtitle,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .pbp-subcard h3 {
+    border: none;
+    border-bottom: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .section-title::before,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .pbp-subtitle::before,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .pbp-subcard h3::before {
+    background-color: rgba(230, 237, 243, 0.35);
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .section-desc,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .chart-card-toolbar label,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .ranking-controls label {
+    color: #A5B1BF;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .pbp-subcard,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .chart-card {
+    --paper-texture-url: none;
+    background-color: #1E242C;
+    background-image: none;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .chart-card-toolbar {
+    border-bottom: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table thead th {
+    background-color: #1E242C;
+    background-image: none;
+    color: #E6EDF3;
+    border-bottom: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table thead th[data-sort]:hover,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table thead th:hover {
+    background-color: #242C36;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table tbody td {
+    border-bottom-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table tbody tr:hover {
+    background-color: #242C36;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container table tbody td.highlight-col {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container .player-link,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container .tp-team-trigger {
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container .player-link:hover,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container .tp-team-trigger:hover {
+    color: #E58C92;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container::-webkit-scrollbar-track {
+    background-color: #161B22;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .stats-table-container::-webkit-scrollbar-thumb {
+    background-color: rgba(230, 237, 243, 0.24);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .table-scroll-hint-pill {
+    background-color: transparent;
+    border: none;
+    color: #A5B1BF;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .table-scroll-hint-arrow {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .leaders-div-tabs {
+    background-color: #1E242C;
+    border-color: var(--dm-border-subtle, #30363D);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .leaders-div-tab {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .leaders-div-tab:not(.is-active):hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .leaders-div-tab.is-active[data-leaders-div="premier"] {
+    background-color: #8C343A;
+    border-color: #E58C92;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .leaders-div-tab.is-active[data-leaders-div="future"] {
+    background-color: #2E5E4E;
+    border-color: #6EE7B7;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .charts-toggle-bar {
+    background-color: #20262F;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .btn-toggle-charts {
+    background-color: #1E242C;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .btn-toggle-charts[aria-expanded="true"] {
+    background-color: #2D3947;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .btn-toggle-charts:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .btn-toggle-charts[aria-expanded="true"]:hover {
+    background-color: #3A495B;
+    border-color: rgba(230, 237, 243, 0.44);
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .inline-glossary-link,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .inline-glossary-link.is-wimpact-link {
+    background-color: #1E242C;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .inline-glossary-link:hover,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .inline-glossary-link.is-wimpact-link:hover {
+    background-color: #242C36;
+    border-color: rgba(230, 237, 243, 0.34);
+    color: #E6EDF3;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .player-status-badge,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .player-status-badge.is-compact {
+    background-color: #1E242C;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #A5B1BF;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel select,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .input-search {
+    background-color: #1E242C;
+    border-color: var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel select:focus,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .input-search:focus {
+    border-color: #E6EDF3;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel button:focus-visible,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel a:focus-visible,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel select:focus-visible,
+html[data-theme="dark"] body.french-casual-theme section#tab-highlights.tab-panel .tp-team-trigger:focus-visible {
+    outline-color: #E6EDF3;
+}
+
+/* --- 7. レスポンシブ調整（スマホ 360〜390px / タブレット / PC） --- */
+@media (max-width: 768px) {
+    body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card {
+        padding: 14px 12px;
+    }
+
+    body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-topbar .leaders-div-tabs {
+        margin-left: 0;
+    }
+
+    body.french-casual-theme section#tab-highlights.tab-panel .section-header .ranking-controls {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    body.french-casual-theme section#tab-highlights.tab-panel .highlights-unified-card > .card-section ~ .card-section:not([hidden]) {
+        margin-top: 20px;
+        padding-top: 18px;
+    }
+}
+/* === [/EDITORIAL] tab-highlights === */
+
+/* === [EDITORIAL] schedule-table-sync === */
+/* 対象：試合日程＆見どころタブ（#tab-fanzone）内の公式試合日程テーブル（#fanzone-schedule-table）のみ
+   - #fanzone-school-table や他タブのテーブルへ波及させない（:has(#fanzone-schedule-table) / table#fanzone-schedule-table 限定）
+   - Table 新ルール（#tab-highlights 準拠）＋新ライト背景トークン（#FFFFFF / #F8F7F4 / #F2F0EB）
+   - 保護対象：テーブルセル紙テクスチャ非適用 / sticky / 横スクロール / .sched-ext-btn 意味色 / .btn-matchup-jump / 盾SVG */
+
+/* --- 1. 外枠ラッパー＆スクロール補助（#fanzone-schedule-table 限定） --- */
+body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-schedule-table) {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .table-scroll-wrapper:has(#fanzone-schedule-table) .table-scroll-hint-pill {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    color: var(--ed-ink-muted, #3E4756);
+    padding: 0;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .table-scroll-wrapper:has(#fanzone-schedule-table) .table-scroll-hint-arrow {
+    color: var(--ed-ink-eyebrow, #263844);
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-schedule-table)::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-schedule-table)::-webkit-scrollbar-track {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-schedule-table)::-webkit-scrollbar-thumb {
+    background-color: rgba(72, 66, 56, 0.28);
+    border-radius: var(--ed-radius, 0);
+}
+
+/* --- 2. テーブル本体（セル紙テクスチャ非適用・角丸0・フラット罫線） --- */
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table thead th {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    color: var(--ed-ink, #182936);
+    border-bottom: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table thead th:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table tbody tr td {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border-bottom: 1px solid rgba(72, 66, 56, 0.14);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    text-shadow: none;
+    font-variant-numeric: tabular-nums;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table tbody tr:nth-child(even) td {
+    background-color: var(--ed-card-bg, #F8F7F4);
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table tbody tr:hover td {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+}
+
+/* --- 3. ダークモード（#tab-highlights Table 実効値と完全一致） --- */
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-schedule-table) {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .table-scroll-wrapper:has(#fanzone-schedule-table) .table-scroll-hint-pill {
+    background-color: transparent;
+    border: none;
+    color: #A5B1BF;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .table-scroll-wrapper:has(#fanzone-schedule-table) .table-scroll-hint-arrow {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-schedule-table)::-webkit-scrollbar-track {
+    background-color: #161B22;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-schedule-table)::-webkit-scrollbar-thumb {
+    background-color: rgba(230, 237, 243, 0.24);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table thead th {
+    background-color: #1E242C;
+    background-image: none;
+    color: #E6EDF3;
+    border-bottom: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table thead th:hover {
+    background-color: #242C36;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table tbody tr td {
+    background-color: var(--dm-bg-card, #161B22);
+    background-image: none;
+    border-bottom: 1px solid var(--dm-border-subtle, #30363D);
+    color: #E6EDF3;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table tbody tr:nth-child(even) td {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-schedule-table tbody tr:hover td {
+    background-color: #242C36;
+}
+/* === [/EDITORIAL] schedule-table-sync === */
+
+/* === [EDITORIAL] school-table-sync === */
+/* 対象：試合日程＆見どころタブ（#tab-fanzone）内の学閥パワーランキングテーブル（#fanzone-school-table）のみ
+   - #fanzone-schedule-table や他タブのテーブルへ波及させない（:has(#fanzone-school-table) / table#fanzone-school-table 限定）
+   - Table 新ルール（DESIGN_GUIDE.md §3.9 / schedule-table-sync 準拠）
+   - 保護対象：テーブルセル紙テクスチャ非適用 / sticky / 横スクロール / .table-avatar 正円 / 盾SVG / .alumni-chip（既存スタイル非干渉） */
+
+/* --- 1. 外枠ラッパー＆スクロール補助（#fanzone-school-table 限定） --- */
+body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-school-table) {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border: 1px solid rgba(72, 66, 56, 0.16);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .table-scroll-wrapper:has(#fanzone-school-table) .table-scroll-hint-pill {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    color: var(--ed-ink-muted, #3E4756);
+    padding: 0;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .table-scroll-wrapper:has(#fanzone-school-table) .table-scroll-hint-arrow {
+    color: var(--ed-ink-eyebrow, #263844);
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-school-table)::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-school-table)::-webkit-scrollbar-track {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    border-radius: var(--ed-radius, 0);
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-school-table)::-webkit-scrollbar-thumb {
+    background-color: rgba(72, 66, 56, 0.28);
+    border-radius: var(--ed-radius, 0);
+}
+
+/* --- 2. テーブル本体（セル紙テクスチャ非適用・角丸0・フラット罫線） --- */
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table thead th {
+    background-color: var(--ed-card-bg, #F8F7F4);
+    background-image: none;
+    color: var(--ed-ink, #182936);
+    border-bottom: 1px solid rgba(72, 66, 56, 0.24);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table thead th:hover {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+    color: var(--ed-ink, #182936);
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table tbody tr td {
+    background-color: var(--ed-card-bg-elevated, #FFFFFF);
+    background-image: none;
+    border-bottom: 1px solid rgba(72, 66, 56, 0.14);
+    border-radius: var(--ed-radius, 0);
+    color: var(--ed-ink, #182936);
+    text-shadow: none;
+    font-variant-numeric: tabular-nums;
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table tbody tr:nth-child(even) td {
+    background-color: var(--ed-card-bg, #F8F7F4);
+}
+
+body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table tbody tr:hover td {
+    background-color: var(--ed-card-bg-hover, #F2F0EB);
+}
+
+/* --- 3. ダークモード（Table 新ルール準拠・紙テクスチャ・影・text-shadow 完全遮断） --- */
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-school-table) {
+    background-color: #161B22;
+    background-image: none;
+    border: 1px solid var(--dm-border-subtle, #30363D);
+    border-radius: var(--ed-radius, 0);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .table-scroll-wrapper:has(#fanzone-school-table) .table-scroll-hint-pill {
+    background-color: transparent;
+    border: none;
+    color: #A5B1BF;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .table-scroll-wrapper:has(#fanzone-school-table) .table-scroll-hint-arrow {
+    color: #A5B1BF;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-school-table)::-webkit-scrollbar-track {
+    background-color: #161B22;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel .stats-table-container:has(#fanzone-school-table)::-webkit-scrollbar-thumb {
+    background-color: rgba(230, 237, 243, 0.24);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table {
+    background-color: #161B22;
+    background-image: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table thead th {
+    background-color: #1E242C;
+    background-image: none;
+    color: #E6EDF3;
+    border-bottom: 1px solid var(--dm-border-subtle, #30363D);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table thead th:hover {
+    background-color: #242C36;
+    color: #E6EDF3;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table tbody tr td {
+    background-color: #161B22;
+    background-image: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #E6EDF3;
+    text-shadow: none;
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table tbody tr:nth-child(even) td {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+html[data-theme="dark"] body.french-casual-theme section#tab-fanzone.tab-panel table#fanzone-school-table tbody tr:hover td {
+    background-color: #242C36;
+}
+/* === [/EDITORIAL] school-table-sync === */
+

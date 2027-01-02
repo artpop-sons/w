@@ -1,0 +1,5170 @@
+/* =====================================================================
+   チーム順位タブ：公式戦通算 達成クラブ一覧（Career Club Roster）
+   ===================================================================== */
+body.french-casual-theme #career-club-section .career-club-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+
+body.french-casual-theme .career-club-scope-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--fc-surface-soft);
+    border: 1px solid var(--fc-border);
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme .career-club-scope-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--fc-ink-sub);
+    font-family: var(--fc-font-jp);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+    white-space: nowrap;
+}
+
+body.french-casual-theme .career-club-scope-btn:hover {
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .career-club-scope-btn.active {
+    background: var(--fc-primary);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme .career-club-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    margin-bottom: 16px;
+}
+
+body.french-casual-theme .career-club-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+body.french-casual-theme .career-club-tab {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--fc-border);
+    background: #FDFAF6;
+    color: var(--fc-ink-sub);
+    font-family: var(--fc-font-jp);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+body.french-casual-theme .career-club-tab:hover {
+    border-color: var(--fc-primary);
+    color: var(--fc-primary);
+    background: var(--fc-primary-soft);
+}
+
+body.french-casual-theme .career-club-tab .cct-code {
+    font-family: var(--fc-font-en-ui);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .career-club-tab .cct-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--fc-surface-soft);
+    color: var(--fc-ink-muted);
+    font-family: var(--fc-font-en-disp);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+body.french-casual-theme .career-club-tab.active {
+    background: var(--fc-primary);
+    border-color: var(--fc-primary);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(27, 39, 66, 0.16);
+}
+
+body.french-casual-theme .career-club-tab.active .cct-code {
+    color: #FFFFFF;
+}
+
+body.french-casual-theme .career-club-tab.active .cct-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme .career-club-tab.is-legend-tab {
+    border-color: rgba(158, 126, 69, 0.42);
+    background: #FBF7EF;
+}
+
+body.french-casual-theme .career-club-tab.is-legend-tab .cct-code {
+    color: #8A6D3B;
+}
+
+body.french-casual-theme .career-club-tab.is-legend-tab.active {
+    background: #9E7E45;
+    border-color: #9E7E45;
+    color: #FFFFFF;
+}
+
+body.french-casual-theme .career-club-tab.is-legend-tab.active .cct-code {
+    color: #FFFFFF;
+}
+
+body.french-casual-theme .career-club-legend {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    font-family: var(--fc-font-jp);
+    font-size: 11px;
+    color: var(--fc-ink-muted);
+}
+
+body.french-casual-theme .cc-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+body.french-casual-theme .cc-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+}
+
+body.french-casual-theme .cc-dot.t-legend {
+    background: #9E7E45;
+}
+
+body.french-casual-theme .cc-dot.t-elite {
+    background: var(--fc-accent);
+}
+
+body.french-casual-theme .cc-dot.t-major {
+    background: var(--fc-primary);
+}
+
+body.french-casual-theme .cc-dot.t-std {
+    background: var(--fc-primary-soft);
+    border: 1px solid var(--fc-primary-border);
+}
+
+body.french-casual-theme .career-club-tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body.french-casual-theme .career-club-tier-card {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px 16px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #FDFBF7;
+    border: 1px solid var(--fc-border);
+    border-left: 4px solid var(--fc-primary);
+}
+
+body.french-casual-theme .career-club-tier-card.t-legend {
+    background: linear-gradient(135deg, #FDFAF6 0%, #FBF7EF 100%);
+    border-left-color: #9E7E45;
+}
+
+body.french-casual-theme .career-club-tier-card.t-elite {
+    background: linear-gradient(135deg, #FDFAF6 0%, #FFF7F8 100%);
+    border-left-color: var(--fc-accent);
+}
+
+body.french-casual-theme .career-club-tier-card.t-major {
+    background: #FDFAF6;
+    border-left-color: var(--fc-primary);
+}
+
+body.french-casual-theme .career-club-tier-card.t-std {
+    background: #FAF8F4;
+    border-left-color: #9BA5B8;
+}
+
+body.french-casual-theme .career-club-tier-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+}
+
+body.french-casual-theme .cc-tier-rank {
+    font-family: var(--fc-font-jp);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--fc-ink-muted);
+    letter-spacing: 0.04em;
+}
+
+body.french-casual-theme .career-club-tier-card.t-legend .cc-tier-rank {
+    color: #8A6D3B;
+}
+
+body.french-casual-theme .career-club-tier-card.t-elite .cc-tier-rank {
+    color: var(--fc-accent);
+}
+
+body.french-casual-theme .cc-tier-count {
+    margin-left: auto;
+    font-family: var(--fc-font-en-disp);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fc-primary);
+    background: rgba(27, 39, 66, 0.06);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+body.french-casual-theme .career-club-members {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+}
+
+body.french-casual-theme .career-club-member-chip {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px 5px 7px;
+    border-radius: 7px;
+    border: 1px solid var(--fc-border);
+    background: #FDFAF6;
+    color: var(--fc-ink);
+    font-family: var(--fc-font-jp);
+    font-size: 12.5px;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+body.french-casual-theme .career-club-member-chip:hover {
+    border-color: var(--fc-primary);
+    box-shadow: 0 2px 8px rgba(27, 39, 66, 0.1);
+    transform: translateY(-1px);
+}
+
+body.french-casual-theme .career-club-member-chip .team-logo-mini {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme .career-club-member-chip .cc-m-name {
+    font-weight: 700;
+    color: var(--fc-ink);
+}
+
+body.french-casual-theme .career-club-member-chip:hover .cc-m-name {
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .career-club-member-chip .cc-m-team {
+    font-size: 10.5px;
+    color: var(--fc-ink-muted);
+}
+
+body.french-casual-theme .career-club-member-chip .cc-div-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    font-family: var(--fc-font-en-ui);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+body.french-casual-theme .career-club-member-chip .cc-div-tag.is-p {
+    background: var(--fc-primary);
+}
+
+body.french-casual-theme .career-club-member-chip .cc-div-tag.is-f {
+    background: var(--fc-sage);
+}
+
+body.french-casual-theme .career-club-member-chip .cc-m-val {
+    margin-left: 2px;
+    padding-left: 6px;
+    border-left: 1px solid var(--fc-border);
+    font-family: var(--fc-font-en-disp);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fc-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+body.french-casual-theme .career-club-member-chip .cc-m-val small {
+    font-family: var(--fc-font-jp);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--fc-ink-muted);
+    margin-left: 2px;
+}
+
+body.french-casual-theme .career-club-tier-card.t-legend .career-club-member-chip .cc-m-val {
+    color: #7D6231;
+}
+
+body.french-casual-theme .career-club-tier-card.t-elite .career-club-member-chip .cc-m-val {
+    color: var(--fc-accent);
+}
+
+body.french-casual-theme .career-club-empty {
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--fc-ink-muted);
+    background: var(--fc-surface-soft);
+    border-radius: 8px;
+}
+
+body.french-casual-theme .career-club-footnote {
+    margin: 10px 2px 0;
+    font-size: 11px;
+    color: var(--fc-ink-muted);
+}
+
+@media (max-width: 768px) {
+    body.french-casual-theme .career-club-tier-card {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 11px 12px;
+    }
+
+    body.french-casual-theme .career-club-scope-toggle {
+        width: 100%;
+    }
+
+    body.french-casual-theme .career-club-scope-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    body.french-casual-theme .career-club-tab {
+        padding: 5px 9px;
+        font-size: 11.5px;
+    }
+
+    body.french-casual-theme .career-club-member-chip {
+        font-size: 12px;
+        padding: 5px 8px 5px 6px;
+    }
+}
+
+/* テーブル横スクロールヒント（フレンチカジュアル仕様） */
+body.french-casual-theme .table-scroll-hint-pill {
+    background: #FAF8F4;
+    border: 1px solid var(--fc-primary-border);
+    color: var(--fc-primary);
+    font-family: var(--fc-font-jp);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 3px 11px;
+    box-shadow: 0 1px 2px rgba(27, 39, 66, 0.06);
+}
+
+body.french-casual-theme .table-scroll-hint-arrow {
+    color: var(--fc-accent);
+    font-weight: 800;
+}
+
+body.french-casual-theme .table-scroll-inner::after {
+    background: linear-gradient(to left, rgba(27, 39, 66, 0.13), rgba(27, 39, 66, 0));
+}
+
+/* 高度分析タブ：リスペクト注記＆中立バッジ */
+body.french-casual-theme .pbp-respect-note {
+    margin: 8px 0 0;
+    padding: 7px 11px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    border-left: 3px solid rgba(250, 248, 244, 0.65);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: rgba(250, 248, 244, 0.92);
+}
+
+body.french-casual-theme .wl-badge.wl-neutral {
+    background: #F4F1EA;
+    color: var(--fc-ink-sub);
+    border: 1px solid #D5CFC3;
+}
+
+/* =====================================================================
+   選手プロフィール：共有URLコピーボタン
+   ===================================================================== */
+body.french-casual-theme .btn-copy-player-url {
+    appearance: none;
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FAF8F4;
+    border: 1px solid var(--fc-primary-border);
+    color: var(--fc-primary);
+    font-family: var(--fc-font-jp);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+body.french-casual-theme .btn-copy-player-url:hover {
+    background: var(--fc-primary);
+    border-color: var(--fc-primary);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+body.french-casual-theme .btn-copy-player-url.is-copied {
+    background: var(--fc-sage);
+    border-color: var(--fc-sage);
+    color: #FFFFFF;
+}
+
+/* =====================================================================
+   HOME クイック選手検索バー
+   ===================================================================== */
+body.french-casual-theme .home-quick-search {
+    position: relative;
+    margin-bottom: 16px;
+    z-index: 30;
+}
+
+.nav-accordion .home-quick-search {
+    display: none;
+}
+
+.nav-accordion.is-open .home-quick-search {
+    display: block;
+    margin-bottom: 10px;
+    z-index: 60;
+}
+
+.nav-accordion.is-open .home-quick-search .hqs-box {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+    .nav-accordion.is-open .home-quick-search .hqs-box {
+        padding: 7px 10px;
+        gap: 8px;
+    }
+
+    .nav-accordion.is-open .home-quick-search .hqs-kicker {
+        display: none;
+    }
+}
+
+body.french-casual-theme .hqs-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    background: #FDFAF6;
+    border: 1px solid var(--fc-border);
+    border-left: 4px solid var(--fc-primary);
+    border-radius: 10px;
+    box-shadow: var(--fc-shadow-card);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.french-casual-theme .hqs-box:focus-within {
+    border-color: var(--fc-primary);
+    box-shadow: 0 4px 14px rgba(27, 39, 66, 0.1);
+}
+
+body.french-casual-theme .hqs-kicker {
+    font-family: var(--fc-font-en-script);
+    font-style: italic;
+    font-size: 16.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--fc-accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-right: 10px;
+    border-right: 1px solid var(--fc-border);
+    line-height: 1.2;
+}
+
+body.french-casual-theme .hqs-input-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.french-casual-theme .hqs-icon {
+    color: var(--fc-ink-muted);
+    flex-shrink: 0;
+}
+
+body.french-casual-theme .hqs-input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--fc-font-jp);
+    font-size: 13.5px;
+    color: var(--fc-ink);
+    padding: 4px 0;
+}
+
+body.french-casual-theme .hqs-input::placeholder {
+    color: var(--fc-ink-muted);
+    font-size: 12.5px;
+}
+
+body.french-casual-theme .hqs-clear {
+    appearance: none;
+    border: none;
+    background: var(--fc-surface-soft);
+    color: var(--fc-ink-muted);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.french-casual-theme .hqs-clear[hidden] {
+    display: none;
+}
+
+body.french-casual-theme .hqs-clear:hover {
+    background: var(--fc-primary-soft);
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .hqs-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #FDFAF6;
+    border: 1px solid var(--fc-primary-border);
+    border-top: 3px solid var(--fc-primary);
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(27, 39, 66, 0.14);
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 6px;
+}
+
+body.french-casual-theme .hqs-dropdown[hidden] {
+    display: none;
+}
+
+body.french-casual-theme .hqs-item {
+    width: 100%;
+    appearance: none;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--fc-font-jp);
+    transition: background 0.12s ease;
+}
+
+body.french-casual-theme .hqs-item:hover,
+body.french-casual-theme .hqs-item:focus-visible {
+    background: #FAF5EB;
+    outline: none;
+}
+
+body.french-casual-theme .hqs-item-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+body.french-casual-theme .hqs-item-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--fc-ink);
+}
+
+body.french-casual-theme .hqs-item-court {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--fc-ink-muted);
+}
+
+body.french-casual-theme .hqs-item-sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--fc-ink-sub);
+}
+
+body.french-casual-theme .hqs-div-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: var(--fc-font-en-ui);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+}
+
+body.french-casual-theme .hqs-div-pill.is-p {
+    background: var(--fc-primary);
+}
+
+body.french-casual-theme .hqs-div-pill.is-f {
+    background: var(--fc-sage);
+}
+
+body.french-casual-theme .hqs-item-stat {
+    font-family: var(--fc-font-en-disp);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fc-primary);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme .hqs-item-stat small {
+    font-family: var(--fc-font-en-ui);
+    font-size: 9.5px;
+    color: var(--fc-ink-muted);
+    margin-left: 2px;
+}
+
+body.french-casual-theme .hqs-empty {
+    padding: 14px 12px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--fc-ink-muted);
+}
+
+@media (max-width: 640px) {
+    body.french-casual-theme .hqs-box {
+        padding: 7px 10px;
+        gap: 8px;
+    }
+
+    body.french-casual-theme .hqs-kicker {
+        display: none;
+    }
+
+    body.french-casual-theme .hqs-input {
+        font-size: 14px;
+    }
+
+    body.french-casual-theme .btn-copy-player-url {
+        margin-left: 0;
+        font-size: 10.5px;
+        padding: 3px 9px;
+    }
+}
+
+/* =====================================================================
+   旧ビビッドブルー／パープル残存要素のフレンチカジュアル完全統一
+   ===================================================================== */
+
+/* 見どころ・試合日程タブ：「対戦予習」ボタン・ティップオフピル・日程チップ */
+body.french-casual-theme .btn-matchup-jump {
+    background: var(--fc-primary);
+    color: #FFFFFF;
+    border: 1px solid var(--fc-primary);
+    box-shadow: 0 2px 5px rgba(27, 39, 66, 0.14);
+}
+
+body.french-casual-theme .btn-matchup-jump:hover {
+    background: var(--fc-accent);
+    border-color: var(--fc-accent);
+    box-shadow: 0 4px 10px rgba(214, 54, 73, 0.24);
+}
+
+body.french-casual-theme .btn-matchup-jump.is-result {
+    background: var(--fc-surface, #FDFAF6);
+    color: var(--fc-primary);
+    border: 1px solid var(--fc-primary);
+    box-shadow: 0 1px 3px rgba(27, 39, 66, 0.1);
+}
+
+body.french-casual-theme .btn-matchup-jump.is-result:hover {
+    background: var(--fc-primary);
+    border-color: var(--fc-primary);
+    color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(27, 39, 66, 0.2);
+}
+
+body.french-casual-theme .tipoff-pill {
+    background: #FAF8F4;
+    border: 1px solid var(--fc-primary-border);
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .matchup-sched-chip {
+    border-color: var(--fc-border);
+}
+
+body.french-casual-theme .matchup-sched-chip:hover {
+    border-color: var(--fc-primary);
+    background: #FAF8F4;
+}
+
+/* HOME・ニュース・リーダーズ */
+body.french-casual-theme .home-news-link:hover .home-news-headline {
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .news-player-pill {
+    background: #FAF8F4;
+    border-color: var(--fc-primary-border);
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .news-player-pill:hover {
+    background: var(--fc-primary);
+    border-color: var(--fc-primary);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme .leaders-top5-toggle-btn {
+    background: #FAF8F4;
+    border-color: var(--fc-primary-border);
+    color: var(--fc-primary);
+    box-shadow: 0 1px 3px rgba(27, 39, 66, 0.08);
+}
+
+body.french-casual-theme .leaders-top5-toggle-btn:hover,
+body.french-casual-theme .leaders-top5-toggle-btn.is-open {
+    background: var(--fc-primary);
+    border-color: var(--fc-primary);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme .leaders-top5-close-btn:hover {
+    background: var(--fc-primary-soft);
+    border-color: var(--fc-primary-border);
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .kpi-statline-sub {
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .best5-card.leader-accent-blue,
+body.french-casual-theme .best5-card.leader-accent-indigo,
+body.french-casual-theme .best5-card.leader-accent-sky {
+    border-top-color: var(--fc-primary);
+}
+
+body.french-casual-theme .best5-card.leader-accent-violet {
+    border-top-color: #7A4461;
+}
+
+body.french-casual-theme .best5-card.leader-accent-wimpact,
+body.french-casual-theme .best5-card.leader-card.is-blue-original-card {
+    background: linear-gradient(180deg, #FDFAF6 0%, #FAF5EB 100%);
+    border-color: rgba(158, 126, 69, 0.35);
+    border-top-color: #9E7E45;
+}
+
+/* 選手プロフィール・比較タブ・称号・類似選手 */
+body.french-casual-theme .title-badge {
+    background: #FAF8F4;
+    border-color: var(--fc-primary-border);
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .profile-bio-label {
+    background: var(--fc-primary-soft);
+    border-color: var(--fc-primary-border);
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .selector-group label {
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .selector-group select {
+    border-color: var(--fc-primary-border);
+    background-color: #FDFAF6;
+}
+
+body.french-casual-theme .selector-group select:hover {
+    border-color: var(--fc-primary);
+}
+
+body.french-casual-theme .selector-group select:focus {
+    border-color: var(--fc-primary);
+    box-shadow: 0 0 0 3px rgba(27, 39, 66, 0.12);
+}
+
+body.french-casual-theme .player-list label.checked-item {
+    background: #FAF5EB;
+    border-color: #9E7E45;
+}
+
+body.french-casual-theme .similar-item:hover {
+    background: #FAF8F4;
+    border-color: var(--fc-primary-border);
+}
+
+body.french-casual-theme .sim-score-pill {
+    color: var(--fc-primary);
+    background: var(--fc-primary-soft);
+}
+
+body.french-casual-theme .alumni-chip:hover {
+    background: #FAF8F4;
+    border-color: var(--fc-primary);
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .jersey-badge-mini,
+body.french-casual-theme .jersey-circle {
+    background: var(--fc-primary);
+    box-shadow: 0 2px 6px rgba(27, 39, 66, 0.16);
+}
+
+/* テーブル強調列・高度分析（PBP）・モーダル */
+body.french-casual-theme .highlight-col {
+    background-color: rgba(158, 126, 69, 0.08);
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .stint-trigger-badge {
+    background: #FAF8F4;
+    border-color: var(--fc-primary-border);
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .pbp-team-btn {
+    border-color: var(--fc-border);
+}
+
+body.french-casual-theme .pbp-team-btn:hover {
+    border-color: var(--fc-primary);
+}
+
+body.french-casual-theme .pbp-team-btn:hover .pbp-team-btn-arrow {
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .pbp-spinner {
+    border-top-color: var(--fc-primary);
+}
+
+body.french-casual-theme .pbp-loading-text,
+body.french-casual-theme .pbp-ctrl-row label {
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .wimpact-glossary-card {
+    background: linear-gradient(135deg, #FDFAF6 0%, #FAF5EB 100%);
+    border-color: rgba(158, 126, 69, 0.45);
+}
+
+body.french-casual-theme .wimpact-modal-header {
+    background: #FDFAF6;
+}
+
+body.french-casual-theme .source-badge {
+    background: #FAF8F4;
+    border-color: var(--fc-primary-border);
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme .btn-upload {
+    color: var(--fc-primary);
+    border-color: var(--fc-primary-border);
+}
+
+body.french-casual-theme .btn-upload:hover {
+    background: var(--fc-primary-soft);
+}
+
+/* ご利用ガイド：お問い合わせ Xアカウントボタン */
+body.french-casual-theme .notice-contact-actions {
+    margin-top: 14px;
+}
+
+body.french-casual-theme .notice-x-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--fc-primary);
+    border: 1px solid var(--fc-primary);
+    color: #FFFFFF;
+    font-family: var(--fc-font-jp);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(27, 39, 66, 0.14);
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.15s ease;
+}
+
+body.french-casual-theme .notice-x-btn:hover {
+    background: var(--fc-accent);
+    border-color: var(--fc-accent);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+body.french-casual-theme .notice-x-logo {
+    font-size: 15px;
+    line-height: 1;
+}
+
+/* ご利用ガイド：Formspree お問い合わせフォーム */
+body.french-casual-theme .notice-contact-form-wrap {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--fc-border);
+}
+
+body.french-casual-theme .notice-contact-form-title {
+    margin: 0 0 6px 0;
+    font-family: var(--fc-font-jp);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--fc-ink);
+    letter-spacing: 0.02em;
+}
+
+body.french-casual-theme .notice-contact-form-lead {
+    margin: 0 0 14px 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--fc-ink-muted);
+}
+
+body.french-casual-theme .notice-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+}
+
+body.french-casual-theme .notice-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+}
+
+body.french-casual-theme .notice-form-label {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--fc-font-jp);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--fc-ink-sub);
+}
+
+body.french-casual-theme .notice-form-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    background: var(--fc-bg-subtle);
+    border: 1px solid var(--fc-border);
+    color: var(--fc-ink-muted);
+}
+
+body.french-casual-theme .notice-form-badge.is-required {
+    background: var(--fc-accent-soft);
+    border-color: var(--fc-accent-border);
+    color: var(--fc-accent);
+}
+
+body.french-casual-theme .notice-form-input,
+body.french-casual-theme .notice-form-textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--fc-border);
+    background: var(--fc-bg-subtle);
+    color: var(--fc-ink);
+    font-family: var(--fc-font-jp);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.french-casual-theme .notice-form-textarea {
+    resize: vertical;
+    min-height: 108px;
+}
+
+body.french-casual-theme .notice-form-input::placeholder,
+body.french-casual-theme .notice-form-textarea::placeholder {
+    color: var(--fc-ink-muted);
+    opacity: 0.85;
+}
+
+body.french-casual-theme .notice-form-input:focus,
+body.french-casual-theme .notice-form-textarea:focus {
+    outline: none;
+    background: var(--fc-bg-card);
+    border-color: var(--fc-primary);
+    box-shadow: 0 0 0 3px rgba(27, 39, 66, 0.10);
+}
+
+body.french-casual-theme .notice-form-actions {
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+}
+
+body.french-casual-theme .notice-form-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 132px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: var(--fc-primary);
+    border: 1px solid var(--fc-primary);
+    color: #FFFFFF;
+    font-family: var(--fc-font-jp);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(27, 39, 66, 0.14);
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.15s ease, opacity 0.16s ease;
+}
+
+body.french-casual-theme .notice-form-submit:hover:not(:disabled) {
+    background: var(--fc-accent);
+    border-color: var(--fc-accent);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+body.french-casual-theme .notice-form-submit:disabled {
+    opacity: 0.62;
+    cursor: not-allowed;
+    transform: none;
+}
+
+body.french-casual-theme .notice-form-status {
+    margin: 4px 0 0 0;
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+body.french-casual-theme .notice-form-status.is-success {
+    background: var(--fc-sage-soft);
+    border: 1px solid var(--fc-sage-border);
+    color: var(--fc-sage);
+}
+
+body.french-casual-theme .notice-form-status.is-error {
+    background: var(--fc-accent-soft);
+    border: 1px solid var(--fc-accent-border);
+    color: var(--fc-accent);
+}
+
+/* =========================================================================
+   文字サイズ切替（S / M / L）
+   - S（font-size-small）: ベースCSSのまま（コンパクト）
+   - M（デフォルト＝:not(.font-size-small)）: 読みやすい標準サイズ＋崩れ防止レイアウト調整
+   - L（font-size-large）: 大きめサイズ
+   ========================================================================= */
+body.french-casual-theme {
+    --w-font-scale: 1;
+}
+
+body.french-casual-theme.font-size-small {
+    --w-font-scale: 0.92;
+}
+
+body.french-casual-theme.font-size-large {
+    --w-font-scale: 1.14;
+}
+body.french-casual-theme .font-size-toggle .pill-font-size span {
+    font-family: var(--fc-font-en-ui);
+    letter-spacing: 0.04em;
+    min-width: 28px;
+    text-align: center;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* -------------------------------------------------------------------------
+   文字サイズ：M（標準・デフォルト）
+   ------------------------------------------------------------------------- */
+body.french-casual-theme:not(.font-size-small) {
+    font-size: 16.5px;
+    line-height: 1.65;
+}
+
+/* M向けレイアウト崩れ防止調整 */
+body.french-casual-theme:not(.font-size-small) .tab-btn {
+    font-size: 14.5px;
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+body.french-casual-theme:not(.font-size-small) .nav-accordion-toggle {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .nav-accordion-label,
+body.french-casual-theme:not(.font-size-small) .nav-accordion-current {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .nav-accordion-hamburger {
+    font-size: 15px;
+}
+
+body.french-casual-theme:not(.font-size-small) .nav-accordion-arrow {
+    font-size: 12px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-today-ribbon {
+    max-width: 400px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-matchup-card,
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-teams {
+    min-width: 0;
+}
+
+body.french-casual-theme:not(.font-size-small) .best5-grid {
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+}
+
+body.french-casual-theme:not(.font-size-small) .leaders-top5-card {
+    padding: 14px 15px;
+}
+
+body.french-casual-theme:not(.font-size-small) #tab-home .home-top5-row {
+    gap: 8px;
+}
+
+body.french-casual-theme:not(.font-size-small) .home-top5-meta {
+    min-width: 0;
+}
+
+body.french-casual-theme:not(.font-size-small) .home-top5-val {
+    flex-shrink: 0;
+}
+
+body.french-casual-theme:not(.font-size-small) .home-news-item {
+    line-height: 1.5;
+}
+
+body.french-casual-theme:not(.font-size-small) .career-club-member-chip {
+    flex-wrap: wrap;
+}
+
+body.french-casual-theme:not(.font-size-small) .profile-bio-grid {
+    gap: 8px 14px;
+}
+
+/* ヘッダー・パンくず・フッター・セクション見出し */
+body.french-casual-theme:not(.font-size-small) .subtitle {
+    font-size: 14px;
+}
+
+body.french-casual-theme:not(.font-size-small) .header-disclaimer-note {
+    font-size: 11.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .last-updated-badge,
+body.french-casual-theme:not(.font-size-small) .last-updated-label,
+body.french-casual-theme:not(.font-size-small) .admin-msg-trigger,
+body.french-casual-theme:not(.font-size-small) .btn-glossary-trigger {
+    font-size: 12.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .breadcrumb-link,
+body.french-casual-theme:not(.font-size-small) .breadcrumb-list,
+body.french-casual-theme:not(.font-size-small) .app-footer,
+body.french-casual-theme:not(.font-size-small) .footer-guide-link {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .french-kicker {
+    font-size: 13px;
+}
+
+body.french-casual-theme:not(.font-size-small) .section-title {
+    font-size: 20.5px;
+    line-height: 1.35;
+}
+
+body.french-casual-theme:not(.font-size-small) .section-desc {
+    font-size: 14.5px;
+    line-height: 1.7;
+}
+
+body.french-casual-theme:not(.font-size-small) .fanzone-subhead {
+    font-size: 16px;
+}
+
+/* HOME クイック選手検索 */
+body.french-casual-theme:not(.font-size-small) .hqs-kicker {
+    font-size: 11.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .hqs-input {
+    font-size: 15px;
+}
+
+body.french-casual-theme:not(.font-size-small) .hqs-name,
+body.french-casual-theme:not(.font-size-small) .hqs-item-name {
+    font-size: 15px;
+}
+
+body.french-casual-theme:not(.font-size-small) .hqs-meta,
+body.french-casual-theme:not(.font-size-small) .hqs-item-sub,
+body.french-casual-theme:not(.font-size-small) .hqs-empty {
+    font-size: 13px;
+}
+
+body.french-casual-theme:not(.font-size-small) .hqs-item-court,
+body.french-casual-theme:not(.font-size-small) .hqs-div-pill {
+    font-size: 12px;
+}
+
+body.french-casual-theme:not(.font-size-small) .hqs-item-stat {
+    font-size: 13px;
+}
+
+body.french-casual-theme:not(.font-size-small) .hqs-item-stat small {
+    font-size: 11px;
+}
+
+/* HOME バナー（注目対戦・バースデー・マイルストーン・地元） */
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .matchups-banner-title,
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-banner-title,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-banner-title,
+body.french-casual-theme:not(.font-size-small) .hometown-banner-title {
+    font-size: 17.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .matchups-banner-sub,
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-banner-sub,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-banner-sub,
+body.french-casual-theme:not(.font-size-small) .hometown-banner-sub {
+    font-size: 12.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-name {
+    font-size: 14.5px;
+    line-height: 1.35;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-rank,
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-div-badge,
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-vs {
+    font-size: 11.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-meta {
+    font-size: 12.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-cta,
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-matchups-all-btn,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-club-jump-btn,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-toggle-btn,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-achieved-toggle-btn,
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-toggle-btn {
+    font-size: 12.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-chip,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-chip,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-achieved-chip,
+body.french-casual-theme:not(.font-size-small) .hometown-chip,
+body.french-casual-theme:not(.font-size-small) .alumni-chip {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-achieved-jp {
+    font-size: 14px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-today-ribbon-name {
+    font-size: 16px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-today-ribbon-team {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-today-ribbon-badge {
+    font-size: 11px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-today-ribbon-script,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-achieved-script {
+    font-size: 18px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-ach-record,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-ach-date,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-achieved-period,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-countdown-divider {
+    font-size: 12.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-chip-team,
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-status-badge,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-chip-team,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-chip-record,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-status-badge,
+body.french-casual-theme:not(.font-size-small) .hometown-pref-badge {
+    font-size: 12px;
+}
+
+/* HOME ニュース */
+body.french-casual-theme:not(.font-size-small) .home-news-link,
+body.french-casual-theme:not(.font-size-small) .news-item-title {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+body.french-casual-theme:not(.font-size-small) .news-date {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .news-source,
+body.french-casual-theme:not(.font-size-small) .news-item-meta,
+body.french-casual-theme:not(.font-size-small) .news-filter-btn,
+body.french-casual-theme:not(.font-size-small) .news-x-pill,
+body.french-casual-theme:not(.font-size-small) .news-updated-pill,
+body.french-casual-theme:not(.font-size-small) .home-news-empty {
+    font-size: 12.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .news-cat-pill,
+body.french-casual-theme:not(.font-size-small) .news-player-pill,
+body.french-casual-theme:not(.font-size-small) .news-new-badge {
+    font-size: 11.5px;
+}
+
+/* HOME ベスト5・絶好調選手 */
+body.french-casual-theme:not(.font-size-small) .best5-name,
+body.french-casual-theme:not(.font-size-small) #fanzone-best5-grid .best5-name {
+    font-size: 17px;
+}
+
+body.french-casual-theme:not(.font-size-small) .best5-team {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .best5-statline,
+body.french-casual-theme:not(.font-size-small) #fanzone-best5-grid .best5-statline,
+body.french-casual-theme:not(.font-size-small) #fanzone-best5-grid .best5-statline span:last-of-type {
+    font-size: 14px;
+}
+
+body.french-casual-theme:not(.font-size-small) .best5-pts {
+    font-size: 15.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .best5-rank-ribbon,
+body.french-casual-theme:not(.font-size-small) .best5-date-select,
+body.french-casual-theme:not(.font-size-small) .best5-date-picker-label {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .hot-card {
+    font-size: 14px;
+}
+
+body.french-casual-theme:not(.font-size-small) .hot-card-name {
+    font-size: 15.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .hot-card-stat {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .hot-card-sub {
+    font-size: 12.5px;
+}
+
+/* HOME 個人成績リーダーズ・クラッチ／ホットライン TOP5・CTA */
+body.french-casual-theme:not(.font-size-small) .leader-cat-title {
+    font-size: 15px;
+}
+
+body.french-casual-theme:not(.font-size-small) .leader-top1-name,
+body.french-casual-theme:not(.font-size-small) .leaders-hero-name,
+body.french-casual-theme:not(.font-size-small) .leaders-top5-card.is-featured-top5 .leaders-hero-name {
+    font-size: 18px;
+    line-height: 1.25;
+}
+
+body.french-casual-theme:not(.font-size-small) .leader-top1-val,
+body.french-casual-theme:not(.font-size-small) .leaders-hero-val {
+    font-size: 26px;
+}
+
+body.french-casual-theme:not(.font-size-small) .leaders-hero-val small,
+body.french-casual-theme:not(.font-size-small) .leaders-hero-sub {
+    font-size: 12.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .leaders-hero-team,
+body.french-casual-theme:not(.font-size-small) .leader-row-team,
+body.french-casual-theme:not(.font-size-small) .leader-top1-team,
+body.french-casual-theme:not(.font-size-small) .home-top5-sub,
+body.french-casual-theme:not(.font-size-small) .home-top5-team,
+body.french-casual-theme:not(.font-size-small) .home-top5-secondary,
+body.french-casual-theme:not(.font-size-small) .home-top5-more-btn,
+body.french-casual-theme:not(.font-size-small) .leaders-top5-toggle-btn,
+body.french-casual-theme:not(.font-size-small) .leaders-top5-close-btn {
+    font-size: 13px;
+}
+
+body.french-casual-theme:not(.font-size-small) .home-top5-title {
+    font-size: 17px;
+}
+
+body.french-casual-theme:not(.font-size-small) .leader-row-name,
+body.french-casual-theme:not(.font-size-small) .leader-row-val,
+body.french-casual-theme:not(.font-size-small) .home-top5-name,
+body.french-casual-theme:not(.font-size-small) .home-top5-val,
+body.french-casual-theme:not(.font-size-small) #tab-home .home-top5-primary,
+body.french-casual-theme:not(.font-size-small) .home-top5-empty {
+    font-size: 15px;
+}
+
+body.french-casual-theme:not(.font-size-small) .home-stats-cta-kicker {
+    font-size: 12px;
+}
+
+body.french-casual-theme:not(.font-size-small) .home-stats-cta-title {
+    font-size: 19px;
+}
+
+body.french-casual-theme:not(.font-size-small) .home-stats-cta-desc,
+body.french-casual-theme:not(.font-size-small) .home-stats-cta-action {
+    font-size: 14.5px;
+}
+
+/* KPIカード・テーブル・フォームコントロール */
+body.french-casual-theme:not(.font-size-small) .kpi-label,
+body.french-casual-theme:not(.font-size-small) .kpi-sub,
+body.french-casual-theme:not(.font-size-small) .kpi-statline-sub,
+body.french-casual-theme:not(.font-size-small) #kpi-summary-bar .kpi-value small {
+    font-size: 13px;
+}
+
+body.french-casual-theme:not(.font-size-small) .kpi-player-name {
+    font-size: 17.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .kpi-player-team,
+body.french-casual-theme:not(.font-size-small) .kpi-statline,
+body.french-casual-theme:not(.font-size-small) .kpi-stat-item {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .kpi-value {
+    font-size: 26px;
+}
+
+body.french-casual-theme:not(.font-size-small) table th {
+    font-size: 13.5px;
+    line-height: 1.4;
+}
+
+body.french-casual-theme:not(.font-size-small) table td {
+    font-size: 14.5px;
+    line-height: 1.45;
+}
+
+body.french-casual-theme:not(.font-size-small) select,
+body.french-casual-theme:not(.font-size-small) .input-search,
+body.french-casual-theme:not(.font-size-small) .ranking-controls label,
+body.french-casual-theme:not(.font-size-small) .schedule-filters label {
+    font-size: 14px;
+}
+
+/* 選手プロフィール＆通算記録 */
+body.french-casual-theme:not(.font-size-small) .profile-name {
+    font-size: 26px;
+}
+
+body.french-casual-theme:not(.font-size-small) .profile-name-en {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .profile-team {
+    font-size: 15.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .profile-pos-badge,
+body.french-casual-theme:not(.font-size-small) .profile-w-years,
+body.french-casual-theme:not(.font-size-small) .player-meta-pill,
+body.french-casual-theme:not(.font-size-small) .btn-copy-player-url,
+body.french-casual-theme:not(.font-size-small) .sim-score-pill,
+body.french-casual-theme:not(.font-size-small) .team-sub {
+    font-size: 12.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .profile-meta-item,
+body.french-casual-theme:not(.font-size-small) .profile-bio-item,
+body.french-casual-theme:not(.font-size-small) .profile-bio-grid {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .profile-bio-label {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .profile-kpi-label {
+    font-size: 13px;
+}
+
+body.french-casual-theme:not(.font-size-small) .profile-kpi-val {
+    font-size: 24px;
+}
+
+body.french-casual-theme:not(.font-size-small) .pcb-title {
+    font-size: 15px;
+}
+
+body.french-casual-theme:not(.font-size-small) .pcb-kicker,
+body.french-casual-theme:not(.font-size-small) .pcb-note,
+body.french-casual-theme:not(.font-size-small) .career-ms-foot,
+body.french-casual-theme:not(.font-size-small) .career-ms-note-pill {
+    font-size: 12px;
+}
+
+body.french-casual-theme:not(.font-size-small) .career-ticket-badge,
+body.french-casual-theme:not(.font-size-small) .ct-cat,
+body.french-casual-theme:not(.font-size-small) .ct-val {
+    font-size: 13px;
+}
+
+body.french-casual-theme:not(.font-size-small) .career-ms-label {
+    font-size: 13px;
+}
+
+body.french-casual-theme:not(.font-size-small) .career-ms-label small {
+    font-size: 11.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .career-ms-cur,
+body.french-casual-theme:not(.font-size-small) .career-ms-cur b,
+body.french-casual-theme:not(.font-size-small) .career-ms-rem-badge,
+body.french-casual-theme:not(.font-size-small) .career-ms-rem-badge b {
+    font-size: 14.5px;
+}
+
+/* 記録達成クラブ */
+body.french-casual-theme:not(.font-size-small) .career-club-tab,
+body.french-casual-theme:not(.font-size-small) .career-club-scope-btn,
+body.french-casual-theme:not(.font-size-small) .career-club-member-chip,
+body.french-casual-theme:not(.font-size-small) .career-club-empty {
+    font-size: 14px;
+}
+
+body.french-casual-theme:not(.font-size-small) .career-club-tier-title {
+    font-size: 16.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .career-club-footnote,
+body.french-casual-theme:not(.font-size-small) .career-club-legend,
+body.french-casual-theme:not(.font-size-small) .cc-tier-count,
+body.french-casual-theme:not(.font-size-small) .cc-tier-rank,
+body.french-casual-theme:not(.font-size-small) .cct-code,
+body.french-casual-theme:not(.font-size-small) .cct-count {
+    font-size: 13px;
+}
+
+body.french-casual-theme:not(.font-size-small) .career-club-member-chip .cc-m-team,
+body.french-casual-theme:not(.font-size-small) .cc-div-tag,
+body.french-casual-theme:not(.font-size-small) .career-club-member-chip .cc-m-val small {
+    font-size: 11.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .career-club-member-chip .cc-m-val {
+    font-size: 13.5px;
+}
+
+/* 試合日程・対戦カード・ストーリー・バッジ */
+body.french-casual-theme:not(.font-size-small) .matchup-overview-box,
+body.french-casual-theme:not(.font-size-small) .matchup-player-card,
+body.french-casual-theme:not(.font-size-small) .storyline-item,
+body.french-casual-theme:not(.font-size-small) .story-item,
+body.french-casual-theme:not(.font-size-small) .conn-card,
+body.french-casual-theme:not(.font-size-small) .similar-player-card {
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+body.french-casual-theme:not(.font-size-small) .matchup-sched-chip,
+body.french-casual-theme:not(.font-size-small) .matchup-more-btn,
+body.french-casual-theme:not(.font-size-small) .btn-matchup-jump,
+body.french-casual-theme:not(.font-size-small) .venue-tag,
+body.french-casual-theme:not(.font-size-small) .tipoff-pill,
+body.french-casual-theme:not(.font-size-small) .wl-badge,
+body.french-casual-theme:not(.font-size-small) .city-pill {
+    font-size: 12.5px;
+}
+
+/* NBAルール・用語集・お知らせ・モーダル */
+body.french-casual-theme:not(.font-size-small) .nba-banner-text,
+body.french-casual-theme:not(.font-size-small) .nba-banner-text p,
+body.french-casual-theme:not(.font-size-small) .nba-caveat-note,
+body.french-casual-theme:not(.font-size-small) .nm-label,
+body.french-casual-theme:not(.font-size-small) .wimpact-lead-sub,
+body.french-casual-theme:not(.font-size-small) .wimpact-rules-list,
+body.french-casual-theme:not(.font-size-small) .wimpact-card-detail-btn {
+    font-size: 14px;
+}
+
+body.french-casual-theme:not(.font-size-small) .nm-val {
+    font-size: 16px;
+}
+
+body.french-casual-theme:not(.font-size-small) .g-card-head {
+    font-size: 15px;
+}
+
+body.french-casual-theme:not(.font-size-small) .g-formula,
+body.french-casual-theme:not(.font-size-small) .g-tag {
+    font-size: 13px;
+}
+
+body.french-casual-theme:not(.font-size-small) .admin-msg-body,
+body.french-casual-theme:not(.font-size-small) .notice-text,
+body.french-casual-theme:not(.font-size-small) .notice-list li,
+body.french-casual-theme:not(.font-size-small) .notice-lead-card,
+body.french-casual-theme:not(.font-size-small) .notice-lead-card p,
+body.french-casual-theme:not(.font-size-small) .glossary-item-card p,
+body.french-casual-theme:not(.font-size-small) .wimpact-lead-box p {
+    font-size: 15.5px;
+    line-height: 1.9;
+}
+
+body.french-casual-theme:not(.font-size-small) .notice-section-title,
+body.french-casual-theme:not(.font-size-small) .glossary-cat-title,
+body.french-casual-theme:not(.font-size-small) .modal-header h2 {
+    font-size: 17.5px;
+}
+
+body.french-casual-theme:not(.font-size-small) .notice-ext-link,
+body.french-casual-theme:not(.font-size-small) .notice-x-btn {
+    font-size: 14px;
+}
+
+body.french-casual-theme:not(.font-size-small) .glossary-table th,
+body.french-casual-theme:not(.font-size-small) .glossary-table td {
+    font-size: 14.5px;
+}
+
+/* 分析タブ（PBP・選手比較） */
+body.french-casual-theme:not(.font-size-small) .pbp-subtitle,
+body.french-casual-theme:not(.font-size-small) .pbp-launcher-group-title,
+body.french-casual-theme:not(.font-size-small) .q-winrate-title {
+    font-size: 16px;
+}
+
+body.french-casual-theme:not(.font-size-small) .pbp-hero-text,
+body.french-casual-theme:not(.font-size-small) .pbp-team-btn-sub,
+body.french-casual-theme:not(.font-size-small) .pbp-team-btn-cta,
+body.french-casual-theme:not(.font-size-small) .pbp-back-btn,
+body.french-casual-theme:not(.font-size-small) .pbp-quick-switch,
+body.french-casual-theme:not(.font-size-small) .pbp-respect-note,
+body.french-casual-theme:not(.font-size-small) .player-list,
+body.french-casual-theme:not(.font-size-small) .s-label,
+body.french-casual-theme:not(.font-size-small) .s-val {
+    font-size: 14px;
+}
+
+/* -------------------------------------------------------------------------
+   文字サイズ：L（大きめ）
+   ------------------------------------------------------------------------- */
+body.french-casual-theme.font-size-large {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+body.french-casual-theme.font-size-large .tab-btn {
+    font-size: 16.5px;
+}
+
+body.french-casual-theme.font-size-large .nav-accordion-toggle {
+    font-size: 15.5px;
+}
+
+body.french-casual-theme.font-size-large .nav-accordion-label,
+body.french-casual-theme.font-size-large .nav-accordion-current {
+    font-size: 15.5px;
+}
+
+body.french-casual-theme.font-size-large .nav-accordion-hamburger {
+    font-size: 17px;
+}
+
+body.french-casual-theme.font-size-large .nav-accordion-arrow {
+    font-size: 13px;
+}
+
+body.french-casual-theme.font-size-large .subtitle {
+    font-size: 16px;
+}
+
+body.french-casual-theme.font-size-large .header-disclaimer-note {
+    font-size: 13px;
+}
+
+body.french-casual-theme.font-size-large .last-updated-badge,
+body.french-casual-theme.font-size-large .last-updated-label,
+body.french-casual-theme.font-size-large .admin-msg-trigger,
+body.french-casual-theme.font-size-large .btn-glossary-trigger {
+    font-size: 14px;
+}
+
+body.french-casual-theme.font-size-large .breadcrumb-link,
+body.french-casual-theme.font-size-large .breadcrumb-list,
+body.french-casual-theme.font-size-large .app-footer,
+body.french-casual-theme.font-size-large .footer-guide-link {
+    font-size: 15px;
+}
+
+body.french-casual-theme.font-size-large .french-kicker {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large .section-title {
+    font-size: 23.5px;
+}
+
+body.french-casual-theme.font-size-large .section-desc {
+    font-size: 16.5px;
+    line-height: 1.75;
+}
+
+body.french-casual-theme.font-size-large .fanzone-subhead {
+    font-size: 18px;
+}
+
+/* HOME クイック選手検索 */
+body.french-casual-theme.font-size-large .hqs-kicker {
+    font-size: 13px;
+}
+
+body.french-casual-theme.font-size-large .hqs-input {
+    font-size: 17px;
+}
+
+body.french-casual-theme.font-size-large .hqs-name,
+body.french-casual-theme.font-size-large .hqs-item-name {
+    font-size: 17px;
+}
+
+body.french-casual-theme.font-size-large .hqs-meta,
+body.french-casual-theme.font-size-large .hqs-item-sub,
+body.french-casual-theme.font-size-large .hqs-empty {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large .hqs-item-court,
+body.french-casual-theme.font-size-large .hqs-div-pill {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme.font-size-large .hqs-item-stat {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large .hqs-item-stat small {
+    font-size: 12.5px;
+}
+
+/* HOME バナー */
+body.french-casual-theme.font-size-large #home-matchups-banner .matchups-banner-title,
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-banner-title,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-banner-title,
+body.french-casual-theme.font-size-large .hometown-banner-title {
+    font-size: 20px;
+}
+
+body.french-casual-theme.font-size-large #home-matchups-banner .matchups-banner-sub,
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-banner-sub,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-banner-sub,
+body.french-casual-theme.font-size-large .hometown-banner-sub {
+    font-size: 14px;
+}
+
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-name {
+    font-size: 17px;
+}
+
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-rank,
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-div-badge,
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-vs {
+    font-size: 13px;
+}
+
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-meta {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-cta,
+body.french-casual-theme.font-size-large #home-matchups-banner .home-matchups-all-btn,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-club-jump-btn,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-toggle-btn,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-achieved-toggle-btn {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-chip,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-chip,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-achieved-chip,
+body.french-casual-theme.font-size-large .hometown-chip,
+body.french-casual-theme.font-size-large .alumni-chip {
+    font-size: 16px;
+}
+
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-achieved-jp {
+    font-size: 16.5px;
+}
+
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-ribbon-name {
+    font-size: 18.5px;
+}
+
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-ribbon-team {
+    font-size: 15.5px;
+}
+
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-ribbon-badge {
+    font-size: 13px;
+}
+
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-ribbon-script,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-achieved-script {
+    font-size: 20px;
+}
+
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-ach-record,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-ach-date,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-achieved-period,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-countdown-divider {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-chip-team,
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-status-badge,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-chip-team,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-chip-record,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-status-badge,
+body.french-casual-theme.font-size-large .hometown-pref-badge {
+    font-size: 14px;
+}
+
+/* HOME ニュース */
+body.french-casual-theme.font-size-large .home-news-link,
+body.french-casual-theme.font-size-large .news-item-title {
+    font-size: 18px;
+}
+
+body.french-casual-theme.font-size-large .news-date {
+    font-size: 16px;
+}
+
+body.french-casual-theme.font-size-large .news-source,
+body.french-casual-theme.font-size-large .news-item-meta,
+body.french-casual-theme.font-size-large .news-filter-btn,
+body.french-casual-theme.font-size-large .news-x-pill,
+body.french-casual-theme.font-size-large .news-updated-pill,
+body.french-casual-theme.font-size-large .home-news-empty {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large .news-cat-pill,
+body.french-casual-theme.font-size-large .news-player-pill,
+body.french-casual-theme.font-size-large .news-new-badge {
+    font-size: 13px;
+}
+
+/* HOME ベスト5・絶好調選手 */
+body.french-casual-theme.font-size-large .best5-name,
+body.french-casual-theme.font-size-large #fanzone-best5-grid .best5-name {
+    font-size: 19px;
+}
+
+body.french-casual-theme.font-size-large .best5-team {
+    font-size: 15px;
+}
+
+body.french-casual-theme.font-size-large .best5-statline,
+body.french-casual-theme.font-size-large #fanzone-best5-grid .best5-statline,
+body.french-casual-theme.font-size-large #fanzone-best5-grid .best5-statline span:last-of-type {
+    font-size: 15.5px;
+}
+
+body.french-casual-theme.font-size-large .best5-pts {
+    font-size: 17.5px;
+}
+
+body.french-casual-theme.font-size-large .best5-rank-ribbon,
+body.french-casual-theme.font-size-large .best5-date-select,
+body.french-casual-theme.font-size-large .best5-date-picker-label {
+    font-size: 15px;
+}
+
+body.french-casual-theme.font-size-large .hot-card {
+    font-size: 15.5px;
+}
+
+body.french-casual-theme.font-size-large .hot-card-name {
+    font-size: 17.5px;
+}
+
+body.french-casual-theme.font-size-large .hot-card-stat {
+    font-size: 15px;
+}
+
+body.french-casual-theme.font-size-large .hot-card-sub {
+    font-size: 14px;
+}
+
+/* HOME 個人成績リーダーズ・TOP5・CTA */
+body.french-casual-theme.font-size-large .leader-cat-title {
+    font-size: 17px;
+}
+
+body.french-casual-theme.font-size-large .leader-top1-name,
+body.french-casual-theme.font-size-large .leaders-hero-name,
+body.french-casual-theme.font-size-large .leaders-top5-card.is-featured-top5 .leaders-hero-name {
+    font-size: 20px;
+}
+
+body.french-casual-theme.font-size-large .leader-top1-val,
+body.french-casual-theme.font-size-large .leaders-hero-val {
+    font-size: 30px;
+}
+
+body.french-casual-theme.font-size-large .leaders-hero-val small,
+body.french-casual-theme.font-size-large .leaders-hero-sub {
+    font-size: 14px;
+}
+
+body.french-casual-theme.font-size-large .leaders-hero-team,
+body.french-casual-theme.font-size-large .leader-row-team,
+body.french-casual-theme.font-size-large .leader-top1-team,
+body.french-casual-theme.font-size-large .home-top5-sub,
+body.french-casual-theme.font-size-large .home-top5-team,
+body.french-casual-theme.font-size-large .home-top5-secondary,
+body.french-casual-theme.font-size-large .home-top5-more-btn,
+body.french-casual-theme.font-size-large .leaders-top5-toggle-btn,
+body.french-casual-theme.font-size-large .leaders-top5-close-btn {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large .home-top5-title {
+    font-size: 19px;
+}
+
+body.french-casual-theme.font-size-large .leader-row-name,
+body.french-casual-theme.font-size-large .leader-row-val,
+body.french-casual-theme.font-size-large .home-top5-name,
+body.french-casual-theme.font-size-large .home-top5-val,
+body.french-casual-theme.font-size-large #tab-home .home-top5-primary,
+body.french-casual-theme.font-size-large .home-top5-empty {
+    font-size: 17px;
+}
+
+body.french-casual-theme.font-size-large .home-stats-cta-kicker {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme.font-size-large .home-stats-cta-title {
+    font-size: 21px;
+}
+
+body.french-casual-theme.font-size-large .home-stats-cta-desc,
+body.french-casual-theme.font-size-large .home-stats-cta-action {
+    font-size: 16px;
+}
+
+/* KPIカード・テーブル・フォームコントロール */
+body.french-casual-theme.font-size-large .kpi-label,
+body.french-casual-theme.font-size-large .kpi-sub,
+body.french-casual-theme.font-size-large .kpi-statline-sub,
+body.french-casual-theme.font-size-large #kpi-summary-bar .kpi-value small {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large .kpi-player-name {
+    font-size: 19.5px;
+}
+
+body.french-casual-theme.font-size-large .kpi-player-team,
+body.french-casual-theme.font-size-large .kpi-statline,
+body.french-casual-theme.font-size-large .kpi-stat-item {
+    font-size: 15px;
+}
+
+body.french-casual-theme.font-size-large .kpi-value {
+    font-size: 29px;
+}
+
+body.french-casual-theme.font-size-large table th {
+    font-size: 15px;
+}
+
+body.french-casual-theme.font-size-large table td {
+    font-size: 16px;
+}
+
+body.french-casual-theme.font-size-large select,
+body.french-casual-theme.font-size-large .input-search,
+body.french-casual-theme.font-size-large .ranking-controls label,
+body.french-casual-theme.font-size-large .schedule-filters label {
+    font-size: 15.5px;
+}
+
+/* 選手プロフィール＆通算記録 */
+body.french-casual-theme.font-size-large .profile-name {
+    font-size: 29px;
+}
+
+body.french-casual-theme.font-size-large .profile-name-en {
+    font-size: 15px;
+}
+
+body.french-casual-theme.font-size-large .profile-team {
+    font-size: 17.5px;
+}
+
+body.french-casual-theme.font-size-large .profile-pos-badge,
+body.french-casual-theme.font-size-large .profile-w-years,
+body.french-casual-theme.font-size-large .player-meta-pill,
+body.french-casual-theme.font-size-large .btn-copy-player-url,
+body.french-casual-theme.font-size-large .sim-score-pill,
+body.french-casual-theme.font-size-large .team-sub {
+    font-size: 14px;
+}
+
+body.french-casual-theme.font-size-large .profile-meta-item,
+body.french-casual-theme.font-size-large .profile-bio-item,
+body.french-casual-theme.font-size-large .profile-bio-grid {
+    font-size: 16px;
+}
+
+body.french-casual-theme.font-size-large .profile-bio-label {
+    font-size: 15px;
+}
+
+body.french-casual-theme.font-size-large .profile-kpi-label {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large .profile-kpi-val {
+    font-size: 27px;
+}
+
+body.french-casual-theme.font-size-large .pcb-title {
+    font-size: 16.5px;
+}
+
+body.french-casual-theme.font-size-large .pcb-kicker,
+body.french-casual-theme.font-size-large .pcb-note,
+body.french-casual-theme.font-size-large .career-ms-foot,
+body.french-casual-theme.font-size-large .career-ms-note-pill {
+    font-size: 13.5px;
+}
+
+body.french-casual-theme.font-size-large .career-ticket-badge,
+body.french-casual-theme.font-size-large .ct-cat,
+body.french-casual-theme.font-size-large .ct-val {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large .career-ms-label {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large .career-ms-label small {
+    font-size: 13px;
+}
+
+body.french-casual-theme.font-size-large .career-ms-cur,
+body.french-casual-theme.font-size-large .career-ms-cur b,
+body.french-casual-theme.font-size-large .career-ms-rem-badge,
+body.french-casual-theme.font-size-large .career-ms-rem-badge b {
+    font-size: 16px;
+}
+
+/* 記録達成クラブ */
+body.french-casual-theme.font-size-large .career-club-tab,
+body.french-casual-theme.font-size-large .career-club-scope-btn,
+body.french-casual-theme.font-size-large .career-club-member-chip,
+body.french-casual-theme.font-size-large .career-club-empty {
+    font-size: 16px;
+}
+
+body.french-casual-theme.font-size-large .career-club-tier-title {
+    font-size: 18.5px;
+}
+
+body.french-casual-theme.font-size-large .career-club-footnote,
+body.french-casual-theme.font-size-large .career-club-legend,
+body.french-casual-theme.font-size-large .cc-tier-count,
+body.french-casual-theme.font-size-large .cc-tier-rank,
+body.french-casual-theme.font-size-large .cct-code,
+body.french-casual-theme.font-size-large .cct-count {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large .career-club-member-chip .cc-m-team,
+body.french-casual-theme.font-size-large .cc-div-tag,
+body.french-casual-theme.font-size-large .career-club-member-chip .cc-m-val small {
+    font-size: 13px;
+}
+
+body.french-casual-theme.font-size-large .career-club-member-chip .cc-m-val {
+    font-size: 15px;
+}
+
+/* 試合日程・対戦カード・ストーリー・バッジ */
+body.french-casual-theme.font-size-large .matchup-overview-box,
+body.french-casual-theme.font-size-large .matchup-player-card,
+body.french-casual-theme.font-size-large .storyline-item,
+body.french-casual-theme.font-size-large .story-item,
+body.french-casual-theme.font-size-large .conn-card,
+body.french-casual-theme.font-size-large .similar-player-card {
+    font-size: 16px;
+}
+
+body.french-casual-theme.font-size-large .matchup-sched-chip,
+body.french-casual-theme.font-size-large .matchup-more-btn,
+body.french-casual-theme.font-size-large .btn-matchup-jump,
+body.french-casual-theme.font-size-large .venue-tag,
+body.french-casual-theme.font-size-large .tipoff-pill,
+body.french-casual-theme.font-size-large .wl-badge,
+body.french-casual-theme.font-size-large .city-pill {
+    font-size: 14px;
+}
+
+/* NBAルール・用語集・お知らせ・モーダル */
+body.french-casual-theme.font-size-large .nba-banner-text,
+body.french-casual-theme.font-size-large .nba-banner-text p,
+body.french-casual-theme.font-size-large .nba-caveat-note,
+body.french-casual-theme.font-size-large .nm-label,
+body.french-casual-theme.font-size-large .wimpact-lead-sub,
+body.french-casual-theme.font-size-large .wimpact-rules-list,
+body.french-casual-theme.font-size-large .wimpact-card-detail-btn {
+    font-size: 15.5px;
+}
+
+body.french-casual-theme.font-size-large .nm-val {
+    font-size: 18px;
+}
+
+body.french-casual-theme.font-size-large .g-card-head {
+    font-size: 17px;
+}
+
+body.french-casual-theme.font-size-large .g-formula,
+body.french-casual-theme.font-size-large .g-tag {
+    font-size: 14.5px;
+}
+
+body.french-casual-theme.font-size-large .admin-msg-body,
+body.french-casual-theme.font-size-large .notice-text,
+body.french-casual-theme.font-size-large .notice-list li,
+body.french-casual-theme.font-size-large .notice-lead-card,
+body.french-casual-theme.font-size-large .notice-lead-card p,
+body.french-casual-theme.font-size-large .glossary-item-card p,
+body.french-casual-theme.font-size-large .wimpact-lead-box p {
+    font-size: 18px;
+    line-height: 2;
+}
+
+body.french-casual-theme.font-size-large .notice-section-title,
+body.french-casual-theme.font-size-large .glossary-cat-title,
+body.french-casual-theme.font-size-large .modal-header h2 {
+    font-size: 19.5px;
+}
+
+body.french-casual-theme.font-size-large .notice-ext-link,
+body.french-casual-theme.font-size-large .notice-x-btn {
+    font-size: 15.5px;
+}
+
+body.french-casual-theme.font-size-large .glossary-table th,
+body.french-casual-theme.font-size-large .glossary-table td {
+    font-size: 16px;
+}
+
+/* 分析タブ（PBP・選手比較） */
+body.french-casual-theme.font-size-large .pbp-subtitle,
+body.french-casual-theme.font-size-large .pbp-launcher-group-title,
+body.french-casual-theme.font-size-large .q-winrate-title {
+    font-size: 18px;
+}
+
+body.french-casual-theme.font-size-large .pbp-hero-text,
+body.french-casual-theme.font-size-large .pbp-team-btn-sub,
+body.french-casual-theme.font-size-large .pbp-team-btn-cta,
+body.french-casual-theme.font-size-large .pbp-back-btn,
+body.french-casual-theme.font-size-large .pbp-quick-switch,
+body.french-casual-theme.font-size-large .pbp-respect-note,
+body.french-casual-theme.font-size-large .player-list,
+body.french-casual-theme.font-size-large .s-label,
+body.french-casual-theme.font-size-large .s-val {
+    font-size: 15.5px;
+}
+
+/* ヘッダーはPC・スマホともに通常フロー配置（固定しない） */
+body.french-casual-theme .app-header,
+body.french-casual-theme .app-header.is-header-hidden {
+    position: relative;
+    transform: none;
+    pointer-events: auto;
+}
+
+/* =========================================================================
+   言語切替（JP / EN）＆ Google翻訳ウィジェット非表示制御
+   ========================================================================= */
+body.french-casual-theme .lang-toggle .pill-lang span {
+    font-family: var(--fc-font-en-ui);
+    letter-spacing: 0.05em;
+    min-width: 30px;
+    text-align: center;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.gt-hidden-host,
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+iframe.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-te-spinner-pos {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+body {
+    top: 0 !important;
+}
+
+font.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* =========================================================================
+   観戦・公式リンクタブ (#tab-links)
+   ========================================================================= */
+.links-disclaimer-note {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: var(--fc-bg-subtle, #F7F9FC);
+    border: 1px solid var(--fc-border, #DCE2EC);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--fc-ink-sub, #4B5870);
+}
+
+.official-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+}
+
+.official-link-card,
+.official-link-card:link,
+.official-link-card:visited,
+.official-link-card:hover,
+.official-link-card:focus,
+.official-link-card * {
+    text-decoration: none !important;
+}
+
+.official-link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    background: #FDFAF6;
+    border: 1px solid var(--fc-border, #DCE2EC);
+    border-top: 3px solid var(--fc-primary, #1B2742);
+    color: var(--fc-ink, #151F33);
+    box-shadow: var(--fc-shadow-card, 0 2px 10px rgba(27, 39, 66, 0.05));
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.official-link-card.is-accent {
+    border-top-color: var(--fc-accent, #D63649);
+}
+
+.official-link-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--fc-shadow-hover, 0 8px 22px rgba(27, 39, 66, 0.1));
+    border-color: var(--fc-primary-border, #C4CFE0);
+}
+
+.official-link-badge {
+    align-self: flex-start;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--fc-primary-soft, #EEF2F8);
+    color: var(--fc-primary, #1B2742);
+    border: 1px solid var(--fc-primary-border, #C4CFE0);
+}
+
+.official-link-badge.is-accent {
+    background: var(--fc-accent-soft, #FFF1F2);
+    color: var(--fc-accent, #D63649);
+    border-color: var(--fc-accent-border, #FECDD3);
+}
+
+.official-link-badge.is-sage {
+    background: var(--fc-sage-soft, #ECF4F1);
+    color: var(--fc-sage, #2E5E4E);
+    border-color: var(--fc-sage-border, #B8D4C9);
+}
+
+.official-link-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--fc-ink, #151F33);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.official-link-card:hover .official-link-title {
+    color: var(--fc-accent, #D63649);
+}
+
+.official-link-arrow {
+    font-size: 14px;
+    color: var(--fc-ink-muted, #728099);
+    flex-shrink: 0;
+}
+
+.official-link-desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--fc-ink-sub, #4B5870);
+    flex: 1;
+}
+
+.official-link-host {
+    font-size: 11.5px;
+    font-family: var(--fc-font-en-ui, sans-serif);
+    color: var(--fc-ink-muted, #728099);
+    margin-top: 2px;
+}
+
+.team-links-group + .team-links-group {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--fc-border, #DCE2EC);
+}
+
+.team-links-div-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--fc-ink, #151F33);
+}
+
+.team-links-div-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-family: var(--fc-font-en-ui, sans-serif);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    background: var(--fc-primary, #1B2742);
+    color: #FFFFFF;
+}
+
+.team-links-div-badge.is-future {
+    background: var(--fc-sage, #2E5E4E);
+}
+
+.team-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.team-link-card,
+.team-link-card:link,
+.team-link-card:visited,
+.team-link-card:hover,
+.team-link-card:focus,
+.team-link-card * {
+    text-decoration: none !important;
+}
+
+.team-link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    background: #FDFAF6;
+    border: 1px solid var(--fc-border, #DCE2EC);
+    border-left: 3px solid var(--fc-primary, #1B2742);
+    color: var(--fc-ink, #151F33);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.team-link-card.is-future {
+    border-left-color: var(--fc-sage, #2E5E4E);
+}
+
+.team-link-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--fc-shadow-hover, 0 6px 16px rgba(27, 39, 66, 0.09));
+    border-color: var(--fc-primary-border, #C4CFE0);
+}
+
+.team-link-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.team-link-logo {
+    width: 24px !important;
+    height: 24px !important;
+    flex-shrink: 0;
+}
+
+.team-link-nick {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--fc-ink, #151F33);
+}
+
+.team-link-card:hover .team-link-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.team-link-logo {
+    width: 24px !important;
+    height: 24px !important;
+    flex-shrink: 0;
+}
+
+.team-link-nick {
+    color: var(--fc-accent, #D63649);
+}
+
+.team-link-full {
+    font-size: 11.5px;
+    color: var(--fc-ink-muted, #728099);
+    line-height: 1.4;
+}
+
+.team-link-go {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fc-primary, #1B2742);
+    align-self: flex-end;
+}
+
+.team-link-card.is-future .team-link-go {
+    color: var(--fc-sage, #2E5E4E);
+}
+
+/* 文字サイズ変更（M / L）連動 */
+body.french-casual-theme:not(.font-size-small) .links-disclaimer-note { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) .official-link-title { font-size: 16.5px; }
+body.french-casual-theme:not(.font-size-small) .official-link-desc { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) .team-links-div-heading { font-size: 16px; }
+body.french-casual-theme:not(.font-size-small) .team-link-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.team-link-logo {
+    width: 24px !important;
+    height: 24px !important;
+    flex-shrink: 0;
+}
+
+.team-link-nick { font-size: 16px; }
+body.french-casual-theme:not(.font-size-small) .team-link-full { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .team-link-go { font-size: 13px; }
+
+body.french-casual-theme.font-size-large .links-disclaimer-note { font-size: 15px; }
+body.french-casual-theme.font-size-large .official-link-title { font-size: 18.5px; }
+body.french-casual-theme.font-size-large .official-link-desc { font-size: 15px; }
+body.french-casual-theme.font-size-large .team-links-div-heading { font-size: 18px; }
+body.french-casual-theme.font-size-large .team-link-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.team-link-logo {
+    width: 24px !important;
+    height: 24px !important;
+    flex-shrink: 0;
+}
+
+.team-link-nick { font-size: 18px; }
+body.french-casual-theme.font-size-large .team-link-full { font-size: 14px; }
+body.french-casual-theme.font-size-large .team-link-go { font-size: 14.5px; }
+
+.subtitle-mobile {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .subtitle-desktop {
+        display: none;
+    }
+    .subtitle-mobile {
+        display: inline;
+    }
+    .official-links-grid,
+    .team-links-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================================
+   試合カード内 チケット購入・バスケットLIVE 直リンクボタン
+   ========================================================================= */
+.home-mu-ext-links {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 5px;
+    padding-top: 7px;
+    margin-top: 2px;
+    border-top: 1px dashed var(--fc-border, #DCE2EC);
+}
+
+.home-mu-ext-links .home-mu-ext-btn {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+@media (min-width: 1040px) and (max-width: 1350px) {
+    .home-mu-ext-links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .home-mu-ext-links .home-mu-ext-btn {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
+
+.home-mu-ext-btn,
+.sched-ext-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.home-mu-ext-btn.is-ticket,
+.sched-ext-btn.is-ticket {
+    background: var(--fc-accent-soft, #FFF1F2);
+    color: var(--fc-accent, #D63649);
+    border: 1px solid var(--fc-accent-border, #FECDD3);
+}
+
+.home-mu-ext-btn.is-ticket:hover,
+.sched-ext-btn.is-ticket:hover {
+    background: var(--fc-accent, #D63649);
+    border-color: var(--fc-accent, #D63649);
+    color: #FFFFFF;
+}
+
+.home-mu-ext-btn.is-live,
+.sched-ext-btn.is-live {
+    background: var(--fc-primary-soft, #EEF2F8);
+    color: var(--fc-primary, #1B2742);
+    border: 1px solid var(--fc-primary-border, #C4CFE0);
+}
+
+.home-mu-ext-btn.is-live:hover,
+.sched-ext-btn.is-live:hover {
+    background: var(--fc-primary, #1B2742);
+    border-color: var(--fc-primary, #1B2742);
+    color: #FFFFFF;
+}
+
+.sched-ext-btn.is-vod {
+    background: var(--fc-sage-soft, #ECF4F1);
+    color: var(--fc-sage, #2E5E4E);
+    border: 1px solid var(--fc-sage-border, #B8D4C9);
+}
+
+.sched-ext-btn.is-vod:hover {
+    background: var(--fc-sage, #2E5E4E);
+    border-color: var(--fc-sage, #2E5E4E);
+    color: #FFFFFF;
+}
+
+.sched-ext-wrap {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+
+.matchup-sched-ext-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+body.french-casual-theme:not(.font-size-small) .home-mu-ext-btn,
+body.french-casual-theme:not(.font-size-small) .sched-ext-btn {
+    font-size: 12px;
+}
+
+body.french-casual-theme.font-size-large .home-mu-ext-btn {
+    font-size: clamp(11px, 3.1vw, 13px);
+    padding: 3px 7px;
+}
+
+body.french-casual-theme.font-size-large .sched-ext-btn {
+    font-size: 13.5px;
+}
+
+/* WIA+ モーダル下部：数字に表れない献身プレー補足コールアウト */
+.wimpact-respect-note {
+    margin: 10px 0 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #FFF6F7;
+    border: 1px solid var(--fc-accent-border, #FECDD3);
+    border-left: 4px solid var(--fc-accent, #D63649);
+    box-shadow: 0 2px 8px rgba(214, 54, 73, 0.06);
+}
+
+.wimpact-respect-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--fc-accent, #D63649);
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.wimpact-respect-text {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.68;
+    color: var(--fc-ink, #151F33);
+}
+
+body.french-casual-theme:not(.font-size-small) .wimpact-respect-title { font-size: 14.5px; }
+body.french-casual-theme:not(.font-size-small) .wimpact-respect-text { font-size: 13.5px; }
+body.french-casual-theme.font-size-large .wimpact-respect-title { font-size: 16.5px; }
+body.french-casual-theme.font-size-large .wimpact-respect-text { font-size: 15px; }
+
+/* =========================================================================
+   対戦カード予習 オーバービュー (#matchup-overview-box) フレンチカジュアル刷新
+   ========================================================================= */
+body.french-casual-theme #matchup-overview-box.matchup-overview-box {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-header-vs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-team-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--fc-border);
+    border-top: 3px solid var(--team-accent, var(--fc-primary));
+    border-radius: 11px;
+    box-shadow: 0 2px 8px rgba(27, 39, 66, 0.04);
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-team-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-team-titles {
+    min-width: 0;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-team-nick {
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-team-full {
+    font-size: 11.5px;
+    color: var(--fc-ink-muted);
+    margin-top: 2px;
+    line-height: 1.3;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-team-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-kpi-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--fc-bg-subtle);
+    border: 1px solid var(--fc-border);
+    font-size: 12px;
+    color: var(--fc-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-kpi-pill.is-record {
+    background: var(--fc-primary-soft);
+    border-color: var(--fc-primary-border);
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-kpi-pill small {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--fc-ink-muted);
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-kpi-pill.is-record small {
+    color: var(--fc-primary);
+    opacity: 0.85;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-kpi-pill .kpi-sep {
+    opacity: 0.45;
+    margin: 0 1px;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-vs-medallion {
+    align-self: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fc-primary);
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 1.5px var(--fc-primary-border), 0 4px 10px rgba(27, 39, 66, 0.14);
+    font-family: var(--fc-font-en-disp);
+    font-style: italic;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-sub-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--fc-border);
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-sub-block {
+    background: #FFFFFF;
+    border: 1px solid var(--fc-border);
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-sub-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-bottom: 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px dashed var(--fc-border);
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-sub-kicker {
+    font-family: var(--fc-font-en-script);
+    font-style: italic;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--fc-accent);
+    letter-spacing: 0.04em;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-sub-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fc-ink);
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-sub-title::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 13px;
+    background: linear-gradient(90deg, var(--fc-primary) 0 2px, transparent 2px 3px, var(--fc-accent) 3px 5px);
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-sched-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 0;
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-sched-chip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px 10px;
+    width: 100%;
+    padding: 9px 13px;
+    background: #FDFAF6;
+    border: 1px solid var(--fc-border);
+    border-left: 3px solid var(--fc-primary);
+    border-radius: 9px;
+    font-size: 12.5px;
+    color: var(--fc-ink);
+}
+
+body.french-casual-theme #matchup-overview-box .matchup-sched-chip.played {
+    border-left-color: var(--fc-sage);
+}
+
+@media (max-width: 820px) {
+    body.french-casual-theme #matchup-overview-box .matchup-header-vs {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    body.french-casual-theme #matchup-overview-box .matchup-vs-medallion {
+        justify-self: center;
+        width: 38px;
+        height: 38px;
+        font-size: 12.5px;
+    }
+    body.french-casual-theme #matchup-overview-box.matchup-overview-box {
+        padding: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    body.french-casual-theme #matchup-overview-box .matchup-kpi-pill.is-record small {
+        display: none;
+    }
+}
+
+/* 文字サイズ M / L 連動 */
+body.french-casual-theme:not(.font-size-small) #matchup-overview-box .matchup-team-nick { font-size: 18px; }
+body.french-casual-theme:not(.font-size-small) #matchup-overview-box .matchup-kpi-pill { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) #matchup-overview-box .matchup-sub-title { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) #matchup-overview-box .matchup-sched-chip { font-size: 13.5px; }
+
+body.french-casual-theme.font-size-large #matchup-overview-box .matchup-team-nick { font-size: 20px; }
+body.french-casual-theme.font-size-large #matchup-overview-box .matchup-kpi-pill { font-size: 14.5px; }
+body.french-casual-theme.font-size-large #matchup-overview-box .matchup-sub-title { font-size: 15.5px; }
+body.french-casual-theme.font-size-large #matchup-overview-box .matchup-sched-chip { font-size: 15px; }
+
+/* =========================================================================
+   HOME 今週のバースデー ＆ クイック選手検索（スマホ以外: 3:2 横並び / スマホ: 縦並び）
+   ========================================================================= */
+body.french-casual-theme .home-top-utility-row {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 12px;
+    align-items: stretch;
+    margin-bottom: 14px;
+}
+
+body.french-casual-theme .home-top-utility-row:has(> #home-birthday-banner[hidden]) {
+    grid-template-columns: 1fr;
+}
+
+body.french-casual-theme .home-top-utility-row .home-quick-search {
+    margin-bottom: 0;
+    display: flex;
+    min-width: 0;
+}
+
+body.french-casual-theme .home-top-utility-row .hqs-box {
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================================================================
+   HOME 今週のバースデー：1行スタイリッシュ・フレンチカジュアル・ティッカーバー
+   ========================================================================= */
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 6px 15px;
+    margin-bottom: 0;
+    min-width: 0;
+    height: 100%;
+    background: #FDFAF6;
+    border: 1px solid var(--fc-border);
+    border-top: 1px solid var(--fc-border);
+    border-left: 1px solid var(--fc-border);
+    border-radius: 10px;
+    box-shadow: var(--fc-shadow-card);
+    position: relative;
+    overflow: hidden;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 6px;
+    height: auto;
+    border-bottom: none;
+    background: linear-gradient(90deg,
+            var(--fc-primary) 0px,
+            var(--fc-primary) 3px,
+            #FDFAF6 3px,
+            #FDFAF6 4px,
+            var(--fc-accent) 4px,
+            var(--fc-accent) 6px);
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar.has-today-celebration {
+    padding: 6px 12px 6px 15px;
+    background: linear-gradient(90deg, #FFF3F4 0%, #FDFAF6 40%, #FDFAF6 100%);
+    border: 1px solid #EBC4CA;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar.has-today-celebration::before {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 6px;
+    height: auto;
+    border-bottom: none;
+    background: repeating-linear-gradient(-45deg,
+            var(--fc-accent) 0px,
+            var(--fc-accent) 4px,
+            #FAF5EB 4px,
+            #FAF5EB 8px);
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-bar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-bar-kicker {
+    font-family: var(--fc-font-en-script);
+    font-style: italic;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--fc-accent);
+    line-height: 1;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-bar-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--fc-primary-border);
+    flex-shrink: 0;
+}
+
+/* 1人分アニメーション表示ステージ */
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-ticker-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    min-height: 34px;
+}
+
+/* 案1：横シルク・リビール（シャンパン光沢シマーは誕生日当日のカードのみ） */
+@keyframes bdayTickerIn {
+    0% {
+        opacity: 0;
+        transform: translateX(12px);
+        clip-path: inset(0 100% 0 0 round 999px);
+    }
+    35% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+        clip-path: inset(0 0% 0 0 round 999px);
+    }
+}
+
+@keyframes bdayTickerOut {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+}
+
+@keyframes bdaySilkSheen {
+    0% {
+        transform: translateX(-140%) skewX(-22deg);
+        opacity: 0;
+    }
+    25% {
+        opacity: 0.78;
+    }
+    100% {
+        transform: translateX(240%) skewX(-22deg);
+        opacity: 0;
+    }
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip.bday-ticker-item {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+    padding: 3px 9px 3px 4px;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1.25;
+    background: #FAF7F2;
+    border: 1px solid var(--fc-primary-border);
+    color: var(--fc-ink);
+    box-shadow: 0 1px 2px rgba(27, 39, 66, 0.04);
+    touch-action: manipulation;
+    will-change: opacity, transform, clip-path;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip.bday-ticker-item.is-today::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 44%;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 250, 240, 0.78) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    opacity: 0;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip.bday-ticker-item.is-entering {
+    animation: bdayTickerIn 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip.bday-ticker-item.is-today.is-entering::after {
+    animation: bdaySilkSheen 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip.bday-ticker-item.is-leaving {
+    animation: bdayTickerOut 0.8s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip.bday-ticker-item:hover {
+    background: #FFFFFF;
+    border-color: var(--fc-primary);
+    box-shadow: 0 3px 8px rgba(27, 39, 66, 0.1);
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip.bday-ticker-item.is-today {
+    background: linear-gradient(90deg, #FFF1F2 0%, #FDFAF6 100%);
+    border-color: #E7A8B1;
+    box-shadow: 0 1px 4px rgba(214, 54, 73, 0.1);
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip.bday-ticker-item.is-today:hover {
+    border-color: var(--fc-accent);
+    box-shadow: 0 3px 9px rgba(214, 54, 73, 0.18);
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip-team {
+    flex-shrink: 0;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .birthday-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--fc-primary-border);
+    flex-shrink: 0;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip.is-today .birthday-avatar {
+    border-color: var(--fc-accent);
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-status-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    line-height: 1.35;
+    flex-shrink: 0;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-status-badge.is-today {
+    background: linear-gradient(135deg, var(--fc-accent) 0%, #B02537 100%);
+    color: #FFFFFF;
+    font-family: var(--fc-font-en-ui);
+    letter-spacing: 0.05em;
+    padding: 2px 8px 1px;
+}
+
+/* 「他(○人)を見る」モーダル起動ボタン */
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-more-modal-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    background: #FDFAF6;
+    border: 1px solid var(--fc-primary-border);
+    color: var(--fc-primary);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-more-modal-btn:hover {
+    background: var(--fc-primary);
+    border-color: var(--fc-primary);
+    color: #FFFFFF;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar.has-today-celebration .bday-more-modal-btn {
+    border-color: #E7A8B1;
+    color: #B02537;
+}
+
+body.french-casual-theme #home-birthday-banner.bday-ticker-bar.has-today-celebration .bday-more-modal-btn:hover {
+    background: var(--fc-accent);
+    border-color: var(--fc-accent);
+    color: #FFFFFF;
+}
+
+/* 今週のバースデー 一覧モーダル（フレンチカジュアル） */
+body.french-casual-theme .bday-modal-content {
+    max-width: 680px;
+}
+
+body.french-casual-theme .bday-modal-content .modal-close-btn {
+    flex-shrink: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body.french-casual-theme .bday-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+body.french-casual-theme .bday-modal-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+body.french-casual-theme .bday-modal-group-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--fc-border);
+}
+
+body.french-casual-theme .bday-modal-group-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--fc-ink);
+}
+
+body.french-casual-theme .bday-modal-group-title::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 14px;
+    background: linear-gradient(90deg,
+            var(--fc-primary) 0px,
+            var(--fc-primary) 2.5px,
+            transparent 2.5px,
+            transparent 4px,
+            var(--fc-accent) 4px,
+            var(--fc-accent) 6px);
+    flex-shrink: 0;
+}
+
+body.french-casual-theme .bday-modal-group.is-today-group .bday-modal-group-title {
+    color: #B02537;
+}
+
+body.french-casual-theme .bday-modal-group-count {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--fc-primary);
+    background: var(--fc-primary-soft);
+    border: 1px solid var(--fc-primary-border);
+    padding: 1px 8px;
+    border-radius: 999px;
+}
+
+body.french-casual-theme .bday-modal-group.is-today-group .bday-modal-group-count {
+    color: #B02537;
+    background: #FFF1F2;
+    border-color: #F2BCC3;
+}
+
+body.french-casual-theme .bday-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 8px;
+}
+
+body.french-casual-theme .bday-modal-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #FDFAF6;
+    border: 1px solid var(--fc-primary-border);
+    font-family: inherit;
+    color: var(--fc-ink);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+body.french-casual-theme .bday-modal-card:hover {
+    background: var(--fc-bg-subtle);
+    border-color: var(--fc-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(27, 39, 66, 0.1);
+}
+
+body.french-casual-theme .bday-modal-card.is-today {
+    background: linear-gradient(90deg, #FFF1F2 0%, #FDFAF6 100%);
+    border-color: #E7A8B1;
+}
+
+body.french-casual-theme .bday-modal-card.is-today:hover {
+    border-color: var(--fc-accent);
+    box-shadow: 0 4px 10px rgba(214, 54, 73, 0.16);
+}
+
+body.french-casual-theme .bday-modal-card .birthday-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--fc-primary-border);
+    flex-shrink: 0;
+}
+
+body.french-casual-theme .bday-modal-card.is-today .birthday-avatar {
+    border-color: var(--fc-accent);
+}
+
+body.french-casual-theme .bday-modal-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+}
+
+body.french-casual-theme .bday-modal-card-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--fc-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.french-casual-theme .bday-modal-card-team {
+    font-size: 11.5px;
+    color: var(--fc-ink-muted);
+}
+
+body.french-casual-theme .bday-modal-card .bday-status-badge {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+body.french-casual-theme .bday-modal-card .bday-status-badge.is-today {
+    background: linear-gradient(135deg, var(--fc-accent) 0%, #B02537 100%);
+    color: #FFFFFF;
+    font-family: var(--fc-font-en-ui);
+    letter-spacing: 0.05em;
+}
+
+body.french-casual-theme .bday-modal-card .bday-status-badge.is-upcoming {
+    background: var(--fc-primary-soft);
+    color: var(--fc-primary);
+    border: 1px solid var(--fc-primary-border);
+}
+
+body.french-casual-theme .bday-modal-card .bday-status-badge.is-recent {
+    background: var(--fc-bg-subtle);
+    color: var(--fc-ink-muted);
+    border: 1px solid var(--fc-border);
+}
+
+/* 文字サイズ M / L 連動（1行ティッカーバーの比率を保つ） */
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner.bday-ticker-bar .bday-bar-kicker { font-size: 16.5px; }
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner.bday-ticker-bar .bday-chip.bday-ticker-item { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner.bday-ticker-bar .bday-chip-team,
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner.bday-ticker-bar .bday-status-badge,
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner.bday-ticker-bar .bday-more-modal-btn { font-size: 11px; }
+
+body.french-casual-theme.font-size-large #home-birthday-banner.bday-ticker-bar .bday-bar-kicker { font-size: 18px; }
+body.french-casual-theme.font-size-large #home-birthday-banner.bday-ticker-bar .bday-chip.bday-ticker-item { font-size: 13.5px; padding: 3px 10px 3px 4px; }
+body.french-casual-theme.font-size-large #home-birthday-banner.bday-ticker-bar .bday-chip-team,
+body.french-casual-theme.font-size-large #home-birthday-banner.bday-ticker-bar .bday-status-badge,
+body.french-casual-theme.font-size-large #home-birthday-banner.bday-ticker-bar .bday-more-modal-btn { font-size: 12px; }
+
+@media (max-width: 960px) and (min-width: 881px) {
+    body.french-casual-theme .home-top-utility-row {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 10px;
+    }
+
+    body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-bar-kicker {
+        font-size: 14.5px;
+    }
+}
+
+/* iPad mini・スマホ幅（880px以下）: Quick Search を上段、Happy Birthday を下段に縦並び */
+@media (max-width: 880px) {
+    body.french-casual-theme .home-top-utility-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    body.french-casual-theme .home-top-utility-row .home-quick-search {
+        order: 1;
+    }
+
+    body.french-casual-theme .home-top-utility-row #home-birthday-banner.bday-ticker-bar {
+        order: 2;
+    }
+
+    body.french-casual-theme .home-rule-teaser {
+        margin-bottom: 12px;
+    }
+}
+
+/* スマホ幅（640px以下）: コンパクト表示調整 */
+@media (max-width: 640px) {
+    body.french-casual-theme #home-birthday-banner.bday-ticker-bar,
+    body.french-casual-theme #home-birthday-banner.bday-ticker-bar.has-today-celebration {
+        padding: 6px 10px 6px 13px;
+        gap: 7px;
+    }
+
+    body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-bar-sep,
+    body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip-team,
+    body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-status-sub,
+    body.french-casual-theme #home-birthday-banner.bday-ticker-bar.has-today-celebration .bday-kicker-prefix {
+        display: none;
+    }
+
+    body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-bar-kicker {
+        font-size: 14px;
+    }
+
+    body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-chip.bday-ticker-item {
+        padding: 3px 8px 3px 4px;
+        gap: 5px;
+    }
+
+    body.french-casual-theme #home-birthday-banner.bday-ticker-bar .birthday-avatar {
+        width: 22px;
+        height: 22px;
+    }
+
+    body.french-casual-theme #home-birthday-banner.bday-ticker-bar .bday-more-modal-btn {
+        padding: 3px 8px;
+        font-size: 10.5px;
+    }
+
+    body.french-casual-theme .bday-modal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================================
+   パフォーマンス最適化（省電力・メモリ削減・描画軽量化）
+   ========================================================================= */
+
+/* バックグラウンド／非表示時は常時ループするCSSアニメーションのみ一時停止（全称セレクタによる大規模スタイル再計算を回避） */
+html.is-app-background .table-scroll-hint-arrow,
+html.is-app-background .pbp-spinner,
+html.is-app-background .admin-msg-trigger .admin-msg-new,
+html.is-app-background .whistle-ripple-1,
+html.is-app-background .whistle-ripple-2,
+html.is-app-background .rq3d-spinner,
+html.is-app-background .cap-tb-item.is-spinning .cap-tb-icon svg {
+    animation-play-state: paused !important;
+}
+
+/* 長大リスト・カード群の画面外レイアウト＆ペイント計算をスキップ */
+.vt-card,
+.career-club-tier-card,
+.hot-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 180px;
+}
+
+#fanzone-schedule-table tbody tr,
+#highlights-ranking-table tbody tr,
+#league-ranking-table tbody tr {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 44px;
+}
+
+.sched-load-more-btn {
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* =========================================================================
+   ニュースSection：フィルタタブ下線化 ＆ カテゴリ表記の文字のみ統一
+   ========================================================================= */
+body.french-casual-theme #home-news-section .news-filter-pills {
+    gap: 12px;
+}
+
+body.french-casual-theme #home-news-section .news-filter-btn {
+    padding: 4px 2px 5px;
+    border-radius: 0;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    background: transparent;
+    color: var(--fc-ink-sub, #64748B);
+    font-weight: 600;
+    box-shadow: none;
+    transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+body.french-casual-theme #home-news-section .news-filter-btn:hover {
+    background: transparent;
+    border-bottom-color: rgba(27, 39, 66, 0.28);
+    color: #1B2742;
+}
+
+body.french-casual-theme #home-news-section .news-filter-btn.active {
+    background: transparent;
+    border-bottom-color: #D63649;
+    color: #1B2742;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+body.french-casual-theme #home-news-section .news-cat-pill {
+    padding: 0;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    font-weight: 700;
+    color: var(--fc-ink-sub, #5C6577);
+}
+
+body.french-casual-theme #home-news-section .news-cat-pill.cat-wleague,
+body.french-casual-theme #home-news-section .news-cat-pill.cat-official,
+body.french-casual-theme #home-news-section .news-cat-pill.cat-official-news,
+body.french-casual-theme #home-news-section .news-cat-pill.cat-official-press {
+    background: transparent;
+    border: none;
+    color: #1B2742;
+}
+
+body.french-casual-theme #home-news-section .news-cat-pill.cat-fiba,
+body.french-casual-theme #home-news-section .news-cat-pill.cat-official-game {
+    background: transparent;
+    border: none;
+    color: #D63649;
+}
+
+body.french-casual-theme #home-news-section .news-cat-pill.cat-women,
+body.french-casual-theme #home-news-section .news-cat-pill.cat-official-event {
+    background: transparent;
+    border: none;
+    color: #2E5E4E;
+}
+
+body.french-casual-theme #home-news-section .news-cat-pill.cat-official-feature {
+    background: transparent;
+    border: none;
+    color: #9E7E45;
+}
+
+/* =========================================================================
+   記録達成カウントダウン：選手枠のフラット＆スッキリ整理
+   ========================================================================= */
+body.french-casual-theme #home-milestone-banner .ms-chips-row {
+    gap: 7px 8px;
+}
+
+body.french-casual-theme #home-milestone-banner .ms-chip,
+body.french-casual-theme #home-milestone-banner .ms-achieved-chip {
+    padding: 5px 10px 5px 8px;
+    border-radius: 6px;
+    background: #F7F2EC;
+    border: 1px solid transparent;
+    border-left: 2.5px solid #CBD5E1;
+    box-shadow: none;
+    transform: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body.french-casual-theme #home-milestone-banner .ms-chip.is-imminent {
+    border-left-color: #D63649;
+}
+
+body.french-casual-theme #home-milestone-banner .ms-achieved-chip {
+    background: #FDFAF6;
+    border-left-color: #9E7E45;
+}
+
+body.french-casual-theme #home-milestone-banner .ms-chip:hover,
+body.french-casual-theme #home-milestone-banner .ms-achieved-chip:hover {
+    transform: none;
+    background: #EFE9E0;
+    border-color: #DED5C8;
+    border-left-color: #1B2742;
+    box-shadow: none;
+}
+
+body.french-casual-theme #home-milestone-banner .ms-achieved-chip:hover {
+    background: #F4EFE7;
+    border-left-color: #9E7E45;
+}
+
+body.french-casual-theme #home-milestone-banner .ms-chip.is-imminent:hover {
+    border-left-color: #D63649;
+}
+
+body.french-casual-theme #home-milestone-banner .ms-status-badge {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+body.french-casual-theme #home-milestone-banner .ms-status-badge.is-imminent {
+    background: transparent;
+    color: #D63649;
+}
+
+body.french-casual-theme #home-milestone-banner .ms-status-badge.is-upcoming {
+    background: transparent;
+    color: #1B2742;
+}
+
+/* =========================================================================
+   文字サイズ切替（S / M / L）全体補完ルール
+   - 新規追加UIや固定px指定が残っていた要素をS/M/Lに一貫連動させる
+   ========================================================================= */
+.matchup-empty-note {
+    color: var(--fc-ink-muted, #56637A);
+    font-size: 12.5px;
+}
+
+/* --- Mサイズ（デフォルト: :not(.font-size-small)） --- */
+body.french-casual-theme:not(.font-size-small) .matchup-empty-note { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) #matchup-overview-box .matchup-team-full { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) #matchup-overview-box .matchup-sub-kicker { font-size: 15.5px; }
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-status-badge { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) .sched-load-more-btn { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) .bday-modal-group-title { font-size: 14.5px; }
+body.french-casual-theme:not(.font-size-small) .bday-modal-group-count { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) .bday-modal-card-name { font-size: 14.5px; }
+body.french-casual-theme:not(.font-size-small) .bday-modal-card-team { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .leaders-hero-rank { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) .leaders-hero-num { font-size: 15.5px; }
+body.french-casual-theme:not(.font-size-small) .top5-mini-num { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) .top5-rank-badge { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .leaders-top5-orig-pill { font-size: 10.5px; }
+body.french-casual-theme:not(.font-size-small) .leaders-empty-slots-note { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .leader-mvp-badge { font-size: 11.5px; }
+body.french-casual-theme:not(.font-size-small) .player-status-badge { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) .player-status-badge.is-compact { font-size: 11px; }
+body.french-casual-theme:not(.font-size-small) .wimpact-modal-header h2 { font-size: 16.5px; }
+body.french-casual-theme:not(.font-size-small) .wimpact-pill-badge { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) .wimpact-ratio-bar .wr-seg { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) .wimpact-ratio-bar .wr-seg b { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) .inline-glossary-link { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .news-official-all-link { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) .news-x-label { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .hometown-empty { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) .selector-group,
+body.french-casual-theme:not(.font-size-small) .selector-group select { font-size: 14.5px; }
+body.french-casual-theme:not(.font-size-small) .player-selector-badge { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .player-selector-hint { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) .title-badge,
+body.french-casual-theme:not(.font-size-small) .chip-group-label { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .vs-badge { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) .btn-toggle-charts { font-size: 14.5px; }
+body.french-casual-theme:not(.font-size-small) .official-link-badge,
+body.french-casual-theme:not(.font-size-small) .team-links-div-badge { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) .official-link-host { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .notice-header-back-btn,
+body.french-casual-theme:not(.font-size-small) .notice-num,
+body.french-casual-theme:not(.font-size-small) .admin-msg-sign-date,
+body.french-casual-theme:not(.font-size-small) .admin-msg-dev-btn,
+body.french-casual-theme:not(.font-size-small) .admin-msg-notice-link { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) .notice-bottom-back-btn,
+body.french-casual-theme:not(.font-size-small) .admin-msg-sign-name { font-size: 14.5px; }
+body.french-casual-theme:not(.font-size-small) .notice-contact-form-title,
+body.french-casual-theme:not(.font-size-small) .notice-form-submit { font-size: 15px; }
+body.french-casual-theme:not(.font-size-small) .notice-contact-form-lead,
+body.french-casual-theme:not(.font-size-small) .notice-form-label { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) .notice-form-status { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) .pbp-launcher-hero h2 { font-size: 21.5px; }
+body.french-casual-theme:not(.font-size-small) .pbp-launcher-hero p { font-size: 14.5px; }
+body.french-casual-theme:not(.font-size-small) .pbp-ctrl-row label,
+body.french-casual-theme:not(.font-size-small) .pbp-ctrl-row select,
+body.french-casual-theme:not(.font-size-small) .stint-timeline-box { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) .ap-footer-ghost-btn { font-size: 13px; }
+
+/* --- Lサイズ (.font-size-large) --- */
+body.french-casual-theme.font-size-large .matchup-empty-note { font-size: 15px; }
+body.french-casual-theme.font-size-large #matchup-overview-box .matchup-team-full { font-size: 14px; }
+body.french-casual-theme.font-size-large #matchup-overview-box .matchup-sub-kicker { font-size: 17px; }
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-status-badge { font-size: 13.5px; }
+body.french-casual-theme.font-size-large .sched-load-more-btn { font-size: 15.5px; }
+body.french-casual-theme.font-size-large .bday-modal-group-title { font-size: 16px; }
+body.french-casual-theme.font-size-large .bday-modal-group-count { font-size: 13.5px; }
+body.french-casual-theme.font-size-large .bday-modal-card-name { font-size: 16px; }
+body.french-casual-theme.font-size-large .bday-modal-card-team { font-size: 14px; }
+body.french-casual-theme.font-size-large .leaders-hero-rank { font-size: 15px; }
+body.french-casual-theme.font-size-large .leaders-hero-num { font-size: 17px; }
+body.french-casual-theme.font-size-large .top5-mini-num { font-size: 13.5px; }
+body.french-casual-theme.font-size-large .top5-rank-badge { font-size: 14px; }
+body.french-casual-theme.font-size-large .leaders-top5-orig-pill { font-size: 12px; }
+body.french-casual-theme.font-size-large .leaders-empty-slots-note { font-size: 14px; }
+body.french-casual-theme.font-size-large .leader-mvp-badge { font-size: 13px; }
+body.french-casual-theme.font-size-large .player-status-badge { font-size: 13.5px; }
+body.french-casual-theme.font-size-large .player-status-badge.is-compact { font-size: 12.5px; }
+body.french-casual-theme.font-size-large .wimpact-modal-header h2 { font-size: 18.5px; }
+body.french-casual-theme.font-size-large .wimpact-pill-badge { font-size: 13.5px; }
+body.french-casual-theme.font-size-large .wimpact-ratio-bar .wr-seg { font-size: 13.5px; }
+body.french-casual-theme.font-size-large .wimpact-ratio-bar .wr-seg b { font-size: 15.5px; }
+body.french-casual-theme.font-size-large .inline-glossary-link { font-size: 14px; }
+body.french-casual-theme.font-size-large .news-official-all-link { font-size: 14.5px; }
+body.french-casual-theme.font-size-large .news-x-label { font-size: 14px; }
+body.french-casual-theme.font-size-large .hometown-empty { font-size: 14.5px; }
+body.french-casual-theme.font-size-large .selector-group,
+body.french-casual-theme.font-size-large .selector-group select { font-size: 16px; }
+body.french-casual-theme.font-size-large .player-selector-badge { font-size: 14px; }
+body.french-casual-theme.font-size-large .player-selector-hint { font-size: 15px; }
+body.french-casual-theme.font-size-large .title-badge,
+body.french-casual-theme.font-size-large .chip-group-label { font-size: 14px; }
+body.french-casual-theme.font-size-large .vs-badge { font-size: 14.5px; }
+body.french-casual-theme.font-size-large .btn-toggle-charts { font-size: 16px; }
+body.french-casual-theme.font-size-large .official-link-badge,
+body.french-casual-theme.font-size-large .team-links-div-badge { font-size: 13.5px; }
+body.french-casual-theme.font-size-large .official-link-host { font-size: 14px; }
+body.french-casual-theme.font-size-large .notice-header-back-btn,
+body.french-casual-theme.font-size-large .notice-num,
+body.french-casual-theme.font-size-large .admin-msg-sign-date,
+body.french-casual-theme.font-size-large .admin-msg-dev-btn,
+body.french-casual-theme.font-size-large .admin-msg-notice-link { font-size: 14.5px; }
+body.french-casual-theme.font-size-large .notice-bottom-back-btn,
+body.french-casual-theme.font-size-large .admin-msg-sign-name { font-size: 16px; }
+body.french-casual-theme.font-size-large .notice-contact-form-title,
+body.french-casual-theme.font-size-large .notice-form-submit { font-size: 16.5px; }
+body.french-casual-theme.font-size-large .notice-contact-form-lead,
+body.french-casual-theme.font-size-large .notice-form-label { font-size: 15px; }
+body.french-casual-theme.font-size-large .notice-form-status { font-size: 15.5px; }
+body.french-casual-theme.font-size-large .pbp-launcher-hero h2 { font-size: 23.5px; }
+body.french-casual-theme.font-size-large .pbp-launcher-hero p { font-size: 16px; }
+body.french-casual-theme.font-size-large .pbp-ctrl-row label,
+body.french-casual-theme.font-size-large .pbp-ctrl-row select,
+body.french-casual-theme.font-size-large .stint-timeline-box { font-size: 15px; }
+body.french-casual-theme.font-size-large .ap-footer-ghost-btn { font-size: 14.5px; }
+
+/* =========================================================================
+   新設クラス（インライン廃止分）＆ 高詳細度ID要素の文字サイズ（S / M / L）完全連動
+   ========================================================================= */
+.similar-player-name {
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--fc-primary, #1B2742);
+}
+
+.similar-player-meta {
+    font-size: 11.5px;
+    color: var(--fc-ink-sub, #404D64);
+}
+
+.conn-empty-note {
+    font-size: 12px;
+    color: var(--fc-ink-muted, #56637A);
+}
+
+.conn-former-teams {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #B45309;
+}
+
+.matchup-player-name {
+    font-weight: 800;
+    font-size: 12.5px;
+    color: var(--fc-ink, #151F33);
+}
+
+.matchup-player-stats {
+    font-size: 11px;
+    color: var(--fc-ink-sub, #404D64);
+}
+
+.matchup-pair-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--fc-ink-muted, #56637A);
+    white-space: nowrap;
+}
+
+.matchup-pair-tag.is-hot {
+    color: #D63649;
+}
+
+.matchup-empty-inline {
+    font-size: 11.5px;
+    color: var(--fc-ink-muted, #56637A);
+}
+
+.sched-upcoming-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--fc-ink-sub, #404D64);
+}
+
+.sched-dash-placeholder {
+    font-size: 11.5px;
+    color: var(--fc-ink-muted, #56637A);
+}
+
+.q-winrate-diff {
+    font-size: 12px;
+}
+
+.q-winrate-row.is-sub {
+    color: var(--fc-ink-sub, #404D64);
+    font-size: 11.5px;
+}
+
+/* --- Mサイズ（デフォルト: :not(.font-size-small)） --- */
+body.french-casual-theme:not(.font-size-small) .stat-pill .s-label { font-size: 12px; letter-spacing: -0.03em; }
+body.french-casual-theme:not(.font-size-small) .stat-pill .s-val { font-size: 21px; }
+body.french-casual-theme:not(.font-size-small) .stat-pill .s-rank { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) .conn-card h3 { font-size: 15.5px; }
+body.french-casual-theme:not(.font-size-small) .similar-player-name { font-size: 14.5px; }
+body.french-casual-theme:not(.font-size-small) .similar-player-meta { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .conn-empty-note { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) .conn-former-teams { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) .matchup-player-name { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) .matchup-player-stats,
+body.french-casual-theme:not(.font-size-small) .matchup-pair-tag,
+body.french-casual-theme:not(.font-size-small) .sched-upcoming-label,
+body.french-casual-theme:not(.font-size-small) .sched-dash-placeholder { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) .matchup-empty-inline { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) .q-winrate-row { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) .q-winrate-diff,
+body.french-casual-theme:not(.font-size-small) .q-winrate-row.is-sub { font-size: 13px; }
+
+/* 対戦カード：凱旋・地元 / 誕生日 / 記録達成カウントダウン（ID高詳細度対応） */
+body.french-casual-theme:not(.font-size-small) #matchup-milestone-box .ms-banner-head::before { font-size: 17px; }
+body.french-casual-theme:not(.font-size-small) #matchup-milestone-box .ms-banner-title { font-size: 15.5px; }
+body.french-casual-theme:not(.font-size-small) #matchup-hometown-box .hometown-banner-sub,
+body.french-casual-theme:not(.font-size-small) #matchup-birthday-box .bday-banner-sub,
+body.french-casual-theme:not(.font-size-small) #matchup-milestone-box .ms-banner-sub { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) #matchup-milestone-box .ms-chip,
+body.french-casual-theme:not(.font-size-small) #matchup-hometown-box .hometown-chip,
+body.french-casual-theme:not(.font-size-small) #matchup-birthday-box .bday-chip { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) #matchup-milestone-box .ms-chip-team,
+body.french-casual-theme:not(.font-size-small) #matchup-milestone-box .ms-chip-record,
+body.french-casual-theme:not(.font-size-small) #matchup-hometown-box .hometown-pref-badge,
+body.french-casual-theme:not(.font-size-small) #matchup-birthday-box .bday-status-badge { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) #matchup-milestone-box .ms-status-badge { font-size: 12px; }
+
+/* HOME・ファンゾーン高詳細度ID要素 */
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-achieved-script { font-size: 18.5px; }
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-achieved-jp,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-achieved-chip { font-size: 13.5px; }
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-achieved-period,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-ach-date,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-countdown-divider { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-ach-record,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-achieved-toggle-btn,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-club-jump-btn,
+body.french-casual-theme:not(.font-size-small) #home-milestone-banner .ms-toggle-btn { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-div-badge,
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-rank { font-size: 11px; }
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-name { font-size: 14px; }
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-vs,
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-meta,
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-mu-cta,
+body.french-casual-theme:not(.font-size-small) #home-matchups-banner .home-matchups-all-btn { font-size: 12.5px; }
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-today-ribbon-badge { font-size: 11px; }
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-today-ribbon-name { font-size: 16px; }
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-today-ribbon-team { font-size: 13px; }
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-today-ribbon-script { font-size: 18px; }
+body.french-casual-theme:not(.font-size-small) #home-birthday-banner .bday-today-mini-ribbon { font-size: 12px; }
+body.french-casual-theme:not(.font-size-small) #fanzone-hot-grid .hot-card b { font-size: 14.5px; }
+
+/* --- Lサイズ (.font-size-large) --- */
+body.french-casual-theme.font-size-large .stat-pill .s-label { font-size: 13px; letter-spacing: -0.03em; }
+body.french-casual-theme.font-size-large .stat-pill .s-val { font-size: 23.5px; }
+body.french-casual-theme.font-size-large .stat-pill .s-rank { font-size: 13.5px; }
+body.french-casual-theme.font-size-large .conn-card h3 { font-size: 17px; }
+body.french-casual-theme.font-size-large .similar-player-name { font-size: 16px; }
+body.french-casual-theme.font-size-large .similar-player-meta { font-size: 14px; }
+body.french-casual-theme.font-size-large .conn-empty-note { font-size: 14.5px; }
+body.french-casual-theme.font-size-large .conn-former-teams { font-size: 15.5px; }
+body.french-casual-theme.font-size-large .matchup-player-name { font-size: 15.5px; }
+body.french-casual-theme.font-size-large .matchup-player-stats,
+body.french-casual-theme.font-size-large .matchup-pair-tag,
+body.french-casual-theme.font-size-large .sched-upcoming-label,
+body.french-casual-theme.font-size-large .sched-dash-placeholder { font-size: 14px; }
+body.french-casual-theme.font-size-large .matchup-empty-inline { font-size: 14.5px; }
+body.french-casual-theme.font-size-large .q-winrate-row { font-size: 15px; }
+body.french-casual-theme.font-size-large .q-winrate-diff,
+body.french-casual-theme.font-size-large .q-winrate-row.is-sub { font-size: 14.5px; }
+
+/* 対戦カード：凱旋・地元 / 誕生日 / 記録達成カウントダウン（Lサイズ） */
+body.french-casual-theme.font-size-large #matchup-milestone-box .ms-banner-head::before { font-size: 19px; }
+body.french-casual-theme.font-size-large #matchup-milestone-box .ms-banner-title { font-size: 17px; }
+body.french-casual-theme.font-size-large #matchup-hometown-box .hometown-banner-sub,
+body.french-casual-theme.font-size-large #matchup-birthday-box .bday-banner-sub,
+body.french-casual-theme.font-size-large #matchup-milestone-box .ms-banner-sub { font-size: 14px; }
+body.french-casual-theme.font-size-large #matchup-milestone-box .ms-chip,
+body.french-casual-theme.font-size-large #matchup-hometown-box .hometown-chip,
+body.french-casual-theme.font-size-large #matchup-birthday-box .bday-chip { font-size: 15px; }
+body.french-casual-theme.font-size-large #matchup-milestone-box .ms-chip-team,
+body.french-casual-theme.font-size-large #matchup-milestone-box .ms-chip-record,
+body.french-casual-theme.font-size-large #matchup-hometown-box .hometown-pref-badge,
+body.french-casual-theme.font-size-large #matchup-birthday-box .bday-status-badge { font-size: 14px; }
+body.french-casual-theme.font-size-large #matchup-milestone-box .ms-status-badge { font-size: 13.5px; }
+
+/* HOME・ファンゾーン高詳細度ID要素（Lサイズ） */
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-achieved-script { font-size: 20.5px; }
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-achieved-jp,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-achieved-chip { font-size: 15px; }
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-achieved-period,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-ach-date,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-countdown-divider { font-size: 13.5px; }
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-ach-record,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-achieved-toggle-btn,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-club-jump-btn,
+body.french-casual-theme.font-size-large #home-milestone-banner .ms-toggle-btn { font-size: 14px; }
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-div-badge,
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-rank { font-size: 12.5px; }
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-name { font-size: 15.5px; }
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-vs,
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-meta,
+body.french-casual-theme.font-size-large #home-matchups-banner .home-mu-cta,
+body.french-casual-theme.font-size-large #home-matchups-banner .home-matchups-all-btn { font-size: 14px; }
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-ribbon-badge { font-size: 12.5px; }
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-ribbon-name { font-size: 18px; }
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-ribbon-team { font-size: 14.5px; }
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-ribbon-script { font-size: 20px; }
+body.french-casual-theme.font-size-large #home-birthday-banner .bday-today-mini-ribbon { font-size: 13.5px; }
+body.french-casual-theme.font-size-large #fanzone-hot-grid .hot-card b { font-size: 16px; }
+
+/* チーム公式SNS & 欠場・不帯同X検索ピル */
+.mc-detail-team-sns {
+    margin-top: 6px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.matchup-team-sns {
+    margin-top: 2px;
+}
+
+.team-sns-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+}
+
+.team-sns-actions.is-compact {
+    justify-content: center;
+    gap: 4px;
+}
+
+.team-sns-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--fc-border, #E5DED6);
+    background: var(--fc-bg-subtle, #F7F2EC);
+    color: var(--fc-primary, #1B2742);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.team-sns-actions.is-compact .team-sns-pill {
+    padding: 3px 7px;
+    font-size: 10.5px;
+}
+
+.team-sns-pill:hover {
+    background: #FFFFFF;
+    border-color: var(--fc-primary, #1B2742);
+    transform: translateY(-1px);
+}
+
+.team-sns-pill.is-absence {
+    background: rgba(214, 54, 73, 0.08);
+    border-color: rgba(214, 54, 73, 0.3);
+    color: #B91C2E;
+}
+
+.team-sns-pill.is-absence:hover {
+    background: rgba(214, 54, 73, 0.14);
+    border-color: #D63649;
+}
+
+.team-sns-glyph {
+    font-size: 1em;
+    line-height: 1;
+}
+
+/* =========================================================================
+   暫定データ表示（テキスト呼吸アニメーション ＋ ツールチップ）
+   ========================================================================= */
+.wplus-provisional {
+    position: relative;
+    display: inline-block;
+    margin-left: 3px;
+    font-size: 0.96em;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    flex-shrink: 0;
+    color: #B45309;
+    cursor: pointer;
+    outline: none;
+    animation: wplusProvisionalBreath 3s ease-in-out infinite;
+}
+
+.wplus-provisional:hover,
+.wplus-provisional:focus,
+.wplus-provisional:focus-visible {
+    animation: none;
+    opacity: 1;
+}
+
+.wplus-provisional::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: max-content;
+    max-width: min(220px, 80vw);
+    background: #1B2742;
+    color: #FDFAF6;
+    border: 1px solid #E5DED6;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.35;
+    padding: 5px 8px;
+    border-radius: 6px;
+    white-space: normal;
+    box-shadow: 0 4px 12px rgba(27, 39, 66, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-2px);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+    z-index: 60;
+}
+
+.wplus-provisional:hover::after,
+.wplus-provisional:focus::after,
+.wplus-provisional:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes wplusProvisionalBreath {
+    0%, 100% {
+        opacity: 0.65;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wplus-provisional {
+        animation: none !important;
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   選手プロフィール: Bリーグ風 KPI 4列×2段 / 出身校折りたたみ
+   ========================================================= */
+#tab-player .stat-pill-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 26px;
+    margin-top: 16px;
+}
+
+@media (max-width: 1023.98px) {
+    #tab-player .stat-pill-grid {
+        gap: 12px 18px;
+    }
+}
+
+@media (max-width: 743.98px) {
+    #tab-player .stat-pill-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 14px;
+    }
+}
+
+body.french-casual-theme #tab-player .stat-pill {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "label label"
+        "rank val";
+    align-items: baseline;
+    gap: 6px 8px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(210, 201, 190, 0.78);
+    border-radius: 0;
+    padding: 8px 2px 10px;
+    text-align: left;
+    min-width: 0;
+}
+
+body.french-casual-theme #tab-player .stat-pill .s-label {
+    grid-area: label;
+    font-size: calc(11px * var(--w-font-scale, 1));
+    font-weight: 700;
+    color: var(--fc-ink-muted, var(--text-muted));
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+    margin: 0;
+}
+
+body.french-casual-theme #tab-player .stat-pill .s-val {
+    grid-area: val;
+    font-family: var(--fc-font-en-disp);
+    font-size: calc(23px * var(--w-font-scale, 1));
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--fc-primary, var(--primary));
+    text-align: right;
+    margin: 0;
+    white-space: nowrap;
+}
+
+body.french-casual-theme #tab-player .stat-pill .s-val small {
+    font-size: calc(12px * var(--w-font-scale, 1));
+    font-weight: 700;
+    margin-left: 2px;
+}
+
+body.french-casual-theme #tab-player .stat-pill .s-rank {
+    grid-area: rank;
+    font-size: calc(10.5px * var(--w-font-scale, 1));
+    font-weight: 600;
+    color: var(--fc-ink-muted, var(--text-muted));
+    line-height: 1.35;
+    min-width: 0;
+}
+
+@media (max-width: 480px) {
+    body.french-casual-theme #tab-player .stat-pill {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "label"
+            "val"
+            "rank";
+        gap: 3px;
+    }
+}
+
+#tab-player .connections-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 1023.98px) {
+    #tab-player .connections-grid {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 743.98px) {
+    #tab-player .connections-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+#tab-player .alumni-chips.is-collapsed .alumni-chip.is-alumni-extra {
+    display: none;
+}
+
+#tab-player .alumni-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--fc-primary-border, #D2C9BE);
+    background: transparent;
+    color: var(--fc-primary, var(--primary));
+    font-size: calc(11.5px * var(--w-font-scale, 1));
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+#tab-player .alumni-toggle-btn:hover {
+    background: var(--fc-primary-soft, #EFECE6);
+}
+
+#tab-player .stat-pill-unit {
+    font-size: 0.56em;
+    font-weight: 600;
+    margin-left: 2px;
+    vertical-align: baseline;
+    opacity: 0.85;
+}
+
+html[lang="en"] #tab-player .stat-pill-unit[data-unit-hide-en="1"] {
+    display: none;
+}
+
+body.french-casual-theme #tab-player .s-label-row {
+    grid-area: label;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    min-width: 0;
+}
+
+body.french-casual-theme #tab-player .s-rank-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: flex-end;
+}
+
+body.french-casual-theme #tab-player .stat-rank-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: calc(10px * var(--w-font-scale, 1));
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    line-height: 1.45;
+}
+
+body.french-casual-theme #tab-player .stat-rank-badge.is-top3 {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FCD34D;
+}
+
+body.french-casual-theme #tab-player .stat-rank-badge.is-top10 {
+    background: #EFF6FF;
+    color: #1E40AF;
+    border: 1px solid #BFDBFE;
+}
+
+body.french-casual-theme #tab-player .s-val .stat-val-sep {
+    color: var(--fc-ink-muted, var(--text-muted));
+    font-weight: 600;
+    font-size: 0.78em;
+}
+
+/* 記録達成カウントダウン：細いドーナツリング（PC 4列 / 768px以下 2列×2段） */
+body.french-casual-theme #tab-player .career-ms-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 14px;
+}
+
+@media (max-width: 768px) {
+    body.french-casual-theme #tab-player .career-ms-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 10px;
+    }
+}
+
+body.french-casual-theme #tab-player .career-ms-donut-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    padding: 4px 2px;
+}
+
+body.french-casual-theme #tab-player .career-donut-wrap {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 4px;
+}
+
+@media (max-width: 359.98px) {
+    body.french-casual-theme #tab-player .career-ms-grid {
+        gap: 12px 6px;
+    }
+
+    body.french-casual-theme #tab-player .career-donut-wrap {
+        width: 76px;
+        height: 76px;
+    }
+}
+
+body.french-casual-theme #tab-player .career-donut-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+body.french-casual-theme #tab-player .career-donut-track {
+    stroke: #E4EAF3;
+}
+
+body.french-casual-theme #tab-player .career-donut-fill {
+    stroke: #3B82F6;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+body.french-casual-theme #tab-player .career-donut-fill.is-pts {
+    stroke: #9E7E45;
+}
+
+body.french-casual-theme #tab-player .career-donut-fill.is-reb {
+    stroke: var(--fc-primary);
+}
+
+body.french-casual-theme #tab-player .career-donut-fill.is-ast {
+    stroke: var(--fc-sage);
+}
+
+body.french-casual-theme #tab-player .career-donut-fill.is-gp {
+    stroke: #4A6FA5;
+}
+
+body.french-casual-theme #tab-player .career-donut-fill.is-imminent {
+    stroke: var(--fc-accent);
+}
+
+body.french-casual-theme #tab-player .career-donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+body.french-casual-theme #tab-player .career-donut-pct {
+    font-family: var(--fc-font-en-disp);
+    font-size: calc(17px * var(--w-font-scale, 1));
+    font-weight: 800;
+    color: var(--fc-ink);
+    line-height: 1;
+}
+
+body.french-casual-theme #tab-player .career-donut-pct small {
+    font-size: 0.62em;
+    font-weight: 700;
+    margin-left: 1px;
+}
+
+body.french-casual-theme #tab-player .career-ms-title {
+    font-size: calc(13px * var(--w-font-scale, 1));
+    font-weight: 700;
+    color: var(--fc-ink);
+    line-height: 1.3;
+}
+
+body.french-casual-theme #tab-player .career-ms-title small {
+    font-family: var(--fc-font-en-ui);
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--fc-ink-muted);
+    margin-left: 2px;
+}
+
+body.french-casual-theme #tab-player .career-ms-rem {
+    font-size: calc(12.5px * var(--w-font-scale, 1));
+    font-weight: 700;
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme #tab-player .career-ms-rem.is-imminent {
+    color: var(--fc-accent);
+}
+
+body.french-casual-theme #tab-player .career-ms-rem b {
+    font-family: var(--fc-font-en-disp);
+    font-size: 1.1em;
+    margin: 0 2px;
+}
+
+body.french-casual-theme #tab-player .career-ms-ratio {
+    font-size: calc(11px * var(--w-font-scale, 1));
+    font-weight: 600;
+    color: var(--fc-ink-muted);
+}
+
+/* ヒーローカード内：プロフィール開閉トグルボタン＆パネル */
+#tab-player .profile-bio-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--fc-primary-border, #D2C9BE);
+    background: #FDFAF6;
+    color: var(--fc-primary, #1B2742);
+    font-family: inherit;
+    font-size: calc(11px * var(--w-font-scale, 1));
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+#tab-player .profile-bio-toggle-btn:hover {
+    background: var(--fc-primary-soft, #EFECE6);
+    border-color: var(--fc-primary, #1B2742);
+}
+
+#tab-player .profile-bio-toggle-btn[aria-expanded="true"] {
+    background: var(--fc-primary-soft, #EFECE6);
+    border-color: var(--fc-primary, #1B2742);
+}
+
+#tab-player .profile-bio-toggle-btn:focus-visible {
+    outline: 2px solid var(--fc-primary, #1B2742);
+    outline-offset: 2px;
+}
+
+#tab-player .profile-bio-toggle-btn .pbt-icon {
+    font-weight: 800;
+    font-size: 1.05em;
+    line-height: 1;
+}
+
+#tab-player .profile-bio-panel[hidden] {
+    display: none;
+}
+
+#tab-player .profile-bio-panel {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin-top: 8px;
+}
+
+#tab-player .profile-bio-panel > .profile-bio-grid {
+    margin-top: 0;
+}
+
+/* ヒーローカード内：チームハイライト動画（最新2ゲーム） */
+#tab-player .profile-team-highlights[hidden] {
+    display: none;
+}
+
+body.french-casual-theme #tab-player .profile-team-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 12px 10px;
+    background: rgba(244, 241, 234, 0.55);
+    border: 1px solid var(--fc-primary-border);
+    border-top: 2px solid var(--fc-primary);
+    border-radius: 7px;
+}
+
+body.french-casual-theme #tab-player .pth-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed rgba(27, 39, 66, 0.16);
+    line-height: 1.2;
+}
+
+body.french-casual-theme #tab-player .pth-head-left {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+}
+
+body.french-casual-theme #tab-player .pth-kicker {
+    font-family: var(--fc-font-en-script);
+    font-style: italic;
+    font-size: calc(12px * var(--w-font-scale, 1));
+    font-weight: 600;
+    color: var(--fc-accent);
+}
+
+body.french-casual-theme #tab-player .pth-title {
+    font-size: calc(12px * var(--w-font-scale, 1));
+    font-weight: 800;
+    color: var(--fc-primary);
+}
+
+body.french-casual-theme #tab-player .pth-yt-link {
+    font-size: calc(10.5px * var(--w-font-scale, 1));
+    font-weight: 700;
+    color: var(--fc-ink-muted);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.french-casual-theme #tab-player .pth-yt-link:hover {
+    color: var(--fc-primary);
+    text-decoration: underline;
+}
+
+#tab-player .pth-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#tab-player .pth-count-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: calc(10px * var(--w-font-scale, 1));
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--fc-primary-soft, #EFECE6);
+    color: var(--fc-primary, #1B2742);
+    border: 1px solid var(--fc-primary-border, #D2C9BE);
+    white-space: nowrap;
+}
+
+#tab-player .pth-count-badge.is-count-2 {
+    display: none;
+}
+
+@media (max-width: 899.98px) {
+    #tab-player .pth-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #tab-player .pth-card:nth-child(n+3) {
+        display: none;
+    }
+
+    #tab-player .pth-count-badge.is-count-3 {
+        display: none;
+    }
+
+    #tab-player .pth-count-badge.is-count-2 {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 420px) {
+    #tab-player .pth-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+#tab-player .pth-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0;
+    background: #FDFAF6;
+    border: 1px solid var(--fc-border, #E5DED6);
+    border-radius: 7px;
+    overflow: hidden;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#tab-player .pth-card:hover {
+    border-color: var(--fc-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(27, 39, 66, 0.1);
+}
+
+#tab-player .pth-card:focus-visible {
+    outline: 2px solid var(--fc-primary);
+    outline-offset: 2px;
+}
+
+#tab-player .pth-thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0F172A;
+    overflow: hidden;
+}
+
+#tab-player .pth-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#tab-player .pth-play-icon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+#tab-player .pth-card:hover .pth-play-icon {
+    background: var(--fc-accent, #C23B4B);
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+#tab-player .pth-duration {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #FFFFFF;
+    font-size: calc(10px * var(--w-font-scale, 1));
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#tab-player .pth-meta {
+    padding: 0 7px 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+#tab-player .pth-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+#tab-player .pth-date {
+    font-size: calc(10.5px * var(--w-font-scale, 1));
+    font-weight: 700;
+    color: var(--fc-ink-muted);
+}
+
+#tab-player .pth-score-chip {
+    font-size: calc(10px * var(--w-font-scale, 1));
+    font-weight: 800;
+    padding: 0 5px;
+    border-radius: 4px;
+    line-height: 1.45;
+}
+
+#tab-player .pth-score-chip.is-w {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+#tab-player .pth-score-chip.is-l {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+#tab-player .pth-opp {
+    font-size: calc(11.5px * var(--w-font-scale, 1));
+    font-weight: 700;
+    color: var(--fc-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#tab-player .pth-title-fallback {
+    font-size: calc(11px * var(--w-font-scale, 1));
+    font-weight: 600;
+    color: var(--fc-ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.35;
+}
+
+/* =========================================================
+   #tab-player 上部：スリム統合バー＋インクリメンタル選手検索
+   ========================================================= */
+body.french-casual-theme #tab-player .tp-unified-bar.player-selector-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    background: #FDFAF6;
+    border: 1px solid var(--fc-border, #E5DED6);
+    border-top: 1px solid var(--fc-border, #E5DED6);
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+#tab-player .tp-unified-bar .tp-hub-segment {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+#tab-player .tp-search-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+#tab-player .tp-player-div-tabs {
+    flex-shrink: 0;
+}
+
+#tab-player .tp-player-search-wrap {
+    position: relative;
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+#tab-player .tp-search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fc-ink-muted, #64748B);
+    pointer-events: none;
+}
+
+#tab-player .tp-player-search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 32px 0 34px;
+    border: 1px solid var(--fc-primary-border, #D2C9BE);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--fc-ink, #151F33);
+    font-family: inherit;
+    font-size: max(16px, calc(14px * var(--w-font-scale, 1)));
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#tab-player .tp-player-search-input:focus-visible {
+    border-color: var(--fc-primary, #1B2742);
+    box-shadow: 0 0 0 2px rgba(27, 39, 66, 0.14);
+}
+
+#tab-player .tp-player-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#tab-player .tp-player-search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fc-ink-muted, #64748B);
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#tab-player .tp-player-search-clear[hidden] {
+    display: none;
+}
+
+#tab-player .tp-player-search-clear:hover {
+    background: var(--fc-primary-soft, #EFECE6);
+    color: var(--fc-ink, #151F33);
+}
+
+#tab-player .tp-team-select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 40px;
+    padding: 0 28px 0 10px;
+    border: 1px solid var(--fc-primary-border, #D2C9BE);
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 8 10 12 14 8'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 14px 14px;
+    color: var(--fc-ink, #151F33);
+    font-family: inherit;
+    font-size: max(16px, calc(13.5px * var(--w-font-scale, 1)));
+    font-weight: 600;
+    max-width: 185px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+#tab-player .tp-team-select:focus-visible {
+    outline: 2px solid var(--fc-primary, #1B2742);
+    outline-offset: 1px;
+}
+
+#tab-player .tp-player-search-listbox[hidden] {
+    display: none;
+}
+
+#tab-player .tp-player-search-listbox {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 60;
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 4px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--fc-border, #E5DED6);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+
+#tab-player .tp-search-opt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--fc-ink, #151F33);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.12s ease;
+}
+
+#tab-player .tp-search-opt:hover,
+#tab-player .tp-search-opt.is-active {
+    background: var(--fc-primary-soft, #EFECE6);
+}
+
+#tab-player .tp-search-opt.is-current {
+    background: rgba(27, 39, 66, 0.06);
+}
+
+#tab-player .tpso-num {
+    min-width: 36px;
+    font-family: var(--fc-font-en-disp);
+    font-size: calc(12px * var(--w-font-scale, 1));
+    font-weight: 700;
+    color: var(--fc-ink-muted, #64748B);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+#tab-player .tpso-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+#tab-player .tpso-name {
+    font-size: calc(13.5px * var(--w-font-scale, 1));
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#tab-player .tpso-sub {
+    font-size: calc(10.5px * var(--w-font-scale, 1));
+    color: var(--fc-ink-muted, #64748B);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#tab-player .tpso-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+#tab-player .tpso-current {
+    font-size: calc(10px * var(--w-font-scale, 1));
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #EFF6FF;
+    color: #1E40AF;
+    border: 1px solid #BFDBFE;
+}
+
+#tab-player .tpso-team {
+    font-size: calc(10.5px * var(--w-font-scale, 1));
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--fc-bg-subtle, #F4F1EA);
+    color: var(--fc-ink-sub, #334155);
+    border: 1px solid var(--fc-border, #E5DED6);
+}
+
+#tab-player .tp-search-empty {
+    padding: 14px 12px;
+    text-align: center;
+    font-size: calc(12.5px * var(--w-font-scale, 1));
+    color: var(--fc-ink-muted, #64748B);
+}
+
+@media (max-width: 768px) {
+    body.french-casual-theme #tab-player .tp-unified-bar.player-selector-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    #tab-player .tp-unified-bar .tp-hub-segment {
+        align-self: flex-start;
+    }
+
+    #tab-player .tp-team-select {
+        flex: 1 1 120px;
+        max-width: none;
+        min-width: 0;
+    }
+
+    #tab-player .tp-player-search-wrap {
+        flex: 1 1 100%;
+    }
+}
+
+/* =========================================================
+   #tab-player: 記録達成クラブ ＆ 記録達成カウントダウン 縦積み（全幅1行1列）
+   ========================================================= */
+#tab-player .player-career-pair[hidden] {
+    display: none;
+}
+
+#tab-player .player-career-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+#tab-player .player-career-pair > .card-section {
+    margin-bottom: 0 !important;
+    box-sizing: border-box;
+}
+
+body.french-casual-theme #tab-player #player-career-club.player-career-club-card {
+    padding: 18px 20px 20px;
+}
+
+body.french-casual-theme #tab-player #player-career-club .profile-career-badges {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+@media (max-width: 743.98px) {
+    #tab-player .player-career-pair {
+        gap: 14px;
+    }
+}
+
+#tab-player .profile-top {
+    border-bottom: none;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+}
+
+#tab-player .player-gamelog-scroll {
+    max-height: calc(38px + (18px + 21px * var(--w-font-scale, 1)) * 6);
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+#tab-player .player-gamelog-scroll thead th {
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    background: var(--fc-primary);
+}
+
+#tab-player .player-gamelog-scroll thead th:first-child {
+    z-index: 15;
+}
+
+
